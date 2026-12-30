@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=30";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=30";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=30";
-import { getSettings } from "./settings.js?v=30";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=31";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=31";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=31";
+import { getSettings } from "./settings.js?v=31";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -55,9 +55,9 @@ export async function renderInvoices(ME) {
       el("div", { class: "stat" }, el("b", {}, arNum(totalAll.toFixed(0))), el("span", {}, "إجمالي الفواتير")),
       el("div", { class: "stat acc" }, el("b", {}, arNum(paidAll.toFixed(0))), el("span", {}, "المحصّل")),
       el("div", { class: "stat warn" }, el("b", {}, arNum((totalAll - paidAll).toFixed(0))), el("span", {}, "المتبقي"))),
-    invs.length
+    ...(invs.length
       ? invs.map((i) => invoiceCard(i, paidBy[i.id] || 0, ME))
-      : emptyState("مفيش فواتير لسه.")
+      : [emptyState("مفيش فواتير لسه.")])
   );
   return page;
 }
@@ -117,12 +117,12 @@ export async function renderInvoice(ME, id) {
         inv.inspectionDeducted ? el("span", { class: "pill done" }, "المعاينة اتخصمت") : null)),
 
     el("div", { class: "section-title" }, "الدفعات"),
-    pays.length ? pays.map((p) => el("div", { class: "card" },
+    ...(pays.length ? pays.map((p) => el("div", { class: "card" },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, money(p.amount)), el("div", { class: "muted" }, [p.method, p.note].filter(Boolean).join(" · "))),
         el("span", { class: "tiny" }, fmtDateTime(p.createdAt))),
       el("div", { class: "tiny", style: "margin-top:4px" }, "استلمها: " + (p.receiver || p.byName || "—") + (p.refNo ? " · مرجع " + p.refNo : ""))))
-      : emptyState("مفيش دفعات.")
+      : [emptyState("مفيش دفعات.")])
   );
   return page;
 }

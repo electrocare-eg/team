@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=30";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=30";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=30";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=31";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=31";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=31";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -137,12 +137,12 @@ export async function renderSyncSettings(ME) {
       el("div", { class: "muted", style: "margin-top:6px" }, "نزّل نسخة كاملة من البيانات (JSON) على جهازك. اعملها كل يوم قبل ما تقفل — آخر ١٤ نسخة تحتفظ بيهم على درايف."),
       el("div", { class: "tiny", style: "margin-top:6px" }, "آخر نسخة: " + (logs.docs.find((d) => d.data().type === "backup") ? fmtDateTime(logs.docs.find((d) => d.data().type === "backup").data().at) : "لسه ما اتعملتش"))),
     el("div", { class: "section-title" }, "آخر عمليات المزامنة"),
-    logs.docs.length ? logs.docs.map((d) => {
+    ...(logs.docs.length ? logs.docs.map((d) => {
       const x = d.data();
       return el("div", { class: "card row between" },
         el("div", {}, el("h3", {}, "مزامنة"), el("div", { class: "muted" }, `جديد ${arNum(x.added || 0)} · متخطى ${arNum(x.skipped || 0)}`)),
         el("span", { class: "tiny" }, fmtDateTime(x.at)));
-    }) : emptyState("لسه ما اتعملتش مزامنة.")
+    }) : [emptyState("لسه ما اتعملتش مزامنة.")])
   );
   return page;
 }
@@ -181,7 +181,7 @@ export async function pushBookingToSheet(booking, user, opts = {}) {
   try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت — جرّب تاني"); }
   if (!data || data.ok !== true) throw new Error((data && data.error) || "السكربت رفض الحجز");
 
-  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=30");
+  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=31");
   await ud(d(db, "bookings", booking.id), {
     orderCode: data.orderCode || booking.orderCode || "",
     customerCode: data.customerCode || booking.customerCode || "",
@@ -208,7 +208,7 @@ const BACKUP_COLLECTIONS = ["users","customers","bookings","work_orders","parts"
 
 /** ينزّل نسخة كاملة من بيانات Firestore كملف JSON على الجهاز */
 export async function downloadBackup(ME) {
-  const { getDocs: gd, collection: cl } = await import("./fb.js?v=30");
+  const { getDocs: gd, collection: cl } = await import("./fb.js?v=31");
   const dump = { exportedAt: new Date().toISOString(), project: "electrocare-app-32457", collections: {} };
   let total = 0;
   for (const c of BACKUP_COLLECTIONS) {
@@ -226,7 +226,7 @@ export async function downloadBackup(ME) {
   a.download = `electrocare-team-firestore-${stamp}.json`;
   document.body.append(a); a.click(); a.remove();
   try {
-    const { addDoc: ad } = await import("./fb.js?v=30");
+    const { addDoc: ad } = await import("./fb.js?v=31");
     await ad(collection(db, "sync_logs"), {
       type: "backup", documents: total, fileName: a.download,
       at: serverTimestamp(), by: ME.uid, byName: ME.name || ME.email || ""

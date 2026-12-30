@@ -1,6 +1,6 @@
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=30";
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=30";
-import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=30";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=31";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=31";
+import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=31";
 
 export const DEFAULTS = {
   inspectionFee: 250,
@@ -64,7 +64,7 @@ export async function renderSettings(ME) {
       : el("div", { class: "tiny" }, "تعديل الإعدادات للمدير بس."),
 
     el("div", { class: "section-title" }, "المستخدمون (" + arNum(users.length) + ")"),
-    users.length ? users.map((u) => el("div", { class: "card" },
+    ...(users.length ? users.map((u) => el("div", { class: "card" },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, u.name || u.email || "—"), el("div", { class: "muted" }, u.email || "")),
         el("span", { class: "pill" + (u.active === false ? " late" : " done") }, ROLES[u.role] || "بدون دور")),
@@ -78,7 +78,7 @@ export async function renderSettings(ME) {
               } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
             } }, u.active === false ? "تفعيل" : "إيقاف"))
         : null))
-      : emptyState("مفيش مستخدمين."),
+      : [emptyState("مفيش مستخدمين.")]),
 
     el("div", { class: "card" },
       el("h3", {}, "إضافة موظف"),

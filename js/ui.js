@@ -1,5 +1,9 @@
 export const $ = (sel, root = document) => root.querySelector(sel);
 
+/* حماية: لو اتبعتت مصفوفة جوه مصفوفة، بنفردها بدل ما تطبع [object HTMLDivElement] */
+const _rc = Element.prototype.replaceChildren;
+Element.prototype.replaceChildren = function (...nodes) { return _rc.apply(this, nodes.flat(4)); };
+
 /** el("div", {class:"card"}, child1, "text") */
 export function el(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
