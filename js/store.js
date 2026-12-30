@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=13";
+  serverTimestamp, runTransaction } from "./fb.js?v=14";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -42,7 +42,12 @@ export function diffOf(before, after, fields) {
   const out = [];
   for (const f of fields) {
     const a = before?.[f], b = after?.[f];
-    const norm = (v) => (v === null || v === undefined ? "" : String(v));
+    const norm = (v) => {
+      if (v === null || v === undefined) return "";
+      if (Array.isArray(v)) return v.map((x) => (x && typeof x === "object" ? (x.name || x.device || x.label || "عنصر") : String(x))).join("، ");
+      if (typeof v === "object") return v.name || v.label || "قيمة";
+      return String(v);
+    };
     if (norm(a) !== norm(b)) out.push({ field: f, from: norm(a), to: norm(b) });
   }
   return out;
