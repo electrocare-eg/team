@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=7";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=7";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=7";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 

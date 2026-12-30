@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js";
-import { can, editRecord, logActivity } from "./store.js";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=7";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=7";
+import { can, editRecord, logActivity } from "./store.js?v=7";
 
 export async function listCustomers(max = 400) {
   const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));

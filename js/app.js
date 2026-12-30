@@ -1,11 +1,11 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js";
-import { renderInventory } from "./inventory.js";
-import { renderCustomers, renderCustomer } from "./crm.js";
-import { renderSyncSettings } from "./sync.js";
-import { importSheetBookings } from "./store.js";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=7";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=7";
+import { renderInventory } from "./inventory.js?v=7";
+import { renderCustomers, renderCustomer } from "./crm.js?v=7";
+import { renderSyncSettings } from "./sync.js?v=7";
+import { importSheetBookings } from "./store.js?v=7";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=7";
 
 const root = $("#root");
 let ME = null;
