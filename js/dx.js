@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=77";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=77";
-import { logActivity } from "./store.js?v=77";
-import { modelsTab } from "./models.js?v=77";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=77";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=78";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=78";
+import { logActivity } from "./store.js?v=78";
+import { modelsTab } from "./models.js?v=78";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=78";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=77");
+  const r = await fetch("./seed/diagnosis.json?v=78");
   DX = await r.json();
   return DX;
 }
@@ -442,8 +442,11 @@ export function openFlow(flow, ctx = null) {
     const openTest = (f, c) => safetyGate(() => {
       const adv = advisoryFor(f.Appliance_Name_AR, c.Component_Name_AR + " " + (c.Technical_Alias || ""));
       const autoKinds = adv ? expectedKinds(adv.mode) : null;
+      const compKinds = expectedKinds(c.Measurement_Method);
       let m = null;
-      if (autoKinds) for (const k of autoKinds) { m = DX.measurements.find((x) => String(x.Measurement_Type_AR).includes(k)); if (m) break; }
+      // لو طريقة قياس المكوّن نفسها بتطلب ضغط، الضغط هو الاختيار الأول (بنود دورة التبريد)
+      if (compKinds && compKinds.includes("ضغط")) m = DX.measurements.find((x) => String(x.Measurement_Type_AR).includes("ضغط"));
+      if (!m && autoKinds) for (const k of autoKinds) { m = DX.measurements.find((x) => String(x.Measurement_Type_AR).includes(k)); if (m) break; }
       openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
         const advKind = adv ? healthyKind(adv.healthy) : null;
         const advKinds = adv ? expectedKinds(adv.mode) : null;
@@ -517,7 +520,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=77");
+              const { updateWorkOrder } = await import("./store.js?v=78");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
