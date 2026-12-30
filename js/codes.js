@@ -1,11 +1,11 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=110";
+import { el, openSheet, arNum, toast } from "./ui.js?v=111";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=110");
+  const r = await fetch("./seed/diagnosis.json?v=111");
   DATA = await r.json();
   return DATA;
 }
@@ -60,6 +60,9 @@ function rowCard(r, data) {
     el("div", { class: "muted", style: "margin-top:6px" }, r.Manufacturer_Description || r.Meaning_AR || "المعنى غير موثق"),
     comp ? el("div", { class: "tiny", style: "margin-top:4px" }, "المكوّن: " + comp.Component_Name_AR + " (" + comp.Component_ID + ")") : null,
     r.Repair_Action || r.Action ? el("div", { class: "tiny", style: "margin-top:4px" }, "الإجراء: " + (r.Repair_Action || r.Action)) : null,
+    r.Source_Level === "ماركة" ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:6px" },
+      el("div", { class: "tiny", style: "font-weight:700" }, "⚠️ المصدر على مستوى الماركة — مش موديلك بالذات"),
+      el("div", { class: "tiny" }, "الكود ده متسجل من مستند رسمي للماركة (مش دليل الموديل اللي قدامك). راجع ملصق الجهاز أو دليل موديلك قبل ما تعتبره مؤكد.")) : null,
     el("div", { class: "tiny", style: "margin-top:4px" }, "المصدر: " + (r.Source_Document || "غير موثق") + (r.Source_Page_or_Section ? " — " + r.Source_Page_or_Section : "")),
     r.Source_URL ? el("div", { class: "tiny", style: "margin-top:4px" }, el("a", { href: r.Source_URL, target: "_blank", rel: "noopener" }, "فتح المستند الأصلي")) : null,
     r.Model_Count > 1 ? el("div", { class: "tiny" }, "مسجل في " + arNum(r.Model_Count) + " موديل من أدلتهم") : null,
