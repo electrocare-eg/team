@@ -2,13 +2,13 @@
    النطاقات كلها من المرجع الاسترشادي للتبريد (electrocare_refrigeration_guide.md):
    استرشادية على مستوى نوع الفريون، مش موثقة لأي موديل.
    ممنوع أي تأكيد نهائي بدون قيمة مرجعية موثقة للموديل بمصدرها. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=83";
+import { el, openSheet, arNum, toast } from "./ui.js?v=84";
 
 let REF = null;
 
 async function loadRef() {
   if (REF) return REF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=83");
+  const r = await fetch("./seed/refrigeration_ref.json?v=84");
   REF = await r.json();
   return REF;
 }
@@ -27,6 +27,9 @@ function parseRange(txt) {
 }
 
 const REFRIGERANTS = ["R134a", "R600a", "R404a"];
+/* أجهزة التبريد المنزلية: الغالب في السوق المصري R600a من حوالي ٧ سنين (تقدير بلال) — مش توثيق لموديل */
+const HOUSEHOLD = ["الثلاجة المنزلية", "الديب فريزر الأفقي", "الفريزر الرأسي"];
+const MARKET_NOTE = "الغالب في السوق المصري من حوالي ٧ سنين — تقدير بلال، مش موثق لكل موديل";
 
 function readingsFor(row) {
   return [
@@ -104,7 +107,8 @@ function card(kids, node) { kids.push(node); }
 export async function openRefFlow(flow) {
   const ref = await loadRef();
   const table = ref.pressure.table.filter((r) => REFRIGERANTS.indexOf(r.refrigerant) >= 0);
-  const state = { ref: null, rd: {}, result: null };
+  const estimate = HOUSEHOLD.indexOf(flow.Appliance_Name_AR) >= 0;
+  const state = { ref: estimate ? "R600a" : null, estimate: estimate, rd: {}, result: null };
 
   openSheet("تشخيص دورة التبريد — قراءات", flow.Flow_ID + " · " + flow.Appliance_Name_AR, () => {
     const body = el("div", {});
@@ -120,8 +124,11 @@ export async function openRefFlow(flow) {
         el("div", { class: "row", style: "gap:8px;margin-top:8px;flex-wrap:wrap" },
           table.map((r) => el("button", {
             class: "chip" + (state.ref === r.refrigerant ? " on" : ""),
-            onclick: () => { state.ref = r.refrigerant; state.result = null; draw(); }
-          }, r.refrigerant + " — " + r.device)))));
+            onclick: () => { state.ref = r.refrigerant; state.estimate = false; state.result = null; draw(); }
+          }, r.refrigerant + " — " + r.device)))),
+        state.estimate
+          ? el("div", { class: "tiny", style: "margin-top:8px;color:#9a6200;font-weight:700" }, "محدد مسبقًا كتقدير: R600a — " + MARKET_NOTE + ". حالة الموديل لسه «غير موثق».")
+          : null);
 
       if (state.ref) {
         const row = table.filter((r) => r.refrigerant === state.ref)[0];
@@ -179,7 +186,8 @@ export async function openRefFlow(flow) {
           }
           if (res.missing.length) card(kids, el("div", { class: "tiny", style: "margin-top:8px" }, "قراءات ناقصة: " + res.missing.join(" · ")));
           card(kids, el("div", { class: "card", style: "background:#F4F7FA;margin-top:10px" },
-            el("div", { class: "tiny" }, "التأكيد النهائي محتاج قيمة مرجعية موثقة للموديل بمصدرها. القيم أعلاه استرشادية على مستوى نوع الفريون فقط.")));
+            el("div", { class: "tiny" }, "نوع الشحنة المستخدم: " + state.ref + (state.estimate ? " (تقدير — غير موثق للموديل)" : " (اختيار الفني)")),
+            el("div", { class: "tiny", style: "margin-top:4px" }, "التأكيد النهائي محتاج قيمة مرجعية موثقة للموديل بمصدرها. القيم أعلاه استرشادية على مستوى نوع الفريون فقط.")));
         }
       }
       body.replaceChildren.apply(body, kids);
