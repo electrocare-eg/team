@@ -133,10 +133,13 @@ function openAddDevice(ME, c, done) {
         addedAt: new Date().toISOString(), addedBy: ME.name || ME.email
       };
       list.push(dev);
-      await editRecord("customers", c.id, { devices: c.devices || [] }, { devices: list }, ME, c.name || c.id, ["devices"]);
-      c.devices = list;
-      await logActivity(ME, "إضافة جهاز", c.name || c.id, document.getElementById("d_device").value);
-      close(); toast("اتسجل"); done();
+      try {
+        await editRecord("customers", c.id, { devices: c.devices || [] }, { devices: list }, ME, c.name || c.id, ["devices"]);
+        c.devices = list;
+        await logActivity(ME, "إضافة جهاز", c.name || c.id, dev.device);
+        close(); toast("اتسجل");
+        if (done) done(); else location.reload();
+      } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); }
     } }, "حفظ")
   ));
 }
