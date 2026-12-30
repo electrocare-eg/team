@@ -1,6 +1,6 @@
-import { db, collection, doc, getDocs, setDoc, serverTimestamp } from "./fb.js?v=27";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState } from "./ui.js?v=27";
-import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=27";
+import { db, collection, doc, getDocs, setDoc, serverTimestamp } from "./fb.js?v=28";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState } from "./ui.js?v=28";
+import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=28";
 
 export async function renderTeam(ME) {
   const page = el("div", { class: "page" }, loadingState());
@@ -31,9 +31,9 @@ export async function renderTeam(ME) {
         ? el("button", { class: "btn primary sm", onclick: () => openAddTech(ME) }, "+ إضافة فني")
         : null),
     el("div", { class: "section-title" }, "الفنيون"),
-    techs.length ? techs.map(row) : emptyState("مفيش فنيين لسه."),
+    ...(techs.length ? techs.map(row) : [emptyState("مفيش فنيين لسه.")]),
     el("div", { class: "section-title" }, "باقي الحسابات"),
-    others.length ? others.map(row) : emptyState("—")
+    ...(others.length ? others.map(row) : [emptyState("—")])
   );
   return page;
 }
