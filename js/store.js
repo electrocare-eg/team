@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=99";
+  serverTimestamp, runTransaction } from "./fb.js?v=100";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -283,10 +283,12 @@ export async function dashboardStats(user) {
 export async function importSheetBookings(user) {
   const res = await fetch("./seed/bookings.json?x=" + Date.now());
   const rows = await res.json();
-  const existing = new Set((await listBookings(500)).map((b) => b.orderCode).filter(Boolean));
+  // منع التكرار بكود الطلب + التليفون مع بعض: الشيت فيه أكواد مكررة لعميلين مختلفين
+  const key = (code, phone) => String(code || "") + "|" + String(phone || "").replace(/\D/g, "");
+  const existing = new Set((await listBookings(500)).map((b) => key(b.orderCode, b.phone)).filter((k) => k !== "|"));
   let added = 0;
   for (const r of rows) {
-    if (!r.orderCode || existing.has(r.orderCode)) continue;
+    if (!r.orderCode || existing.has(key(r.orderCode, r.phone))) continue;
     const customer = await upsertCustomer(r.phone, {
       name: r.name, city: r.city || "", village: r.village || "", address: r.address || ""
     }, user);
@@ -300,7 +302,7 @@ export async function importSheetBookings(user) {
       status: r.status || "جديد", sheetDate: r.dateText || "", syncState: "imported",
       createdAt: serverTimestamp(), createdBy: user?.uid || null, updatedAt: serverTimestamp()
     });
-    existing.add(r.orderCode); added++;
+    existing.add(key(r.orderCode, r.phone)); added++;
   }
   await logActivity(user, "استيراد حجوزات", "bookings", "أضيف " + added);
   return added;
