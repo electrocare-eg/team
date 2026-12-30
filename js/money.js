@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=22";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=22";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=22";
-import { getSettings } from "./settings.js?v=22";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=23";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=23";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=23";
+import { getSettings } from "./settings.js?v=23";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -95,7 +95,7 @@ export async function renderInvoice(ME, id) {
         el("dt", {}, "معاينة"), el("dd", {}, money(inv.inspectionFee)),
         el("dt", {}, "إصلاح"), el("dd", {}, money(inv.repairCost)),
         el("dt", {}, "قطع غيار"), el("dd", {}, money(inv.partsCost)),
-        el("dt", {}, "خصم"), el("dd", {}, money(inv.discount)),
+        el("dt", {}, "خصم"), el("dd", {}, money(inv.discount) + (inv.inspectionDeducted ? " (منها معاينة)" : "")),
         el("dt", {}, "الإجمالي"), el("dd", {}, money(total)),
         el("dt", {}, "مدفوع"), el("dd", {}, money(paid)),
         el("dt", {}, "المتبقي"), el("dd", {}, money(remaining))),
@@ -103,7 +103,18 @@ export async function renderInvoice(ME, id) {
         can(ME, "payments.write") && remaining > 0
           ? el("button", { class: "btn primary sm", onclick: () => openPayment(ME, inv, remaining) }, "تسجيل دفعة")
           : null,
-        can(ME, "invoices.write") ? el("button", { class: "btn ghost sm", onclick: () => openEditInvoice(ME, inv) }, "تعديل") : null)),
+        can(ME, "invoices.write") ? el("button", { class: "btn ghost sm", onclick: () => openEditInvoice(ME, inv) }, "تعديل") : null,
+        can(ME, "invoices.write") && !inv.inspectionDeducted && Number(inv.inspectionFee || 0) > 0
+          ? el("button", { class: "btn ghost sm", onclick: async () => {
+              try {
+                await editRecord("invoices", inv.id, inv,
+                  { discount: Number(inv.discount || 0) + Number(inv.inspectionFee || 0), inspectionDeducted: true },
+                  ME, inv.invoiceCode || inv.id, ["discount", "inspectionDeducted"]);
+                toast("اتخصمت المعاينة مرة واحدة"); location.reload();
+              } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
+            } }, "خصم المعاينة مرة واحدة")
+          : null,
+        inv.inspectionDeducted ? el("span", { class: "pill done" }, "المعاينة اتخصمت") : null)),
 
     el("div", { class: "section-title" }, "الدفعات"),
     pays.length ? pays.map((p) => el("div", { class: "card" },
@@ -193,6 +204,7 @@ async function openPayment(ME, inv, remaining) {
     el("button", { class: "btn primary block", onclick: async (e) => {
       const amount = Number(document.getElementById("p_amount").value);
       if (!(amount > 0)) { toast("المبلغ لازم يكون أكبر من صفر", true); return; }
+      if (amount > remaining + 0.001) { toast("المبلغ أكبر من المتبقي (" + money(remaining) + ")", true); return; }
       e.target.disabled = true;
       try {
         await addDoc(collection(db, "payments"), {
