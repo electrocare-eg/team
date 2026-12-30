@@ -1,16 +1,16 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=35";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=35";
-import { renderInventory } from "./inventory.js?v=35";
-import { renderCustomers, renderCustomer } from "./crm.js?v=35";
-import { renderSyncSettings } from "./sync.js?v=35";
-import { renderAudit } from "./audit.js?v=35";
-import { renderSettings } from "./settings.js?v=35";
-import { renderInvoices, renderInvoice } from "./money.js?v=35";
-import { renderTeam as renderTeamScreen } from "./team.js?v=35";
-import { renderCustody, renderTechCustody } from "./custody.js?v=35";
-import { importSheetBookings } from "./store.js?v=35";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=36";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=36";
+import { renderInventory } from "./inventory.js?v=36";
+import { renderCustomers, renderCustomer } from "./crm.js?v=36";
+import { renderSyncSettings } from "./sync.js?v=36";
+import { renderAudit } from "./audit.js?v=36";
+import { renderSettings } from "./settings.js?v=36";
+import { renderInvoices, renderInvoice } from "./money.js?v=36";
+import { renderTeam as renderTeamScreen } from "./team.js?v=36";
+import { renderCustody, renderTechCustody } from "./custody.js?v=36";
+import { importSheetBookings } from "./store.js?v=36";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=35";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=36";
 
 const root = $("#root");
 let ME = null;
@@ -33,7 +33,7 @@ onAuthStateChanged(auth, async (user) => {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=36").catch(() => {}));
 }
 });
 
@@ -276,7 +276,7 @@ function openEditBooking(b) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=36").catch(() => {}));
 }
       } }, "حفظ")
     );
@@ -291,7 +291,7 @@ function fmtAppt(v) {
   if (isNaN(d.getTime())) return String(v);
   const h = d.getHours(), m = d.getMinutes();
   const h12 = h % 12 === 0 ? 12 : h % 12;
-  return fmtDate(d) + " · " + arNum(h12) + ":" + arNum(String(m).padStart(2, "0")) + " " + (h < 12 ? "ص" : "م");
+  return fmtDate(d) + " · " + h12 + ":" + String(m).padStart(2, "0") + " " + (h < 12 ? "ص" : "م");
 }
 
 function field(label, id, value = "", type = "text", options = null) {
@@ -413,7 +413,7 @@ async function renderWorkOrder(id) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=36").catch(() => {}));
 }
           } }, s === w.status ? "✓ " + s : s)))) : null,
       can(ME, "wo.assign") ? el("div", { class: "actions" },
@@ -432,7 +432,7 @@ async function openAssign(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=36").catch(() => {}));
 }
       } }, t.name)))
   ));
@@ -460,7 +460,7 @@ function openDiagnostics(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=36").catch(() => {}));
 }
       } }, "حفظ التشخيص")
     );
@@ -487,7 +487,7 @@ function openRepair(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=36").catch(() => {}));
 }
     } }, "حفظ التقرير")
   ));
@@ -575,7 +575,7 @@ render();
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=35").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=36").catch(() => {}));
 }
 
 
