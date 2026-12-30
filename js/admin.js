@@ -1,12 +1,12 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=98";
-import { importSheetBookings, listBookings } from "./store.js?v=98";
+import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=99";
+import { importSheetBookings, listBookings } from "./store.js?v=99";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("./seed/diagnosis.json?v=98").then((r) => r.json()).catch(() => null),
-    fetch("./seed/parts.json?v=98").then((r) => r.json()).catch(() => null)
+    fetch("./seed/diagnosis.json?v=99").then((r) => r.json()).catch(() => null),
+    fetch("./seed/parts.json?v=99").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];
@@ -18,7 +18,8 @@ export async function renderCatalog() {
     const cs = comps.filter((c) => c.Appliance_Name_AR === name);
     const real = cs.filter((c) => c.Typical_Symptoms && c.Typical_Symptoms.indexOf("حسب وظيفة") < 0).length;
     const fl = flows.filter((f) => f.Appliance_Name_AR === name).length;
-    const br = brands.filter((b) => (b.Appliance_Name_AR || b.Appliance || "") === name).length;
+    const ba = dx.brandAppliances || [];
+    const br = ba.filter((b) => (b.Appliance_Name_AR || "") === name).length;
     return { name, comps: cs.length, real, flows: fl, brands: br, family: a.Appliance_Family || "" };
   }).sort((x, y) => y.comps - x.comps);
 
