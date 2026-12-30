@@ -1,12 +1,12 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=100";
-import { importSheetBookings, listBookings } from "./store.js?v=100";
+import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=101";
+import { importSheetBookings, listBookings } from "./store.js?v=101";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("./seed/diagnosis.json?v=100").then((r) => r.json()).catch(() => null),
-    fetch("./seed/parts.json?v=100").then((r) => r.json()).catch(() => null)
+    fetch("./seed/diagnosis.json?v=101").then((r) => r.json()).catch(() => null),
+    fetch("./seed/parts.json?v=101").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];
@@ -47,9 +47,10 @@ export async function renderImport(ME) {
     else seed = await r.json();
   } catch (e) { seedErr = "تعذر تحميل الملف"; }
 
-  const have = new Set(existing.map((b) => b.orderCode).filter(Boolean));
+  const bkey = (code, phone) => String(code || "") + "|" + String(phone || "").replace(/\D/g, "");
+  const have = new Set(existing.map((b) => bkey(b.orderCode, b.phone)).filter((k) => k !== "|"));
   const rows = Array.isArray(seed) ? seed : [];
-  const fresh = rows.filter((r) => r.orderCode && !have.has(r.orderCode));
+  const fresh = rows.filter((r) => r.orderCode && !have.has(bkey(r.orderCode, r.phone)));
 
   const kids = [
     el("h2", { class: "title" }, "استيراد الحجوزات من الشيت"),
@@ -65,7 +66,7 @@ export async function renderImport(ME) {
     kids.push(el("div", {}, rows.slice(0, 40).map((r) => el("div", { class: "card" },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, r.name || "—"), el("div", { class: "tiny" }, (r.orderCode || "") + " · " + (r.phone || ""))),
-        el("span", { class: "pill " + (have.has(r.orderCode) ? "done" : "work") }, have.has(r.orderCode) ? "موجود" : "جديد")),
+        el("span", { class: "pill " + (have.has(bkey(r.orderCode, r.phone)) ? "done" : "work") }, have.has(bkey(r.orderCode, r.phone)) ? "موجود" : "جديد")),
       el("div", { class: "tiny", style: "margin-top:4px" }, [r.device, r.city, r.village].filter(Boolean).join(" · "))))));
     kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
       try { const n = await importSheetBookings(ME); toast("اتضاف " + n + " حجز"); location.hash = "#/bookings"; }
