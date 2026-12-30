@@ -63,7 +63,7 @@ export async function renderCustody(ME) {
   page.replaceChildren(
     el("h2", { class: "title" }, "عهدة الفنيين"),
     el("div", { class: "subtitle" }, ME.role === "tech" ? "اللي معاك دلوقتي" : "اللي مع كل فني — منفصلة عن رصيد المخزن"),
-    mine.length ? mine.map((t) => {
+    ...(mine.length ? mine.map((t) => {
       const items = bals.filter((b) => b.techId === t.id);
       const total = items.reduce((s, i) => s + i.qty, 0);
       return el("div", { class: "card" },
@@ -71,7 +71,7 @@ export async function renderCustody(ME) {
           el("div", {}, el("h3", {}, t.name || t.email), el("div", { class: "muted" }, arNum(items.length) + " صنف · " + arNum(total) + " قطعة")),
           el("button", { class: "btn sm ghost", onclick: () => location.hash = "#/custody/" + t.id }, "تفاصيل")),
         items.length ? el("div", { class: "tiny", style: "margin-top:6px" }, items.slice(0, 4).map((i) => `${i.partName} × ${arNum(i.qty)}`).join(" · ")) : el("div", { class: "tiny", style: "margin-top:6px" }, "العهدة فاضية."));
-    }) : emptyState("مفيش فنيين.")
+    }) : [emptyState("مفيش فنيين.")])
   );
   return page;
 }
@@ -97,16 +97,16 @@ export async function renderTechCustody(ME, techId) {
             el("button", { class: "btn ghost sm", onclick: () => openMove(ME, tech, "back") }, "إرجاع للمخزن"))
         : null),
     el("div", { class: "section-title" }, "اللي معاه"),
-    items.length ? items.map((i) => el("div", { class: "card row between" },
+    ...(items.length ? items.map((i) => el("div", { class: "card row between" },
       el("div", {}, el("h3", {}, i.partName), el("div", { class: "tiny" }, "آخر حركة " + fmtDateTime(i.last))),
-      el("span", { class: "pill " + (i.qty > 0 ? "done" : "late") }, arNum(i.qty)))) : emptyState("العهدة فاضية."),
+      el("span", { class: "pill " + (i.qty > 0 ? "done" : "late") }, arNum(i.qty)))) : [emptyState("العهدة فاضية.")]),
     el("div", { class: "section-title" }, "آخر الحركات"),
-    history.length ? history.map((m) => el("div", { class: "card" },
+    ...(history.length ? history.map((m) => el("div", { class: "card" },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, (m.type || m.kind) + " · " + (m.partName || "")),
           el("div", { class: "muted" }, [m.woCode, m.reason].filter(Boolean).join(" · "))),
         el("span", { class: "tiny" }, arNum(m.qty))),
-      el("div", { class: "tiny" }, fmtDateTime(m.createdAt) + " · " + (m.userName || "")))) : emptyState("مفيش حركات.")
+      el("div", { class: "tiny" }, fmtDateTime(m.createdAt) + " · " + (m.userName || "")))) : [emptyState("مفيش حركات.")])
   );
   return page;
 }
