@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=68";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=68";
-import { logActivity } from "./store.js?v=68";
-import { modelsTab } from "./models.js?v=68";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=68";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=69";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=69";
+import { logActivity } from "./store.js?v=69";
+import { modelsTab } from "./models.js?v=69";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=69";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=68");
+  const r = await fetch("./seed/diagnosis.json?v=69");
   DX = await r.json();
   return DX;
 }
@@ -146,7 +146,8 @@ export async function renderDxDevice(ME, device) {
           byGroup[g].map((c) => el("div", { class: "card tap", onclick: () => openComponent(c) },
             el("div", { class: "row between" },
               el("div", {}, el("h3", {}, c.Component_Name_AR),
-                el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · "))),
+                el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · ")),
+                isGenericSym(c.Typical_Symptoms) ? el("div", { class: "tiny", style: "color:#9a6200" }, "بصمة العطل لسه مش موثقة") : null),
               el("span", { class: "pill" }, c.Component_Type || "—")))))));
     } else if (tab === "meas") {
       body = el("div", {}, DX.measurements.map((m) => el("div", { class: "card" },
@@ -190,7 +191,15 @@ function openComponent(c) {
   openSheet(c.Component_Name_AR, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · "), () => el("div", {},
     row("المجموعة", c.Component_Group), row("النوع", c.Component_Type), row("المرادف", c.Technical_Alias),
     row("الوظيفة", c.Function), row("طريقة القياس", c.Measurement_Method),
-    row("أعراض التلف", c.Typical_Symptoms), row("الأعطال المحتملة", c.Potential_Causes),
+    row("أعراض التلف", isGenericSym(c.Typical_Symptoms) ? null : c.Typical_Symptoms),
+    isGenericSym(c.Typical_Symptoms)
+      ? el("div", { style: "margin-bottom:8px" },
+          el("div", { class: "tiny" }, "أعراض التلف"),
+          el("div", { class: "row", style: "gap:8px;align-items:center;flex-wrap:wrap" },
+            el("span", { class: "pill work" }, "بصمة العطل لسه مش موثقة"),
+            el("span", { class: "muted" }, "غير موثقة")))
+      : null,
+    row("الأعطال المحتملة", c.Potential_Causes),
     row("تحذير السلامة", c.Diagnostic_Caution), row("ملاحظة المطابقة", c.Matching_Note),
     row("حالة الموديل", c.Model_Specific_Status || "غير موثقة"),
     el("div", { class: "tiny", style: "margin-top:10px" }, "القطعة في المخزن بكود " + (c.SparePart_Ref || "—"))
@@ -200,13 +209,23 @@ function openComponent(c) {
 const row = (k, v) => v ? el("div", { style: "margin-bottom:8px" }, el("div", { class: "tiny" }, k), el("div", {}, v)) : null;
 
 /* ---------------- محرك التشخيص ---------------- */
+/* النص العام اللي بيتكرر في Typical_Symptoms مش بصمة عطل — مايتقريش كأنه معلومة */
+const GENERIC_SYM_PAT = /حسب وظيفة|أعراض أداء\/توقف/;
+export const isGenericSym = (t) => {
+  const s = String(t || "").trim();
+  if (!s) return true;
+  if (GENERIC_SYM_PAT.test(s)) return true;
+  return s.length < 25 && !/[؛;]/.test(s);
+};
+
 function rankCandidates(flow, comps) {
+  const FILLER = ["حسب", "وظيفة", "الجهاز", "المكوّن", "المكون", "عام"];
   const causes = String(flow.Potential_Causes || "").split(/[؛;،,]/).map((s) => s.trim()).filter(Boolean);
   const scored = comps.map((c) => {
-    const hay = [c.Component_Name_AR, c.Technical_Alias, c.Typical_Symptoms, c.Component_Group].join(" ");
+    const hay = [c.Component_Name_AR, c.Technical_Alias, isGenericSym(c.Typical_Symptoms) ? "" : c.Typical_Symptoms, c.Component_Group].join(" ");
     let score = 0; const why = [];
     for (const cause of causes) {
-      const words = cause.split(/\s+/).filter((w) => w.length > 2);
+      const words = cause.split(/\s+/).filter((w) => w.length > 2 && !FILLER.includes(w));
       const hit = words.some((w) => hay.includes(w)) || hay.includes(cause);
       if (hit) { score += 1; why.push(cause); }
     }
@@ -497,7 +516,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=68");
+              const { updateWorkOrder } = await import("./store.js?v=69");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
