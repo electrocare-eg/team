@@ -1,14 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=54";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=54";
-import { logActivity } from "./store.js?v=54";
-import { modelsTab } from "./models.js?v=54";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=55";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=55";
+import { logActivity } from "./store.js?v=55";
+import { modelsTab } from "./models.js?v=55";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=55";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=54");
+  const r = await fetch("./seed/diagnosis.json?v=55");
   DX = await r.json();
   return DX;
 }
@@ -164,16 +165,18 @@ export async function renderDxDevice(ME, device) {
         el("div", { class: "muted", style: "margin-top:6px" }, "الاحتمالات: " + String(f.Potential_Causes || "—").slice(0, 160))));
       body = el("div", {}, ...(flowCards.length ? flowCards : [emptyState("مفيش مسارات لهذا الجهاز.")]));
     } else { body = el("div", {}); }
+    if (tab === "eref") renderERef(device).then((v) => { const box = document.getElementById("eref_box"); if (box) box.replaceChildren(...v.childNodes); });
     page.replaceChildren(
       el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
       el("h2", { class: "title" }, device),
       el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps.length) + " مكوّن", arNum(flows.length) + " مسار"].filter(Boolean).join(" · ")),
       el("div", { class: "chips" },
-        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["model", "الموديلات"]].map(([k, label]) =>
+        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["model", "الموديلات"], ["eref", "المرجع الكهربائي"]].map(([k, label]) =>
           el("button", { class: "chip" + (tab === k ? " on" : ""), onclick: () => { tab = k; draw(); } }, label))),
       tab === "comp" ? el("div", { class: "search" }, el("input", { placeholder: "دوّر على مكوّن أو مرادف", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })) : null,
       tab === "comp" ? el("div", { class: "tiny" }, arNum(groups.length) + " مجموعة") : null,
       tab === "model" ? modelsTab(device) : null,
+      tab === "eref" ? el("div", { id: "eref_box" }, loadingState()) : null,
       body
     );
   };
@@ -256,7 +259,7 @@ function documentedBand(wo, componentId, measurementId) {
   return null;
 }
 
-function classifyReading(method, value, band) {
+function classifyReading(method, value, band, adv, advBand) {
   const v = Number(String(value).replace(",", "."));
   if (!isFinite(v)) return { verdict: "pending", why: "القراءة مش رقم مقروء — سجّل قيمة رقمية" };
   if (band) {
@@ -264,6 +267,11 @@ function classifyReading(method, value, band) {
     return abnormal
       ? { verdict: "confirmed", why: "قراءة خارج النطاق الموثق " + band.min + "–" + band.max + " " + band.unit + " (المصدر: " + band.source + (band.page ? " · صفحة " + band.page : "") + ")" }
       : { verdict: "excluded", why: "قراءة داخل النطاق الموثق " + band.min + "–" + band.max + " " + band.unit + " — المكوّن مستبعد" };
+  }
+  if (adv && advBand) {
+    const outside = (advBand.min !== undefined && v < advBand.min) || (advBand.max !== undefined && v > advBand.max);
+    if (outside) return { verdict: "strong", why: "قراءة خارج المدى الاسترشادي " + adv.healthy + " — المرجع: " + adv.source + ". احتمال قوي، والتأكيد محتاج قيمة موثقة للموديل" };
+    return { verdict: "excluded", why: "قراءة داخل المدى الاسترشادي " + adv.healthy + " — المكوّن مستبعد كسبب رئيسي (استرشادي)" };
   }
   const t = String(method.Measurement_Type_AR || "");
   const interp = String(method.Abnormal_Reading_Interpretation || "");
@@ -281,6 +289,7 @@ const VERDICT_LABEL = {
   excluded: { ar: "مستبعد — قراءة سليمة", cls: "done" },
   supply: { ar: "مستبعد مؤقتًا — تشاور على التغذية", cls: "warn" },
   short: { ar: "مستبعد مؤقتًا — قصر/استمرارية", cls: "warn" },
+  strong: { ar: "احتمال قوي — محتاج تأكيد", cls: "warn" },
   pending: { ar: "احتمال قائم — محتاج تأكيد", cls: "warn" }
 };
 
@@ -366,16 +375,23 @@ export function openFlow(flow, ctx = null) {
       body.replaceChildren(...kids);
     };
 
-    const openTest = (f, c) => {
+    const openTest = (f, c) => safetyGate(() => {
       const m = bestMeasurement(c);
+      const adv = advisoryFor(f.Appliance_Name_AR, c.Component_Name_AR + " " + (c.Technical_Alias || ""));
       openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
         const wrap = el("div", {},
           el("div", { class: "card", style: "background:#F4F7FA" },
             el("div", { class: "tiny" }, "طريقة القياس"),
             el("select", { id: "t_method" }, DX.measurements.map((x) => el("option", { value: x.Measurement_ID, selected: m && x.Measurement_ID === m.Measurement_ID }, x.Measurement_Type_AR + " (" + x.Unit + ")")))),
           m ? el("div", { class: "card" }, el("div", { class: "tiny" }, "الإجراء: " + m.Procedure), el("div", { class: "tiny", style: "margin-top:6px" }, "السلامة: " + m.Safety)) : null,
+          adv ? el("div", { class: "card", style: "background:#EEF6FF" },
+            el("div", { class: "tiny", style: "font-weight:700" }, "مرجع استرشادي — " + adv.element),
+            el("div", { class: "tiny", style: "margin-top:4px" }, "وضع القياس: " + adv.mode),
+            el("div", { class: "tiny" }, "القراءة السليمة: " + adv.healthy),
+            el("div", { class: "tiny" }, "لو خارج المدى: " + adv.diagnosis),
+            el("div", { class: "tiny", style: "margin-top:4px" }, "المصدر: " + adv.source + " (استرشادي — مش موثق لموديل)")) : null,
           el("div", { class: "card", style: "background:#FFF6E5" },
-            el("div", { class: "tiny" }, "القراءة المرجعية: " + NO_BAND_MSG)),
+            el("div", { class: "tiny" }, "القراءة المرجعية الموثقة للموديل: " + NO_BAND_MSG)),
           el("div", { class: "field" }, el("label", {}, "القراءة الفعلية"), el("input", { id: "t_value", type: "number", inputmode: "decimal" })),
           el("div", { class: "field" }, el("label", {}, "ملاحظة / شرط الاختبار"), el("input", { id: "t_note" })),
           el("div", { class: "section-title" }, "نتيجة التحليل"),
@@ -388,7 +404,8 @@ export function openFlow(flow, ctx = null) {
           const note = document.getElementById("t_note").value.trim();
           if (value === "") { toast("سجّل القراءة الأول", true); return; }
           const band = documentedBand(ctx && ctx.wo, c.Component_ID, mid);
-          const res = classifyReading(method, value, band);
+          const advBand = !band && adv ? parseBand(adv.healthy) : null;
+          const res = classifyReading(method, value, band, adv, advBand);
           const step = { componentId: c.Component_ID, componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, method: method.Measurement_Type_AR, methodId: mid, value, unit: method.Unit, verdict: res.verdict, why: res.why, note, at: new Date().toISOString() };
           state.steps.push(step);
           if (res.verdict === "confirmed") {
@@ -401,7 +418,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=54");
+              const { updateWorkOrder } = await import("./store.js?v=55");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
@@ -414,7 +431,7 @@ export function openFlow(flow, ctx = null) {
         };
         return wrap;
       });
-    };
+    });
 
     render();
     return body;
