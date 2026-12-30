@@ -186,11 +186,7 @@ async function renderBookings() {
     el("div", { class: "page" },
       el("div", { class: "row between" },
         el("div", {}, el("h2", { class: "title" }, "الحجوزات"), el("div", { class: "subtitle" }, arNum(all.length) + " حجز مسجّل")),
-        el("div", { class: "row" },
-          can(ME, "bookings.write") && all.length === 0 ? el("button", { class: "btn ghost sm", onclick: async () => {
-            const n = await importSheetBookings(ME); toast("اتستورد " + n + " حجز"); renderBookings();
-          } }, "استيراد من الشيت") : null,
-          can(ME, "bookings.write") ? el("button", { class: "btn primary sm", onclick: () => openNewBooking() }, "+ إضافة حجز") : null)),
+        can(ME, "bookings.write") ? el("button", { class: "btn primary sm", onclick: () => openNewBooking() }, "+ إضافة حجز") : null),
       el("div", { class: "chips" }, ["الكل", ...BOOKING_STATUS, "النهاردة"].map((f) =>
         el("button", { class: "chip" + (f === bookingFilter ? " on" : ""), onclick: (e) => {
           bookingFilter = f;
