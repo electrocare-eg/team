@@ -1,18 +1,18 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=107";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=107";
-import { logActivity } from "./store.js?v=107";
-import { modelsTab } from "./models.js?v=107";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=107";
-import { openRefFlow } from "./refdx.js?v=107";
-import { openScanSheet } from "./ocr.js?v=107";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=107";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=108";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=108";
+import { logActivity } from "./store.js?v=108";
+import { modelsTab } from "./models.js?v=108";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=108";
+import { openRefFlow } from "./refdx.js?v=108";
+import { openScanSheet } from "./ocr.js?v=108";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=108";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=107");
+  const r = await fetch("./seed/diagnosis.json?v=108");
   DX = await r.json();
   return DX;
 }
@@ -153,7 +153,11 @@ export async function renderDxDevice(ME, device) {
             el("div", { class: "row between" },
               el("div", {}, el("h3", {}, c.Component_Name_AR),
                 el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · ")),
-                isGenericSym(c.Typical_Symptoms) ? el("div", { class: "tiny", style: "color:#9a6200" }, "بصمة العطل لسه مش موثقة") : null),
+                isGenericSym(c.Typical_Symptoms)
+                  ? el("div", { class: "tiny", style: "color:#9a6200" }, "بصمة العطل لسه مش موثقة")
+                  : (c.Symptoms_Source && String(c.Symptoms_Source).indexOf("مقترحة") >= 0
+                      ? el("div", { class: "tiny", style: "color:#9a6200" }, "بصمة مقترحة — مستنية مراجعة بلال")
+                      : null)),
               el("span", { class: "pill" }, c.Component_Type || "—")))))));
     } else if (tab === "meas") {
       body = el("div", {}, DX.measurements.map((m) => el("div", { class: "card" },
@@ -206,6 +210,14 @@ function openComponent(c) {
             el("span", { class: "pill work" }, "بصمة العطل لسه مش موثقة"),
             el("span", { class: "muted" }, "غير موثقة")))
       : null,
+    (c.Symptoms_Source
+      ? el("div", { style: "margin-bottom:8px" },
+          el("div", { class: "tiny" }, "مصدر البصمة"),
+          el("div", { class: "row", style: "gap:6px;align-items:center;flex-wrap:wrap" },
+            el("span", { class: "pill " + (String(c.Symptoms_Source).indexOf("مقترحة") === 0 || String(c.Symptoms_Source).indexOf("بصمة مقترحة") === 0 ? "work" : "done") },
+              String(c.Symptoms_Source).indexOf("مقترحة") >= 0 ? "مقترحة — مستنية مراجعة بلال" : "مراجعة بلال"),
+            el("span", { class: "muted tiny" }, c.Symptoms_Source)))
+      : null),
     row("الأعطال المحتملة", c.Potential_Causes),
     row("تحذير السلامة", c.Diagnostic_Caution), row("ملاحظة المطابقة", c.Matching_Note),
     row("حالة الموديل", c.Model_Specific_Status || "غير موثقة"),
@@ -537,7 +549,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=107");
+              const { updateWorkOrder } = await import("./store.js?v=108");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
