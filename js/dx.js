@@ -3,7 +3,7 @@ import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "
 import { logActivity } from "./store.js?v=80";
 import { modelsTab } from "./models.js?v=80";
 import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=80";
-import { openRefFlow } from "./refdx.js?v=80";
+import { openRefFlow } from "./refdx.js?v=89";
 
 let DX = null;
 let PARTS_BY_CODE = {};
