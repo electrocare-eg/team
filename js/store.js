@@ -26,14 +26,52 @@ export function can(user, perm) {
 }
 
 /* ---------------- audit ---------------- */
-export async function logActivity(user, action, target, details = "") {
+export async function logActivity(user, action, target, details = "", changes = null) {
   try {
     await addDoc(collection(db, "activity_logs"), {
       action, target, details,
+      changes: changes || null,
       userId: user?.uid || null, userName: user?.name || "", role: user?.role || "",
       createdAt: serverTimestamp()
     });
   } catch (e) { console.warn("audit failed", e); }
+}
+
+/** يسجل الفرق بين القديم والجديد في سجل النشاط */
+export function diffOf(before, after, fields) {
+  const out = [];
+  for (const f of fields) {
+    const a = before?.[f], b = after?.[f];
+    const norm = (v) => (v === null || v === undefined ? "" : String(v));
+    if (norm(a) !== norm(b)) out.push({ field: f, from: norm(a), to: norm(b) });
+  }
+  return out;
+}
+
+export async function editRecord(col, id, before, patch, user, label, fields) {
+  const changes = diffOf(before, patch, fields || Object.keys(patch));
+  if (!changes.length) return false;
+  await updateDoc(doc(db, col, id), { ...patch, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
+  await logActivity(user, "تعديل", label || id, changes.map((c) => `${c.field}: ${c.from} ← ${c.to}`).join(" | "), changes);
+  return true;
+}
+
+/** تعديل كمية صنف بحركة مخزون موثقة */
+export async function adjustStock(part, newQty, reason, user) {
+  const before = part.qty === null || part.qty === undefined ? 0 : Number(part.qty);
+  const after = Number(newQty);
+  if (!Number.isFinite(after)) throw new Error("كمية غير صحيحة");
+  const delta = after - before;
+  if (delta === 0) return false;
+  await addDoc(collection(db, "inventory_movements"), {
+    partId: part.id, partName: part.name || "", serial: String(part.serial || ""),
+    type: "تسوية", qty: delta, beforeQty: before, afterQty: after, reason: reason || "",
+    userId: user?.uid || null, userName: user?.name || "", createdAt: serverTimestamp()
+  });
+  await updateDoc(doc(db, "parts", part.id), { qty: after, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
+  await logActivity(user, "تسوية مخزون", part.name || part.id, `${before} ← ${after} (${reason || "بدون سبب"})`,
+    [{ field: "qty", from: String(before), to: String(after) }]);
+  return true;
 }
 
 /* ---------------- counters (order / customer codes) ---------------- */

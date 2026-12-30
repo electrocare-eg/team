@@ -1,6 +1,6 @@
 import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js";
 import { el, toast, arNum, money, openSheet, emptyState, loadingState } from "./ui.js";
-import { can, logActivity } from "./store.js";
+import { can, logActivity, editRecord, adjustStock } from "./store.js";
 
 let PARTS = [];
 let TAB = "part";
@@ -121,51 +121,38 @@ function openAddPart(ME, kind, redraw) {
 function openEditPart(p, ME, redraw) {
   openSheet("تعديل " + (p.name || ""), "مسلسل " + (serialText(p.serial) || "—"), (close) => {
     const body = el("div", {},
+      el("div", { class: "field" }, el("label", {}, "الاسم"), el("input", { id: "f_e_name", value: p.name || "" })),
       selectOrText("e_device", "الجهاز", DEVICES.filter((d) => d !== "—"), p.device),
       selectOrText("e_family", "نوع القطعة", FAMILIES, p.family),
-      el("div", { class: "field" }, el("label", {}, "الكمية"), el("input", { id: "f_e_qty", type: "number", value: p.qty ?? "" })),
-      el("div", { class: "field" }, el("label", {}, "الحد الأدنى"), el("input", { id: "f_e_min", type: "number", value: p.minQty ?? "" })),
+      el("div", { class: "field" }, el("label", {}, "الماركة"), el("input", { id: "f_e_brand", value: p.brand || "" })),
+      el("div", { class: "field" }, el("label", {}, "المقاس"), el("input", { id: "f_e_spec", value: p.spec || "" })),
+      el("div", { class: "field" }, el("label", {}, "الكمية الجديدة (بتتسجل كتسوية)"), el("input", { id: "f_e_qty", type: "number", value: p.qty ?? "" })),
+      el("div", { class: "field" }, el("label", {}, "سبب التسوية"), el("input", { id: "f_e_reason", placeholder: "جرد / تالف / تصحيح" })),
       el("div", { class: "grid2" },
-        el("div", { class: "field" }, el("label", {}, "سعر الشراء"), el("input", { id: "f_e_cost", type: "number", value: p.cost ?? "" })),
-        el("div", { class: "field" }, el("label", {}, "سعر البيع"), el("input", { id: "f_e_price", type: "number", value: p.price ?? "" }))),
+        el("div", { class: "field" }, el("label", {}, "الحد الأدنى"), el("input", { id: "f_e_min", type: "number", value: p.minQty ?? "" })),
+        el("div", { class: "field" }, el("label", {}, "سعر الشراء"), el("input", { id: "f_e_cost", type: "number", value: p.cost ?? "" }))),
+      el("div", { class: "field" }, el("label", {}, "سعر البيع"), el("input", { id: "f_e_price", type: "number", value: p.price ?? "" })),
       el("button", { class: "btn primary block", onclick: async () => {
         const g = (id) => { const v = document.getElementById("f_" + id).value; return v === "" ? null : Number(v); };
-        const patch = { device: val("e_device") || "غير محدود", family: val("e_family"), qty: g("e_qty"), minQty: g("e_min"), cost: g("e_cost"), price: g("e_price"), updatedAt: serverTimestamp() };
-        await updateDoc(doc(db, "parts", p.id), patch);
+        const before = { ...p };
+        const patch = {
+          name: document.getElementById("f_e_name").value.trim() || p.name,
+          device: val("e_device") || "غير محدد", family: val("e_family"),
+          brand: document.getElementById("f_e_brand").value.trim(),
+          spec: document.getElementById("f_e_spec").value.trim(),
+          minQty: g("e_min"), cost: g("e_cost"), price: g("e_price")
+        };
+        await editRecord("parts", p.id, before, patch, ME, p.name || p.id,
+          ["name", "device", "family", "brand", "spec", "minQty", "cost", "price"]);
         Object.assign(p, patch);
-        await logActivity(ME, "تعديل صنف", p.name || p.id, patch.device);
-        close(); toast("اتعدل"); redraw();
+        const qtyRaw = document.getElementById("f_e_qty").value;
+        if (qtyRaw !== "" && Number(qtyRaw) !== Number(p.qty ?? 0)) {
+          await adjustStock(p, Number(qtyRaw), document.getElementById("f_e_reason").value.trim(), ME);
+          p.qty = Number(qtyRaw);
+        }
+        close(); toast("اتحفظ"); redraw();
       } }, "حفظ")
     );
     return body;
   });
-}
-
-
-export async function importCatalog(ME, redraw) {
-  const res = await fetch("./seed/parts.json?x=" + Date.now());
-  const rows = await res.json();
-  const existing = new Set(PARTS.map((p) => p.serial + "|" + p.name));
-  let added = 0, skipped = 0;
-  for (let i = 0; i < rows.length; i += 400) {
-    const batch = writeBatch(db);
-    for (const r of rows.slice(i, i + 400)) {
-      const key = r.serial + "|" + r.name;
-      if (existing.has(key)) { skipped++; continue; }
-      const ref = doc(collection(db, "parts"));
-      batch.set(ref, {
-        serial: String(r.serial ?? ""), name: r.name, family: r.family,
-        device: r.device === "—" ? "غير محدد" : r.device,
-        brand: r.brand || "", spec: r.spec || "",
-        qty: null, minQty: null, cost: null, price: null,
-        kind: r.kind, source: "catalog", active: true,
-        createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
-      });
-      existing.add(key); added++;
-    }
-    await batch.commit();
-  }
-  await logActivity(ME, "استيراد كتالوج", "parts", "أضيف " + added + " — اتخطى " + skipped);
-  toast("اتسجل " + added + " صنف");
-  await loadParts(); redraw();
 }
