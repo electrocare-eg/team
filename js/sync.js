@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=24";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=24";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=24";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=25";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=25";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=25";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -43,6 +43,24 @@ const norm = (r) => ({
   sheetDate: (r["التاريخ"] || r.dateText || "").toString().trim()
 });
 
+/** تجربة الاتصال بالسكربت بحجز اختباري (test:true) — ما بيستهلكش أرقام حقيقية */
+export async function testEndpoint(cfg) {
+  const body = {
+    action: "createBooking", token: cfg.token, test: true,
+    clientRef: "conn-test-" + Date.now(),
+    name: "اختبار اتصال", phone: "01000000000",
+    device: "ثلاجة", problem: "اختبار", source: "app-test"
+  };
+  const res = await fetch(cfg.endpoint, {
+    method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body)
+  });
+  const txt = await res.text();
+  let data;
+  try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت"); }
+  if (!data || data.ok !== true) throw new Error((data && data.error) || "السكربت رفض الاختبار");
+  return data;
+}
+
 export async function runSync(user) {
   const cfg = await getSyncConfig();
   if (!cfg.token) throw new Error("مفتاح المزامنة مش متسجل. اكتبه من الإعدادات.");
@@ -81,8 +99,15 @@ export async function renderSyncSettings(ME) {
         el("button", { class: "btn primary", onclick: async (e) => {
           e.target.disabled = true;
           try {
-            await saveSyncConfig({ endpoint: document.getElementById("sy_url").value.trim(), token: document.getElementById("sy_token").value.trim() }, ME);
-            toast("اتحفظ");
+            const cfg = { endpoint: document.getElementById("sy_url").value.trim(), token: document.getElementById("sy_token").value.trim() };
+            await saveSyncConfig(cfg, ME);
+            toast("اتحفظ — بجرب الاتصال…");
+            try {
+              const r = await testEndpoint(cfg);
+              toast("الاتصال شغال — كود اختباري " + (r.orderCode || "OK"));
+            } catch (err) {
+              toast("اتحفظ بس الاختبار فشل: " + (err.message || err), true);
+            }
           } catch (err) { toast("مقدرتش أحفظ: " + (err.message || err), true); }
           e.target.disabled = false;
         } }, "حفظ"),
@@ -156,7 +181,7 @@ export async function pushBookingToSheet(booking, user, opts = {}) {
   try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت — جرّب تاني"); }
   if (!data || data.ok !== true) throw new Error((data && data.error) || "السكربت رفض الحجز");
 
-  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=24");
+  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=25");
   await ud(d(db, "bookings", booking.id), {
     orderCode: data.orderCode || booking.orderCode || "",
     customerCode: data.customerCode || booking.customerCode || "",
@@ -183,7 +208,7 @@ const BACKUP_COLLECTIONS = ["users","customers","bookings","work_orders","parts"
 
 /** ينزّل نسخة كاملة من بيانات Firestore كملف JSON على الجهاز */
 export async function downloadBackup(ME) {
-  const { getDocs: gd, collection: cl } = await import("./fb.js?v=24");
+  const { getDocs: gd, collection: cl } = await import("./fb.js?v=25");
   const dump = { exportedAt: new Date().toISOString(), project: "electrocare-app-32457", collections: {} };
   let total = 0;
   for (const c of BACKUP_COLLECTIONS) {
@@ -201,7 +226,7 @@ export async function downloadBackup(ME) {
   a.download = `electrocare-team-firestore-${stamp}.json`;
   document.body.append(a); a.click(); a.remove();
   try {
-    const { addDoc: ad } = await import("./fb.js?v=24");
+    const { addDoc: ad } = await import("./fb.js?v=25");
     await ad(collection(db, "sync_logs"), {
       type: "backup", documents: total, fileName: a.download,
       at: serverTimestamp(), by: ME.uid, byName: ME.name || ME.email || ""
