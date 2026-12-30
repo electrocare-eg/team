@@ -1,0 +1,105 @@
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js";
+
+export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
+
+export async function getSyncConfig() {
+  const s = await getDoc(doc(db, "settings", "sync"));
+  return s.exists() ? s.data() : { endpoint: DEFAULT_ENDPOINT, token: "" };
+}
+
+export async function saveSyncConfig(cfg, user) {
+  await setDoc(doc(db, "settings", "sync"), { ...cfg, updatedAt: serverTimestamp(), updatedBy: user?.uid || null }, { merge: true });
+  await logActivity(user, "إعداد المزامنة", "settings/sync", "تم حفظ رابط المزامنة");
+}
+
+async function fetchSheetRows(cfg) {
+  const url = cfg.endpoint + "?token=" + encodeURIComponent(cfg.token);
+  const res = await fetch(url, { method: "GET" });
+  const txt = await res.text();
+  let data;
+  try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت"); }
+  if (data.ok === false) throw new Error(data.error || "السكربت رفض الطلب");
+  return data.rows || data.bookings || [];
+}
+
+const norm = (r) => ({
+  orderCode: (r["كود الطلب"] || r.orderCode || "").toString().trim(),
+  customerCode: (r["كود العميل"] || r.customerCode || "").toString().trim(),
+  name: (r["الاسم"] || r.name || "").toString().trim(),
+  phone: (r["التليفون"] || r.phone || "").toString().replace(/\D/g, ""),
+  city: (r["المدينة/المركز"] || r.city || "").toString().trim(),
+  village: (r["القرية/الحي"] || r.village || "").toString().trim(),
+  address: (r["القرية/العنوان"] || r.address || "").toString().trim(),
+  device: (r["الجهاز"] || r.device || "").toString().trim(),
+  problem: (r["المشكلة"] || r.problem || "").toString().trim(),
+  notes: (r["ملاحظات"] || r.notes || "").toString().trim(),
+  preferredTime: (r["الميعاد المناسب"] || r.preferredTime || "").toString().trim(),
+  heardFrom: (r["عرفت عننا منين؟"] || r.heardFrom || "").toString().trim(),
+  source: (r["مصدر الحجز (كود)"] || r.source || "order").toString().trim(),
+  referralCode: (r["كود التوصية"] || r.referralCode || "").toString().trim(),
+  status: (r["الحالة"] || r.status || "جديد").toString().trim(),
+  sheetDate: (r["التاريخ"] || r.dateText || "").toString().trim()
+});
+
+export async function runSync(user) {
+  const cfg = await getSyncConfig();
+  if (!cfg.token) throw new Error("مفتاح المزامنة مش متسجل. اكتبه من الإعدادات.");
+  const rows = (await fetchSheetRows(cfg)).map(norm).filter((r) => r.orderCode && r.name);
+  const existing = new Set((await listBookings(1000)).map((b) => b.orderCode).filter(Boolean));
+  let added = 0, skipped = 0;
+  for (const r of rows) {
+    if (existing.has(r.orderCode)) { skipped++; continue; }
+    if (/تجربة/.test(r.name)) { skipped++; continue; }
+    const customer = await upsertCustomer(r.phone, { name: r.name, city: r.city, village: r.village, address: r.address }, user);
+    await addDoc(collection(db, "bookings"), {
+      ...r, customerId: customer?.id || "", customerCode: r.customerCode || customer?.code || "",
+      syncState: "synced", createdAt: serverTimestamp(), createdBy: user?.uid || null, updatedAt: serverTimestamp()
+    });
+    existing.add(r.orderCode); added++;
+  }
+  await addDoc(collection(db, "sync_logs"), {
+    type: "sheets", added, skipped, total: rows.length,
+    at: serverTimestamp(), by: user?.uid || null, byName: user?.name || ""
+  });
+  await logActivity(user, "مزامنة الشيت", "bookings", `جديد ${added} — متخطى ${skipped}`);
+  return { added, skipped, total: rows.length };
+}
+
+export async function renderSyncSettings(ME) {
+  const page = el("div", { class: "page" }, loadingState());
+  const cfg = await getSyncConfig();
+  const logs = await getDocs(query(collection(db, "sync_logs"), orderBy("at", "desc"), limit(5))).catch(() => ({ docs: [] }));
+  page.replaceChildren(
+    el("h2", { class: "title" }, "المزامنة مع الشيت"),
+    el("div", { class: "subtitle" }, "الشيت هو مصدر استقبال الحجوزات. المزامنة بتنزل الجديد بس — مفيش تكرار."),
+    el("div", { class: "card" },
+      el("div", { class: "field" }, el("label", {}, "رابط السكربت"), el("input", { id: "sy_url", value: cfg.endpoint || DEFAULT_ENDPOINT, dir: "ltr" })),
+      el("div", { class: "field" }, el("label", {}, "المفتاح"), el("input", { id: "sy_token", type: "password", value: cfg.token || "", dir: "ltr" })),
+      el("div", { class: "actions" },
+        el("button", { class: "btn primary", onclick: async (e) => {
+          e.target.disabled = true;
+          try {
+            await saveSyncConfig({ endpoint: document.getElementById("sy_url").value.trim(), token: document.getElementById("sy_token").value.trim() }, ME);
+            toast("اتحفظ");
+          } catch (err) { toast("مقدرتش أحفظ: " + (err.message || err), true); }
+          e.target.disabled = false;
+        } }, "حفظ"),
+        el("button", { class: "btn ghost", onclick: async (e) => {
+          e.target.disabled = true;
+          try { const r = await runSync(ME); toast(`جديد ${r.added} · متخطى ${r.skipped}`); renderSyncSettings(ME).then((p) => location.reload()); }
+          catch (err) { toast(err.message || String(err), true); }
+          e.target.disabled = false;
+        } }, "مزامنة الآن")),
+      el("div", { class: "tiny", style: "margin-top:8px" }, "المفتاح بيتحفظ في قاعدة البيانات ومش بيظهر في الكود.")),
+    el("div", { class: "section-title" }, "آخر عمليات المزامنة"),
+    logs.docs.length ? logs.docs.map((d) => {
+      const x = d.data();
+      return el("div", { class: "card row between" },
+        el("div", {}, el("h3", {}, "مزامنة"), el("div", { class: "muted" }, `جديد ${arNum(x.added || 0)} · متخطى ${arNum(x.skipped || 0)}`)),
+        el("span", { class: "tiny" }, fmtDateTime(x.at)));
+    }) : emptyState("لسه ما اتعملتش مزامنة.")
+  );
+  return page;
+}
