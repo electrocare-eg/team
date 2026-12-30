@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=58";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=58";
-import { logActivity } from "./store.js?v=58";
-import { modelsTab } from "./models.js?v=58";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=58";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=59";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=59";
+import { logActivity } from "./store.js?v=59";
+import { modelsTab } from "./models.js?v=59";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=59";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=58");
+  const r = await fetch("./seed/diagnosis.json?v=59");
   DX = await r.json();
   return DX;
 }
@@ -392,6 +392,9 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny" }, "القراءة السليمة: " + adv.healthy),
             el("div", { class: "tiny" }, "لو خارج المدى: " + adv.diagnosis),
             el("div", { class: "tiny", style: "margin-top:4px" }, "المصدر: " + adv.source + " (استرشادي — مش موثق لموديل)")) : null,
+          adv ? null : el("div", { class: "card", style: "background:#F4F7FA" },
+            el("div", { class: "tiny", style: "font-weight:700" }, "مرجع استرشادي"),
+            el("div", { class: "tiny", style: "margin-top:4px" }, "مفيش مرجع استرشادي للمكوّن ده في مرجع الجهاز — اعتمد على نص طريقة القياس والاختبار التأكيدي.")),
           el("div", { class: "card", style: "background:#FFF6E5" },
             el("div", { class: "tiny" }, "القراءة المرجعية الموثقة للموديل: " + NO_BAND_MSG)),
           el("div", { class: "field" }, el("label", {}, "القراءة الفعلية"), el("input", { id: "t_value", type: "number", inputmode: "decimal" })),
@@ -420,7 +423,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=58");
+              const { updateWorkOrder } = await import("./store.js?v=59");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
