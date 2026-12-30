@@ -1,13 +1,13 @@
 /* المرجع الكهربائي الاسترشادي — من electrocare_electrical_measurement_reference.pdf
    القيم هنا استرشادية على مستوى نوع الجهاز، مش موثقة لموديل. أي قراءة برّه النطاق = «احتمال قوي — محتاج تأكيد». */
-import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=57";
+import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=58";
 
 let EREF = null;
 let ACK = false; // بوابة السلامة — بتتفتح مرة في الجلسة
 
 export async function loadERef() {
   if (EREF) return EREF;
-  const r = await fetch("./seed/electrical_ref.json?v=57");
+  const r = await fetch("./seed/electrical_ref.json?v=58");
   EREF = await r.json();
   return EREF;
 }
@@ -33,10 +33,11 @@ export function advisoryFor(deviceName, elementText) {
   if (!EREF) return null;
   const dev = EREF.devices.find((x) => x.appliance === deviceName);
   if (!dev) return null;
-  const q = String(elementText || "").toLowerCase();
+  const norm = (t) => String(t || "").toLowerCase().replace(/[\u064B-\u0652]/g, "").replace(/\bال/g, "").replace(/[()\/،.-]/g, " ");
+  const q = norm(elementText);
   let best = null, bestScore = 0;
   for (const r of dev.rows) {
-    const words = String(r.element).toLowerCase().split(/[\s/()،]+/).filter((w) => w.length > 2);
+    const words = norm(r.element).split(/\s+/).filter((w) => w.length > 3);
     let score = 0;
     for (const w of words) if (q.includes(w)) score++;
     if (score > bestScore) { bestScore = score; best = r; }
@@ -103,7 +104,7 @@ export async function renderERef(deviceName) {
 let RREF = null;
 export async function loadRefrig() {
   if (RREF) return RREF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=57");
+  const r = await fetch("./seed/refrigeration_ref.json?v=58");
   RREF = await r.json();
   return RREF;
 }
@@ -164,7 +165,7 @@ export async function renderRefrig() {
 let BREF = null;
 export async function loadBoards() {
   if (BREF) return BREF;
-  const r = await fetch("./seed/control_boards_ref.json?v=57");
+  const r = await fetch("./seed/control_boards_ref.json?v=58");
   BREF = await r.json();
   return BREF;
 }
