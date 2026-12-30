@@ -1,13 +1,34 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=96";
+import { el, openSheet, arNum, toast } from "./ui.js?v=97";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=96");
+  const r = await fetch("./seed/diagnosis.json?v=97");
   DATA = await r.json();
   return DATA;
+}
+
+
+/* قوائم الماركات والأجهزة من قاعدة التشخيص نفسها (مش من جدول الأكواد) */
+function brandList(data) {
+  const seen = new Map();
+  for (const b of (data.brands || [])) {
+    const en = b.Brand_Name_EN || "";
+    if (!en) continue;
+    if (!seen.has(en)) seen.set(en, { en: en, ar: b.Brand_Name_AR || "" });
+  }
+  return [...seen.values()].sort((a, b) => a.en.localeCompare(b.en));
+}
+function applianceList(data) {
+  return [...new Set((data.appliances || []).map((a) => a.Appliance_Name_AR).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
+}
+function resolveBrand(data, raw) {
+  const t = String(raw || "").trim();
+  if (!t) return "";
+  const hit = brandList(data).find((b) => b.en === t || b.ar === t || b.ar.indexOf(t) >= 0 || t.indexOf(b.ar) >= 0 && b.ar);
+  return hit ? hit.en : "";
 }
 
 const normCode = (c) => String(c || "").toUpperCase().replace(/[\s\-_.]/g, "");
@@ -45,8 +66,8 @@ function rowCard(r, data) {
 
 export async function openCodesScreen(ctx) {
   const data = await loadData();
-  const brands = [...new Set(codeRows(data).map((x) => x.Brand_Name_EN || x.Brand).filter(Boolean))];
-  const appliances = [...new Set(codeRows(data).map((x) => x.Appliance_Name_AR).filter(Boolean))];
+  const brands = brandList(data);
+  const appliances = applianceList(data);
   const state = { code: "", brand: "", appliance: "", res: null };
 
   openSheet("أكواد الأعطال", arNum(codeRows(data).length) + " كود مسجل", () => {
@@ -61,7 +82,7 @@ export async function openCodesScreen(ctx) {
       ci.addEventListener("input", (e) => { state.code = e.target.value; });
       const bs = el("select", {});
       bs.append(el("option", { value: "" }, "— اختار الماركة —"));
-      for (const b of brands) bs.append(el("option", { value: b }, b));
+      for (const b of brands) bs.append(el("option", { value: b.en }, b.en + (b.ar ? " — " + b.ar : "")));
       bs.value = state.brand;
       bs.addEventListener("change", (e) => { state.brand = e.target.value; });
       const as = el("select", {});
@@ -105,8 +126,8 @@ export async function openCodesScreen(ctx) {
 
 /* كارت داخل مسار التشخيص: الفني يكتب الكود ويختار الماركة قبل القراءات */
 export async function codeLookupCard(data, brandDefault) {
-  const brands = [...new Set(codeRows(data).map((x) => x.Brand_Name_EN || x.Brand).filter(Boolean))];
-  const state = { code: "", brand: brandDefault || "", res: null };
+  const brands = brandList(data);
+  const state = { code: "", brand: resolveBrand(data, brandDefault), res: null };
   const box = el("div", { class: "card", style: "background:#EEF6FF" });
   const draw = () => {
     const kids = [];
@@ -116,7 +137,7 @@ export async function codeLookupCard(data, brandDefault) {
     ci.addEventListener("input", (e) => { state.code = e.target.value; });
     const bs = el("select", {});
     bs.append(el("option", { value: "" }, "— الماركة —"));
-    for (const b of brands) bs.append(el("option", { value: b }, b));
+    for (const b of brands) bs.append(el("option", { value: b.en }, b.en + (b.ar ? " — " + b.ar : "")));
     bs.value = state.brand;
     bs.addEventListener("change", (e) => { state.brand = e.target.value; });
     kids.push(el("div", { style: "margin-top:8px" }, ci));
