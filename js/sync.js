@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=17";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=17";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=17";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=18";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=18";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=18";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -99,7 +99,13 @@ export async function renderSyncSettings(ME) {
             toast(r.total === 0 ? "مفيش حجوزات معلقة" : `تم ${r.ok} · فشل ${r.fail}${r.lastErr ? " — " + r.lastErr : ""}`, r.fail > 0);
           } catch (err) { toast(err.message || String(err), true); }
           e.target.disabled = false;
-        } }, "إرسال الحجوزات المعلقة")),
+        } }, "إرسال الحجوزات المعلقة"),
+        el("button", { class: "btn ghost", onclick: async (e) => {
+          e.target.disabled = true;
+          try { const n = await downloadBackup(ME); toast(`اتنزلت نسخة فيها ${n} مستند`); }
+          catch (err) { toast("مقدرتش أصدّر: " + (err.message || err), true); }
+          e.target.disabled = false;
+        } }, "نزّل نسخة من البيانات")),
       el("div", { class: "tiny", style: "margin-top:8px" }, "المفتاح بيتحفظ في قاعدة البيانات ومش بيظهر في الكود.")),
     el("div", { class: "section-title" }, "آخر عمليات المزامنة"),
     logs.docs.length ? logs.docs.map((d) => {
@@ -132,7 +138,7 @@ export async function pushBookingToSheet(booking, user) {
   let data;
   try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت"); }
   if (!data.ok) throw new Error(data.error || "السكربت رفض الحجز");
-  const { db, doc, updateDoc, serverTimestamp } = await import("./fb.js?v=17");
+  const { db, doc, updateDoc, serverTimestamp } = await import("./fb.js?v=18");
   await updateDoc(doc(db, "bookings", booking.id), {
     orderCode: data.orderCode || booking.orderCode || "",
     customerCode: data.customerCode || booking.customerCode || "",
@@ -150,4 +156,31 @@ export async function pushPendingBookings(user) {
     catch (e) { fail++; lastErr = e.message || String(e); }
   }
   return { ok, fail, lastErr, total: list.length };
+}
+
+
+const BACKUP_COLLECTIONS = ["users","customers","bookings","work_orders","parts","inventory_movements",
+  "part_requests","invoices","payments","warranties","activity_logs","notifications","sync_logs","settings","counters"];
+
+/** ينزّل نسخة كاملة من بيانات Firestore كملف JSON على الجهاز */
+export async function downloadBackup(ME) {
+  const { getDocs: gd, collection: cl } = await import("./fb.js?v=18");
+  const dump = { exportedAt: new Date().toISOString(), project: "electrocare-app-32457", collections: {} };
+  let total = 0;
+  for (const c of BACKUP_COLLECTIONS) {
+    try {
+      const s = await gd(cl(db, c));
+      dump.collections[c] = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+      total += s.size;
+    } catch (e) { dump.collections[c] = { error: e.code || String(e) }; }
+  }
+  const blob = new Blob([JSON.stringify(dump, null, 1)], { type: "application/json" });
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `electrocare-team-firestore-${stamp}.json`;
+  document.body.append(a); a.click(); a.remove();
+  await logActivity(ME, "تصدير نسخة احتياطية", "firestore", `مستندات ${total}`);
+  return total;
 }
