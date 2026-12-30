@@ -1,16 +1,16 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=39";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=39";
-import { renderInventory } from "./inventory.js?v=39";
-import { renderCustomers, renderCustomer } from "./crm.js?v=39";
-import { renderSyncSettings } from "./sync.js?v=39";
-import { renderAudit } from "./audit.js?v=39";
-import { renderSettings } from "./settings.js?v=39";
-import { renderInvoices, renderInvoice } from "./money.js?v=39";
-import { renderTeam as renderTeamScreen } from "./team.js?v=39";
-import { renderCustody, renderTechCustody } from "./custody.js?v=39";
-import { importSheetBookings } from "./store.js?v=39";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=40";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=40";
+import { renderInventory } from "./inventory.js?v=40";
+import { renderCustomers, renderCustomer } from "./crm.js?v=40";
+import { renderSyncSettings } from "./sync.js?v=40";
+import { renderAudit } from "./audit.js?v=40";
+import { renderSettings } from "./settings.js?v=40";
+import { renderInvoices, renderInvoice } from "./money.js?v=40";
+import { renderTeam as renderTeamScreen } from "./team.js?v=40";
+import { renderCustody, renderTechCustody } from "./custody.js?v=40";
+import { importSheetBookings } from "./store.js?v=40";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=39";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=40";
 
 const root = $("#root");
 let ME = null;
@@ -28,6 +28,7 @@ onAuthStateChanged(auth, async (user) => {
   }
   const d = snap.data();
   ME = { uid: user.uid, email: user.email, name: d.name || (user.email || "").split("@")[0], ...d };
+  await loadBrands();
   location.hash = location.hash && location.hash !== "#/" ? location.hash : "#/home";
   render();
 });
@@ -256,6 +257,7 @@ function openEditBooking(b) {
       field("الاسم", "name", b.name),
       field("التليفون", "phone", b.phone, "tel"),
       field("الجهاز", "device", b.device, "text", DEVICES),
+      brandField(b.brand || "", b.device),
       field("العطل", "problem", b.problem, "textarea"),
       field("ملاحظات", "notes", b.notes, "textarea"),
       el("div", { class: "field" }, el("label", {}, "الحالة"),
@@ -263,7 +265,7 @@ function openEditBooking(b) {
       el("button", { class: "btn primary block", onclick: async () => {
         const patch = {
           name: $("#f_name").value.trim(), phone: $("#f_phone").value.replace(/\D/g, ""),
-          device: $("#f_device").value.trim(), problem: $("#f_problem").value.trim(),
+          device: $("#f_device").value.trim(), brand: readBrand(), problem: $("#f_problem").value.trim(),
           notes: $("#f_notes").value.trim(), status: $("#f_status").value
         };
         await updateBooking(b.id, patch, ME, "تعديل بيانات الحجز");
@@ -271,6 +273,7 @@ function openEditBooking(b) {
 
       } }, "حفظ")
     );
+    f.querySelector("#f_device").addEventListener("change", (e) => refreshBrandList("f_brand", e.target.value));
     return f;
   });
 }
@@ -303,7 +306,7 @@ function openNewBooking() {
       field("التليفون", "phone", "", "tel"),
       el("div", { class: "grid2" }, field("المركز", "city"), field("القرية/الحي", "village")),
       field("العنوان", "address"),
-      el("div", { class: "grid2" }, field("الجهاز", "device", "", "text", DEVICES), field("ماركة الجهاز", "brand", "", "text", BRANDS)),
+      el("div", { class: "grid2" }, field("الجهاز", "device", "", "text", DEVICES), brandField("", "")),
       field("العطل", "problem", "", "textarea"),
       field("ملاحظات", "notes", "", "textarea"),
       field("الميعاد المناسب", "preferredTime"),
@@ -313,6 +316,7 @@ function openNewBooking() {
       el("div", { class: "tiny", style: "margin:6px 0 10px" }, "الحجز هيتسجل بكود طلب وكود عميل جديدين، وهيتحفظ محليًا لحد ما مزامنة الشيت تتفعّل."),
       el("button", { class: "btn primary block", id: "saveBooking" }, "حفظ الحجز")
     );
+    body.querySelector("#f_device").addEventListener("change", (e) => refreshBrandList("f_brand", e.target.value));
     body.querySelector("#saveBooking").onclick = async (e) => {
       const name = $("#f_name").value.trim(), phone = $("#f_phone").value.trim();
       if (!name || !phone) { toast("الاسم والتليفون مطلوبين", true); return; }
@@ -321,7 +325,7 @@ function openNewBooking() {
       try {
         const b = await createBooking({
           name, phone, city: $("#f_city").value.trim(), village: $("#f_village").value.trim(),
-          address: $("#f_address").value.trim(), device: $("#f_device").value, brand: $("#f_brand").value, problem: $("#f_problem").value.trim(),
+          address: $("#f_address").value.trim(), device: $("#f_device").value, brand: readBrand(), problem: $("#f_problem").value.trim(),
           notes: $("#f_notes").value.trim(), preferredTime: $("#f_preferredTime").value.trim(),
           heardFrom: $("#f_heardFrom").value.trim(), source: $("#f_source").value
         }, ME, "manual");
@@ -426,8 +430,7 @@ function openDiagnostics(w) {
   const d = w.diagnostics || {};
   openSheet("الفحص والتشخيص", w.device + " — " + w.woCode, (close) => {
     const body = el("div", {},
-      field("ماركة الجهاز", "brand", w.brand || d.brand || "", "text", [...BRANDS, "أخرى"]),
-      el("div", { class: "field" }, el("label", {}, "ماركة تانية (لو مش في القايمة)"), el("input", { id: "f_brandOther", value: BRANDS.includes(w.brand || "") ? "" : (w.brand || "") })),
+      brandField(w.brand || d.brand || "", w.device),
       field("حالة الجهاز عند الوصول", "cond", d.condition),
       field("الأعراض الظاهرة", "symptoms", d.symptoms, "textarea"),
       field("خطوات الفحص", "steps", d.steps, "textarea"),
@@ -435,8 +438,7 @@ function openDiagnostics(w) {
       field("العطل المؤكد", "fault", d.fault),
       field("التوصية الفنية", "rec", d.recommendation, "textarea"),
       el("button", { class: "btn primary block", onclick: async () => {
-        const brandSel = $("#f_brand").value.trim();
-        const brand = brandSel === "أخرى" ? ($("#f_brandOther").value.trim() || "أخرى") : brandSel;
+        const brand = readBrand();
         const diagnostics = {
           brand,
           condition: $("#f_cond").value.trim(), symptoms: $("#f_symptoms").value.trim(),
@@ -597,5 +599,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=39").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=40").catch(() => {}));
 }

@@ -116,5 +116,41 @@ export function openSheet(title, subtitle, bodyBuilder) {
 export const phoneLink = (p) => String(p || "").replace(/[^\d+]/g, "");
 export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "").replace(/^0/, "");
 
-export const BRANDS = ["توشيبا","LG","سامسونج","زانوسي","كريازي","وايت بوينت","بيكو","أريستون","إنديست",
-  "فريش","شارب","هيتاشي","تورنادو","العبد","يونيون إير","جاك","ميديا","هاير","بوش","سيمنز","فيليبس","براون","أخرى"];
+/* ماركات الأجهزة — بتتحمّل من seed/brands.json (دليل ماركات إلكتروكير) */
+let BRAND_INDEX = {};
+export async function loadBrands() {
+  try {
+    const r = await fetch("./seed/brands.json?v=1");
+    BRAND_INDEX = (await r.json()).devices || {};
+  } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
+  return BRAND_INDEX;
+}
+export const brandsFor = (device) => BRAND_INDEX[device] || [];
+export const brandLabel = (b) => (b.en ? b.ar + " — " + b.en : b.ar);
+export const BRANDS = [];
+
+/* حقل ماركة الجهاز: بحث بالعربي والإنجليزي + كتابة حرة */
+export function brandField(value, device, id = "f_brand") {
+  const list = brandsFor(device);
+  return el("div", { class: "field" },
+    el("label", {}, "ماركة الجهاز"),
+    el("input", { id, list: id + "_list", value: value || "", autocomplete: "off", placeholder: "اكتب أو اختار الماركة" }),
+    el("datalist", { id: id + "_list" }, list.map((b) => el("option", { value: brandLabel(b) }))),
+    el("div", { class: "tiny", id: id + "_hint" }, list.length
+      ? arNum(list.length) + " ماركة متاحة للجهاز ده — «ماركة أخرى» تكتبها بنفسك"
+      : "ماركة الجهاز ده مش في الدليل — اكتبها بنفسك"));
+}
+export function refreshBrandList(id = "f_brand", device = "") {
+  const dl = document.getElementById(id + "_list");
+  const hint = document.getElementById(id + "_hint");
+  const list = brandsFor(device);
+  if (dl) dl.replaceChildren(...list.map((b) => el("option", { value: brandLabel(b) })));
+  if (hint) hint.textContent = list.length
+    ? arNum(list.length) + " ماركة متاحة للجهاز ده — «ماركة أخرى» تكتبها بنفسك"
+    : "ماركة الجهاز ده مش في الدليل — اكتبها بنفسك";
+}
+export function readBrand(id = "f_brand") {
+  const raw = (document.getElementById(id)?.value || "").trim();
+  if (!raw) return "";
+  return (raw.split("—")[0] || raw).trim();
+}
