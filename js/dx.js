@@ -1,13 +1,13 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=45";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=45";
-import { logActivity } from "./store.js?v=45";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=46";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=46";
+import { logActivity } from "./store.js?v=46";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=45");
+  const r = await fetch("./seed/diagnosis.json?v=46");
   DX = await r.json();
   return DX;
 }
@@ -23,6 +23,20 @@ async function loadPartsIndex() {
 }
 
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
+
+/* ربط اسم الجهاز في التطبيق بفئة الجهاز في قاعدة التشخيص */
+export const APPLIANCE_MAP = {
+  "ثلاجة": "الثلاجة المنزلية", "ثلاجة عرض": "ثلاجة العرض التجارية", "ديب فريزر": "الديب فريزر الأفقي",
+  "فريزر رأسي": "الفريزر الرأسي", "ميني بار": "الميني بار", "كولر مياه": "كولدير / مبرد مياه",
+  "غسالة أوتوماتيك": "الغسالة الأوتوماتيك", "غسالة فوق أوتوماتيك": "الغسالة فوق الأوتوماتيك",
+  "غسالة حوضين": "الغسالة نصف أوتوماتيك / حوضين", "مجفف": "مجفف الملابس", "بوتاجاز": "البوتاجاز",
+  "فرن كهربائي": "الفرن الكهربائي", "فرن بلت إن": "الفرن الكهربائي", "قلاية هوائية": "القلاية الهوائية",
+  "ميكروويف": "الميكروويف", "مسطح غاز": "المسطح الغاز", "مسطح سيراميك": "المسطح الكهربائي / السيراميك / الحث",
+  "شفاط مطبخ": "شفاط المطبخ", "غسالة أطباق": "غسالة الأطباق", "سخان كهرباء": "سخان المياه",
+  "سخان غاز": "سخان المياه", "مكنسة كهربائية": "المكنسة الكهربائية", "عجان": "العجان / ماكينة العجن",
+  "كبة ومحضر طعام": "محضر الطعام", "ماكينة قهوة": "ماكينة القهوة", "تليفزيون": "التلفزيون / الشاشة",
+  "مبرد هواء": "مبرد الهواء الصحراوي"
+};
 
 function componentsOf(device) {
   return DX.components.filter((c) => c.Appliance_Name_AR === device);
@@ -159,7 +173,24 @@ function bestMeasurement(component) {
   return null;
 }
 
-export function openFlow(flow) {
+export async function openDiagnosisForWorkOrder(wo, ME, onSaved) {
+  await loadDx();
+  const appliance = APPLIANCE_MAP[wo.device] || "";
+  const flows = appliance ? DX.flows.filter((f) => f.Appliance_Name_AR === appliance) : [];
+  if (!flows.length) {
+    openSheet("الفحص والتشخيص", "الجهاز: " + (wo.device || "—"), () => el("div", {},
+      el("div", { class: "card" }, el("div", { class: "muted" },
+        appliance ? "مفيش مسارات تشخيص موثقة للجهاز ده في قاعدة البيانات." : "جهاز أمر الشغل مش مربوط بفئة في قاعدة التشخيص — عدّل الجهاز الأول.")),
+      el("div", { class: "tiny" }, "المكتبة الفنية متاحة للمكونات وطرق القياس.")));
+    return;
+  }
+  openSheet("اختر شكوى العميل", (wo.device || "") + " · " + wo.woCode, (close) => el("div", {},
+    flows.map((f) => el("button", { class: "btn ghost block", style: "margin-bottom:8px;justify-content:flex-start;text-align:right",
+      onclick: () => { close(); openFlow(f, { wo, ME, onSaved }); } }, f.Customer_Symptom)),
+    el("div", { class: "tiny", style: "margin-top:8px" }, arNum(flows.length) + " مسار لهذا الجهاز — كل مسار بيبدأ من الشكوى ويوصل لاختبار تأكيدي.")));
+}
+
+export function openFlow(flow, ctx = null) {
   const comps = componentsOf(flow.Appliance_Name_AR);
   const ranked = rankCandidates(flow, comps);
   const answers = {};
@@ -267,7 +298,16 @@ export function openFlow(flow) {
           const step = { componentId: c.Component_ID, componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, method: method.Measurement_Type_AR, value, unit: method.Unit, result, interpretation, note, at: new Date().toISOString() };
           state.steps.push(step);
           if (result === "support") {
-            state.confirmed = { componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
+            state.confirmed = { componentName: c.Component_Name_AR, componentId: c.Component_ID, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
+            if (ctx && ctx.wo) {
+              try {
+                const { updateWorkOrder } = await import("./store.js?v=46");
+                await updateWorkOrder(ctx.wo.id, {
+                  diagnostics: { ...(ctx.wo.diagnostics || {}), confirmed: state.confirmed, flowId: f.Flow_ID, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" }
+                }, ctx.ME, "تشخيص مؤكد · " + c.Component_Name_AR);
+                if (ctx.onSaved) ctx.onSaved();
+              } catch (e) { toast("اتسجل الاختبار بس مش اتحفظ على أمر الشغل", true); }
+            }
           } else if (result === "exclude" && state.confirmed && state.confirmed.componentName === c.Component_Name_AR) {
             state.confirmed = null;
           }

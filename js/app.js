@@ -1,17 +1,17 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=45";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=45";
-import { renderInventory } from "./inventory.js?v=45";
-import { renderCustomers, renderCustomer } from "./crm.js?v=45";
-import { renderSyncSettings } from "./sync.js?v=45";
-import { renderAudit } from "./audit.js?v=45";
-import { renderSettings } from "./settings.js?v=45";
-import { renderInvoices, renderInvoice } from "./money.js?v=45";
-import { renderTeam as renderTeamScreen } from "./team.js?v=45";
-import { renderCustody, renderTechCustody } from "./custody.js?v=45";
-import { renderDxLibrary, renderDxDevice } from "./dx.js?v=45";
-import { importSheetBookings } from "./store.js?v=45";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=46";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=46";
+import { renderInventory } from "./inventory.js?v=46";
+import { renderCustomers, renderCustomer } from "./crm.js?v=46";
+import { renderSyncSettings } from "./sync.js?v=46";
+import { renderAudit } from "./audit.js?v=46";
+import { renderSettings } from "./settings.js?v=46";
+import { renderInvoices, renderInvoice } from "./money.js?v=46";
+import { renderTeam as renderTeamScreen } from "./team.js?v=46";
+import { renderCustody, renderTechCustody } from "./custody.js?v=46";
+import { renderDxLibrary, renderDxDevice, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=46";
+import { importSheetBookings } from "./store.js?v=46";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=45";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=46";
 
 const root = $("#root");
 let ME = null;
@@ -396,6 +396,13 @@ async function renderWorkOrder(id) {
         el("div", { class: "row between" }, el("h3", {}, "الفحص والتشخيص"),
           el("span", { class: "tiny" }, ["الجهاز: " + (w.device || "—"), "ماركة الجهاز: " + (w.brand || "—")].join(" · ")),
           el("button", { class: "btn sm ghost", onclick: () => openDiagnostics(w) }, d.savedAt ? "تعديل" : "تسجيل")),
+        el("div", { class: "actions", style: "margin-top:8px" },
+          el("button", { class: "btn primary sm", onclick: () => openDiagnosisForWorkOrder(w, ME, () => render()) }, "ابدأ التشخيص"),
+          APPLIANCE_MAP[w.device] ? el("button", { class: "btn ghost sm", onclick: () => location.hash = "#/dx/" + encodeURIComponent(APPLIANCE_MAP[w.device]) }, "المكتبة الفنية") : null),
+        d.confirmed ? el("div", { class: "card", style: "background:#E9FBF8;margin-top:8px" },
+          el("div", { class: "tiny" }, "تشخيص مؤكد بدليل"),
+          el("div", { style: "margin-top:4px" }, d.confirmed.componentName + " · " + (d.confirmed.partRef || "")),
+          el("div", { class: "tiny" }, d.confirmed.evidence || "")) : null,
         d.savedAt ? el("div", { class: "tiny", style: "margin-top:6px" },
           "آخر تحديث: " + fmtDateTime(d.savedAt) + (d.fault ? " · العطل: " + d.fault : ""))
           : el("div", { class: "muted", style: "margin-top:6px" }, "لسه ما اتسجلش فحص.")) : null,
@@ -546,8 +553,6 @@ async function renderMore() {
     el("div", { class: "page" },
       el("h2", { class: "title" }, "المزيد"),
       el("div", { class: "subtitle" }, "وحدات النظام"),
-      el("div", { class: "card row between tap", onclick: () => location.hash = "#/dx" },
-        el("h3", {}, "المكتبة الفنية والتشخيص"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/custody" },
         el("h3", {}, "عهدة الفنيين"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/invoices" },
@@ -606,5 +611,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=45").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=46").catch(() => {}));
 }
