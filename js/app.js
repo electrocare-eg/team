@@ -1,4 +1,4 @@
-import { auth, db, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js";
 import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js";
 import { renderInventory } from "./inventory.js";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
@@ -102,6 +102,7 @@ function renderAccount() {
       el("dt", {}, "الاسم"), el("dd", {}, ME.name || "—"),
       el("dt", {}, "الدور"), el("dd", {}, ROLES[ME.role] || "—"),
       el("dt", {}, "الإيميل"), el("dd", {}, ME.email || "—")),
+    el("button", { class: "btn ghost block", style: "margin:6px 0", onclick: () => openChangePassword() }, "تغيير كلمة السر"),
     el("div", { class: "actions" },
       el("button", { class: "btn danger", onclick: async () => { close(); await signOut(auth); } }, "تسجيل خروج"))
   ));
@@ -530,4 +531,35 @@ render();
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+
+
+function openChangePassword() {
+  openSheet("تغيير كلمة السر", ME.email, (close) => {
+    const body = el("div", {},
+      el("div", { class: "field" }, el("label", {}, "كلمة السر الحالية"), el("input", { id: "cp_old", type: "password", autocomplete: "current-password" })),
+      el("div", { class: "field" }, el("label", {}, "كلمة السر الجديدة"), el("input", { id: "cp_new", type: "password", autocomplete: "new-password" })),
+      el("div", { class: "field" }, el("label", {}, "تأكيد الجديدة"), el("input", { id: "cp_new2", type: "password", autocomplete: "new-password" })),
+      el("div", { class: "tiny", style: "margin-bottom:10px" }, "٨ حروف على الأقل، وفيه حرف كبير وصغير ورقم."),
+      el("button", { class: "btn primary block", id: "cp_save" }, "حفظ")
+    );
+    body.querySelector("#cp_save").onclick = async (e) => {
+      const oldP = document.getElementById("cp_old").value;
+      const n1 = document.getElementById("cp_new").value, n2 = document.getElementById("cp_new2").value;
+      if (n1.length < 8) { toast("كلمة السر قصيرة", true); return; }
+      if (n1 !== n2) { toast("التأكيد مش مطابق", true); return; }
+      e.target.disabled = true;
+      try {
+        const cred = EmailAuthProvider.credential(ME.email, oldP);
+        await reauthenticateWithCredential(auth.currentUser, cred);
+        await updatePassword(auth.currentUser, n1);
+        toast("كلمة السر اتغيرت");
+        close();
+      } catch (err) {
+        toast(err.code === "auth/wrong-password" || err.code === "auth/invalid-credential" ? "كلمة السر الحالية غلط" : "مقدرتش أغير: " + (err.message || err.code), true);
+        e.target.disabled = false;
+      }
+    };
+    return body;
+  });
 }
