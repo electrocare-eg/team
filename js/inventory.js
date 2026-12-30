@@ -1,6 +1,6 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=43";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=43";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=43";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=44";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=44";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=44";
 
 let PARTS = [];
 let TAB = "part";
@@ -12,8 +12,10 @@ const num = (v) => (v === null || v === undefined || v === "") ? null : Number(v
 const fmtNum = (v) => (v === null || v === undefined || v === "") ? "غير محددة" : arNum(v);
 
 export async function loadParts() {
-  const res = await getDocs(query(collection(db, "parts"), orderBy("code", "asc"), limit(2000)));
-  PARTS = res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  /* من غير orderBy: الأصناف القديمة (المعدات) ملهاش كود، وorderBy بيستبعد أي مستند ناقص الحقل */
+  const res = await getDocs(query(collection(db, "parts"), limit(2000)));
+  PARTS = res.docs.map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => String(a.code || "").localeCompare(String(b.code || "")) || Number(a.serial || 0) - Number(b.serial || 0));
   GROUPS = [...new Set(PARTS.map((p) => p.group).filter(Boolean))].sort();
   return PARTS;
 }
