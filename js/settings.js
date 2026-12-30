@@ -1,6 +1,6 @@
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=52";
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=52";
-import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=52";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=53";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=53";
+import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=53";
 
 export const DEFAULTS = {
   inspectionFee: 250,
