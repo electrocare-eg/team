@@ -270,3 +270,31 @@ export async function dashboardStats(user) {
     wos
   };
 }
+
+
+/** استيراد حجوزات الشيت — مفتاح «كود الطلب»، إعادة التشغيل آمنة */
+export async function importSheetBookings(user) {
+  const res = await fetch("./seed/bookings.json?x=" + Date.now());
+  const rows = await res.json();
+  const existing = new Set((await listBookings(500)).map((b) => b.orderCode).filter(Boolean));
+  let added = 0;
+  for (const r of rows) {
+    if (!r.orderCode || existing.has(r.orderCode)) continue;
+    const customer = await upsertCustomer(r.phone, {
+      name: r.name, city: r.city || "", village: r.village || "", address: r.address || ""
+    }, user);
+    await addDoc(collection(db, "bookings"), {
+      orderCode: r.orderCode, customerCode: r.customerCode || customer?.code || "",
+      customerId: customer?.id || "", name: r.name, phone: r.phone,
+      city: r.city || "", village: r.village || "", address: r.address || "",
+      device: r.device || "", problem: r.problem || "", notes: r.notes || "",
+      preferredTime: r.preferredTime || "", heardFrom: r.heardFrom || "",
+      source: r.source || "order", referralCode: r.referralCode || "",
+      status: r.status || "جديد", sheetDate: r.dateText || "", syncState: "imported",
+      createdAt: serverTimestamp(), createdBy: user?.uid || null, updatedAt: serverTimestamp()
+    });
+    existing.add(r.orderCode); added++;
+  }
+  await logActivity(user, "استيراد حجوزات", "bookings", "أضيف " + added);
+  return added;
+}
