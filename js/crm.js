@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=7";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=7";
-import { can, editRecord, logActivity } from "./store.js?v=7";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=8";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=8";
+import { can, editRecord, logActivity } from "./store.js?v=8";
 
 export async function listCustomers(max = 400) {
   const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
@@ -104,7 +104,7 @@ function openNewCustomer(ME, done) {
       const name = document.getElementById("n_name").value.trim();
       const phone = document.getElementById("n_phone").value.replace(/\D/g, "");
       if (!name || !phone) { toast("الاسم والتليفون مطلوبين", true); return; }
-      const { nextCustomerCode } = await import("./store.js");
+      const { nextCustomerCode } = await import("./store.js?v=8");
       const code = await nextCustomerCode();
       await addDoc(collection(db, "customers"), {
         name, phone, code, city: "", village: document.getElementById("n_village").value.trim(), address: "",

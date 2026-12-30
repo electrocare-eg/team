@@ -1,11 +1,11 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=7";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=7";
-import { renderInventory } from "./inventory.js?v=7";
-import { renderCustomers, renderCustomer } from "./crm.js?v=7";
-import { renderSyncSettings } from "./sync.js?v=7";
-import { importSheetBookings } from "./store.js?v=7";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=8";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=8";
+import { renderInventory } from "./inventory.js?v=8";
+import { renderCustomers, renderCustomer } from "./crm.js?v=8";
+import { renderSyncSettings } from "./sync.js?v=8";
+import { importSheetBookings } from "./store.js?v=8";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=7";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=8";
 
 const root = $("#root");
 let ME = null;
@@ -497,7 +497,7 @@ function openCreateWO(b) {
 /* ---------------- team ---------------- */
 async function renderTeam() {
   root.replaceChildren(shell("team", el("div", { class: "page" }, loadingState())));
-  const users = await (await import("./store.js")).listUsers();
+  const users = await (await import("./store.js?v=8")).listUsers();
   root.replaceChildren(shell("team",
     el("div", { class: "page" },
       el("h2", { class: "title" }, "الفريق"),
