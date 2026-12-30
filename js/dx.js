@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=61";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=61";
-import { logActivity } from "./store.js?v=61";
-import { modelsTab } from "./models.js?v=61";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=61";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=62";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=62";
+import { logActivity } from "./store.js?v=62";
+import { modelsTab } from "./models.js?v=62";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=62";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=61");
+  const r = await fetch("./seed/diagnosis.json?v=62");
   DX = await r.json();
   return DX;
 }
@@ -400,8 +400,9 @@ export function openFlow(flow, ctx = null) {
     };
 
     const openTest = (f, c) => safetyGate(() => {
-      const m = bestMeasurement(c);
       const adv = advisoryFor(f.Appliance_Name_AR, c.Component_Name_AR + " " + (c.Technical_Alias || ""));
+      const autoKinds = adv ? expectedKinds(adv.mode) : null;
+      const m = autoKinds ? DX.measurements.find((x) => autoKinds.some((t) => String(x.Measurement_Type_AR).includes(t))) : null;
       openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
         const advKinds = adv ? expectedKinds(adv.mode) : null;
         const warnBox = el("div", { class: "card", style: "background:#FFF6E5;display:none" },
@@ -417,9 +418,14 @@ export function openFlow(flow, ctx = null) {
         const wrap = el("div", {},
           el("div", { class: "card", style: "background:#F4F7FA" },
             el("div", { class: "tiny" }, "طريقة القياس"),
-            el("select", { id: "t_method", onchange: refreshWarn }, DX.measurements.map((x) => el("option", { value: x.Measurement_ID, selected: m && x.Measurement_ID === m.Measurement_ID }, x.Measurement_Type_AR + " (" + x.Unit + ")")))),
+            el("select", { id: "t_method", onchange: refreshWarn },
+              [el("option", { value: "", selected: !m }, m ? "— اختر طريقة القياس —" : "— اختر طريقة القياس —")]
+                .concat(DX.measurements.map((x) => el("option", { value: x.Measurement_ID, selected: m && x.Measurement_ID === m.Measurement_ID }, x.Measurement_Type_AR + " (" + x.Unit + ")")))))
           warnBox,
-          m ? el("div", { class: "card" }, el("div", { class: "tiny" }, "الإجراء: " + m.Procedure), el("div", { class: "tiny", style: "margin-top:6px" }, "السلامة: " + m.Safety)) : null,
+          m ? el("div", { class: "card" }, el("div", { class: "tiny" }, "الإجراء: " + m.Procedure), el("div", { class: "tiny", style: "margin-top:6px" }, "السلامة: " + m.Safety))
+            : el("div", { class: "card", style: "background:#F4F7FA" },
+                el("div", { class: "tiny", style: "font-weight:700" }, "مفيش مرجع استرشادي يحدد طريقة القياس للمكوّن ده"),
+                el("div", { class: "tiny", style: "margin-top:4px" }, "طريقة القياس الموصى بها في بطاقة المكوّن: " + (c.Measurement_Method || "—") + " — اختار الطريقة المناسبة من القايمة.")),
           adv ? el("div", { class: "card", style: "background:#EEF6FF" },
             el("div", { class: "tiny", style: "font-weight:700" }, "مرجع استرشادي — " + adv.element),
             el("div", { class: "tiny", style: "margin-top:4px" }, "وضع القياس: " + adv.mode),
@@ -439,6 +445,7 @@ export function openFlow(flow, ctx = null) {
         setTimeout(refreshWarn, 0);
         const saveTest = async () => {
           const mid = document.getElementById("t_method").value;
+          if (!mid) { toast("اختار طريقة القياس الأول", true); return; }
           const method = DX.measurements.find((x) => x.Measurement_ID === mid);
           const value = document.getElementById("t_value").value;
           const note = document.getElementById("t_note").value.trim();
@@ -460,7 +467,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=61");
+              const { updateWorkOrder } = await import("./store.js?v=62");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
