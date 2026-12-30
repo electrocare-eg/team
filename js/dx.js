@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=60";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=60";
-import { logActivity } from "./store.js?v=60";
-import { modelsTab } from "./models.js?v=60";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=60";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=61";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=61";
+import { logActivity } from "./store.js?v=61";
+import { modelsTab } from "./models.js?v=61";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=61";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=60");
+  const r = await fetch("./seed/diagnosis.json?v=61");
   DX = await r.json();
   return DX;
 }
@@ -278,6 +278,9 @@ function documentedBand(wo, componentId, measurementId) {
 
 function classifyReading(method, value, band, adv, advBand) {
   const v = Number(String(value).replace(",", "."));
+  if (adv && adv.__mismatch) {
+    return { verdict: "pending", why: "القراءة اتسجلت بطريقة مختلفة (" + (method.Measurement_Type_AR || "—") + ") عن طريقة المرجع الاسترشادي (" + adv.mode + ") — مش ممكن مقارنتها بالمرجع الاسترشادي، والقراءة مسجلة كملاحظة لحد ما تتقاس بالطريقة الصح" };
+  }
   if (!isFinite(v)) return { verdict: "pending", why: "القراءة مش رقم مقروء — سجّل قيمة رقمية" };
   if (band) {
     const abnormal = v < band.min || v > band.max;
@@ -441,8 +444,10 @@ export function openFlow(flow, ctx = null) {
           const note = document.getElementById("t_note").value.trim();
           if (value === "") { toast("سجّل القراءة الأول", true); return; }
           const band = documentedBand(ctx && ctx.wo, c.Component_ID, mid);
-          const advBand = !band && adv ? parseBand(adv.healthy) : null;
-          const res = classifyReading(method, value, band, adv, advBand);
+          const kinds = adv ? expectedKinds(adv.mode) : null;
+          const mismatch = !!(adv && kinds && method && !kinds.some((t) => String(method.Measurement_Type_AR).includes(t)));
+          const advBand = !band && adv && !mismatch ? parseBand(adv.healthy) : null;
+          const res = classifyReading(method, value, band, mismatch ? { ...adv, __mismatch: true } : adv, advBand);
           const step = { componentId: c.Component_ID, componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, method: method.Measurement_Type_AR, methodId: mid, value, unit: method.Unit, verdict: res.verdict, why: res.why, note, at: new Date().toISOString() };
           state.steps.push(step);
           if (res.verdict === "confirmed") {
@@ -455,7 +460,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=60");
+              const { updateWorkOrder } = await import("./store.js?v=61");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
