@@ -42,12 +42,9 @@ export async function renderCustomer(ME, id) {
   const snap = await getDoc(doc(db, "customers", id));
   if (!snap.exists()) { page.replaceChildren(emptyState("العميل مش موجود.")); return page; }
   const c = { id: snap.id, ...snap.data() };
-  const [bk, dv] = await Promise.all([
-    getDocs(query(collection(db, "bookings"), where("phone", "==", c.phone), limit(50))).catch(() => ({ docs: [] })),
-    getDocs(query(collection(db, "customer_devices"), where("customerId", "==", id), limit(50))).catch(() => ({ docs: [] }))
-  ]);
+  const bk = await getDocs(query(collection(db, "bookings"), where("phone", "==", c.phone), limit(50))).catch(() => ({ docs: [] }));
   const bookings = bk.docs.map((d) => ({ id: d.id, ...d.data() }));
-  const devices = dv.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const devices = Array.isArray(c.devices) ? c.devices : [];
 
   page.replaceChildren(
     el("button", { class: "back", onclick: () => location.hash = "#/customers" }, "→ رجوع للعملاء"),
@@ -61,11 +58,11 @@ export async function renderCustomer(ME, id) {
       can(ME, "bookings.write") ? el("div", { class: "actions" },
         el("button", { class: "btn sm ghost", onclick: () => openEditCustomer(ME, c) }, "تعديل بيانات العميل")) : null),
     el("div", { class: "section-title" }, "أجهزة العميل"),
-    can(ME, "bookings.write") ? el("button", { class: "btn ghost sm", style: "margin-bottom:8px", onclick: () => openAddDevice(ME, c, () => renderCustomer(ME, id).then((p) => location.reload())) }, "+ إضافة جهاز") : null,
+    can(ME, "bookings.write") ? el("button", { class: "btn ghost sm", style: "margin-bottom:8px", onclick: () => openAddDevice(ME, c) }, "+ إضافة جهاز") : null,
     devices.length ? devices.map((d) => el("div", { class: "card" },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, d.device || "—"), el("div", { class: "muted" }, [d.brand, d.model, d.serial].filter(Boolean).join(" · "))),
-        can(ME, "bookings.write") ? el("button", { class: "btn sm ghost", onclick: () => openEditDevice(ME, d) }, "تعديل") : null))) : emptyState("مفيش أجهزة مسجلة."),
+        can(ME, "bookings.write") ? el("button", { class: "btn sm ghost", onclick: () => openEditDevice(ME, { ...d, _owner: c }) }, "تعديل") : null))) : emptyState("مفيش أجهزة مسجلة."),
     el("div", { class: "section-title" }, "حجوزات العميل"),
     bookings.length ? bookings.map((b) => el("div", { class: "card tap", onclick: () => location.hash = "#/bookings/" + b.id },
       el("div", { class: "row between" }, el("div", {}, el("h3", {}, b.device || "—"), el("div", { class: "muted" }, b.problem || "")), statusPill(b.status)),
@@ -127,14 +124,17 @@ function openAddDevice(ME, c, done) {
     el("div", { class: "field" }, el("label", {}, "الموديل"), el("input", { id: "d_model" })),
     el("div", { class: "field" }, el("label", {}, "الرقم التسلسلي"), el("input", { id: "d_serial" })),
     el("button", { class: "btn primary block", onclick: async () => {
-      await addDoc(collection(db, "customer_devices"), {
-        customerId: c.id, customerCode: c.code || "", customerName: c.name || "",
-        device: document.getElementById("d_device").value,
+      const list = Array.isArray(c.devices) ? c.devices.slice() : [];
+      const dev = {
+        id: "d" + Date.now(), device: document.getElementById("d_device").value,
         brand: document.getElementById("d_brand").value.trim(),
         model: document.getElementById("d_model").value.trim(),
         serial: document.getElementById("d_serial").value.trim(),
-        createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
-      });
+        addedAt: new Date().toISOString(), addedBy: ME.name || ME.email
+      };
+      list.push(dev);
+      await editRecord("customers", c.id, { devices: c.devices || [] }, { devices: list }, ME, c.name || c.id, ["devices"]);
+      c.devices = list;
       await logActivity(ME, "إضافة جهاز", c.name || c.id, document.getElementById("d_device").value);
       close(); toast("اتسجل"); done();
     } }, "حفظ")
@@ -155,7 +155,9 @@ function openEditDevice(ME, d) {
         model: document.getElementById("e_d_model").value.trim(),
         serial: document.getElementById("e_d_serial").value.trim()
       };
-      await editRecord("customer_devices", d.id, d, patch, ME, d.device || d.id, ["device", "brand", "model", "serial"]);
+      const list = (Array.isArray(d._owner.devices) ? d._owner.devices : []).map((x) => x.id === d.id ? { ...x, ...patch } : x);
+      await editRecord("customers", d._owner.id, { devices: d._owner.devices || [] }, { devices: list }, ME, d._owner.name || d._owner.id, ["devices"]);
+      d._owner.devices = list;
       close(); toast("اتحفظ"); location.reload();
     } }, "حفظ")
   ));
