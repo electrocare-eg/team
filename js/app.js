@@ -1,17 +1,17 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=47";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=47";
-import { renderInventory } from "./inventory.js?v=47";
-import { renderCustomers, renderCustomer } from "./crm.js?v=47";
-import { renderSyncSettings } from "./sync.js?v=47";
-import { renderAudit } from "./audit.js?v=47";
-import { renderSettings } from "./settings.js?v=47";
-import { renderInvoices, renderInvoice } from "./money.js?v=47";
-import { renderTeam as renderTeamScreen } from "./team.js?v=47";
-import { renderCustody, renderTechCustody } from "./custody.js?v=47";
-import { renderDxLibrary, renderDxDevice, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=47";
-import { importSheetBookings } from "./store.js?v=47";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=48";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=48";
+import { renderInventory } from "./inventory.js?v=48";
+import { renderCustomers, renderCustomer } from "./crm.js?v=48";
+import { renderSyncSettings } from "./sync.js?v=48";
+import { renderAudit } from "./audit.js?v=48";
+import { renderSettings } from "./settings.js?v=48";
+import { renderInvoices, renderInvoice } from "./money.js?v=48";
+import { renderTeam as renderTeamScreen } from "./team.js?v=48";
+import { renderCustody, renderTechCustody } from "./custody.js?v=48";
+import { renderDxLibrary, renderDxDevice, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=48";
+import { importSheetBookings } from "./store.js?v=48";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=47";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=48";
 
 const root = $("#root");
 let ME = null;
@@ -611,5 +611,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=47").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=48").catch(() => {}));
 }

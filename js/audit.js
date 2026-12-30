@@ -1,6 +1,6 @@
-import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=47";
-import { el, fmtDateTime, emptyState, loadingState } from "./ui.js?v=47";
-import { can } from "./store.js?v=47";
+import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=48";
+import { el, fmtDateTime, emptyState, loadingState } from "./ui.js?v=48";
+import { can } from "./store.js?v=48";
 
 export async function renderAudit(ME) {
   const page = el("div", { class: "page" }, loadingState());

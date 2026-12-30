@@ -2,7 +2,7 @@ export const $ = (sel, root = document) => root.querySelector(sel);
 
 /* حماية: لو اتبعتت مصفوفة جوه مصفوفة، بنفردها بدل ما تطبع [object HTMLDivElement] */
 const _rc = Element.prototype.replaceChildren;
-Element.prototype.replaceChildren = function (...nodes) { return _rc.apply(this, nodes.flat(4)); };
+Element.prototype.replaceChildren = function (...nodes) { return _rc.apply(this, nodes.flat(4).filter((n) => n !== null && n !== undefined && n !== false)); };
 
 /** el("div", {class:"card"}, child1, "text") */
 export function el(tag, attrs = {}, ...kids) {
@@ -120,7 +120,7 @@ export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "")
 let BRAND_INDEX = {};
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=47");
+    const r = await fetch("./seed/brands.json?v=48");
     BRAND_INDEX = (await r.json()).devices || {};
   } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
   return BRAND_INDEX;
