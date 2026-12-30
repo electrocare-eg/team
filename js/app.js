@@ -1,6 +1,7 @@
 import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js";
 import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js";
 import { renderInventory } from "./inventory.js";
+import { renderCustomers, renderCustomer } from "./crm.js";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
   listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js";
 
@@ -118,6 +119,10 @@ async function render() {
     if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
     if (page === "team") return await renderTeam();
     if (page === "parts") return await renderParts();
+    if (page === "customers") {
+      if (route[1]) { const v = await renderCustomer(ME, route[1]); return root.replaceChildren(shell("more", v)); }
+      const v = await renderCustomers(ME); return root.replaceChildren(shell("more", v));
+    }
     if (page === "more") return await renderMore();
     location.hash = "#/home";
   } catch (e) {
@@ -523,6 +528,8 @@ async function renderMore() {
     el("div", { class: "page" },
       el("h2", { class: "title" }, "المزيد"),
       el("div", { class: "subtitle" }, "وحدات النظام"),
+      el("div", { class: "card row between tap", onclick: () => location.hash = "#/customers" },
+        el("h3", {}, "العملاء والأجهزة"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/parts" },
         el("h3", {}, "المخزن وقطع الغيار"), el("span", { class: "pill done" }, "مفتوح")),
       items.filter(([_, k]) => k !== "parts").map(([label]) => el("div", { class: "card row between" },

@@ -1,0 +1,162 @@
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js";
+import { can, editRecord, logActivity } from "./store.js";
+
+export async function listCustomers(max = 400) {
+  const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
+  return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+export async function renderCustomers(ME) {
+  const page = el("div", { class: "page" }, loadingState());
+  const all = await listCustomers().catch(() => []);
+  let q = "";
+  const list = el("div", {});
+  const draw = () => {
+    const rows = q ? all.filter((c) => [c.name, c.phone, c.code, c.village].join(" ").includes(q)) : all;
+    list.replaceChildren(...(rows.length ? rows.map(customerCard) : [emptyState("مفيش عملاء لسه.")]));
+  };
+  page.replaceChildren(
+    el("div", { class: "row between" },
+      el("div", {}, el("h2", { class: "title" }, "العملاء"),
+        el("div", { class: "subtitle" }, arNum(all.length) + " عميل")),
+      can(ME, "bookings.write") ? el("button", { class: "btn primary sm", onclick: () => openNewCustomer(ME, () => location.reload()) }, "+ عميل") : null),
+    el("div", { class: "search" }, el("input", { placeholder: "دوّر بالاسم أو التليفون أو الكود", oninput: (e) => { q = e.target.value.trim(); draw(); } })),
+    list
+  );
+  draw();
+  return page;
+}
+
+function customerCard(c) {
+  return el("div", { class: "card tap", onclick: () => location.hash = "#/customers/" + c.id },
+    el("div", { class: "row between" },
+      el("div", {}, el("h3", {}, c.name || "—"),
+        el("div", { class: "muted" }, [c.phone, c.village || c.area].filter(Boolean).join(" · "))),
+      el("span", { class: "pill" }, c.code || "")),
+    c.updatedAt ? el("div", { class: "tiny", style: "margin-top:4px" }, "آخر تحديث " + fmtDate(c.updatedAt)) : null);
+}
+
+export async function renderCustomer(ME, id) {
+  const page = el("div", { class: "page" }, loadingState());
+  const snap = await getDoc(doc(db, "customers", id));
+  if (!snap.exists()) { page.replaceChildren(emptyState("العميل مش موجود.")); return page; }
+  const c = { id: snap.id, ...snap.data() };
+  const [bk, dv] = await Promise.all([
+    getDocs(query(collection(db, "bookings"), where("phone", "==", c.phone), limit(50))).catch(() => ({ docs: [] })),
+    getDocs(query(collection(db, "customer_devices"), where("customerId", "==", id), limit(50))).catch(() => ({ docs: [] }))
+  ]);
+  const bookings = bk.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const devices = dv.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+  page.replaceChildren(
+    el("button", { class: "back", onclick: () => location.hash = "#/customers" }, "→ رجوع للعملاء"),
+    el("div", { class: "card" },
+      el("div", { class: "row between" }, el("h3", {}, c.name || "—"), el("span", { class: "pill" }, c.code || "")),
+      el("dl", { class: "kv", style: "margin-top:8px" },
+        el("dt", {}, "التليفون"), el("dd", {}, c.phone || "—"),
+        el("dt", {}, "المركز"), el("dd", {}, c.city || "—"),
+        el("dt", {}, "القرية/الحي"), el("dd", {}, c.village || c.area || "—"),
+        el("dt", {}, "العنوان"), el("dd", {}, c.address || "—")),
+      can(ME, "bookings.write") ? el("div", { class: "actions" },
+        el("button", { class: "btn sm ghost", onclick: () => openEditCustomer(ME, c) }, "تعديل بيانات العميل")) : null),
+    el("div", { class: "section-title" }, "أجهزة العميل"),
+    can(ME, "bookings.write") ? el("button", { class: "btn ghost sm", style: "margin-bottom:8px", onclick: () => openAddDevice(ME, c, () => renderCustomer(ME, id).then((p) => location.reload())) }, "+ إضافة جهاز") : null,
+    devices.length ? devices.map((d) => el("div", { class: "card" },
+      el("div", { class: "row between" },
+        el("div", {}, el("h3", {}, d.device || "—"), el("div", { class: "muted" }, [d.brand, d.model, d.serial].filter(Boolean).join(" · "))),
+        can(ME, "bookings.write") ? el("button", { class: "btn sm ghost", onclick: () => openEditDevice(ME, d) }, "تعديل") : null))) : emptyState("مفيش أجهزة مسجلة."),
+    el("div", { class: "section-title" }, "حجوزات العميل"),
+    bookings.length ? bookings.map((b) => el("div", { class: "card tap", onclick: () => location.hash = "#/bookings/" + b.id },
+      el("div", { class: "row between" }, el("div", {}, el("h3", {}, b.device || "—"), el("div", { class: "muted" }, b.problem || "")), statusPill(b.status)),
+      el("div", { class: "tiny", style: "margin-top:4px" }, (b.orderCode || "") + " · " + fmtDate(b.createdAt)))) : emptyState("مفيش حجوزات.")
+  );
+  return page;
+}
+
+function openEditCustomer(ME, c) {
+  openSheet("تعديل عميل", c.code || "", (close) => {
+    const body = el("div", {},
+      el("div", { class: "field" }, el("label", {}, "الاسم"), el("input", { id: "c_name", value: c.name || "" })),
+      el("div", { class: "field" }, el("label", {}, "التليفون"), el("input", { id: "c_phone", value: c.phone || "", inputmode: "tel" })),
+      el("div", { class: "field" }, el("label", {}, "المركز"), el("input", { id: "c_city", value: c.city || "" })),
+      el("div", { class: "field" }, el("label", {}, "القرية/الحي"), el("input", { id: "c_village", value: c.village || "" })),
+      el("div", { class: "field" }, el("label", {}, "العنوان"), el("input", { id: "c_address", value: c.address || "" })),
+      el("button", { class: "btn primary block", onclick: async () => {
+        const patch = {
+          name: document.getElementById("c_name").value.trim(),
+          phone: document.getElementById("c_phone").value.replace(/\D/g, ""),
+          city: document.getElementById("c_city").value.trim(),
+          village: document.getElementById("c_village").value.trim(),
+          address: document.getElementById("c_address").value.trim()
+        };
+        await editRecord("customers", c.id, c, patch, ME, c.name || c.id, ["name", "phone", "city", "village", "address"]);
+        close(); toast("اتحفظ"); location.reload();
+      } }, "حفظ")
+    );
+    return body;
+  });
+}
+
+function openNewCustomer(ME, done) {
+  openSheet("عميل جديد", "بيتسجل بكود عميل", (close) => el("div", {},
+    el("div", { class: "field" }, el("label", {}, "الاسم"), el("input", { id: "n_name" })),
+    el("div", { class: "field" }, el("label", {}, "التليفون"), el("input", { id: "n_phone", inputmode: "tel" })),
+    el("div", { class: "field" }, el("label", {}, "القرية/العنوان"), el("input", { id: "n_village" })),
+    el("button", { class: "btn primary block", onclick: async () => {
+      const name = document.getElementById("n_name").value.trim();
+      const phone = document.getElementById("n_phone").value.replace(/\D/g, "");
+      if (!name || !phone) { toast("الاسم والتليفون مطلوبين", true); return; }
+      const { nextCustomerCode } = await import("./store.js");
+      const code = await nextCustomerCode();
+      await addDoc(collection(db, "customers"), {
+        name, phone, code, city: "", village: document.getElementById("n_village").value.trim(), address: "",
+        createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp(), updatedBy: ME.uid
+      });
+      await logActivity(ME, "إضافة عميل", code, name);
+      close(); toast("اتسجل " + code); done();
+    } }, "حفظ")
+  ));
+}
+
+function openAddDevice(ME, c, done) {
+  openSheet("جهاز جديد", c.name || "", (close) => el("div", {},
+    el("div", { class: "field" }, el("label", {}, "نوع الجهاز"),
+      el("select", { id: "d_device" }, DEVICES.map((d) => el("option", { value: d }, d)))),
+    el("div", { class: "field" }, el("label", {}, "الماركة"), el("input", { id: "d_brand" })),
+    el("div", { class: "field" }, el("label", {}, "الموديل"), el("input", { id: "d_model" })),
+    el("div", { class: "field" }, el("label", {}, "الرقم التسلسلي"), el("input", { id: "d_serial" })),
+    el("button", { class: "btn primary block", onclick: async () => {
+      await addDoc(collection(db, "customer_devices"), {
+        customerId: c.id, customerCode: c.code || "", customerName: c.name || "",
+        device: document.getElementById("d_device").value,
+        brand: document.getElementById("d_brand").value.trim(),
+        model: document.getElementById("d_model").value.trim(),
+        serial: document.getElementById("d_serial").value.trim(),
+        createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
+      });
+      await logActivity(ME, "إضافة جهاز", c.name || c.id, document.getElementById("d_device").value);
+      close(); toast("اتسجل"); done();
+    } }, "حفظ")
+  ));
+}
+
+function openEditDevice(ME, d) {
+  openSheet("تعديل جهاز", d.customerName || "", (close) => el("div", {},
+    el("div", { class: "field" }, el("label", {}, "نوع الجهاز"),
+      el("select", { id: "e_d_device" }, DEVICES.map((x) => el("option", { value: x, selected: x === d.device }, x)))),
+    el("div", { class: "field" }, el("label", {}, "الماركة"), el("input", { id: "e_d_brand", value: d.brand || "" })),
+    el("div", { class: "field" }, el("label", {}, "الموديل"), el("input", { id: "e_d_model", value: d.model || "" })),
+    el("div", { class: "field" }, el("label", {}, "الرقم التسلسلي"), el("input", { id: "e_d_serial", value: d.serial || "" })),
+    el("button", { class: "btn primary block", onclick: async () => {
+      const patch = {
+        device: document.getElementById("e_d_device").value,
+        brand: document.getElementById("e_d_brand").value.trim(),
+        model: document.getElementById("e_d_model").value.trim(),
+        serial: document.getElementById("e_d_serial").value.trim()
+      };
+      await editRecord("customer_devices", d.id, d, patch, ME, d.device || d.id, ["device", "brand", "model", "serial"]);
+      close(); toast("اتحفظ"); location.reload();
+    } }, "حفظ")
+  ));
+}
