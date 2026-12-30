@@ -1,14 +1,14 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=53";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=53";
-import { logActivity } from "./store.js?v=53";
-import { modelsTab } from "./models.js?v=53";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=54";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=54";
+import { logActivity } from "./store.js?v=54";
+import { modelsTab } from "./models.js?v=54";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=53");
+  const r = await fetch("./seed/diagnosis.json?v=54");
   DX = await r.json();
   return DX;
 }
@@ -237,6 +237,53 @@ export async function openDiagnosisForWorkOrder(wo, ME, onSaved) {
     el("div", { class: "tiny", style: "margin-top:8px" }, arNum(flows.length) + " مسار لهذا الجهاز — كل مسار بيبدأ من الشكوى ويوصل لاختبار تأكيدي.")));
 }
 
+/* ---------------- قاعدة الدليل ----------------
+   ممنوع تأكيد مكوّن إلا بقراءة داخل نطاق غير طبيعي موثق للموديل نفسه (Model_Measurements / Model_Reference_Values).
+   لو مفيش نطاق موثق: القراءة تتفسر بنص طريقة القياس الموثق، والنتيجة «احتمال قائم — محتاج تأكيد» أو استبعاد مؤقت. */
+const NO_BAND_MSG = "مفيش قيمة مرجعية موثقة للموديل ده — فمفيش تأكيد نهائي. التأكيد بيتفتح أول ما تتسجل القيمة المرجعية بمصدرها.";
+
+function documentedBand(wo, componentId, measurementId) {
+  const modelId = wo && (wo.modelId || wo.model_id);
+  if (!modelId) return null;
+  const rows = (DX.modelMeasurements || []).filter((r) => r.Model_ID === modelId && r.Component_ID === componentId &&
+    (!measurementId || !r.Measurement_ID || r.Measurement_ID === measurementId));
+  for (const r of rows) {
+    const min = Number(r.Value_Min), max = Number(r.Value_Max);
+    if (r.Value_Min !== "" && r.Value_Max !== "" && isFinite(min) && isFinite(max) && (r.Source_ID || r.Source_Document)) {
+      return { min, max, unit: r.Unit || "", source: r.Source_Document || r.Source_ID, page: r.Source_Page_or_Section || "" };
+    }
+  }
+  return null;
+}
+
+function classifyReading(method, value, band) {
+  const v = Number(String(value).replace(",", "."));
+  if (!isFinite(v)) return { verdict: "pending", why: "القراءة مش رقم مقروء — سجّل قيمة رقمية" };
+  if (band) {
+    const abnormal = v < band.min || v > band.max;
+    return abnormal
+      ? { verdict: "confirmed", why: "قراءة خارج النطاق الموثق " + band.min + "–" + band.max + " " + band.unit + " (المصدر: " + band.source + (band.page ? " · صفحة " + band.page : "") + ")" }
+      : { verdict: "excluded", why: "قراءة داخل النطاق الموثق " + band.min + "–" + band.max + " " + band.unit + " — المكوّن مستبعد" };
+  }
+  const t = String(method.Measurement_Type_AR || "");
+  const interp = String(method.Abnormal_Reading_Interpretation || "");
+  if ((t.includes("جهد") || t.includes("تيار")) && v === 0) {
+    return { verdict: "supply", why: "قراءة صفر على " + t + " — نص الطريقة الموثق: " + interp + " · يعني المشكلة في التغذية/التوصيل، مش في المكوّن" };
+  }
+  if ((t.includes("استمرارية") || t.includes("مقاومة")) && v === 0) {
+    return { verdict: "short", why: "صفر أوم على " + t + " — نص الطريقة الموثق: " + interp + " · قصر/استمرارية مش تأكيد للمكوّن" };
+  }
+  return { verdict: "pending", why: NO_BAND_MSG };
+}
+
+const VERDICT_LABEL = {
+  confirmed: { ar: "مؤكد بدليل موثق", cls: "done" },
+  excluded: { ar: "مستبعد — قراءة سليمة", cls: "done" },
+  supply: { ar: "مستبعد مؤقتًا — تشاور على التغذية", cls: "warn" },
+  short: { ar: "مستبعد مؤقتًا — قصر/استمرارية", cls: "warn" },
+  pending: { ar: "احتمال قائم — محتاج تأكيد", cls: "warn" }
+};
+
 export function openFlow(flow, ctx = null) {
   const comps = componentsOf(flow.Appliance_Name_AR);
   const ranked = rankCandidates(flow, comps);
@@ -252,7 +299,6 @@ export function openFlow(flow, ctx = null) {
         el("h3", {}, "شكوى العميل"), el("div", { class: "muted" }, flow.Customer_Symptom),
         el("div", { class: "tiny", style: "margin-top:6px" }, "الأولوية: " + (flow.Priority || "—"))));
 
-      // 1) أسئلة الفرز
       const questions = String(flow.Triage_Questions || "").split("؟").map((s) => s.trim()).filter(Boolean);
       kids.push(el("div", { class: "section-title" }, "أسئلة الفرز (١)"));
       kids.push(el("div", { class: "card" }, questions.map((qq, i) =>
@@ -260,51 +306,58 @@ export function openFlow(flow, ctx = null) {
           el("label", {}, qq + "؟"),
           el("input", { value: answers[i] || "", oninput: (e) => { answers[i] = e.target.value; } })))));
 
-      // 2) الاحتمالات المرشحة
       kids.push(el("div", { class: "section-title" }, "الاحتمالات المرشحة (٢) — مش تشخيص"));
       if (!ranked.length) {
         kids.push(el("div", { class: "card" }, el("div", { class: "muted" }, "الاحتمالات في المسار عامة، ومفيش ربط مباشر بمكونات موثقة. راجع قائمة المكونات واختار اللي تختبره.")));
       } else {
         kids.push(el("div", {}, ranked.map(({ c, why }, i) => {
           const st = state.steps.filter((s) => s.componentId === c.Component_ID).pop();
+          const lbl = st ? VERDICT_LABEL[st.verdict] : null;
           return el("div", { class: "card" },
             el("div", { class: "row between" },
               el("div", {}, el("h3", {}, arNum(i + 1) + ". " + c.Component_Name_AR),
                 el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · ")),
                 el("div", { class: "tiny" }, "سبب الترشيح: " + why.slice(0, 2).join(" / "))),
-              el("span", { class: "pill " + (st ? (st.result === "support" ? "late" : "done") : "") },
-                st ? (st.result === "support" ? "مدعوم باختبار" : st.result === "exclude" ? "مستبعد" : "اختبار غير حاسم") : "مفتوح")),
+              el("span", { class: "pill " + (lbl ? lbl.cls : "") }, lbl ? lbl.ar : "مفتوح")),
             el("div", { class: "actions" },
               el("button", { class: "btn sm ghost", onclick: () => openTest(flow, c) }, "اختبر المكوّن")));
         })));
       }
 
-      // 3) الاختبارات المسجلة
       if (state.steps.length) {
         kids.push(el("div", { class: "section-title" }, "الاختبارات والقراءات (٣)"));
-        kids.push(el("div", {}, state.steps.map((s) => el("div", { class: "card" },
-          el("div", { class: "row between" },
-            el("div", {}, el("h3", {}, s.componentName),
-              el("div", { class: "tiny" }, s.method + " · القراءة: " + s.value + " " + s.unit)),
-            el("span", { class: "pill " + (s.result === "support" ? "late" : "done") },
-              s.result === "support" ? "يدعم" : s.result === "exclude" ? "يستبعد" : "غير حاسم")),
-          el("div", { class: "tiny", style: "margin-top:6px" }, "التفسير: " + s.interpretation)))));
+        kids.push(el("div", {}, state.steps.map((s) => {
+          const lbl = VERDICT_LABEL[s.verdict];
+          return el("div", { class: "card" },
+            el("div", { class: "row between" },
+              el("div", {}, el("h3", {}, s.componentName),
+                el("div", { class: "tiny" }, s.method + " · القراءة: " + s.value + " " + s.unit)),
+              el("span", { class: "pill " + lbl.cls }, lbl.ar)),
+            el("div", { class: "tiny", style: "margin-top:6px" }, "التفسير: " + s.why));
+        })));
       }
 
-      // 4) الحالة النهائية
       kids.push(el("div", { class: "section-title" }, "الخلاصة (٤)"));
       if (state.confirmed) {
         const p = PARTS_BY_CODE[state.confirmed.partRef];
         kids.push(el("div", { class: "card", style: "border:2px solid #2ED9C3" },
-          el("h3", {}, "تشخيص مدعوم بدليل"),
+          el("h3", {}, "تشخيص مدعوم بدليل موثق"),
           el("div", { class: "muted" }, state.confirmed.componentName),
           el("div", { class: "tiny", style: "margin-top:6px" }, "الدليل: " + state.confirmed.evidence),
           el("div", { class: "tiny" }, "القطعة: " + (state.confirmed.partRef || "—") + " — " +
             (p ? (p.name + " · المتاح: " + (p.qty ?? "غير محددة")) : "مش موجودة في المخزن — اطلب شراء"))));
       } else {
+        const last = state.steps[state.steps.length - 1];
+        const pending = ranked.filter(({ c }) => {
+          const st = state.steps.filter((s) => s.componentId === c.Component_ID).pop();
+          return !st || st.verdict === "pending" || st.verdict === "supply" || st.verdict === "short";
+        });
         kids.push(el("div", { class: "card" },
-          el("div", { class: "muted" }, "مفيش تشخيص نهائي قبل اختبار يؤكده. الاحتمالات تفضل مفتوحة، وكل اختبار إما يدعم أو يستبعد."),
-          el("div", { class: "tiny", style: "margin-top:6px" }, "الخطوة التالية: " + (flow.Next_Action || "—"))));
+          el("h3", {}, "احتمال قائم — محتاج تأكيد"),
+          el("div", { class: "muted" }, "مفيش تشخيص نهائي. القراءة اتسجلت واتفسرت، بس مش دليل قاطع على المكوّن."),
+          last ? el("div", { class: "tiny", style: "margin-top:6px" }, "آخر قراءة: " + last.componentName + " · " + last.method + " = " + last.value + " " + last.unit + " — " + last.why) : null,
+          el("div", { class: "tiny", style: "margin-top:6px" }, "الاختبار التالي: " + (pending.length ? pending[0].c.Component_Name_AR + " — " + (pending[0].c.Measurement_Method || "راجع طريقة القياس") : (flow.Next_Action || "—"))),
+          el("div", { class: "tiny", style: "margin-top:6px" }, NO_BAND_MSG)));
       }
 
       kids.push(el("div", { class: "section-title" }, "السلامة"));
@@ -315,7 +368,6 @@ export function openFlow(flow, ctx = null) {
 
     const openTest = (f, c) => {
       const m = bestMeasurement(c);
-      const unit = m ? m.Unit : "";
       openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
         const wrap = el("div", {},
           el("div", { class: "card", style: "background:#F4F7FA" },
@@ -323,44 +375,42 @@ export function openFlow(flow, ctx = null) {
             el("select", { id: "t_method" }, DX.measurements.map((x) => el("option", { value: x.Measurement_ID, selected: m && x.Measurement_ID === m.Measurement_ID }, x.Measurement_Type_AR + " (" + x.Unit + ")")))),
           m ? el("div", { class: "card" }, el("div", { class: "tiny" }, "الإجراء: " + m.Procedure), el("div", { class: "tiny", style: "margin-top:6px" }, "السلامة: " + m.Safety)) : null,
           el("div", { class: "card", style: "background:#FFF6E5" },
-            el("div", { class: "tiny" }, "القراءة المرجعية: غير متاحة — مفيش موديل موثق للجهاز ده. سجّل القراءة الفعلية والتفسير بيتم وفق طريقة القياس، مش برقم عام.")),
+            el("div", { class: "tiny" }, "القراءة المرجعية: " + NO_BAND_MSG)),
           el("div", { class: "field" }, el("label", {}, "القراءة الفعلية"), el("input", { id: "t_value", type: "number", inputmode: "decimal" })),
           el("div", { class: "field" }, el("label", {}, "ملاحظة / شرط الاختبار"), el("input", { id: "t_note" })),
-          el("div", { class: "section-title" }, "نتيجة الاختبار"),
-          el("div", { class: "actions" },
-            el("button", { class: "btn ghost sm", onclick: () => saveTest("support") }, "يدعم الاحتمال"),
-            el("button", { class: "btn ghost sm", onclick: () => saveTest("exclude") }, "يستبعد الاحتمال"),
-            el("button", { class: "btn ghost sm", onclick: () => saveTest("inconclusive") }, "غير حاسم")));
-        const saveTest = async (result) => {
+          el("div", { class: "section-title" }, "نتيجة التحليل"),
+          el("div", { id: "t_result" }, el("div", { class: "muted" }, "سجّل القراءة — التحليل بيتم وفق النطاق الموثق للموديل، ولو مفيش نطاق وفق نص طريقة القياس.")),
+          el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: () => saveTest() }, "سجّل القراءة وحلّل"));
+        const saveTest = async () => {
           const mid = document.getElementById("t_method").value;
           const method = DX.measurements.find((x) => x.Measurement_ID === mid);
           const value = document.getElementById("t_value").value;
           const note = document.getElementById("t_note").value.trim();
           if (value === "") { toast("سجّل القراءة الأول", true); return; }
-          const interpretation = result === "support"
-            ? "قراءة غير طبيعية وفق " + method.Measurement_Type_AR + " — " + (method.Abnormal_Reading_Interpretation || "")
-            : result === "exclude"
-              ? "قراءة سليمة وفق " + method.Measurement_Type_AR + " — المكوّن مستبعد كسبب رئيسي"
-              : "القراءة غير حاسمة — الاحتمال يفضل مفتوح ويحتاج اختبار إضافي";
-          const step = { componentId: c.Component_ID, componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, method: method.Measurement_Type_AR, value, unit: method.Unit, result, interpretation, note, at: new Date().toISOString() };
+          const band = documentedBand(ctx && ctx.wo, c.Component_ID, mid);
+          const res = classifyReading(method, value, band);
+          const step = { componentId: c.Component_ID, componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, method: method.Measurement_Type_AR, methodId: mid, value, unit: method.Unit, verdict: res.verdict, why: res.why, note, at: new Date().toISOString() };
           state.steps.push(step);
-          if (result === "support") {
-            state.confirmed = { componentName: c.Component_Name_AR, componentId: c.Component_ID, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
-            if (ctx && ctx.wo) {
-              try {
-                const { updateWorkOrder } = await import("./store.js?v=53");
-                await updateWorkOrder(ctx.wo.id, {
-                  diagnostics: { ...(ctx.wo.diagnostics || {}), confirmed: state.confirmed, flowId: f.Flow_ID, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" }
-                }, ctx.ME, "تشخيص مؤكد · " + c.Component_Name_AR);
-                if (ctx.onSaved) ctx.onSaved();
-              } catch (e) { toast("اتسجل الاختبار بس مش اتحفظ على أمر الشغل", true); }
-            }
-          } else if (result === "exclude" && state.confirmed && state.confirmed.componentName === c.Component_Name_AR) {
-            state.confirmed = null;
+          if (res.verdict === "confirmed") {
+            state.confirmed = { componentName: c.Component_Name_AR, componentId: c.Component_ID, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + " — " + res.why };
           }
-          closeTest();
+          const lbl = VERDICT_LABEL[res.verdict];
+          document.getElementById("t_result").replaceChildren(el("div", { class: "card" },
+            el("div", { class: "row between" }, el("div", {}, method.Measurement_Type_AR + " = " + value + " " + method.Unit),
+              el("span", { class: "pill " + lbl.cls }, lbl.ar)),
+            el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
+          if (ctx && ctx.wo) {
+            try {
+              const { updateWorkOrder } = await import("./store.js?v=54");
+              const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
+              if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
+              await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
+              if (ctx.onSaved) ctx.onSaved();
+            } catch (e) { toast("اتسجل الاختبار بس مش اتحفظ على أمر الشغل", true); }
+          }
+          try { await logActivity({ uid: "", name: "فني" }, "اختبار تشخيصي", f.Flow_ID, c.Component_Name_AR + " · " + res.verdict); } catch (e) {}
           render();
-          try { await logActivity({ uid: "", name: "فني" }, "اختبار تشخيصي", f.Flow_ID, c.Component_Name_AR + " · " + result); } catch (e) {}
+          toast(lbl.ar);
         };
         return wrap;
       });

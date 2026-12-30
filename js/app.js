@@ -1,18 +1,18 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=53";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=53";
-import { renderInventory } from "./inventory.js?v=53";
-import { renderCustomers, renderCustomer } from "./crm.js?v=53";
-import { renderSyncSettings } from "./sync.js?v=53";
-import { renderAudit } from "./audit.js?v=53";
-import { renderSettings } from "./settings.js?v=53";
-import { renderInvoices, renderInvoice } from "./money.js?v=53";
-import { renderTeam as renderTeamScreen } from "./team.js?v=53";
-import { renderCustody, renderTechCustody } from "./custody.js?v=53";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=53";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=53";
-import { importSheetBookings } from "./store.js?v=53";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=54";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=54";
+import { renderInventory } from "./inventory.js?v=54";
+import { renderCustomers, renderCustomer } from "./crm.js?v=54";
+import { renderSyncSettings } from "./sync.js?v=54";
+import { renderAudit } from "./audit.js?v=54";
+import { renderSettings } from "./settings.js?v=54";
+import { renderInvoices, renderInvoice } from "./money.js?v=54";
+import { renderTeam as renderTeamScreen } from "./team.js?v=54";
+import { renderCustody, renderTechCustody } from "./custody.js?v=54";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=54";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=54";
+import { importSheetBookings } from "./store.js?v=54";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=53";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=54";
 
 const root = $("#root");
 let ME = null;
@@ -405,9 +405,13 @@ async function renderWorkOrder(id) {
           el("button", { class: "btn primary sm", onclick: () => openDiagnosisForWorkOrder(w, ME, () => render()) }, "ابدأ التشخيص"),
           APPLIANCE_MAP[w.device] ? el("button", { class: "btn ghost sm", onclick: () => location.hash = "#/dx/" + encodeURIComponent(APPLIANCE_MAP[w.device]) }, "المكتبة الفنية") : null),
         d.confirmed ? el("div", { class: "card", style: "background:#E9FBF8;margin-top:8px" },
-          el("div", { class: "tiny" }, "تشخيص مؤكد بدليل"),
+          el("div", { class: "tiny" }, "تشخيص مدعوم بدليل موثق"),
           el("div", { style: "margin-top:4px" }, d.confirmed.componentName + " · " + (d.confirmed.partRef || "")),
-          el("div", { class: "tiny" }, d.confirmed.evidence || "")) : null,
+          el("div", { class: "tiny" }, d.confirmed.evidence || "")) :
+          (d.tests && d.tests.length ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
+            el("div", { class: "tiny" }, "احتمال قائم — محتاج تأكيد"),
+            el("div", { class: "tiny", style: "margin-top:4px" }, "آخر اختبار: " + (d.tests[d.tests.length - 1].componentName || "") + " · " + (d.tests[d.tests.length - 1].method || "") + " = " + (d.tests[d.tests.length - 1].value || "") + " " + (d.tests[d.tests.length - 1].unit || "")),
+            el("div", { class: "tiny" }, "مفيش قيمة مرجعية موثقة للموديل — فمفيش تأكيد نهائي.")) : null),
         d.savedAt ? el("div", { class: "tiny", style: "margin-top:6px" },
           "آخر تحديث: " + fmtDateTime(d.savedAt) + (d.fault ? " · العطل: " + d.fault : ""))
           : el("div", { class: "muted", style: "margin-top:6px" }, "لسه ما اتسجلش فحص.")) : null,
@@ -616,5 +620,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=53").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=54").catch(() => {}));
 }
