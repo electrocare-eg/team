@@ -20,6 +20,16 @@
 <div id="boot" class="boot"><div class="spinner"></div><p>جاري التحميل…</p></div>
 <main id="root" hidden></main>
 <div id="toast" class="toast" hidden></div>
+<script>
+window.addEventListener("error", function (e) {
+  var b = document.getElementById("boot");
+  if (b) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:14px Alexandria,sans-serif">خطأ في التحميل: ' + (e.message || e.type) + '</div>'; }
+});
+window.addEventListener("unhandledrejection", function (e) {
+  var b = document.getElementById("boot");
+  if (b && !document.querySelector("#root").children.length) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:14px Alexandria,sans-serif">خطأ: ' + ((e.reason && (e.reason.message || e.reason.code)) || e.reason) + '</div>'; }
+});
+</script>
 <script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>
