@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=101";
+  serverTimestamp, runTransaction } from "./fb.js?v=102";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -83,16 +83,19 @@ export async function adjustStock(part, newQty, reason, user) {
 const pad4 = (n) => String(n).padStart(4, "0");
 const ym = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0"); };
 
+/* قرار بلال: الترقيم يبدأ من ٨٤٧ وعدد «عشوائي» مقصود — عشان كده فيه أرضية ثابتة للعداد */
+export const ORDER_SEQ_START = 847;
+
 export async function nextOrderCode() {
   const ref = doc(db, "counters", "order");
   return await runTransaction(db, async (tx) => {
     const snap = await tx.get(ref);
     const month = ym();
-    let seq = 1, lastMonth = month;
+    let seq = ORDER_SEQ_START, lastMonth = month;
     if (snap.exists()) {
       const d = snap.data();
       lastMonth = d.month || month;
-      seq = (lastMonth === month) ? (d.seq || 0) + 1 : 1;
+      seq = Math.max((lastMonth === month ? (d.seq || 0) : 0) + 1, ORDER_SEQ_START);
     }
     tx.set(ref, { month, seq, updatedAt: serverTimestamp() }, { merge: true });
     return `EC-${month}-${pad4(seq)}`;

@@ -1,12 +1,13 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=101";
-import { importSheetBookings, listBookings } from "./store.js?v=101";
+import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=102";
+import { importSheetBookings, listBookings } from "./store.js?v=102";
+import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=102";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("./seed/diagnosis.json?v=101").then((r) => r.json()).catch(() => null),
-    fetch("./seed/parts.json?v=101").then((r) => r.json()).catch(() => null)
+    fetch("./seed/diagnosis.json?v=102").then((r) => r.json()).catch(() => null),
+    fetch("./seed/parts.json?v=102").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];
@@ -74,5 +75,49 @@ export async function renderImport(ME) {
     } }, "استورد " + arNum(fresh.length) + " حجز جديد"));
   }
   page.replaceChildren(...kids);
+  return page;
+}
+
+/* إعادة ترقيم الحجوزات — قرار بلال: الترقيم يبدأ من ٨٤٧ */
+export async function renderRenumber(ME) {
+  const page = el("div", { class: "page" }, loadingState());
+  if (ME.role !== "admin") { page.replaceChildren(emptyState("إعادة الترقيم للمدير بس.")); return page; }
+  const bookings = await loadAllBookings(500).catch(() => []);
+  const { plan, lastSeq, duplicates } = buildRenumberPlan(bookings, ORDER_SEQ_START);
+  let armed = false;
+  const result = el("div", {});
+
+  const btn = el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
+    if (!armed) { armed = true; btn.textContent = "متأكد؟ دوس تاني والترقيم هيتنفذ"; btn.style.background = "#B42318"; return; }
+    btn.disabled = true; btn.textContent = "بيترقم...";
+    try {
+      const r = await renumberBookings(ME, ORDER_SEQ_START, false);
+      result.replaceChildren(el("div", { class: "card", style: "background:#E7F8F4" },
+        el("h3", {}, "تم الترقيم"),
+        el("div", { class: "tiny", style: "margin-top:4px" },
+          "اترقم " + arNum(r.moved) + " حجز · الأكواد " + arNum(r.start) + " ← " + arNum(r.lastSeq) +
+          " · أوامر شغل اتحدثت: " + arNum(r.woTouched) + " · تكرار: " + arNum(r.duplicates)),
+        el("div", { class: "tiny", style: "margin-top:6px" }, r.codes.map((c) => c.code).join(" · "))));
+      btn.textContent = "تم"; btn.style.background = "#0E7C66";
+      toast("الترقيم خلص — " + r.moved + " حجز");
+    } catch (e) {
+      btn.disabled = false; armed = false; btn.textContent = "نفّذ إعادة الترقيم"; btn.style.background = "";
+      toast("فشل: " + (e && e.message ? e.message : "خطأ"));
+    }
+  } }, "نفّذ إعادة الترقيم");
+
+  page.replaceChildren(
+    el("h2", { class: "title" }, "إعادة ترقيم الحجوزات"),
+    el("div", { class: "subtitle" }, arNum(bookings.length) + " حجز · الترقيم الجديد من " + arNum(ORDER_SEQ_START) + " لـ " + arNum(lastSeq)),
+    el("div", { class: "tiny", style: "margin-bottom:8px" }, "الكود القديم بيتشال من العرض ويتحفظ في ملاحظة داخلية على الحجز (codeHistory). الشيت مش بيتلمس. العداد هيكمل من " + arNum(lastSeq + 1) + "."),
+    el("div", { class: "card row between" },
+      el("div", { class: "tiny", style: "font-weight:700" }, "فحص التكرار"),
+      el("span", { class: "pill " + (duplicates ? "work" : "done") }, duplicates ? "فيه " + arNum(duplicates) + " تكرار" : "مفيش تكرار")),
+    ...plan.map((p) => el("div", { class: "card" },
+      el("div", { class: "row between" },
+        el("div", {}, el("h3", {}, p.name || "—"), el("div", { class: "tiny" }, (p.phone || "") + " · " + (p.device || ""))),
+        el("div", { class: "tiny", style: "text-align:left" }, (p.from || "بدون") + " ← " + p.to)))),
+    btn, result
+  );
   return page;
 }
