@@ -1,11 +1,11 @@
 /* أرشيف لوحات المواصفات (صور) — الصور بتتخزن في درايف، واللينك بيتخزن مع بيانات الموديل.
    قاعدة التخزين: Firestore ← settings/np_<Model_ID> (قواعد المشروع بتسمح بالكتابة على settings).
    ممنوع الكتابة فوق لوحة قديمة — كل لوحة سطر مستقل. القيم الفاضية بتظهر «غير موثقة». */
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=106";
-import { el, toast, arNum, openSheet } from "./ui.js?v=106";
-import { logActivity } from "./store.js?v=106";
-import { ocrImage, shrink } from "./ocr.js?v=106";
-import { DEFAULT_ENDPOINT } from "./sync.js?v=106";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=107";
+import { el, toast, arNum, openSheet } from "./ui.js?v=107";
+import { logActivity } from "./store.js?v=107";
+import { ocrImage, shrink } from "./ocr.js?v=107";
+import { DEFAULT_ENDPOINT } from "./sync.js?v=107";
 
 const EMPTY = "غير موثقة";
 
@@ -141,7 +141,7 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
     const fNote = el("textarea", { class: "input", rows: "2", placeholder: "ملاحظة (اختياري)" });
     const lab = (t, node) => el("div", { style: "margin-bottom:8px" }, el("div", { class: "tiny", style: "margin-bottom:4px" }, t), node);
 
-    const cam = el("input", { type: "file", accept: "image/*", capture: "environment", style: "display:none" });
+    const cam = el("input", { type: "file", accept: "image/*", capture: "environment", class: "input", style: "margin-top:8px" });
     cam.addEventListener("change", async (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
@@ -175,7 +175,8 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
         el("div", { class: "card", style: "background:#E7F8F4" },
           el("div", { class: "tiny", style: "font-weight:700" }, "١) صوّر لوحة المواصفات بالكاميرا"),
           el("div", { class: "tiny", style: "margin-top:4px" }, "الصورة بتترفع على درايف في فولدر «لوحات المواصفات» باسم " + modelId + "_" + today + ".jpg، وبتتشارك باللينك أوتوماتيك."),
-          el("button", { class: "btn primary", style: "width:100%;margin-top:8px", onclick: () => cam.click() }, "صوّر اللوحة"),
+          el("button", { class: "btn primary", style: "width:100%;margin-top:8px", onclick: () => cam.click() }, "صوّر اللوحة بالكاميرا"),
+          cam,
           state.busy ? el("div", { class: "tiny", style: "margin-top:6px" }, state.busy + (state.prog ? " " + arNum(state.prog) + "%" : "")) : null,
           state.uploaded ? el("div", { class: "tiny", style: "margin-top:6px", color: "#0E7C66" },
             "اترفعت على درايف ✓ ",
