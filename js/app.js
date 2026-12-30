@@ -1,0 +1,524 @@
+import { auth, db, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js";
+import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js";
+
+const root = $("#root");
+let ME = null;
+let CACHE = { bookings: [], wos: [], techs: [] };
+
+/* ---------------- boot ---------------- */
+onAuthStateChanged(auth, async (user) => {
+  $("#boot").hidden = true;
+  root.hidden = false;
+  if (!user) { ME = null; renderLogin(); return; }
+  const snap = await getDoc(doc(db, "users", user.uid));
+  if (!snap.exists() || snap.data().active === false) {
+    ME = { uid: user.uid, email: user.email, name: user.email, role: "", pending: true };
+    renderPending(); return;
+  }
+  ME = { uid: user.uid, email: user.email, ...snap.data() };
+  location.hash = location.hash && location.hash !== "#/" ? location.hash : "#/home";
+  render();
+
+/* PWA: تسجيل الـservice worker */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+});
+
+/* ---------------- login ---------------- */
+function renderLogin() {
+  root.replaceChildren(el("div", { class: "login" },
+    el("div", { class: "login-card" },
+      el("div", { class: "logo" }, el("img", { src: "icon-192.png", alt: "" }),
+        el("div", {}, el("h1", {}, "إلكتروكير تيم"), el("div", { class: "tiny", style: "color:#2ED9C3" }, "نظام التشغيل الداخلي"))),
+      el("p", { class: "sub" }, "دخول الموظفين — كل موظف بحسابه."),
+      el("label", {}, "الإيميل"),
+      el("input", { id: "email", type: "email", autocomplete: "username", placeholder: "name@electrocare.app" }),
+      el("label", {}, "كلمة السر"),
+      el("input", { id: "pass", type: "password", autocomplete: "current-password", placeholder: "••••••••" }),
+      el("div", { id: "loginErr", class: "login-err" }),
+      el("button", { class: "btn primary block", id: "loginBtn" }, "دخول"),
+      el("div", { class: "tiny", style: "text-align:center;margin-top:14px;color:#7e8ea1" }, "نسيت كلمة السر؟ كلم مدير النظام.")
+    )
+  ));
+  const go = async () => {
+    const email = $("#email").value.trim(), pass = $("#pass").value;
+    const err = $("#loginErr"); err.textContent = "";
+    if (!email || !pass) { err.textContent = "اكتب الإيميل وكلمة السر."; return; }
+    $("#loginBtn").disabled = true;
+    try { await signInWithEmailAndPassword(auth, email, pass); }
+    catch (e) {
+      err.textContent = e.code === "auth/invalid-credential" ? "الإيميل أو كلمة السر غلط."
+        : e.code === "auth/too-many-requests" ? "محاولات كتير — استنى شوية." : "مش عارف أدخل: " + (e.message || e.code);
+      $("#loginBtn").disabled = false;
+    }
+  };
+  $("#loginBtn").onclick = go;
+  $("#pass").onkeydown = (e) => { if (e.key === "Enter") go(); };
+}
+
+function renderPending() {
+  root.replaceChildren(el("div", { class: "login" },
+    el("div", { class: "login-card" },
+      el("h1", {}, "حسابك لسه مش متفعّل"),
+      el("p", { class: "sub" }, "الحساب موجود بس مدير النظام لسه ما حددش دورك. كلمه يفعّلك."),
+      el("div", { class: "tiny", style: "color:#8fa0b3;margin:10px 0" }, ME?.email || ""),
+      el("button", { class: "btn dark block", onclick: () => signOut(auth) }, "تسجيل خروج")
+    )
+  ));
+}
+
+/* ---------------- shell ---------------- */
+const NAV = [
+  { key: "home", label: "الرئيسية", icon: "M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5" },
+  { key: "bookings", label: "الحجوزات", icon: "M4 6h16M4 12h16M4 18h10" },
+  { key: "wo", label: "أوامر الشغل", icon: "M4 7h16v13H4zM8 7V4h8v3" },
+  { key: "team", label: "الفريق", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-3.3 3.6-5 8-5s8 1.7 8 5" },
+  { key: "more", label: "المزيد", icon: "M12 6h.01M12 12h.01M12 18h.01" }
+];
+
+function shell(active, ...content) {
+  const nav = el("nav", { class: "tabs" },
+    NAV.map((n) => el("button", { class: n.key === active ? "on" : "", onclick: () => { location.hash = "#/" + n.key; } },
+      el("span", { html: `<svg viewBox="0 0 24 24"><path d="${n.icon}"/></svg>` }), n.label))
+  );
+  return el("div", {},
+    el("header", { class: "topbar" },
+      el("div", { class: "brand" }, el("img", { src: "icon-192.png", alt: "" }),
+        el("div", {}, "إلكتروكير", el("small", {}, "تيم — " + (ROLES[ME.role] || "")))),
+      el("div", { class: "sp" }),
+      el("button", { class: "avatar", title: "حسابي", onclick: renderAccount }, (ME.name || "؟").trim().slice(0, 1))
+    ),
+    ...content, nav);
+}
+
+function renderAccount() {
+  openSheet("حسابي", ME.email, (close) => el("div", {},
+    el("div", { class: "kv" },
+      el("dt", {}, "الاسم"), el("dd", {}, ME.name || "—"),
+      el("dt", {}, "الدور"), el("dd", {}, ROLES[ME.role] || "—"),
+      el("dt", {}, "الإيميل"), el("dd", {}, ME.email || "—")),
+    el("div", { class: "actions" },
+      el("button", { class: "btn danger", onclick: async () => { close(); await signOut(auth); } }, "تسجيل خروج"))
+  ));
+}
+
+/* ---------------- router ---------------- */
+async function render() {
+  const route = (location.hash || "#/home").replace("#/", "").split("/");
+  const page = route[0] || "home";
+  try {
+    if (page === "home") return await renderHome();
+    if (page === "bookings") return route[1] ? await renderBookingDetail(route[1]) : await renderBookings();
+    if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
+    if (page === "team") return await renderTeam();
+    if (page === "more") return await renderMore();
+    location.hash = "#/home";
+  } catch (e) {
+    console.error(e);
+    root.replaceChildren(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + (e.message || e)))));
+  }
+}
+window.addEventListener("hashchange", render);
+
+/* ---------------- home ---------------- */
+async function renderHome() {
+  root.replaceChildren(shell("home", el("div", { class: "page" }, loadingState())));
+  const s = await dashboardStats(ME);
+  CACHE.wos = s.wos;
+  const isTech = ME.role === "tech";
+  const cards = isTech
+    ? [["مهامي النهاردة", s.today, "acc"], ["شغال عليها", s.active, ""], ["خلصت", s.done, ""]]
+    : [["حجوزات جديدة", s.newBookings, "acc"], ["أوامر شغل مفتوحة", s.active, ""], ["متأخرة", s.late, "warn"]];
+
+  root.replaceChildren(shell("home",
+    el("div", { class: "page" },
+      el("h2", { class: "title" }, "أهلاً " + (ME.name || "").split(" ")[0]),
+      el("div", { class: "subtitle" }, fmtDate(new Date()) + " — نظرة سريعة على الشغل"),
+      el("div", { class: "stats" }, cards.map(([label, val, cls]) =>
+        el("div", { class: "stat " + (cls || "") }, el("b", {}, arNum(val)), el("span", {}, label)))),
+      el("div", { class: "section-title" }, isTech ? "مهامي" : "آخر أوامر الشغل"),
+      s.wos.slice(0, 6).map(woCard),
+      s.wos.length === 0 ? emptyState("مفيش أوامر شغل لسه.") : null,
+      el("div", { class: "section-title" }, "اختصارات"),
+      el("div", { class: "grid2" },
+        el("button", { class: "btn ghost", onclick: () => location.hash = "#/bookings" }, "الحجوزات"),
+        can(ME, "bookings.write") ? el("button", { class: "btn primary", onclick: () => openNewBooking() }, "+ حجز جديد") : null
+      )
+    )));
+}
+
+/* ---------------- bookings ---------------- */
+let bookingFilter = "الكل", bookingQuery = "";
+
+async function renderBookings() {
+  root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
+  const all = await listBookings(300);
+  CACHE.bookings = all;
+  const draw = () => {
+    const q = bookingQuery.trim();
+    let list = all.filter((b) => bookingFilter === "الكل" || b.status === bookingFilter);
+    if (bookingFilter === "النهاردة") list = all.filter((b) => isToday(b.createdAt));
+    if (q) list = list.filter((b) => [b.name, b.phone, b.orderCode, b.device, b.village, b.address].join(" ").includes(q));
+    const listNode = el("div", {}, list.length ? list.map(bookingCard) : emptyState("مفيش حجوزات في القسم ده."));
+    $("#bList").replaceChildren(listNode);
+  };
+  root.replaceChildren(shell("bookings",
+    el("div", { class: "page" },
+      el("div", { class: "row between" },
+        el("div", {}, el("h2", { class: "title" }, "الحجوزات"), el("div", { class: "subtitle" }, arNum(all.length) + " حجز مسجّل")),
+        can(ME, "bookings.write") ? el("button", { class: "btn primary sm", onclick: () => openNewBooking() }, "+ إضافة حجز") : null),
+      el("div", { class: "chips" }, ["الكل", ...BOOKING_STATUS, "النهاردة"].map((f) =>
+        el("button", { class: "chip" + (f === bookingFilter ? " on" : ""), onclick: (e) => {
+          bookingFilter = f;
+          [...e.target.parentNode.children].forEach((c) => c.classList.remove("on"));
+          e.target.classList.add("on"); draw();
+        } }, f))),
+      el("div", { class: "search" }, el("input", { placeholder: "دوّر بالاسم أو التليفون أو كود الطلب", oninput: (e) => { bookingQuery = e.target.value; draw(); } })),
+      el("div", { id: "bList" })
+    )));
+  draw();
+}
+
+function bookingCard(b) {
+  return el("div", { class: "card tap", onclick: () => location.hash = "#/bookings/" + b.id },
+    el("div", { class: "row between" },
+      el("div", {}, el("h3", {}, b.name || "بدون اسم"),
+        el("div", { class: "muted" }, [b.device, b.village || b.address].filter(Boolean).join(" — "))),
+      statusPill(b.status)),
+    el("div", { class: "row between", style: "margin-top:8px" },
+      el("span", { class: "tiny" }, b.orderCode || "بدون كود"),
+      el("span", { class: "tiny" }, fmtDate(b.createdAt) + (b.source && b.source !== "order" ? " · " + b.source : "")))
+  );
+}
+
+async function renderBookingDetail(id) {
+  root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
+  const snap = await getDoc(doc(db, "bookings", id));
+  if (!snap.exists()) { root.replaceChildren(shell("bookings", el("div", { class: "page" }, emptyState("الحجز مش موجود.")))); return; }
+  const b = { id: snap.id, ...snap.data() };
+  const kv = (k, v) => (v ? [el("dt", {}, k), el("dd", {}, v)] : []);
+  root.replaceChildren(shell("bookings",
+    el("div", { class: "page" },
+      el("button", { class: "back", onclick: () => location.hash = "#/bookings" }, "→ رجوع للحجوزات"),
+      el("div", { class: "card" },
+        el("div", { class: "row between" }, el("h3", {}, b.name || "—"), statusPill(b.status)),
+        el("div", { class: "tiny", style: "margin-top:2px" }, (b.orderCode || "بدون كود") + " · " + (b.customerCode || "")),
+        el("div", { class: "actions" },
+          b.phone ? el("a", { class: "btn sm primary", href: "tel:" + phoneLink(b.phone) }, "اتصال") : null,
+          b.phone ? el("a", { class: "btn sm ghost", href: waLink(b.phone), target: "_blank" }, "واتساب") : null)),
+      el("div", { class: "card" },
+        el("dl", { class: "kv" },
+          kv("التليفون", b.phone), kv("المركز", b.city), kv("القرية/الحي", b.village), kv("العنوان", b.address),
+          kv("الجهاز", b.device), kv("العطل", b.problem), kv("ملاحظات", b.notes), kv("الميعاد المناسب", b.preferredTime),
+          kv("عرفت عننا منين", b.heardFrom), kv("المصدر", b.source), kv("كود التوصية", b.referralCode),
+          kv("تاريخ الحجز", fmtDateTime(b.createdAt)), kv("آخر تحديث", fmtDateTime(b.updatedAt)))),
+      can(ME, "wo.assign") ? el("div", { class: "actions" },
+        b.workOrderId
+          ? el("button", { class: "btn primary", onclick: () => location.hash = "#/wo/" + b.workOrderId }, "افتح أمر الشغل " + (b.workOrderCode || ""))
+          : el("button", { class: "btn primary", onclick: () => openCreateWO(b) }, "إنشاء أمر شغل"))
+        : null,
+      can(ME, "bookings.write") ? el("div", { class: "actions" },
+        el("button", { class: "btn ghost", onclick: () => openEditBooking(b) }, "تعديل")) : null
+    )));
+}
+
+function openEditBooking(b) {
+  openSheet("تعديل الحجز", b.orderCode, (close) => {
+    const f = el("div", {},
+      field("الاسم", "name", b.name),
+      field("التليفون", "phone", b.phone, "tel"),
+      field("الجهاز", "device", b.device, "text", DEVICES),
+      field("العطل", "problem", b.problem, "textarea"),
+      field("ملاحظات", "notes", b.notes, "textarea"),
+      el("div", { class: "field" }, el("label", {}, "الحالة"),
+        el("select", { id: "f_status" }, BOOKING_STATUS.map((s) => el("option", { value: s, selected: s === b.status }, s)))),
+      el("button", { class: "btn primary block", onclick: async () => {
+        const patch = {
+          name: $("#f_name").value.trim(), phone: $("#f_phone").value.replace(/\D/g, ""),
+          device: $("#f_device").value.trim(), problem: $("#f_problem").value.trim(),
+          notes: $("#f_notes").value.trim(), status: $("#f_status").value
+        };
+        await updateBooking(b.id, patch, ME, "تعديل بيانات الحجز");
+        close(); toast("اتحفظ"); render();
+
+/* PWA: تسجيل الـservice worker */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+      } }, "حفظ")
+    );
+    return f;
+  });
+}
+
+function field(label, id, value = "", type = "text", options = null) {
+  let input;
+  if (type === "textarea") input = el("textarea", { id: "f_" + id }, value || "");
+  else if (options) {
+    input = el("select", { id: "f_" + id }, el("option", { value: "" }, "اختر…"),
+      options.map((o) => el("option", { value: o, selected: o === value }, o)));
+  } else input = el("input", { id: "f_" + id, type, value: value || "" });
+  return el("div", { class: "field" }, el("label", {}, label), input);
+}
+
+/* ---------------- new booking ---------------- */
+function openNewBooking() {
+  openSheet("حجز جديد", "للحجوزات اللي جاية من تليفون أو واتساب أو عميل مباشر", (close) => {
+    const body = el("div", {},
+      field("اسم العميل", "name"),
+      field("التليفون", "phone", "", "tel"),
+      el("div", { class: "grid2" }, field("المركز", "city"), field("القرية/الحي", "village")),
+      field("العنوان", "address"),
+      field("الجهاز", "device", "", "text", DEVICES),
+      field("العطل", "problem", "textarea"),
+      field("ملاحظات", "notes", "textarea"),
+      field("الميعاد المناسب", "preferredTime"),
+      el("div", { class: "field" }, el("label", {}, "المصدر"),
+        el("select", { id: "f_source" }, ["تليفون", "واتساب", "عميل مباشر", "فيسبوك", "إنستجرام", "تيك توك", "توصية"].map((s) => el("option", { value: s }, s)))),
+      field("عرفت عننا منين؟", "heardFrom"),
+      el("div", { class: "tiny", style: "margin:6px 0 10px" }, "الحجز هيتسجل بكود طلب وكود عميل جديدين، وهيتحفظ محليًا لحد ما مزامنة الشيت تتفعّل."),
+      el("button", { class: "btn primary block", id: "saveBooking" }, "حفظ الحجز")
+    );
+    body.querySelector("#saveBooking").onclick = async (e) => {
+      const name = $("#f_name").value.trim(), phone = $("#f_phone").value.trim();
+      if (!name || !phone) { toast("الاسم والتليفون مطلوبين", true); return; }
+      if (phone.replace(/\D/g, "").length < 9) { toast("رقم التليفون مش كامل", true); return; }
+      e.target.disabled = true;
+      try {
+        const b = await createBooking({
+          name, phone, city: $("#f_city").value.trim(), village: $("#f_village").value.trim(),
+          address: $("#f_address").value.trim(), device: $("#f_device").value, problem: $("#f_problem").value.trim(),
+          notes: $("#f_notes").value.trim(), preferredTime: $("#f_preferredTime").value.trim(),
+          heardFrom: $("#f_heardFrom").value.trim(), source: $("#f_source").value
+        }, ME, "manual");
+        close(); toast("الحجز اتسجل — " + b.orderCode);
+        location.hash = "#/bookings/" + b.id;
+      } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + (err.message || err), true); e.target.disabled = false; }
+    };
+    return body;
+  });
+}
+
+/* ---------------- work orders ---------------- */
+function woCard(w) {
+  return el("div", { class: "card tap", onclick: () => location.hash = "#/wo/" + w.id },
+    el("div", { class: "row between" },
+      el("div", {}, el("h3", {}, w.customerName || "—"),
+        el("div", { class: "muted" }, [w.device, w.village].filter(Boolean).join(" — "))),
+      statusPill(w.status)),
+    el("div", { class: "row between", style: "margin-top:8px" },
+      el("span", { class: "tiny" }, w.woCode || ""),
+      el("span", { class: "tiny" }, w.technicianName ? "الفني: " + w.technicianName : "غير مسند"))
+  );
+}
+
+async function renderWorkOrders() {
+  root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
+  const wos = await listWorkOrders(ME, 300);
+  CACHE.wos = wos;
+  const open = wos.filter((w) => !["تم إغلاق الطلب", "ملغي"].includes(w.status));
+  root.replaceChildren(shell("wo",
+    el("div", { class: "page" },
+      el("h2", { class: "title" }, "أوامر الشغل"),
+      el("div", { class: "subtitle" }, arNum(open.length) + " مفتوح من " + arNum(wos.length)),
+      wos.length ? wos.map(woCard) : emptyState("مفيش أوامر شغل. اعمل أمر شغل من حجز معتمد.")
+    )));
+}
+
+async function renderWorkOrder(id) {
+  root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
+  const snap = await getDoc(doc(db, "work_orders", id));
+  if (!snap.exists()) { root.replaceChildren(shell("wo", el("div", { class: "page" }, emptyState("أمر الشغل مش موجود.")))); return; }
+  const w = { id: snap.id, ...snap.data() };
+  const d = w.diagnostics || {}, r = w.repair || {};
+  root.replaceChildren(shell("wo",
+    el("div", { class: "page" },
+      el("button", { class: "back", onclick: () => location.hash = "#/wo" }, "→ رجوع لأوامر الشغل"),
+      el("div", { class: "card" },
+        el("div", { class: "row between" }, el("h3", {}, w.customerName || "—"), statusPill(w.status)),
+        el("div", { class: "tiny" }, w.woCode + " · " + (w.orderCode || "")),
+        el("div", { class: "actions" },
+          w.phone ? el("a", { class: "btn sm primary", href: "tel:" + phoneLink(w.phone) }, "اتصال") : null,
+          w.phone ? el("a", { class: "btn sm ghost", href: waLink(w.phone), target: "_blank" }, "واتساب") : null)),
+      el("div", { class: "card" },
+        el("dl", { class: "kv" },
+          el("dt", {}, "الجهاز"), el("dd", {}, w.device || "—"),
+          el("dt", {}, "العطل"), el("dd", {}, w.problem || "—"),
+          el("dt", {}, "العنوان"), el("dd", {}, [w.village, w.address].filter(Boolean).join(" — ") || "—"),
+          el("dt", {}, "الفني"), el("dd", {}, w.technicianName || "غير مسند"),
+          el("dt", {}, "الأولوية"), el("dd", {}, w.priority || "عادي"),
+          el("dt", {}, "الميعاد"), el("dd", {}, w.scheduledAt || "—"))),
+      can(ME, "diag.write") ? el("div", { class: "card" },
+        el("div", { class: "row between" }, el("h3", {}, "الفحص والتشخيص"),
+          el("button", { class: "btn sm ghost", onclick: () => openDiagnostics(w) }, d.savedAt ? "تعديل" : "تسجيل")),
+        d.savedAt ? el("div", { class: "tiny", style: "margin-top:6px" },
+          "آخر تحديث: " + fmtDateTime(d.savedAt) + (d.fault ? " · العطل: " + d.fault : ""))
+          : el("div", { class: "muted", style: "margin-top:6px" }, "لسه ما اتسجلش فحص.")) : null,
+      can(ME, "repair.write") ? el("div", { class: "card" },
+        el("div", { class: "row between" }, el("h3", {}, "تقرير الإصلاح"),
+          el("button", { class: "btn sm ghost", onclick: () => openRepair(w) }, r.savedAt ? "تعديل" : "تسجيل")),
+        r.savedAt ? el("div", { class: "tiny", style: "margin-top:6px" }, "آخر تحديث: " + fmtDateTime(r.savedAt) + (r.action ? " · " + r.action : ""))
+          : el("div", { class: "muted", style: "margin-top:6px" }, "لسه ما اتسجلش إصلاح.")) : null,
+      can(ME, "wo.status") || can(ME, "wo.write") ? el("div", { class: "card" },
+        el("h3", {}, "الحالة"),
+        el("div", { class: "status-flow" }, WO_STATUS.filter((s) => s !== "ملغي").map((s) =>
+          el("button", { class: s === w.status ? "on" : "", onclick: async () => {
+            if (s === w.status) return;
+            await updateWorkOrder(w.id, { status: s }, ME, s);
+            toast("الحالة: " + s); render();
+
+/* PWA: تسجيل الـservice worker */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+          } }, s === w.status ? "✓ " + s : s)))) : null,
+      can(ME, "wo.assign") ? el("div", { class: "actions" },
+        el("button", { class: "btn ghost", onclick: () => openAssign(w) }, w.technicianName ? "إعادة توزيع" : "تعيين فني")) : null
+    )));
+}
+
+async function openAssign(w) {
+  const techs = await listTechnicians();
+  openSheet("تعيين فني", w.woCode, (close) => el("div", {},
+    techs.length === 0 ? emptyState("مفيش فنيين متسجلين. أضف فني من شاشة الفريق.") :
+    el("div", {}, techs.map((t) => el("button", { class: "btn ghost block", style: "margin-bottom:8px;justify-content:flex-start",
+      onclick: async () => {
+        await updateWorkOrder(w.id, { technicianId: t.id, technicianName: t.name, status: "تم تعيين الفني" }, ME, "تعيين " + t.name);
+        close(); toast("اتعين " + t.name); render();
+
+/* PWA: تسجيل الـservice worker */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+      } }, t.name)))
+  ));
+}
+
+function openDiagnostics(w) {
+  const d = w.diagnostics || {};
+  openSheet("الفحص والتشخيص", w.device + " — " + w.woCode, (close) => {
+    const body = el("div", {},
+      field("حالة الجهاز عند الوصول", "cond", d.condition),
+      field("الأعراض الظاهرة", "symptoms", d.symptoms, "textarea"),
+      field("خطوات الفحص", "steps", d.steps, "textarea"),
+      field("القياسات", "measures", d.measures, "textarea"),
+      field("العطل المؤكد", "fault", d.fault),
+      field("التوصية الفنية", "rec", d.recommendation, "textarea"),
+      el("button", { class: "btn primary block", onclick: async () => {
+        const diagnostics = {
+          condition: $("#f_cond").value.trim(), symptoms: $("#f_symptoms").value.trim(),
+          steps: $("#f_steps").value.trim(), measures: $("#f_measures").value.trim(),
+          fault: $("#f_fault").value.trim(), recommendation: $("#f_rec").value.trim(),
+          savedAt: new Date().toISOString(), by: ME.name || ME.email
+        };
+        await updateWorkOrder(w.id, { diagnostics }, ME, "تسجيل تشخيص");
+        close(); toast("التشخيص اتسجل"); render();
+
+/* PWA: تسجيل الـservice worker */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+      } }, "حفظ التشخيص")
+    );
+    return body;
+  });
+}
+
+function openRepair(w) {
+  const r = w.repair || {};
+  openSheet("تقرير الإصلاح", w.woCode, (close) => el("div", {},
+    field("الإجراء المنفذ", "action", r.action, "textarea"),
+    field("قطع الغيار المستخدمة", "parts", r.parts, "textarea"),
+    field("الاختبار النهائي", "test", r.test, "textarea"),
+    field("النتيجة", "result", r.result),
+    field("ملاحظات الفني", "notes", r.notes, "textarea"),
+    el("button", { class: "btn primary block", onclick: async () => {
+      const repair = {
+        action: $("#f_action").value.trim(), parts: $("#f_parts").value.trim(),
+        test: $("#f_test").value.trim(), result: $("#f_result").value.trim(),
+        notes: $("#f_notes").value.trim(), savedAt: new Date().toISOString(), by: ME.name || ME.email
+      };
+      await updateWorkOrder(w.id, { repair }, ME, "تسجيل إصلاح");
+      close(); toast("تقرير الإصلاح اتسجل"); render();
+
+/* PWA: تسجيل الـservice worker */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+    } }, "حفظ التقرير")
+  ));
+}
+
+function openCreateWO(b) {
+  openSheet("إنشاء أمر شغل", b.orderCode + " — " + (b.name || ""), (close) => {
+    const wrap = el("div", {},
+      field("الأولوية", "priority", "عادي", "text", ["عادي", "مستعجل", "طارئ"]),
+      field("الميعاد", "scheduled", "", "datetime-local"),
+      el("div", { class: "field" }, el("label", {}, "الفني"), el("select", { id: "f_tech" }, el("option", { value: "" }, "بعدين — غير مسند"))),
+      el("button", { class: "btn primary block", id: "mkwo" }, "إنشاء")
+    );
+    listTechnicians().then((techs) => {
+      const sel = wrap.querySelector("#f_tech");
+      techs.forEach((t) => sel.append(el("option", { value: t.id }, t.name)));
+    });
+    wrap.querySelector("#mkwo").onclick = async () => {
+      const techId = $("#f_tech").value;
+      const tech = (await listTechnicians()).find((t) => t.id === techId);
+      const wo = await createWorkOrder(b, ME, {
+        priority: $("#f_priority").value, scheduledAt: $("#f_scheduled").value,
+        technicianId: techId, technicianName: tech?.name || ""
+      });
+      close(); toast("أمر الشغل اتكون — " + wo.woCode);
+      location.hash = "#/wo/" + wo.id;
+    };
+    return wrap;
+  });
+}
+
+/* ---------------- team ---------------- */
+async function renderTeam() {
+  root.replaceChildren(shell("team", el("div", { class: "page" }, loadingState())));
+  const users = await (await import("./store.js")).listUsers();
+  root.replaceChildren(shell("team",
+    el("div", { class: "page" },
+      el("h2", { class: "title" }, "الفريق"),
+      el("div", { class: "subtitle" }, arNum(users.length) + " حساب"),
+      users.map((u) => el("div", { class: "card" },
+        el("div", { class: "row between" },
+          el("div", {}, el("h3", {}, u.name || u.email), el("div", { class: "muted" }, u.email || "")),
+          el("span", { class: "pill" }, ROLES[u.role] || "بدون دور")))),
+      emptyState("إضافة الحسابات الجديدة بتتعمل من مدير النظام.")
+    )));
+}
+
+/* ---------------- more ---------------- */
+async function renderMore() {
+  const items = [
+    ["المخزون وقطع الغيار", "parts"],
+    ["الفواتير والتحصيل", "money"],
+    ["الضمان", "warranty"],
+    ["التقارير", "reports"],
+    ["سجل النشاط", "audit"],
+    ["الإعدادات", "settings"]
+  ];
+  root.replaceChildren(shell("more",
+    el("div", { class: "page" },
+      el("h2", { class: "title" }, "المزيد"),
+      el("div", { class: "subtitle" }, "وحدات النظام"),
+      items.map(([label]) => el("div", { class: "card row between" },
+        el("h3", {}, label), el("span", { class: "pill" }, "المرحلة الجاية"))),
+      el("div", { class: "card" },
+        el("h3", {}, "عن التطبيق"),
+        el("div", { class: "muted", style: "margin-top:6px" }, "إلكتروكير تيم — نظام التشغيل الداخلي. النسخة 0.1 (أساس)."))
+    )));
+}
+
+render();
+
+/* PWA: تسجيل الـservice worker */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}

@@ -1,0 +1,28 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence }
+  from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, getDocs,
+  setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, limit, serverTimestamp, onSnapshot, runTransaction, writeBatch }
+  from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB2JGEl1fuNhdnO0UGcFMnKt91dWFrOQ8o",
+  authDomain: "electrocare-app-32457.firebaseapp.com",
+  projectId: "electrocare-app-32457",
+  storageBucket: "electrocare-app-32457.firebasestorage.app",
+  messagingSenderId: "803761090590",
+  appId: "1:803761090590:web:0b298c519af90486b43e0f"
+};
+
+export const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = initializeFirestore(app, {
+  localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+});
+setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+export {
+  signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
+  query, where, orderBy, limit, serverTimestamp, onSnapshot, runTransaction, writeBatch
+};
