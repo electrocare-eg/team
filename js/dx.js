@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=66";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=66";
-import { logActivity } from "./store.js?v=66";
-import { modelsTab } from "./models.js?v=66";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=66";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=67";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=67";
+import { logActivity } from "./store.js?v=67";
+import { modelsTab } from "./models.js?v=67";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=67";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=66");
+  const r = await fetch("./seed/diagnosis.json?v=67");
   DX = await r.json();
   return DX;
 }
@@ -230,6 +230,26 @@ function expectedKinds(mode) {
   return out.length ? out : null;
 }
 
+function healthyKind(text) {
+  const t = String(text || "");
+  const cands = [
+    [/Ω|أوم|اوم/, "مقاومة"],
+    [/\bV\b|فولت/, "جهد"],
+    [/أمبير|\bA\b/, "تيار"],
+    [/µF|سعة/, "سعة"],
+    [/bar|kPa|psig/, "ضغط"],
+    [/°C|حرارة/, "حرارة"],
+    [/Hz|تردد/, "تردد"],
+    [/rpm|سرعة/, "سرعة"],
+  ];
+  let best = null, pos = Infinity;
+  for (const [re, kind] of cands) {
+    const m = t.match(re);
+    if (m && m.index < pos) { pos = m.index; best = kind; }
+  }
+  return best;
+}
+
 function bestMeasurement(component) {
   const text = String(component.Measurement_Method || "");
   const map = [["جهد", "جهد متردد"], ["تيار", "تيار متردد"], ["مقاومة", "مقاومة"], ["استمرارية", "استمرارية"], ["عزل", "عزل"], ["سعة", "سعة"], ["ضغط", "ضغط"], ["حرارة", "حرارة"]];
@@ -405,6 +425,7 @@ export function openFlow(flow, ctx = null) {
       let m = null;
       if (autoKinds) for (const k of autoKinds) { m = DX.measurements.find((x) => String(x.Measurement_Type_AR).includes(k)); if (m) break; }
       openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
+        const advKind = adv ? healthyKind(adv.healthy) : null;
         const advKinds = adv ? expectedKinds(adv.mode) : null;
         const warnBox = el("div", { class: "card", style: "background:#FFF6E5;display:none" },
           el("div", { class: "tiny", style: "font-weight:700" }, "تنبيه: طريقة القياس المختارة مختلفة عن اللي المرجع الاسترشادي بيوصي بيها"),
@@ -413,7 +434,8 @@ export function openFlow(flow, ctx = null) {
           if (!advKinds) { warnBox.style.display = "none"; return; }
           const sel = document.getElementById("t_method");
           const mm = DX.measurements.find((x) => x.Measurement_ID === (sel && sel.value));
-          const ok = mm && advKinds.some((t) => String(mm.Measurement_Type_AR).includes(t));
+          const ok = mm && (advKind ? String(mm.Measurement_Type_AR).includes(advKind)
+            : (advKinds || []).some((t) => String(mm.Measurement_Type_AR).includes(t)));
           warnBox.style.display = ok ? "none" : "block";
         };
         const wrap = el("div", {},
@@ -456,8 +478,11 @@ export function openFlow(flow, ctx = null) {
           const note = document.getElementById("t_note").value.trim();
           if (value === "") { toast("سجّل القراءة الأول", true); return; }
           const band = documentedBand(ctx && ctx.wo, c.Component_ID, mid);
+          const kind = adv ? healthyKind(adv.healthy) : null;
           const kinds = adv ? expectedKinds(adv.mode) : null;
-          const mismatch = !!(adv && kinds && method && !kinds.some((t) => String(method.Measurement_Type_AR).includes(t)));
+          const mismatch = !!(adv && method && (kind
+            ? !String(method.Measurement_Type_AR).includes(kind)
+            : (kinds && !kinds.some((t) => String(method.Measurement_Type_AR).includes(t)))));
           const advBand = !band && adv && !mismatch ? parseBand(adv.healthy) : null;
           const res = classifyReading(method, value, band, mismatch ? { ...adv, __mismatch: true } : adv, advBand);
           const step = { componentId: c.Component_ID, componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, method: method.Measurement_Type_AR, methodId: mid, value, unit: method.Unit, verdict: res.verdict, why: res.why, note, at: new Date().toISOString() };
@@ -472,7 +497,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=66");
+              const { updateWorkOrder } = await import("./store.js?v=67");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
