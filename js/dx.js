@@ -1,13 +1,14 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=48";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=48";
-import { logActivity } from "./store.js?v=48";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=49";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=49";
+import { logActivity } from "./store.js?v=49";
+import { modelsTab } from "./models.js?v=49";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=48");
+  const r = await fetch("./seed/diagnosis.json?v=49");
   DX = await r.json();
   return DX;
 }
@@ -50,7 +51,20 @@ export async function renderDxLibrary(ME) {
   const page = el("div", { class: "page" }, loadingState());
   await loadDx();
   let q = "";
+  let mode = "dev";
   const draw = () => {
+    const brandCards = () => {
+      const brands = DX.brands.filter((b) => !q || b.Brand_Name_AR.includes(q) || String(b.Brand_Name_EN || "").toLowerCase().includes(q.toLowerCase()));
+      return el("div", {}, ...(brands.length ? brands.map((b) => {
+        const devs = DX.brandAppliances.filter((x) => x.Brand_Name_EN === b.Brand_Name_EN).length;
+        return el("div", { class: "card tap", onclick: () => location.hash = "#/brand/" + encodeURIComponent(b.Brand_Name_EN) },
+          el("div", { class: "row between" },
+            el("div", {}, el("h3", {}, b.Brand_Name_AR),
+              el("div", { class: "muted" }, [b.Brand_Name_EN, b.Brand_ID].filter(Boolean).join(" · ")),
+              el("div", { class: "tiny" }, arNum(devs) + " جهاز مرتبط بالماركة")),
+            el("span", { class: "pill" }, b.Brand_Class || "—")));
+      }) : [emptyState("مفيش ماركة بالاسم ده.")]));
+    };
     const list = DX.appliances.filter((a) => !q || a.Appliance_Name_AR.includes(q) || String(a.Appliance_Family || "").includes(q));
     const listNode = el("div", {}, list.map((a) => {
       const comps = componentsOf(a.Appliance_Name_AR).length;
@@ -59,19 +73,50 @@ export async function renderDxLibrary(ME) {
         el("div", { class: "row between" },
           el("div", {}, el("h3", {}, a.Appliance_Name_AR),
             el("div", { class: "muted" }, [a.Appliance_Family, a.Appliance_ID].filter(Boolean).join(" · ")),
-            el("div", { class: "tiny" }, arNum(comps.length) + " مكوّن · " + arNum(flows.length) + " مسار تشخيص")),
+            el("div", { class: "tiny" }, arNum(comps) + " مكوّن · " + arNum(flows) + " مسار تشخيص")),
           el("span", { class: "pill done" }, a.In_Service_Catalog === "نعم" || a.In_Service_Catalog === "Yes" ? "داخل الخدمة" : "خارج الخدمة")));
     }));
     page.replaceChildren(
       el("button", { class: "back", onclick: () => location.hash = "#/more" }, "→ رجوع"),
       el("h2", { class: "title" }, "المكتبة الفنية"),
-      el("div", { class: "subtitle" }, arNum(DX.appliances.length) + " جهاز · " + arNum(DX.components.length) + " مكوّن · " + arNum(DX.flows.length) + " مسار تشخيص · " + arNum(DX.measurements.length) + " طريقة قياس"),
-      el("div", { class: "search" }, el("input", { placeholder: "دوّر على جهاز", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })),
-      listNode,
+      el("div", { class: "subtitle" }, arNum(DX.appliances.length) + " جهاز · " + arNum(DX.brands.length) + " ماركة · " + arNum(DX.components.length) + " مكوّن · " + arNum(DX.flows.length) + " مسار تشخيص · " + arNum(DX.measurements.length) + " طريقة قياس"),
+      el("div", { class: "chips" },
+        [["dev", "الأجهزة"], ["brand", "الماركات"]].map(([k, label]) =>
+          el("button", { class: "chip" + (mode === k ? " on" : ""), onclick: () => { mode = k; draw(); } }, label)),
+        el("button", { class: "chip", onclick: () => location.hash = "#/coverage" }, "التغطية والجودة")),
+      el("div", { class: "search" }, el("input", { placeholder: mode === "dev" ? "دوّر على جهاز" : "دوّر على ماركة", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })),
+      mode === "dev" ? listNode : brandCards(),
       el("div", { class: "tiny", style: "margin-top:12px" }, "الموديلات وأكواد الأعطال وقيم القياس المرجعية غير موثقة في المصدر — بتظهر «غير موثقة» ومفيش أي قيمة مخترعة.")
     );
   };
   draw();
+  return page;
+}
+
+export async function renderDxBrand(ME, brandEN) {
+  const page = el("div", { class: "page" }, loadingState());
+  await loadDx();
+  const b = DX.brands.find((x) => x.Brand_Name_EN === brandEN);
+  if (!b) { page.replaceChildren(emptyState("الماركة مش موجودة.")); return page; }
+  const links = DX.brandAppliances.filter((x) => x.Brand_Name_EN === brandEN);
+  const cards = links.map((l) => {
+    const dev = l.Appliance_Name_AR;
+    const comps = componentsOf(dev).length;
+    const flows = flowsOf(dev).length;
+    return el("div", { class: "card tap", onclick: () => location.hash = "#/dx/" + encodeURIComponent(dev) },
+      el("div", { class: "row between" },
+        el("div", {}, el("h3", {}, dev),
+          el("div", { class: "tiny" }, arNum(comps) + " مكوّن · " + arNum(flows) + " مسار · موديلات: يلزم تسجيلها")),
+        el("span", { class: "pill warn" }, l.Model_Level_Status || "غير مؤكد على مستوى الموديل")));
+  });
+  page.replaceChildren(
+    el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
+    el("h2", { class: "title" }, b.Brand_Name_AR),
+    el("div", { class: "subtitle" }, [b.Brand_Name_EN, b.Brand_ID, b.Brand_Class].filter(Boolean).join(" · ") + " · " + arNum(links.length) + " جهاز"),
+    el("div", { class: "tiny", style: "margin:8px 0" }, "اختر الجهاز، وبعدها سجّل الموديل الفعلي من تبويب «الموديلات» عشان تفتح المرجع الفني الكامل بتاعه."),
+    el("div", {}, ...(cards.length ? cards : [emptyState("مفيش أجهزة مرتبطة بالماركة دي في الدليل.")])),
+    el("div", { class: "tiny", style: "margin-top:12px" }, "ارتباط الماركة بالجهاز في الدليل مش إثبات إن الموديل ده موجود فعلاً — الموديل بيتأكد من الجهاز نفسه أو من دليل المصنع.")
+  );
   return page;
 }
 
@@ -108,7 +153,7 @@ export async function renderDxDevice(ME, device) {
         el("div", { class: "muted", style: "margin-top:6px" }, m.Purpose),
         el("div", { class: "tiny", style: "margin-top:6px" }, "القراءة المرجعية: " + (m.Reference_Reading || "غير موثقة")),
         el("div", { class: "tiny" }, "السلامة: " + (m.Safety || "—")))));
-    } else {
+    } else if (tab === "flow") {
       const flowCards = flows.map((f) => el("div", { class: "card" },
         el("div", { class: "row between" },
           el("div", {},
@@ -117,16 +162,17 @@ export async function renderDxDevice(ME, device) {
           el("button", { class: "btn primary sm", onclick: () => openFlow(f) }, "ابدأ")),
         el("div", { class: "muted", style: "margin-top:6px" }, "الاحتمالات: " + String(f.Potential_Causes || "—").slice(0, 160))));
       body = el("div", {}, ...(flowCards.length ? flowCards : [emptyState("مفيش مسارات لهذا الجهاز.")]));
-    }
+    } else { body = el("div", {}); }
     page.replaceChildren(
       el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
       el("h2", { class: "title" }, device),
       el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps.length) + " مكوّن", arNum(flows.length) + " مسار"].filter(Boolean).join(" · ")),
       el("div", { class: "chips" },
-        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"]].map(([k, label]) =>
+        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["model", "الموديلات"]].map(([k, label]) =>
           el("button", { class: "chip" + (tab === k ? " on" : ""), onclick: () => { tab = k; draw(); } }, label))),
       tab === "comp" ? el("div", { class: "search" }, el("input", { placeholder: "دوّر على مكوّن أو مرادف", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })) : null,
       tab === "comp" ? el("div", { class: "tiny" }, arNum(groups.length) + " مجموعة") : null,
+      tab === "model" ? modelsTab(device) : null,
       body
     );
   };
@@ -301,7 +347,7 @@ export function openFlow(flow, ctx = null) {
             state.confirmed = { componentName: c.Component_Name_AR, componentId: c.Component_ID, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
             if (ctx && ctx.wo) {
               try {
-                const { updateWorkOrder } = await import("./store.js?v=48");
+                const { updateWorkOrder } = await import("./store.js?v=49");
                 await updateWorkOrder(ctx.wo.id, {
                   diagnostics: { ...(ctx.wo.diagnostics || {}), confirmed: state.confirmed, flowId: f.Flow_ID, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" }
                 }, ctx.ME, "تشخيص مؤكد · " + c.Component_Name_AR);

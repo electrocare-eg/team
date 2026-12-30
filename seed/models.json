@@ -1,0 +1,307 @@
+{
+ "meta": {
+  "version": "1.0",
+  "generated": "2026-12-30",
+  "note": "هيكل الموسوعة الفنية على مستوى الموديل. الجداول فاضية لحد ما تدخل بيانات موثقة — أي خانة فاضية بتظهر «غير موثقة».",
+  "rule": "ممنوع أي قيمة أو كود أو مواصفة مش موثقة بمصدر"
+ },
+ "statuses": [
+  {
+   "code": "factory",
+   "ar": "موثقة من المصنع",
+   "cls": "ok"
+  },
+  {
+   "code": "technical",
+   "ar": "موثقة من مصدر فني موثوق",
+   "cls": "ok"
+  },
+  {
+   "code": "incomplete",
+   "ar": "غير مكتملة",
+   "cls": "warn"
+  },
+  {
+   "code": "unavailable",
+   "ar": "غير متاحة",
+   "cls": "bad"
+  },
+  {
+   "code": "undocumented",
+   "ar": "غير موثقة",
+   "cls": "bad"
+  }
+ ],
+ "groups": [
+  {
+   "id": "identity",
+   "ar": "تعريف الموديل",
+   "fields": [
+    {
+     "k": "Model_Number",
+     "ar": "رقم الموديل الكامل"
+    },
+    {
+     "k": "Product_Code",
+     "ar": "رقم المنتج / المنصة"
+    },
+    {
+     "k": "Serial_Range",
+     "ar": "نطاق السيريال"
+    },
+    {
+     "k": "Year_Edition",
+     "ar": "سنة الإنتاج / الإصدار"
+    },
+    {
+     "k": "Model_Status",
+     "ar": "حالة الموديل"
+    },
+    {
+     "k": "Verified_By",
+     "ar": "تحقق بواسطة"
+    },
+    {
+     "k": "Verified_Date",
+     "ar": "تاريخ التحقق"
+    },
+    {
+     "k": "Notes",
+     "ar": "ملاحظات"
+    }
+   ]
+  },
+  {
+   "id": "electrical",
+   "ar": "المواصفات الكهربائية",
+   "fields": [
+    {
+     "k": "Voltage_V",
+     "ar": "الجهد (V)"
+    },
+    {
+     "k": "Frequency_Hz",
+     "ar": "التردد (Hz)"
+    },
+    {
+     "k": "Power_W",
+     "ar": "القدرة (W)"
+    },
+    {
+     "k": "Current_A",
+     "ar": "التيار (A)"
+    },
+    {
+     "k": "Plug_Type",
+     "ar": "نوع القابس"
+    },
+    {
+     "k": "Protection_Class",
+     "ar": "درجة الحماية"
+    },
+    {
+     "k": "Cable_Spec",
+     "ar": "مقاس الكابل"
+    }
+   ]
+  },
+  {
+   "id": "mechanical",
+   "ar": "المواصفات الميكانيكية",
+   "fields": [
+    {
+     "k": "Dimensions",
+     "ar": "الأبعاد"
+    },
+    {
+     "k": "Net_Weight",
+     "ar": "الوزن الصافي"
+    },
+    {
+     "k": "Compressor_Type",
+     "ar": "نوع الضاغط"
+    },
+    {
+     "k": "Compressor_Model",
+     "ar": "موديل الضاغط"
+    },
+    {
+     "k": "Compressor_Capacity",
+     "ar": "سعة الضاغط"
+    },
+    {
+     "k": "Lubricant_Type",
+     "ar": "زيت التزييت"
+    }
+   ]
+  },
+  {
+   "id": "refrigeration",
+   "ar": "التبريد ووسيط التبريد",
+   "fields": [
+    {
+     "k": "Refrigerant_Type",
+     "ar": "نوع وسيط التبريد"
+    },
+    {
+     "k": "Refrigerant_Charge_g",
+     "ar": "شحنة وسيط التبريد (g)"
+    },
+    {
+     "k": "Evaporator_Type",
+     "ar": "نوع المبخر"
+    },
+    {
+     "k": "Condenser_Type",
+     "ar": "نوع المكثف"
+    },
+    {
+     "k": "Circuit_Notes",
+     "ar": "ملاحظات الدائرة"
+    }
+   ]
+  },
+  {
+   "id": "control",
+   "ar": "التحكم والحساسات",
+   "fields": [
+    {
+     "k": "Control_System",
+     "ar": "نظام التحكم"
+    },
+    {
+     "k": "Controller_Model",
+     "ar": "موديل لوحة التحكم"
+    },
+    {
+     "k": "Thermostat",
+     "ar": "الثرموستات"
+    },
+    {
+     "k": "Sensor_List",
+     "ar": "قائمة الحساسات (النوع/المكان/القيمة)"
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "ar": "المخططات والدليل",
+   "fields": [
+    {
+     "k": "Service_Manual_Ref",
+     "ar": "مرجع دليل الخدمة"
+    },
+    {
+     "k": "Wiring_Diagram_Ref",
+     "ar": "مرجع مخطط التوصيل"
+    },
+    {
+     "k": "Diagram_Links",
+     "ar": "روابط المخططات"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "Source_ID": "SRC-001",
+   "Source_Name": "ELECTROCARE Appliance Brands Directory AR",
+   "Source_Type": "ملف المستخدم السابق",
+   "Use": "قاعدة أسماء الماركات وروابط الماركة بالجهاز",
+   "Status": "تم الاستيراد",
+   "Limitations": "لا يثبت توفر القطع أو التوافق لكل موديل"
+  },
+  {
+   "Source_ID": "SRC-002",
+   "Source_Name": "ELECTROCARE Spare Parts Directory AR",
+   "Source_Type": "ملف المستخدم السابق",
+   "Use": "قاموس أسماء المكونات وقطع الغيار حسب الجهاز",
+   "Status": "تم الاستيراد",
+   "Limitations": "الأسماء ليست أرقام OEM ولا تثبت التوافق"
+  },
+  {
+   "Source_ID": "SRC-003",
+   "Source_Name": "Manufacturer Service Manual",
+   "Source_Type": "مصدر مطلوب لكل موديل",
+   "Use": "القيم الكهربائية، المخططات، أكواد الأعطال، شروط الاختبار",
+   "Status": "مطلوب لكل موديل",
+   "Limitations": "لا تُدخل قيمة خاصة بموديل دون مستند"
+  },
+  {
+   "Source_ID": "SRC-004",
+   "Source_Name": "Manufacturer Wiring Diagram",
+   "Source_Type": "مصدر مطلوب لكل موديل",
+   "Use": "تحديد الأطراف والتوصيلات ونقاط الاختبار",
+   "Status": "مطلوب لكل موديل",
+   "Limitations": "استخدم إصدار المخطط الصحيح"
+  },
+  {
+   "Source_ID": "SRC-005",
+   "Source_Name": "Refrigerant P-T Chart",
+   "Source_Type": "مرجع وسيط تبريد محدد",
+   "Use": "ربط الضغط بدرجة التشبع",
+   "Status": "مطلوب عند قياس دائرة التبريد",
+   "Limitations": "لا تخلط بين أنواع الغازات أو الضغط المطلق/القياسي"
+  }
+ ],
+ "tables": {
+  "models": [],
+  "referenceValues": [],
+  "faultCodes": [],
+  "diagrams": [],
+  "guides": [],
+  "terminals": []
+ },
+ "importColumns": {
+  "models": [
+   "Model_ID",
+   "Brand_Name_EN",
+   "Appliance_Name_AR",
+   "Model_Number",
+   "Product_Code/Platform",
+   "Serial_Range",
+   "Refrigerant_or_Energy_Type",
+   "Control_System",
+   "Service_Manual_Ref",
+   "Wiring_Diagram_Ref",
+   "Model_Status",
+   "Verified_By",
+   "Verified_Date",
+   "Notes"
+  ],
+  "referenceValues": [
+   "Reference_ID",
+   "Model_ID",
+   "Component_ID",
+   "Parameter",
+   "Value_Min",
+   "Value_Nominal",
+   "Value_Max",
+   "Unit",
+   "Test_Condition",
+   "Temperature_or_Load",
+   "Measurement_Method_ID",
+   "Source_Document",
+   "Source_Page_or_Section",
+   "Verification_Status",
+   "Verified_By",
+   "Verified_Date",
+   "Notes"
+  ],
+  "faultCodes": [
+   "FaultCode_ID",
+   "Brand_Name_EN",
+   "Appliance_Name_AR",
+   "Model_ID",
+   "Fault_Code",
+   "Displayed_Text",
+   "Manufacturer_Description",
+   "Possible_Causes",
+   "Confirmation_Test",
+   "Reset_or_Service_Procedure",
+   "Source_Document",
+   "Verification_Status",
+   "Notes"
+  ]
+ }
+}

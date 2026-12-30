@@ -1,6 +1,6 @@
 const CACHE = "ec-team-v3";
 const ASSETS = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/ui.js", "./js/fb.js", "./js/store.js",
-  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/dx.js", "./js/models.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

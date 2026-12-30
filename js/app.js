@@ -1,17 +1,18 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=48";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=48";
-import { renderInventory } from "./inventory.js?v=48";
-import { renderCustomers, renderCustomer } from "./crm.js?v=48";
-import { renderSyncSettings } from "./sync.js?v=48";
-import { renderAudit } from "./audit.js?v=48";
-import { renderSettings } from "./settings.js?v=48";
-import { renderInvoices, renderInvoice } from "./money.js?v=48";
-import { renderTeam as renderTeamScreen } from "./team.js?v=48";
-import { renderCustody, renderTechCustody } from "./custody.js?v=48";
-import { renderDxLibrary, renderDxDevice, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=48";
-import { importSheetBookings } from "./store.js?v=48";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=49";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=49";
+import { renderInventory } from "./inventory.js?v=49";
+import { renderCustomers, renderCustomer } from "./crm.js?v=49";
+import { renderSyncSettings } from "./sync.js?v=49";
+import { renderAudit } from "./audit.js?v=49";
+import { renderSettings } from "./settings.js?v=49";
+import { renderInvoices, renderInvoice } from "./money.js?v=49";
+import { renderTeam as renderTeamScreen } from "./team.js?v=49";
+import { renderCustody, renderTechCustody } from "./custody.js?v=49";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=49";
+import { renderModelRef, renderCoverage } from "./models.js?v=49";
+import { importSheetBookings } from "./store.js?v=49";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=48";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=49";
 
 const root = $("#root");
 let ME = null;
@@ -130,6 +131,9 @@ async function render() {
       if (route[1]) { const v = await renderDxDevice(ME, decodeURIComponent(route[1])); return root.replaceChildren(shell("more", v)); }
       const v = await renderDxLibrary(ME); return root.replaceChildren(shell("more", v));
     }
+    if (page === "brand") { const v = await renderDxBrand(ME, decodeURIComponent(route[1] || "")); return root.replaceChildren(shell("more", v)); }
+    if (page === "md") { const v = await renderModelRef(route[1]); return root.replaceChildren(shell("more", v)); }
+    if (page === "coverage") { const v = await renderCoverage(); return root.replaceChildren(shell("more", v)); }
     if (page === "custody") {
       if (route[1]) { const v = await renderTechCustody(ME, route[1]); return root.replaceChildren(shell("more", v)); }
       const v = await renderCustody(ME); return root.replaceChildren(shell("more", v));
@@ -611,5 +615,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=48").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=49").catch(() => {}));
 }
