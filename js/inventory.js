@@ -1,6 +1,6 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=38";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState } from "./ui.js?v=38";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=38";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=39";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState } from "./ui.js?v=39";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=39";
 
 let PARTS = [];
 let TAB = "part";
@@ -46,6 +46,35 @@ export async function renderInventory(ME) {
   let listNode;
   draw();
   return wrap;
+}
+
+export function nextSerial() {
+  const nums = PARTS.map((p) => Number(p.serial)).filter((n) => Number.isFinite(n) && n > 0);
+  return nums.length ? Math.max(...nums) + 1 : 1;
+}
+
+/* استيراد الكتالوج من seed/parts.json — بيستخدم مرة واحدة لو المخزن فاضي */
+async function importCatalog(ME, redraw) {
+  if (!confirm("استيراد كتالوج قطع الغيار كامل؟ (بيستخدم مرة واحدة لو المخزن فاضي)")) return;
+  const res = await fetch("./seed/parts.json?v=" + Date.now());
+  const rows = await res.json();
+  let added = 0;
+  for (let i = 0; i < rows.length; i += 400) {
+    const batch = writeBatch(db);
+    for (const r of rows.slice(i, i + 400)) {
+      batch.set(doc(collection(db, "parts")), {
+        serial: Number(r.serial) || null, name: r.name || "", family: r.family || "",
+        device: r.device || "غير محدد", brand: r.brand || "", spec: r.spec || "",
+        kind: r.kind || "part", qty: null, source: "seed",
+        createdAt: serverTimestamp(), createdBy: ME.uid
+      });
+      added++;
+    }
+    await batch.commit();
+  }
+  await logActivity(ME, "استيراد الكتالوج", String(added), "");
+  toast("اتستورد " + added + " صنف");
+  redraw();
 }
 
 function partCard(p, ME, redraw) {
@@ -102,7 +131,7 @@ function openAddPart(ME, kind, redraw) {
           brand: document.getElementById("f_brand").value.trim(),
           spec: document.getElementById("f_spec").value.trim(),
           qty: num("qty"), minQty: num("min"), cost: num("cost"), price: num("price"),
-          kind, serial: "", source: "manual",
+          kind, serial: nextSerial(), source: "manual",
           createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
         };
         const ref = await addDoc(collection(db, "parts"), data);

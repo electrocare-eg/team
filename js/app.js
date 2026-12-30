@@ -1,16 +1,16 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=38";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=38";
-import { renderInventory } from "./inventory.js?v=38";
-import { renderCustomers, renderCustomer } from "./crm.js?v=38";
-import { renderSyncSettings } from "./sync.js?v=38";
-import { renderAudit } from "./audit.js?v=38";
-import { renderSettings } from "./settings.js?v=38";
-import { renderInvoices, renderInvoice } from "./money.js?v=38";
-import { renderTeam as renderTeamScreen } from "./team.js?v=38";
-import { renderCustody, renderTechCustody } from "./custody.js?v=38";
-import { importSheetBookings } from "./store.js?v=38";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=39";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=39";
+import { renderInventory } from "./inventory.js?v=39";
+import { renderCustomers, renderCustomer } from "./crm.js?v=39";
+import { renderSyncSettings } from "./sync.js?v=39";
+import { renderAudit } from "./audit.js?v=39";
+import { renderSettings } from "./settings.js?v=39";
+import { renderInvoices, renderInvoice } from "./money.js?v=39";
+import { renderTeam as renderTeamScreen } from "./team.js?v=39";
+import { renderCustody, renderTechCustody } from "./custody.js?v=39";
+import { importSheetBookings } from "./store.js?v=39";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=38";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=39";
 
 const root = $("#root");
 let ME = null;
@@ -597,5 +597,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=38").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=39").catch(() => {}));
 }
