@@ -2,10 +2,10 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=112";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=112";
-import { logActivity } from "./store.js?v=112";
-import { nameplateBlock } from "./nameplates.js?v=112";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=113";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=113";
+import { logActivity } from "./store.js?v=113";
+import { nameplateBlock } from "./nameplates.js?v=113";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -39,14 +39,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=112");
+  const r = await fetch("./seed/models.json?v=113");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=112");
+  const r = await fetch("./seed/diagnosis.json?v=113");
   DB2 = await r.json();
   return DB2;
 }
@@ -231,12 +231,12 @@ export async function renderModelRef(modelId, ME) {
     block("مواصفات الموديل", specs, (x) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Parameter_Name || "—") + ": " + (x.Value || "—") + " " + (x.Unit || "")),
       el("div", { class: "tiny" }, [x.System_or_Component, x.Operating_Condition, x.Source_ID].filter(Boolean).join(" · "))), "مفيش مواصفات مسجلة"),
-    block("القيم المرجعية الموثقة", refVals, (x) => el("div", { style: "margin-bottom:8px" },
+    block("القيم المرجعية الموثقة", refVals, ((seen) => (x) => { const note = x.Notes && !seen.has(x.Notes) ? x.Notes : ""; if (note) seen.add(x.Notes); return el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Parameter || "—") + ": " + (x.Value_Nominal || x.Value_Min || "—") + (x.Unit && x.Unit !== "—" ? " " + x.Unit : "")),
       el("div", { class: "tiny" }, "المصدر: " + (x.Source_Page_or_Section || "—")),
       x.Source_Document ? el("div", { class: "tiny" }, el("a", { href: x.Source_Document, target: "_blank", rel: "noopener" }, "فتح المستند الأصلي")) : null,
       el("div", { class: "tiny" }, "الحالة: " + (x.Verification_Status || EMPTY) + (x.Verified_Date ? " · " + x.Verified_Date : "")),
-      x.Notes ? el("div", { class: "tiny", style: "margin-top:2px" }, x.Notes) : null), "مفيش قيم مرجعية موثقة للموديل"),
+      note ? el("div", { class: "tiny", style: "margin-top:2px" }, note) : null); })(new Set()), "مفيش قيم مرجعية موثقة للموديل"),
     block("أكواد الأعطال المسجلة للموديل", modelCodes, (x) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Fault_Code || "—") + " · " + (x.Manufacturer_Description || "—")),
       el("div", { class: "tiny" }, "الفحص: " + (x.Repair_Action || "—")),
