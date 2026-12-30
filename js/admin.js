@@ -69,7 +69,7 @@ export async function renderImport(ME) {
   } else {
     kids.push(el("div", { class: "card" },
       el("div", { class: "tiny", style: "font-weight:700" }, "في الملف: " + arNum(rows.length) + " حجز · جديد للاستيراد: " + arNum(fresh.length)),
-      oldCount ? el("div", { class: "tiny", style: "margin-top:4px" }, arNum(oldCount) + " صف بكود قديم (قبل إعادة الترقيم) — بيتخطى تلقائيًا ومش بيتضاف تاني")):null));
+      oldCount ? el("div", { class: "tiny", style: "margin-top:4px" }, arNum(oldCount) + " صف بكود قديم (قبل إعادة الترقيم) — بيتخطى تلقائيًا ومش بيتضاف تاني") : null));
     kids.push(el("div", {}, rows.slice(0, 40).map((r) => el("div", { class: "card" },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, r.name || "—"), el("div", { class: "tiny" }, (r.orderCode || "") + " · " + (r.phone || ""))),
