@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=73";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=73";
-import { logActivity } from "./store.js?v=73";
-import { modelsTab } from "./models.js?v=73";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=73";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=74";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=74";
+import { logActivity } from "./store.js?v=74";
+import { modelsTab } from "./models.js?v=74";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=74";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=73");
+  const r = await fetch("./seed/diagnosis.json?v=74");
   DX = await r.json();
   return DX;
 }
@@ -517,7 +517,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=73");
+              const { updateWorkOrder } = await import("./store.js?v=74");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
