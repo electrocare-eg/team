@@ -1,16 +1,16 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=32";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=32";
-import { renderInventory } from "./inventory.js?v=32";
-import { renderCustomers, renderCustomer } from "./crm.js?v=32";
-import { renderSyncSettings } from "./sync.js?v=32";
-import { renderAudit } from "./audit.js?v=32";
-import { renderSettings } from "./settings.js?v=32";
-import { renderInvoices, renderInvoice } from "./money.js?v=32";
-import { renderTeam as renderTeamScreen } from "./team.js?v=32";
-import { renderCustody, renderTechCustody } from "./custody.js?v=32";
-import { importSheetBookings } from "./store.js?v=32";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=33";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=33";
+import { renderInventory } from "./inventory.js?v=33";
+import { renderCustomers, renderCustomer } from "./crm.js?v=33";
+import { renderSyncSettings } from "./sync.js?v=33";
+import { renderAudit } from "./audit.js?v=33";
+import { renderSettings } from "./settings.js?v=33";
+import { renderInvoices, renderInvoice } from "./money.js?v=33";
+import { renderTeam as renderTeamScreen } from "./team.js?v=33";
+import { renderCustody, renderTechCustody } from "./custody.js?v=33";
+import { importSheetBookings } from "./store.js?v=33";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=32";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=33";
 
 const root = $("#root");
 let ME = null;
@@ -33,7 +33,7 @@ onAuthStateChanged(auth, async (user) => {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=32").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=33").catch(() => {}));
 }
 });
 
@@ -276,7 +276,7 @@ function openEditBooking(b) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=32").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=33").catch(() => {}));
 }
       } }, "حفظ")
     );
@@ -303,8 +303,8 @@ function openNewBooking() {
       el("div", { class: "grid2" }, field("المركز", "city"), field("القرية/الحي", "village")),
       field("العنوان", "address"),
       el("div", { class: "grid2" }, field("الجهاز", "device", "", "text", DEVICES), field("ماركة الجهاز", "brand", "", "text", BRANDS)),
-      field("العطل", "problem", "textarea"),
-      field("ملاحظات", "notes", "textarea"),
+      field("العطل", "problem", "", "textarea"),
+      field("ملاحظات", "notes", "", "textarea"),
       field("الميعاد المناسب", "preferredTime"),
       el("div", { class: "field" }, el("label", {}, "المصدر"),
         el("select", { id: "f_source" }, ["تليفون", "واتساب", "عميل مباشر", "فيسبوك", "إنستجرام", "تيك توك", "توصية"].map((s) => el("option", { value: s }, s)))),
@@ -403,7 +403,7 @@ async function renderWorkOrder(id) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=32").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=33").catch(() => {}));
 }
           } }, s === w.status ? "✓ " + s : s)))) : null,
       can(ME, "wo.assign") ? el("div", { class: "actions" },
@@ -422,7 +422,7 @@ async function openAssign(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=32").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=33").catch(() => {}));
 }
       } }, t.name)))
   ));
@@ -450,7 +450,7 @@ function openDiagnostics(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=32").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=33").catch(() => {}));
 }
       } }, "حفظ التشخيص")
     );
@@ -477,7 +477,7 @@ function openRepair(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=32").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=33").catch(() => {}));
 }
     } }, "حفظ التقرير")
   ));
@@ -565,7 +565,7 @@ render();
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=32").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=33").catch(() => {}));
 }
 
 
