@@ -2,10 +2,10 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=109";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=109";
-import { logActivity } from "./store.js?v=109";
-import { nameplateBlock } from "./nameplates.js?v=109";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=110";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=110";
+import { logActivity } from "./store.js?v=110";
+import { nameplateBlock } from "./nameplates.js?v=110";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -39,14 +39,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=109");
+  const r = await fetch("./seed/models.json?v=110");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=109");
+  const r = await fetch("./seed/diagnosis.json?v=110");
   DB2 = await r.json();
   return DB2;
 }
@@ -191,6 +191,8 @@ export async function renderModelRef(modelId, ME) {
   if (!m) { page.replaceChildren(emptyState("الموديل مش موجود.")); return page; }
   const mid = m.model_id || "";
   const pick = (arr) => (arr || []).filter((r) => r.Model_ID === mid);
+  const refVals = (d.modelReferenceValues || []).filter((r) => r.Model_ID === mid);
+  const modelCodes = (d.faultCodes || []).filter((r) => m.model_number && String(r.Model_Number || "").includes(m.model_number));
   const docs = pick(d.modelDocuments), specs = pick(d.modelSpecifications), cmap = pick(d.modelComponentMap),
         meas = pick(d.modelMeasurements), tests = pick(d.modelDiagnosticTests), codes = pick(d.modelFaultCodeDetails),
         repairs = pick(d.modelRepairProcedures), compat = pick(d.modelPartsCompatibility);
@@ -229,6 +231,17 @@ export async function renderModelRef(modelId, ME) {
     block("مواصفات الموديل", specs, (x) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Parameter_Name || "—") + ": " + (x.Value || "—") + " " + (x.Unit || "")),
       el("div", { class: "tiny" }, [x.System_or_Component, x.Operating_Condition, x.Source_ID].filter(Boolean).join(" · "))), "مفيش مواصفات مسجلة"),
+    block("القيم المرجعية الموثقة", refVals, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Parameter || "—") + ": " + (x.Value_Nominal || x.Value_Min || "—") + (x.Unit && x.Unit !== "—" ? " " + x.Unit : "")),
+      el("div", { class: "tiny" }, "المصدر: " + (x.Source_Page_or_Section || "—")),
+      x.Source_Document ? el("div", { class: "tiny" }, el("a", { href: x.Source_Document, target: "_blank", rel: "noopener" }, "فتح المستند الأصلي")) : null,
+      el("div", { class: "tiny" }, "الحالة: " + (x.Verification_Status || EMPTY) + (x.Verified_Date ? " · " + x.Verified_Date : "")),
+      x.Notes ? el("div", { class: "tiny", style: "margin-top:2px" }, x.Notes) : null), "مفيش قيم مرجعية موثقة للموديل"),
+    block("أكواد الأعطال المسجلة للموديل", modelCodes, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Fault_Code || "—") + " · " + (x.Manufacturer_Description || "—")),
+      el("div", { class: "tiny" }, "الفحص: " + (x.Repair_Action || "—")),
+      el("div", { class: "tiny" }, "المصدر: " + (x.Source_Document || "غير موثق") + (x.Source_Page_or_Section ? " — " + x.Source_Page_or_Section : "")),
+      x.Source_URL ? el("div", { class: "tiny" }, el("a", { href: x.Source_URL, target: "_blank", rel: "noopener" }, "فتح المستند الأصلي")) : null), "مفيش أكواد مسجلة للموديل"),
     block("المكونات داخل الموديل", cmap, (x) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Component_ID || "—") + " · OEM " + (x.OEM_Part_Number || "—")),
       el("div", { class: "tiny" }, [x.Location_in_Device, x.Connector_or_Terminal_Map, x.Electrical_or_Mechanical_Rating].filter(Boolean).join(" · "))), "مفيش خريطة مكونات للموديل"),

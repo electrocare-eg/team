@@ -1,11 +1,11 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=109";
+import { el, openSheet, arNum, toast } from "./ui.js?v=110";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=109");
+  const r = await fetch("./seed/diagnosis.json?v=110");
   DATA = await r.json();
   return DATA;
 }
@@ -61,6 +61,8 @@ function rowCard(r, data) {
     comp ? el("div", { class: "tiny", style: "margin-top:4px" }, "المكوّن: " + comp.Component_Name_AR + " (" + comp.Component_ID + ")") : null,
     r.Repair_Action || r.Action ? el("div", { class: "tiny", style: "margin-top:4px" }, "الإجراء: " + (r.Repair_Action || r.Action)) : null,
     el("div", { class: "tiny", style: "margin-top:4px" }, "المصدر: " + (r.Source_Document || "غير موثق") + (r.Source_Page_or_Section ? " — " + r.Source_Page_or_Section : "")),
+    r.Source_URL ? el("div", { class: "tiny", style: "margin-top:4px" }, el("a", { href: r.Source_URL, target: "_blank", rel: "noopener" }, "فتح المستند الأصلي")) : null,
+    r.Model_Count > 1 ? el("div", { class: "tiny" }, "مسجل في " + arNum(r.Model_Count) + " موديل من أدلتهم") : null,
     el("div", { class: "tiny", style: "margin-top:4px" }, "تاريخ التسجيل: " + (r.Recorded_Date || r.Verified_Date || "—")));
 }
 

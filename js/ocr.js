@@ -1,12 +1,12 @@
 /* البحث بالصورة — تصوير ملصق الجهاز وقراءة رقم الموديل
    OCR: Tesseract.js (مفتوح المصدر، يشتغل في المتصفح، من غير مفتاح API ومن غير سيرفر مدفوع)
    ممنوع أي تعرّف على الجهاز من شكله — لازم نص على الملصق. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=109";
+import { el, openSheet, arNum, toast } from "./ui.js?v=110";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=109");
+  const r = await fetch("./seed/diagnosis.json?v=110");
   DATA = await r.json();
   return DATA;
 }
@@ -169,7 +169,7 @@ export async function openScanSheet(ctx) {
           el("h3", {}, m.Brand_Name_EN + " " + m.Model_Number),
           el("div", { class: "tiny", style: "margin-top:4px" }, m.Appliance_Name_AR + " · " + m.Model_ID),
           el("div", { class: "tiny", style: "margin-top:6px" }, "نوع الشحنة: " + (refs.length ? refs[0].Value_Nominal + " (موثق — " + refs[0].Source_Page_or_Section + ")" : "غير موثق لهذا الموديل")),
-          el("div", { class: "tiny", style: "margin-top:4px" }, "الكمية بالجرام: غير موثقة"),
+          el("div", { class: "tiny", style: "margin-top:4px" }, "الكمية بالجرام: " + (() => { const ch = refs.find((r) => /كمية الشحنة/.test(r.Parameter || "")); return ch ? ch.Value_Nominal + " (موثق — " + (ch.Source_Page_or_Section || ch.Source_Document) + ")" : "غير موثقة لهذا الموديل"; })()),
           el("div", { class: "tiny", style: "margin-top:4px" }, "حالة الموديل: " + (m.Model_Status || "غير موثقة"))));
         const comps = (data.components || []).filter((c) => c.Appliance_Name_AR === m.Appliance_Name_AR && c.Typical_Symptoms && c.Typical_Symptoms.indexOf("حسب وظيفة") < 0);
         kids.push(el("div", { class: "card" },
@@ -182,7 +182,7 @@ export async function openScanSheet(ctx) {
         if (ctx && ctx.wo) {
           kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=109");
+              const { updateWorkOrder } = await import("./store.js?v=110");
               const dx = Object.assign({}, ctx.wo.diagnostics || {});
               dx.scan = { modelId: m.Model_ID, modelNumber: m.Model_Number, brand: m.Brand_Name_EN, ocrText: state.text.slice(0, 1500), photo: state.photo && state.photo.length < 400000 ? state.photo : "", at: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" };
               await updateWorkOrder(ctx.wo.id, { diagnostics: dx }, ctx.ME, "تسجيل ملصق بالصورة");
