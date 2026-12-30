@@ -2,13 +2,13 @@
    النطاقات كلها من المرجع الاسترشادي للتبريد (electrocare_refrigeration_guide.md):
    استرشادية على مستوى نوع الفريون، مش موثقة لأي موديل.
    ممنوع أي تأكيد نهائي بدون قيمة مرجعية موثقة للموديل بمصدرها. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=86";
+import { el, openSheet, arNum, toast } from "./ui.js?v=87";
 
 let REF = null;
 
 async function loadRef() {
   if (REF) return REF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=86");
+  const r = await fetch("./seed/refrigeration_ref.json?v=87");
   REF = await r.json();
   return REF;
 }
@@ -26,7 +26,8 @@ function parseRange(txt) {
   return { min: Math.min(n[0], n[1]), max: Math.max(n[0], n[1]), unit, text: t };
 }
 
-const REFRIGERANTS = ["R134a", "R600a", "R404a"];
+const REFRIGERANTS = ["R134a", "R600a", "R404a", "R290"];
+/* R290: مفيش نطاقات ضغط موثقة في الدليل — الكمية بالجرام فقط استرشادية من بلال */
 /* أجهزة التبريد المنزلية: الغالب في السوق المصري R600a من حوالي ٧ سنين (تقدير بلال) — مش توثيق لموديل */
 const HOUSEHOLD = ["الثلاجة المنزلية", "الديب فريزر الأفقي", "الفريزر الرأسي"];
 const MARKET_NOTE = "الغالب في السوق المصري من حوالي ٧ سنين — تقدير بلال، مش موثق لكل موديل";
@@ -114,6 +115,7 @@ function card(kids, node) { kids.push(node); }
 export async function openRefFlow(flow) {
   const ref = await loadRef();
   const table = ref.pressure.table.filter((r) => REFRIGERANTS.indexOf(r.refrigerant) >= 0);
+  table.push({ refrigerant: "R290", device: "ثلاجة حديثة — ضغوطها غير موثقة في الدليل", low: "", high: "", static: "" });
   const estimate = HOUSEHOLD.indexOf(flow.Appliance_Name_AR) >= 0;
   const state = { ref: estimate ? "R600a" : null, estimate: estimate, rd: {}, result: null };
 
@@ -136,10 +138,23 @@ export async function openRefFlow(flow) {
         state.estimate
           ? el("div", { class: "tiny", style: "margin-top:8px;color:#9a6200;font-weight:700" }, "محدد مسبقًا كتقدير: R600a — " + MARKET_NOTE + ". حالة الموديل لسه «غير موثق».")
           : null,
+        state.ref === "R290"
+          ? el("div", { class: "card", style: "background:#FDE8E8;margin-top:8px" },
+              el("div", { class: "tiny", style: "font-weight:700" }, "R290 فريون مختلف بضغوط مختلفة — ممنوع استخدام نطاقات ضغط R600a عليه."),
+              el("div", { class: "tiny", style: "margin-top:4px" }, "مفيش نطاقات ضغط موثقة لـR290 في الدليل، فالقراءات هتتسجل بدون مقارنة."))
+          : null,
         (state.ref === "R600a" && ref.chargeEstimate && chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR))
           ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
               el("div", { class: "tiny", style: "font-weight:700" }, chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR).text),
-              el("div", { class: "tiny", style: "margin-top:4px" }, "استرشادي فقط — " + ref.chargeEstimate.status + " (تقدير " + ref.chargeEstimate.attributed_to + "، " + ref.chargeEstimate.date + ")."))
+              el("div", { class: "tiny", style: "margin-top:4px" }, "استرشادي فقط — " + ref.chargeEstimate.status + " (تقدير " + ref.chargeEstimate.attributed_to + "، " + ref.chargeEstimate.date + ")."),
+              (chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR) || {}).note
+                ? el("div", { class: "tiny", style: "margin-top:4px;font-weight:700" }, (chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR) || {}).note)
+                : null)
+          : null,
+        (state.ref === "R290" && ref.chargeEstimate && chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR))
+          ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
+              el("div", { class: "tiny", style: "font-weight:700" }, chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR).text),
+              el("div", { class: "tiny", style: "margin-top:4px" }, chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR).note || ""))
           : null);
 
       if (state.ref) {
