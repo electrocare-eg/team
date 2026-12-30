@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=26";
+  serverTimestamp, runTransaction } from "./fb.js?v=27";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -304,4 +304,15 @@ export async function importSheetBookings(user) {
   }
   await logActivity(user, "استيراد حجوزات", "bookings", "أضيف " + added);
   return added;
+}
+
+
+export async function nextTechNumber() {
+  const ref = doc(db, "counters", "tech");
+  return await runTransaction(db, async (tx) => {
+    const snap = await tx.get(ref);
+    const seq = snap.exists() ? (snap.data().seq || 0) + 1 : 1;
+    tx.set(ref, { seq, updatedAt: serverTimestamp() }, { merge: true });
+    return seq;
+  });
 }
