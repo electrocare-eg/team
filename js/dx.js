@@ -378,7 +378,7 @@ export function openFlow(flow, ctx = null) {
         kids.push(el("div", { class: "card", style: "background:#E8FBF7" },
           el("h3", {}, "تشخيص دورة التبريد — قراءات ضغط/حرارة/أمبير"),
           el("div", { class: "tiny", style: "margin-top:4px" }, "ابدأ من هنا: ضغط سكون، سحب، طرد، سوبرهيت، سبكولينج، أمبير، وفرق حرارة على الفلتر المجفف — مش أوم."),
-          el("button", { class: "btn primary sm", style: "margin-top:8px", onclick: () => openRefFlow(flow) }, "ابدأ قراءات دورة التبريد")));
+          el("button", { class: "btn primary sm", style: "margin-top:8px", onclick: () => openRefFlow(flow, ctx) }, "ابدأ قراءات دورة التبريد")));
       }
 
       const questions = String(flow.Triage_Questions || "").split("؟").map((s) => s.trim()).filter(Boolean);

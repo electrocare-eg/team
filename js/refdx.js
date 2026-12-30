@@ -2,13 +2,14 @@
    النطاقات كلها من المرجع الاسترشادي للتبريد (electrocare_refrigeration_guide.md):
    استرشادية على مستوى نوع الفريون، مش موثقة لأي موديل.
    ممنوع أي تأكيد نهائي بدون قيمة مرجعية موثقة للموديل بمصدرها. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=87";
+import { el, openSheet, arNum, toast } from "./ui.js?v=88";
+import { updateWorkOrder } from "./store.js?v=88";
 
 let REF = null;
 
 async function loadRef() {
   if (REF) return REF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=87");
+  const r = await fetch("./seed/refrigeration_ref.json?v=88");
   REF = await r.json();
   return REF;
 }
@@ -53,7 +54,7 @@ function verdictOf(val, range) {
   return { k: "ok", ar: "داخل الاسترشادي" };
 }
 
-function analyse(rd, v, faults) {
+function analyse(rd, v, faults, plateGrams) {
   const g = (id) => v[id] || { k: "none" };
   const val = (id) => (rd[id] === "" || rd[id] == null ? null : Number(rd[id]));
   const has = (id) => val(id) !== null && !isNaN(val(id));
@@ -69,7 +70,7 @@ function analyse(rd, v, faults) {
   const dt = has("dt") ? val("dt") : null;
 
   if ((staticLow || lowLow) && shHigh) {
-    push(fault("نقص شحنة").name, "قوي", ["ضغط السحب أقل من الاسترشادي", "السوبرهيت أعلى من 11°C (جوع المبخر)", staticLow ? "ضغط السكون منخفض" : ""]);
+    push(fault("نقص شحنة").name, "قوي", ["ضغط السحب أقل من الاسترشادي", "السوبرهيت أعلى من 11°C (جوع المبخر)", staticLow ? "ضغط السكون منخفض" : "", plateGrams ? "الكمية على ملصق الجهاز: " + plateGrams + " جرام — قارنها بالشحنة الفعلية" : ""]);
   }
   if (lowHigh && shLow) {
     push(fault("زائدة").name, "قوي", ["ضغط السحب أعلى من الاسترشادي", "السوبرهيت أقل من 5°C (رجوع سائل)", scHigh ? "السبكولينج أعلى من 8°C" : ""]);
@@ -112,17 +113,57 @@ function chargeRow(ce, appliance) {
 
 function card(kids, node) { kids.push(node); }
 
-export async function openRefFlow(flow) {
+export async function openRefFlow(flow, ctx) {
   const ref = await loadRef();
   const table = ref.pressure.table.filter((r) => REFRIGERANTS.indexOf(r.refrigerant) >= 0);
   table.push({ refrigerant: "R290", device: "ثلاجة حديثة — ضغوطها غير موثقة في الدليل", low: "", high: "", static: "" });
   const estimate = HOUSEHOLD.indexOf(flow.Appliance_Name_AR) >= 0;
-  const state = { ref: estimate ? "R600a" : null, estimate: estimate, rd: {}, result: null };
+  const state = { ref: estimate ? "R600a" : null, estimate: estimate, plate: { ref: "", grams: "", model: "" }, saved: "", rd: {}, result: null };
+  const normRef = (v) => { const t = String(v || "").toUpperCase().replace(/[\s-]/g, ""); if (!t) return ""; if (t.indexOf("600") >= 0) return "R600a"; if (t.indexOf("134") >= 0) return "R134a"; if (t.indexOf("404") >= 0) return "R404a"; if (t.indexOf("290") >= 0) return "R290"; return ""; };
 
   openSheet("تشخيص دورة التبريد — قراءات", flow.Flow_ID + " · " + flow.Appliance_Name_AR, () => {
     const body = el("div", {});
     const draw = () => {
       const kids = [];
+      const pRef = el("input", { value: state.plate.ref, placeholder: "مثال: R600a" });
+      const pGrams = el("input", { value: state.plate.grams, inputmode: "decimal", placeholder: "مثال: 25" });
+      const pModel = el("input", { value: state.plate.model, placeholder: "رقم الموديل (اختياري)" });
+      pRef.addEventListener("input", (e) => { state.plate.ref = e.target.value; });
+      pGrams.addEventListener("input", (e) => { state.plate.grams = e.target.value; });
+      pModel.addEventListener("input", (e) => { state.plate.model = e.target.value; });
+      const applyPlate = () => {
+        const r = normRef(state.plate.ref);
+        if (r) { state.ref = r; state.estimate = false; }
+        state.result = null;
+        draw();
+        toast(r ? "اتطبقت مواصفات الملصق: " + r : "نوع الشحنة في الملصق مش مفهوم — اكتب زي R600a");
+      };
+      card(kids, el("div", { class: "card", style: "background:#E8FBF7" },
+        el("h3", {}, "٠) المواصفات المكتوبة على الجهاز"),
+        el("div", { class: "tiny", style: "margin-top:4px" }, "اكتب نوع الشحنة والكمية زي ما هما على ملصق الجهاز — اللي بتكتبه هنا هو المرجع للجلسة (من ملصق الجهاز — إدخال الفني)."),
+        el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "نوع الشحنة على الملصق"),
+        pRef,
+        el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "الكمية بالجرام على الملصق"),
+        pGrams,
+        el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "رقم الموديل على الملصق (اختياري)"),
+        pModel,
+        el("button", { class: "btn primary sm", style: "margin-top:10px", onclick: applyPlate }, "طبّق مواصفات الملصق"),
+        (state.plate.grams || state.plate.ref)
+          ? el("div", { class: "tiny", style: "margin-top:6px;font-weight:700;color:#0f7a63" }, "المرجع الحالي: " + (normRef(state.plate.ref) || state.ref) + (state.plate.grams ? " — " + arNum(Number(state.plate.grams) || state.plate.grams) + " جرام" : "") + " (من ملصق الجهاز — إدخال الفني)")
+          : null,
+        ctx && ctx.wo
+          ? el("button", { class: "btn sm", style: "margin-top:8px", onclick: async () => {
+              try {
+                const dx = Object.assign({}, ctx.wo.diagnostics || {});
+                dx.nameplate = { ref: normRef(state.plate.ref) || "", grams: state.plate.grams || "", model: state.plate.model || "", flowId: flow.Flow_ID, appliance: flow.Appliance_Name_AR, at: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" };
+                await updateWorkOrder(ctx.wo.id, { diagnostics: dx }, ctx.ME, "تسجيل ملصق الجهاز");
+                state.saved = "اتحفظ ملصق الجهاز في أمر الشغل";
+                draw();
+              } catch (e) { toast("مش اتسجل: " + (e && e.message ? e.message : "خطأ")); }
+            } }, "احفظ الملصق في أمر الشغل")
+          : el("div", { class: "tiny", style: "margin-top:6px" }, "افتح المسار من أمر شغل عشان الملصق يتسجل في بياناته."),
+        state.saved ? el("div", { class: "tiny", style: "margin-top:6px;font-weight:700;color:#137a52" }, state.saved) : null));
+
       card(kids, el("div", { class: "card", style: "background:#FFF6E5" },
         el("div", { class: "tiny", style: "font-weight:700" }, "كل النطاقات هنا استرشادية على مستوى نوع الفريون — مش موثقة لأي موديل."),
         el("div", { class: "tiny", style: "margin-top:4px" }, "مفيش تأكيد نهائي للتشخيص من غير قيمة مرجعية موثقة للموديل بمصدرها.")));
@@ -143,7 +184,11 @@ export async function openRefFlow(flow) {
               el("div", { class: "tiny", style: "font-weight:700" }, "R290 فريون مختلف بضغوط مختلفة — ممنوع استخدام نطاقات ضغط R600a عليه."),
               el("div", { class: "tiny", style: "margin-top:4px" }, "مفيش نطاقات ضغط موثقة لـR290 في الدليل، فالقراءات هتتسجل بدون مقارنة."))
           : null,
-        (state.ref === "R600a" && ref.chargeEstimate && chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR))
+        state.plate.grams
+          ? el("div", { class: "card", style: "background:#E8FBF7;margin-top:8px" },
+              el("div", { class: "tiny", style: "font-weight:700" }, "الكمية من ملصق الجهاز: " + arNum(Number(state.plate.grams) || state.plate.grams) + " جرام — إدخال الفني (المرجع للجلسة)"))
+          : null,
+        (!state.plate.grams && state.ref === "R600a" && ref.chargeEstimate && chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR))
           ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
               el("div", { class: "tiny", style: "font-weight:700" }, chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR).text),
               el("div", { class: "tiny", style: "margin-top:4px" }, "استرشادي فقط — " + ref.chargeEstimate.status + " (تقدير " + ref.chargeEstimate.attributed_to + "، " + ref.chargeEstimate.date + ")."),
@@ -184,7 +229,7 @@ export async function openRefFlow(flow) {
             const def = reads.filter((x) => x.id === k)[0];
             verdicts[k] = verdictOf(state.rd[k], def ? def.range : null);
           }
-          state.result = analyse(state.rd, verdicts, ref.faults);
+          state.result = analyse(state.rd, verdicts, ref.faults, state.plate.grams || "");
           draw();
         });
         card(kids, btn);
