@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=16";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=16";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=16";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=17";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=17";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=17";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -91,7 +91,15 @@ export async function renderSyncSettings(ME) {
           try { const r = await runSync(ME); toast(`جديد ${r.added} · متخطى ${r.skipped}`); renderSyncSettings(ME).then((p) => location.reload()); }
           catch (err) { toast(err.message || String(err), true); }
           e.target.disabled = false;
-        } }, "مزامنة الآن")),
+        } }, "مزامنة الآن"),
+        el("button", { class: "btn ghost", onclick: async (e) => {
+          e.target.disabled = true;
+          try {
+            const r = await pushPendingBookings(ME);
+            toast(r.total === 0 ? "مفيش حجوزات معلقة" : `تم ${r.ok} · فشل ${r.fail}${r.lastErr ? " — " + r.lastErr : ""}`, r.fail > 0);
+          } catch (err) { toast(err.message || String(err), true); }
+          e.target.disabled = false;
+        } }, "إرسال الحجوزات المعلقة")),
       el("div", { class: "tiny", style: "margin-top:8px" }, "المفتاح بيتحفظ في قاعدة البيانات ومش بيظهر في الكود.")),
     el("div", { class: "section-title" }, "آخر عمليات المزامنة"),
     logs.docs.length ? logs.docs.map((d) => {
@@ -102,4 +110,44 @@ export async function renderSyncSettings(ME) {
     }) : emptyState("لسه ما اتعملتش مزامنة.")
   );
   return page;
+}
+
+
+/** إرسال حجز محلي إلى الشيت — آمن للتكرار بفضل clientRef */
+export async function pushBookingToSheet(booking, user) {
+  const cfg = await getSyncConfig();
+  if (!cfg.token) throw new Error("مفتاح المزامنة مش متسجل");
+  const payload = {
+    clientRef: booking.id,
+    name: booking.name || "", phone: booking.phone || "",
+    city: booking.city || "", village: booking.village || "", address: booking.address || "",
+    device: booking.device || "", problem: booking.problem || "", notes: booking.notes || "",
+    preferredTime: booking.preferredTime || "", heardFrom: booking.heardFrom || "",
+    source: booking.source || "app", referralCode: booking.referralCode || ""
+  };
+  const url = cfg.endpoint + "?token=" + encodeURIComponent(cfg.token) +
+    "&action=createBooking&payload=" + encodeURIComponent(JSON.stringify(payload));
+  const res = await fetch(url, { method: "GET" });
+  const txt = await res.text();
+  let data;
+  try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت"); }
+  if (!data.ok) throw new Error(data.error || "السكربت رفض الحجز");
+  const { db, doc, updateDoc, serverTimestamp } = await import("./fb.js?v=17");
+  await updateDoc(doc(db, "bookings", booking.id), {
+    orderCode: data.orderCode || booking.orderCode || "",
+    customerCode: data.customerCode || booking.customerCode || "",
+    syncState: "synced", syncedAt: serverTimestamp(), updatedAt: serverTimestamp()
+  });
+  await logActivity(user, "إرسال حجز للشيت", data.orderCode || booking.id, booking.name || "");
+  return data;
+}
+
+export async function pushPendingBookings(user) {
+  const list = (await listBookings(500)).filter((b) => b.syncState === "pending");
+  let ok = 0, fail = 0, lastErr = "";
+  for (const b of list) {
+    try { await pushBookingToSheet(b, user); ok++; }
+    catch (e) { fail++; lastErr = e.message || String(e); }
+  }
+  return { ok, fail, lastErr, total: list.length };
 }
