@@ -2,13 +2,13 @@
    النطاقات كلها من المرجع الاسترشادي للتبريد (electrocare_refrigeration_guide.md):
    استرشادية على مستوى نوع الفريون، مش موثقة لأي موديل.
    ممنوع أي تأكيد نهائي بدون قيمة مرجعية موثقة للموديل بمصدرها. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=84";
+import { el, openSheet, arNum, toast } from "./ui.js?v=85";
 
 let REF = null;
 
 async function loadRef() {
   if (REF) return REF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=84");
+  const r = await fetch("./seed/refrigeration_ref.json?v=85");
   REF = await r.json();
   return REF;
 }
@@ -128,6 +128,11 @@ export async function openRefFlow(flow) {
           }, r.refrigerant + " — " + r.device)))),
         state.estimate
           ? el("div", { class: "tiny", style: "margin-top:8px;color:#9a6200;font-weight:700" }, "محدد مسبقًا كتقدير: R600a — " + MARKET_NOTE + ". حالة الموديل لسه «غير موثق».")
+          : null,
+        (state.ref === "R600a" && ref.chargeEstimate)
+          ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
+              el("div", { class: "tiny", style: "font-weight:700" }, ref.chargeEstimate.text),
+              el("div", { class: "tiny", style: "margin-top:4px" }, "استرشادي فقط — " + ref.chargeEstimate.status + ". النطاق لسه محتاج توضيح من بلال: كل التلاجات المنزلية أم الصغيرة فقط."))
           : null);
 
       if (state.ref) {
