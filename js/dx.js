@@ -1,13 +1,13 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=46";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=46";
-import { logActivity } from "./store.js?v=46";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=47";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=47";
+import { logActivity } from "./store.js?v=47";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=46");
+  const r = await fetch("./seed/diagnosis.json?v=47");
   DX = await r.json();
   return DX;
 }
@@ -59,7 +59,7 @@ export async function renderDxLibrary(ME) {
         el("div", { class: "row between" },
           el("div", {}, el("h3", {}, a.Appliance_Name_AR),
             el("div", { class: "muted" }, [a.Appliance_Family, a.Appliance_ID].filter(Boolean).join(" · ")),
-            el("div", { class: "tiny" }, arNum(comps) + " مكوّن · " + arNum(flows) + " مسار تشخيص")),
+            el("div", { class: "tiny" }, arNum(comps.length) + " مكوّن · " + arNum(flows.length) + " مسار تشخيص")),
           el("span", { class: "pill done" }, a.In_Service_Catalog === "نعم" || a.In_Service_Catalog === "Yes" ? "داخل الخدمة" : "خارج الخدمة")));
     }));
     page.replaceChildren(
@@ -121,7 +121,7 @@ export async function renderDxDevice(ME, device) {
     page.replaceChildren(
       el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
       el("h2", { class: "title" }, device),
-      el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps) + " مكوّن", arNum(flows) + " مسار"].filter(Boolean).join(" · ")),
+      el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps.length) + " مكوّن", arNum(flows.length) + " مسار"].filter(Boolean).join(" · ")),
       el("div", { class: "chips" },
         [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"]].map(([k, label]) =>
           el("button", { class: "chip" + (tab === k ? " on" : ""), onclick: () => { tab = k; draw(); } }, label))),
@@ -301,7 +301,7 @@ export function openFlow(flow, ctx = null) {
             state.confirmed = { componentName: c.Component_Name_AR, componentId: c.Component_ID, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
             if (ctx && ctx.wo) {
               try {
-                const { updateWorkOrder } = await import("./store.js?v=46");
+                const { updateWorkOrder } = await import("./store.js?v=47");
                 await updateWorkOrder(ctx.wo.id, {
                   diagnostics: { ...(ctx.wo.diagnostics || {}), confirmed: state.confirmed, flowId: f.Flow_ID, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" }
                 }, ctx.ME, "تشخيص مؤكد · " + c.Component_Name_AR);
