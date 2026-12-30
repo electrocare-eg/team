@@ -1,131 +1,133 @@
-/* موسوعة الموديلات — مرجع فني كامل لكل موديل: ماركة ← جهاز ← موديل ← المرجع
-   كل خانة ليها حالة: موثقة من المصنع / موثقة من مصدر فني / غير مكتملة / غير متاحة / غير موثقة
-   ممنوع أي قيمة من غير مصدر — الفاضي بيظهر «غير موثقة» */
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=50";
-import { db, collection, getDocs, doc, getDoc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=50";
-import { logActivity } from "./store.js?v=50";
+/* موسوعة الموديلات (v2) — ماركة ← جهاز ← موديل ← مرجع فني كامل
+   المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
+   كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
+   الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=51";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=51";
+import { logActivity } from "./store.js?v=51";
 
-/* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — فسجلات الموسوعة بتتخزن هناك بنوع model_ref
-   لحد ما تتضاف مجموعة models في القواعد */
+/* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "settings";
 export const MODEL_KIND = "model_ref";
 
-let SCHEMA = null;
-let MODELS = null;      // [{id, ...}]
+const EMPTY = "غير موثقة";
 const STATUS = {
-  factory: { ar: "موثقة من المصنع", cls: "ok" },
-  technical: { ar: "موثقة من مصدر فني موثوق", cls: "ok" },
-  incomplete: { ar: "غير مكتملة", cls: "warn" },
-  unavailable: { ar: "غير متاحة", cls: "bad" },
+  factory: { ar: "موثق من المصنع", cls: "ok" },
+  technical: { ar: "موثق من مصدر فني موثوق", cls: "ok" },
+  incomplete: { ar: "غير مكتمل", cls: "warn" },
+  unavailable: { ar: "غير متاح", cls: "bad" },
+  review: { ar: "يحتاج مراجعة", cls: "warn" },
   undocumented: { ar: "غير موثقة", cls: "bad" }
 };
-const EMPTY = "غير موثقة";
-
 export const statusLabel = (s) => (STATUS[s] ? STATUS[s].ar : EMPTY);
 export const statusCls = (s) => (STATUS[s] ? STATUS[s].cls : "bad");
 
+const ST_FROM_SHEET = (v) => {
+  const s = String(v || "").trim();
+  if (/مصنع|factory/i.test(s)) return "factory";
+  if (/مصدر فني|technical/i.test(s)) return "technical";
+  if (/مراجعة|review/i.test(s)) return "review";
+  if (/غير مكتمل|incomplete/i.test(s)) return "incomplete";
+  if (/غير متاح|unavailable/i.test(s)) return "unavailable";
+  return "undocumented";
+};
+
+let SCHEMA = null;   // مواصفات الحقول (seed/models.json)
+let DB2 = null;      // جداول v2
+let MODELS = null;   // سجلات الموديل المسجلة (settings/model_ref)
+
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=50");
+  const r = await fetch("./seed/models.json?v=51");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
+export async function loadDb2() {
+  if (DB2) return DB2;
+  const r = await fetch("./seed/diagnosis.json?v=51");
+  DB2 = await r.json();
+  return DB2;
+}
+
 export async function loadModels(force = false) {
   if (MODELS && !force) return MODELS;
-  await loadSchema();
+  await loadDb2();
   let docs = [];
   try {
     const res = await getDocs(query(collection(db, MODELS_COL), limit(2000)));
     docs = res.docs.map((d) => ({ id: d.id, ...d.data() })).filter((d) => d.kind === MODEL_KIND);
-  } catch (e) { console.warn("models", e); docs = []; }
+  } catch (e) { console.warn("models", e); }
   MODELS = docs;
   return MODELS;
 }
 
-const fld = (m, k) => {
-  const f = m && m.fields && m.fields[k];
-  if (!f) return null;
-  const v = typeof f === "string" ? f : f.v;
-  return v === undefined || v === null || v === "" ? null : (typeof f === "string" ? { v } : f);
-};
-const valOf = (m, k) => { const f = fld(m, k); return f ? f.v : null; };
-const stOf = (m, k) => { const f = fld(m, k); return f ? (f.st || (f.v ? "incomplete" : "undocumented")) : "undocumented"; };
+const valOf = (m, k) => { const f = m && m.fields && m.fields[k]; if (!f) return null; const v = typeof f === "string" ? f : f.v; return v || null; };
+const stOf = (m, k) => { const f = m && m.fields && m.fields[k]; if (!f) return "undocumented"; return (typeof f === "string" ? (f ? "incomplete" : "undocumented") : (f.st || "undocumented")); };
 
-/* نسبة اكتمال الموديل: وزن كل مجموعة، والخانة المليانة بحالة موثقة فقط بتتحسب */
 const GROUP_WEIGHT = { identity: 15, electrical: 20, mechanical: 10, refrigeration: 15, control: 15, docs: 10 };
 export function completeness(m) {
+  if (!SCHEMA) return 0;
   let total = 0, got = 0;
   for (const g of SCHEMA.groups) {
-    const w = GROUP_WEIGHT[g.id] || 5;
-    total += w;
-    const filled = g.fields.filter((f) => {
-      const v = valOf(m, f.k);
-      const s = stOf(m, f.k);
-      return v && (s === "factory" || s === "technical");
-    }).length;
+    const w = GROUP_WEIGHT[g.id] || 5; total += w;
+    const filled = g.fields.filter((f) => { const v = valOf(m, f.k); const s = stOf(m, f.k); return v && (s === "factory" || s === "technical"); }).length;
     got += w * (filled / g.fields.length);
   }
-  const pct = total ? Math.round((got / total) * 100) : 0;
-  return pct;
+  return total ? Math.round((got / total) * 100) : 0;
 }
 
-export function coverageStats(models) {
-  const list = models || MODELS || [];
-  const byBrand = {};
-  for (const m of list) byBrand[m.brand_id || "—"] = (byBrand[m.brand_id || "—"] || 0) + 1;
-  const complete = (k) => list.filter((m) => {
-    if (k === "manual") return !!(valOf(m, "Service_Manual_Ref") || valOf(m, "Wiring_Diagram_Ref"));
-    if (k === "codes") return Array.isArray(m.codes) && m.codes.length > 0;
-    if (k === "measures") return Array.isArray(m.refs) && m.refs.length > 0;
-    if (k === "diagrams") return Array.isArray(m.diagrams) && m.diagrams.length > 0;
-    return false;
-  }).length;
-  const verified = list.filter((m) => ["factory", "technical"].includes((m.fields && m.fields.Model_Status && m.fields.Model_Status.st) || "undocumented")).length;
-  const avg = list.length ? Math.round(list.reduce((s, m) => s + completeness(m), 0) / list.length) : 0;
-  return {
-    total: list.length, brands: Object.keys(byBrand).length, verified,
-    manual: complete("manual"), codes: complete("codes"), measures: complete("measures"), diagrams: complete("diagrams"),
-    avg
-  };
-}
-
-/* ---------- شاشة التغطية والجودة ---------- */
+/* ---------- لوحة التغطية والجودة (Model_Coverage) ---------- */
 export async function renderCoverage() {
   const page = el("div", { class: "page" }, loadingState());
-  await loadSchema();
-  await loadModels(true);
-  const s = coverageStats(MODELS);
-  const stat = (label, value, hint) => el("div", { class: "card" },
+  const d = await loadDb2();
+  await loadModels();
+  const cov = d.modelCoverage || [];
+  let q = "";
+  const sum = (arr, f) => arr.reduce((s, x) => s + (Number(f(x)) || 0), 0);
+  const identified = cov.filter((c) => String(c.Model_Identification_Status || "").includes("تم حصر"));
+  const totalModels = sum(cov, (c) => c.Known_Model_Count);
+  const st = (k) => cov.filter((c) => String(c[k] || "").includes("مكتمل")).length;
+  const avg = cov.length ? Math.round(sum(cov, (c) => c.Overall_Completion_Percent) / cov.length) : 0;
+  const card = (label, value, hint) => el("div", { class: "card" },
     el("div", { class: "row between" }, el("div", { class: "muted" }, label), el("div", { style: "font-weight:700;font-size:20px" }, value)),
     hint ? el("div", { class: "tiny", style: "margin-top:4px" }, hint) : null);
-  const rows = MODELS.slice(0, 50).map((m) => {
-    const pct = completeness(m);
-    return el("div", { class: "card tap", onclick: () => location.hash = "#/md/" + m.id },
+  const drawList = (box) => {
+    const rows = cov.filter((c) => !q || [c.Brand_Name_EN, c.Appliance_Name_AR, c.Coverage_ID].join(" ").toLowerCase().includes(q.toLowerCase()));
+    box.replaceChildren(...(rows.length ? rows.slice(0, 200).map((c) => el("div", { class: "card" },
       el("div", { class: "row between" },
-        el("div", {}, el("h3", {}, m.model_number || "(بدون رقم موديل)"),
-          el("div", { class: "tiny" }, [m.brand_name, m.appliance_name].filter(Boolean).join(" · "))),
-        el("span", { class: "pill " + (pct >= 70 ? "done" : pct >= 30 ? "warn" : "") }, arNum(pct) + "%")),
-      el("div", { class: "tiny", style: "margin-top:6px" },
-        "أكواد: " + arNum((m.codes || []).length) + " · قيم قياس: " + arNum((m.refs || []).length) +
-        " · مخططات: " + arNum((m.diagrams || []).length) + " · مصادر: " + arNum((m.sources || []).length)));
-  });
+        el("div", {}, el("h3", {}, c.Brand_Name_EN || "—"),
+          el("div", { class: "muted" }, c.Appliance_Name_AR || "—"),
+          el("div", { class: "tiny" }, c.Coverage_ID + " · موديلات معروفة: " + arNum(c.Known_Model_Count || 0))),
+        el("span", { class: "pill " + (Number(c.Overall_Completion_Percent) >= 70 ? "done" : Number(c.Overall_Completion_Percent) >= 30 ? "warn" : "") }, arNum(c.Overall_Completion_Percent || 0) + "%")),
+      el("div", { class: "tiny", style: "margin-top:6px" }, "حصر الموديلات: " + (c.Model_Identification_Status || EMPTY)),
+      el("div", { class: "tiny" }, "دليل الخدمة: " + (c.Manual_Status || EMPTY) + " · المخطط: " + (c.Wiring_Diagram_Status || EMPTY) +
+        " · المواصفات: " + (c.Specifications_Status || EMPTY)),
+      el("div", { class: "tiny" }, "القياسات: " + (c.Measurements_Status || EMPTY) + " · الأكواد: " + (c.Fault_Codes_Status || EMPTY) +
+        " · المسارات: " + (c.Diagnostic_Flows_Status || EMPTY) + " · التوافق: " + (c.Parts_Compatibility_Status || EMPTY)),
+      el("div", { class: "tiny", style: "margin-top:4px" }, c.Priority || ""))) : [emptyState("مفيش صفوف مطابقة.")]));
+  };
+  const listBox = el("div", {});
+  drawList(listBox);
   page.replaceChildren(
     el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
     el("h2", { class: "title" }, "لوحة التغطية والجودة"),
-    el("div", { class: "subtitle" }, "الموسوعة على مستوى الموديل — اللي فاضي معناه غير موثق، مش صفر"),
+    el("div", { class: "subtitle" }, arNum(cov.length) + " صف تغطية (ماركة × جهاز) — من Model_Coverage"),
     el("div", { class: "cards" },
-      stat("موديلات مسجلة", arNum(s.total), "من " + arNum(s.brands) + " ماركة"),
-      stat("موديلات موثقة", arNum(s.verified), "حالة الموديل موثقة من المصنع أو مصدر فني"),
-      stat("ناقصها دليل خدمة / مخطط", arNum(s.total - s.manual)),
-      stat("أكواد أعطالها كاملة", arNum(s.codes)),
-      stat("قيم قياسها كاملة", arNum(s.measures)),
-      stat("مخططاتها كاملة", arNum(s.diagrams)),
-      stat("متوسط الاكتمال", arNum(s.avg) + "%")),
-    el("div", { class: "section-title" }, "الموديلات"),
-    el("div", {}, ...(rows.length ? rows : [emptyState("مفيش موديلات مسجلة لسه. أضف موديل من صفحة الجهاز، أو استورد من القالب.")])),
+      card("ماركات", arNum(d.brands.length)),
+      card("أجهزة", arNum(d.appliances.length)),
+      card("روابط ماركة × جهاز", arNum(d.brandAppliances.length)),
+      card("موديلات محصورة", arNum(totalModels), arNum(identified.length) + " صف اتحدد فيه الموديلات"),
+      card("موديلات موثقة بالكامل", arNum((d.models || []).length), "صفوف Models المحمّلة"),
+      card("ناقصها دليل خدمة", arNum(cov.length - st("Manual_Status"))),
+      card("أكوادها كاملة", arNum(st("Fault_Codes_Status"))),
+      card("قياساتها كاملة", arNum(st("Measurements_Status"))),
+      card("مخططاتها كاملة", arNum(st("Wiring_Diagram_Status"))),
+      card("متوسط الاكتمال", arNum(avg) + "%")),
+    el("div", { class: "search" }, el("input", { placeholder: "دوّر على ماركة أو جهاز", oninput: (e) => { q = e.target.value.trim(); drawList(listBox); } })),
+    listBox,
     el("div", { class: "tiny", style: "margin-top:12px" },
-      "البنية جاهزة لكل موديل: مواصفات كهربائية وميكانيكية، الضاغط، وسيط التبريد وشحنته، الحساسات، المخططات، الأطراف، قيم القياس لكل مكوّن، أكواد الأعطال، دليل تشخيص لكل عطل، والمصادر بالصفحة والرابط.")
+      "قاعدة الملف: مفيش قيمة على موديل من غير رقم موديل + مستند + صفحة + ظروف اختبار. اللي مش متحقق منه بيظهر «غير موثقة».")
   );
   return page;
 }
@@ -134,8 +136,10 @@ export async function renderCoverage() {
 export function modelsTab(deviceName) {
   const box = el("div", {}, loadingState());
   (async () => {
+    const d = await loadDb2();
     await loadModels();
     const mine = MODELS.filter((m) => m.appliance_name === deviceName);
+    const covRows = (d.modelCoverage || []).filter((c) => c.Appliance_Name_AR === deviceName);
     const add = el("button", { class: "btn primary sm", onclick: () => openModelForm(deviceName, null) }, "أضف موديل");
     const imp = el("button", { class: "btn ghost sm", onclick: () => openImport(deviceName) }, "استيراد من إكسل");
     const cards = mine.map((m) => {
@@ -144,13 +148,18 @@ export function modelsTab(deviceName) {
         el("div", { class: "row between" },
           el("div", {}, el("h3", {}, m.model_number || "(بدون رقم موديل)"),
             el("div", { class: "tiny" }, [m.brand_name, m.product_code].filter(Boolean).join(" · "))),
-          el("span", { class: "pill " + (pct >= 70 ? "done" : pct >= 30 ? "warn" : "") }, arNum(pct) + "%")),
-        el("div", { class: "tiny", style: "margin-top:6px" },
-          "أكواد: " + arNum((m.codes || []).length) + " · قيم: " + arNum((m.refs || []).length) + " · مصادر: " + arNum((m.sources || []).length)));
+          el("span", { class: "pill " + (pct >= 70 ? "done" : pct >= 30 ? "warn" : "") }, arNum(pct) + "%")));
     });
+    const covMini = el("div", { class: "card" },
+      el("div", { class: "tiny" }, "حالة التغطية على مستوى الجهاز: " + arNum(covRows.length) + " ماركة"),
+      el("div", { class: "tiny", style: "margin-top:6px" },
+        "ماركات محصورة: " + arNum(covRows.filter((c) => String(c.Model_Identification_Status || "").includes("تم حصر")).length) +
+        " · أكواد كاملة: " + arNum(covRows.filter((c) => String(c.Fault_Codes_Status || "").includes("مكتمل")).length) +
+        " · قياسات كاملة: " + arNum(covRows.filter((c) => String(c.Measurements_Status || "").includes("مكتمل")).length)));
     box.replaceChildren(
       el("div", { class: "row", style: "gap:8px;margin:10px 0" }, add, imp),
       el("div", { class: "tiny" }, arNum(mine.length) + " موديل مسجل للجهاز ده"),
+      covMini,
       el("div", { style: "margin-top:8px" }, ...(cards.length ? cards : [emptyState("مفيش موديلات موثقة للجهاز ده. سجّل موديل أو استورد من القالب.")]))
     );
   })();
@@ -161,57 +170,112 @@ export function modelsTab(deviceName) {
 export async function renderModelRef(modelId) {
   const page = el("div", { class: "page" }, loadingState());
   await loadSchema();
+  const d = await loadDb2();
   await loadModels();
   const m = MODELS.find((x) => x.id === modelId);
   if (!m) { page.replaceChildren(emptyState("الموديل مش موجود.")); return page; }
+  const mid = m.model_id || "";
+  const pick = (arr) => (arr || []).filter((r) => r.Model_ID === mid);
+  const docs = pick(d.modelDocuments), specs = pick(d.modelSpecifications), cmap = pick(d.modelComponentMap),
+        meas = pick(d.modelMeasurements), tests = pick(d.modelDiagnosticTests), codes = pick(d.modelFaultCodeDetails),
+        repairs = pick(d.modelRepairProcedures), compat = pick(d.modelPartsCompatibility);
   const pct = completeness(m);
   const fieldRow = (f) => {
-    const v = valOf(m, f.k);
-    const s = stOf(m, f.k);
+    const v = valOf(m, f.k); const s = stOf(m, f.k);
     return el("div", { style: "margin-bottom:8px" },
-      el("div", { class: "row between" },
-        el("div", { class: "tiny" }, f.ar),
+      el("div", { class: "row between" }, el("div", { class: "tiny" }, f.ar),
         el("span", { class: "pill " + statusCls(s) }, v ? statusLabel(s) : EMPTY)),
       el("div", { style: "margin-top:2px" }, v || "—"));
   };
-  const srcLine = (s) => el("div", { class: "tiny" }, "المصدر: " + [s.name || s.Source_Document, s.page || s.page_or_section, s.link].filter(Boolean).join(" · "));
+  const block = (title, rows, render, emptyMsg) => el("div", {},
+    el("div", { class: "section-title" }, title + " (" + arNum(rows.length) + ")"),
+    el("div", { class: "card" }, ...(rows.length ? rows.map(render) : [el("div", { class: "muted" }, EMPTY + " — " + emptyMsg)])));
+
   page.replaceChildren(
     el("button", { class: "back", onclick: () => location.hash = "#/dx/" + encodeURIComponent(m.appliance_name || "") }, "→ رجوع للجهاز"),
     el("h2", { class: "title" }, m.model_number || "(بدون رقم موديل)"),
-    el("div", { class: "subtitle" }, [m.brand_name, m.appliance_name].filter(Boolean).join(" · ") + " · اكتمال " + arNum(pct) + "%"),
+    el("div", { class: "subtitle" }, [m.brand_name, m.appliance_name, m.model_id].filter(Boolean).join(" · ") + " · اكتمال " + arNum(pct) + "%"),
     el("div", { class: "row", style: "gap:8px;margin:8px 0" },
       el("button", { class: "btn ghost sm", onclick: () => openModelForm(m.appliance_name, m) }, "تعديل"),
-      el("button", { class: "btn ghost sm", onclick: () => openImport(m.appliance_name, m.id) }, "إضافة قيم/أكواد")),
-    ...SCHEMA.groups.map((g) => el("div", {},
-      el("div", { class: "section-title" }, g.ar),
-      el("div", { class: "card" }, ...g.fields.map(fieldRow)))),
-    el("div", { class: "section-title" }, "قيم القياس لكل مكوّن (" + arNum((m.refs || []).length) + ")"),
-    el("div", { class: "card" }, ...((m.refs || []).length ? m.refs.map((r) => el("div", { style: "margin-bottom:10px" },
-      el("div", { class: "row between" },
-        el("div", {}, el("b", {}, r.Component_ID || "—"), " · " + (r.Parameter || "—")),
-        el("span", { class: "pill " + statusCls(r.Status || "undocumented") }, statusLabel(r.Status || "undocumented"))),
-      el("div", { class: "tiny" }, "المدى: " + [r.Min, r.Nominal, r.Max].filter((x) => x !== undefined && x !== "").join(" / ") + (r.Unit ? " " + r.Unit : "")),
-      el("div", { class: "tiny" }, "شرط الاختبار: " + (r.Condition || "—")),
-      srcLine({ name: r.Source, page: r.Page }))) : [el("div", { class: "muted" }, EMPTY + " — مفيش قيم قياس مسجلة للموديل ده")])),
-    el("div", { class: "section-title" }, "أكواد أعطال الموديل (" + arNum((m.codes || []).length) + ")"),
-    el("div", { class: "card" }, ...((m.codes || []).length ? m.codes.map((c) => el("div", { style: "margin-bottom:10px" },
-      el("div", { class: "row between" },
-        el("div", {}, el("b", {}, c.Code || "—"), " · " + (c.Text || "")),
-        el("span", { class: "pill " + statusCls(c.Status || "undocumented") }, statusLabel(c.Status || "undocumented"))),
-      el("div", { class: "tiny" }, "السبب: " + (c.Description || "—")),
-      el("div", { class: "tiny" }, "اختبار التأكيد: " + (c.Test || "—")),
-      srcLine({ name: c.Source, page: c.Page }))) : [el("div", { class: "muted" }, EMPTY + " — مفيش أكواد أعطال موثقة للموديل ده")])),
-    el("div", { class: "section-title" }, "المخططات (" + arNum((m.diagrams || []).length) + ")"),
-    el("div", { class: "card" }, ...((m.diagrams || []).length ? m.diagrams.map((d) => el("div", { style: "margin-bottom:8px" },
-      el("div", { class: "row between" }, el("div", {}, d.name || "—"),
-        el("span", { class: "pill " + statusCls(d.Status || "undocumented") }, statusLabel(d.Status || "undocumented"))),
-      srcLine({ name: d.Source, page: d.Page, link: d.Link }))) : [el("div", { class: "muted" }, EMPTY + " — مفيش مخططات مرفوعة")])),
+      el("button", { class: "btn ghost sm", onclick: () => openImport(m.appliance_name, m.id) }, "إضافة بيانات")),
+    el("div", { class: "card", style: "border-color:#f0b" },
+      el("div", { class: "tiny" }, "تحذير سلامة: R600a وR290 قابلين للاشتعال — ممنوع شرارة أو لحام قريب من الدائرة. دوائر الميكروويف فيها جهد عالي (HV) خطر حتى بعد الفصل.")),
+    ...SCHEMA.groups.map((g) => el("div", {}, el("div", { class: "section-title" }, g.ar), el("div", { class: "card" }, ...g.fields.map(fieldRow)))),
+    block("مستندات الموديل", docs, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Document_Type || "—") + " · " + (x.Document_Title || "")),
+      el("div", { class: "tiny" }, [x.Document_Number_Revision, x.Publisher, x.Link].filter(Boolean).join(" · "))), "مفيش مستندات مربوطة بالموديل"),
+    block("مواصفات الموديل", specs, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Parameter_Name || "—") + ": " + (x.Value || "—") + " " + (x.Unit || "")),
+      el("div", { class: "tiny" }, [x.System_or_Component, x.Operating_Condition, x.Source_ID].filter(Boolean).join(" · "))), "مفيش مواصفات مسجلة"),
+    block("المكونات داخل الموديل", cmap, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Component_ID || "—") + " · OEM " + (x.OEM_Part_Number || "—")),
+      el("div", { class: "tiny" }, [x.Location_in_Device, x.Connector_or_Terminal_Map, x.Electrical_or_Mechanical_Rating].filter(Boolean).join(" · "))), "مفيش خريطة مكونات للموديل"),
+    block("قياسات الموديل", meas, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Test_Name || "—") + " · " + (x.Component_ID || "—")),
+      el("div", { class: "tiny" }, ["نقاط القياس: " + (x.Test_Points || "—"), x.Meter_or_Tool, x.Meter_Mode_or_Range, x.Value_Min ? (x.Value_Min + "–" + (x.Value_Max || "?") + " " + (x.Unit || "")) : ""].filter(Boolean).join(" · "))), "مفيش قياسات موثقة للموديل"),
+    block("اختبارات التشخيص", tests, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Test_Sequence || "") + " · " + (x.Symptom_or_Fault || "—")),
+      el("div", { class: "tiny" }, "النتيجة المتوقعة: " + (x.Expected_Result || "—")),
+      el("div", { class: "tiny" }, "البديلة: " + (x.Alternative_Result || "—"))), "مفيش اختبارات تشخيص للموديل"),
+    block("أكواد الأعطال", codes, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.Fault_Code || "—") + " · " + (x.Displayed_Text || "")),
+      el("div", { class: "tiny" }, "المعنى: " + (x.Manufacturer_Meaning || "—")),
+      el("div", { class: "tiny" }, "شروط الاكتشاف: " + (x.Detection_Conditions || "—"))), "مفيش أكواد أعطال موثقة للموديل"),
+    block("إجراءات الإصلاح", repairs, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, x.Symptom_or_Fault || "—"),
+      el("div", { class: "tiny" }, "السبب المؤكد: " + (x.Confirmed_Cause || "—")),
+      el("div", { class: "tiny" }, "الخطوات: " + (x.Repair_Steps || "—"))), "مفيش إجراءات إصلاح موثقة"),
+    block("توافق قطع الغيار", compat, (x) => el("div", { style: "margin-bottom:8px" },
+      el("div", {}, (x.OEM_Part_Number || "—") + " · " + (x.Part_Description || "")),
+      el("div", { class: "tiny" }, [x.Alternative_Part_Number, x.Compatibility_Type, x.Applicable_Serial_Range].filter(Boolean).join(" · "))), "مفيش توافق قطع مسجل"),
     el("div", { class: "section-title" }, "المصادر"),
     el("div", { class: "card" }, ...((m.sources || []).length ? m.sources.map((s) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, s.name || s.Source_Name || "—"),
       el("div", { class: "tiny" }, [s.type || s.Source_Type, s.page ? "صفحة " + s.page : "", s.link].filter(Boolean).join(" · ")))) :
       [el("div", { class: "muted" }, EMPTY + " — مفيش مصادر مسجلة للموديل ده")])),
     el("div", { class: "tiny", style: "margin-top:12px" }, "أي خانة مكتوب عليها «غير موثقة» معناها مفيش مستند يثبتها — مش صفر ومش تقدير.")
+  );
+  return page;
+}
+
+/* ---------- بحث شامل ---------- */
+export async function renderSearch() {
+  const page = el("div", { class: "page" }, loadingState());
+  const d = await loadDb2();
+  await loadModels();
+  let q = "";
+  const box = el("div", {});
+  const draw = () => {
+    const s = q.trim().toLowerCase();
+    if (!s) { box.replaceChildren(el("div", { class: "muted" }, "اكتب جزء من اسم مكوّن، كود قطعة (SP-)، كود عطل، قيمة قياس، وصف عطل، أو رقم موديل.")); return; }
+    const hit = (v) => String(v || "").toLowerCase().includes(s);
+    const comps = (d.components || []).filter((c) => hit(c.Component_Name_AR) || hit(c.Technical_Alias) || hit(c.SparePart_Ref) || hit(c.Component_ID) || hit(c.Component_Group)).slice(0, 20);
+    const models = MODELS.filter((m) => hit(m.model_number) || hit(m.model_id) || hit(m.product_code)).slice(0, 20);
+    const codes = [...(d.faultCodes || []), ...(d.modelFaultCodeDetails || [])].filter((c) => hit(c.Fault_Code) || hit(c.Displayed_Text) || hit(c.Manufacturer_Description)).slice(0, 20);
+    const vals = [...(d.modelReferenceValues || []), ...(d.modelMeasurements || [])].filter((r) => hit(r.Parameter) || hit(r.Value_Nominal) || hit(r.Value_Min) || hit(r.Test_Name)).slice(0, 20);
+    const flows = (d.flows || []).filter((f) => hit(f.Customer_Symptom) || hit(f.Potential_Causes)).slice(0, 20);
+    const sec = (title, items, render) => items.length ? el("div", {}, el("div", { class: "section-title" }, title + " (" + arNum(items.length) + ")"),
+      el("div", {}, ...items.map(render))) : null;
+    box.replaceChildren(
+      sec("مكوّنات", comps, (c) => el("div", { class: "card tap", onclick: () => location.hash = "#/dx/" + encodeURIComponent(c.Appliance_Name_AR) },
+        el("div", {}, el("h3", {}, c.Component_Name_AR),
+          el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref, c.Appliance_Name_AR].filter(Boolean).join(" · "))))),
+      sec("موديلات", models, (m) => el("div", { class: "card tap", onclick: () => location.hash = "#/md/" + m.id },
+        el("div", {}, el("h3", {}, m.model_number), el("div", { class: "tiny" }, [m.brand_name, m.appliance_name].filter(Boolean).join(" · "))))),
+      sec("أكواد أعطال", codes, (c) => el("div", { class: "card" }, el("div", {}, el("b", {}, c.Fault_Code || "—") + " · " + (c.Displayed_Text || "")),
+        el("div", { class: "tiny" }, c.Manufacturer_Description || c.Manufacturer_Meaning || ""))),
+      sec("قيم قياس", vals, (r) => el("div", { class: "card" }, el("div", {}, (r.Parameter || r.Test_Name || "—") + " · " + (r.Value_Nominal || "—") + " " + (r.Unit || "")),
+        el("div", { class: "tiny" }, [r.Component_ID, r.Model_ID].filter(Boolean).join(" · ")))),
+      sec("مسارات تشخيص", flows, (f) => el("div", { class: "card" }, el("div", {}, f.Customer_Symptom), el("div", { class: "tiny" }, f.Flow_ID + " · " + (f.Appliance_Name_AR || "")))),
+      el("div", { class: "tiny", style: "margin-top:10px" }, "النتايج من الجداول المحمّلة بس — مفيش أي قيمة مخترعة.")
+    );
+  };
+  draw();
+  page.replaceChildren(
+    el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
+    el("h2", { class: "title" }, "بحث فني"),
+    el("div", { class: "search" }, el("input", { placeholder: "مكوّن / كود قطعة / كود عطل / قيمة / رقم موديل", oninput: (e) => { q = e.target.value; draw(); } })),
+    box
   );
   return page;
 }
@@ -223,29 +287,29 @@ export function openModelForm(deviceName, existing) {
   for (const g of SCHEMA.groups) {
     body.append(el("div", { class: "section-title" }, g.ar));
     for (const f of g.fields) {
-      const cur = existing ? (fld(existing, f.k) || {}) : {};
+      const cur = existing && existing.fields ? existing.fields[f.k] || {} : {};
       const inp = el("input", { placeholder: EMPTY, value: cur.v || "" });
-      const sel = el("select", {},
-        ...SCHEMA.statuses.map((s) => el("option", { value: s.code, selected: (cur.st || "undocumented") === s.code ? true : null }, s.ar)));
+      const sel = el("select", {}, ...SCHEMA.statuses.map((s) => el("option", { value: s.code, selected: (cur.st || "undocumented") === s.code ? true : null }, s.ar)));
       inputs[f.k] = { inp, sel };
-      body.append(el("div", { style: "margin-bottom:10px" },
-        el("div", { class: "tiny" }, f.ar), inp, sel));
+      body.append(el("div", { style: "margin-bottom:10px" }, el("div", { class: "tiny" }, f.ar), inp, sel));
     }
   }
   const brandInp = el("input", { placeholder: "اسم الماركة (إنجليزي كما في الدليل)", value: existing ? existing.brand_name || "" : "" });
   const numInp = el("input", { placeholder: "رقم الموديل الكامل", value: existing ? existing.model_number || "" : "" });
+  const idInp = el("input", { placeholder: "Model_ID لو موجود (MD-...)", value: existing ? existing.model_id || "" : "" });
   const prodInp = el("input", { placeholder: "رقم المنتج / المنصة", value: existing ? existing.product_code || "" : "" });
-  const srcName = el("input", { placeholder: "اسم المصدر (مثال: Service Manual)" });
+  const srcName = el("input", { placeholder: "اسم المستند / المصدر" });
   const srcPage = el("input", { placeholder: "رقم الصفحة / القسم" });
-  const srcLink = el("input", { placeholder: "رابط المصدر" });
+  const srcLink = el("input", { placeholder: "رابط المستند" });
   body.prepend(
     el("div", { class: "section-title" }, "أساسيات"),
     el("div", { class: "tiny" }, "الجهاز"), el("input", { value: deviceName, disabled: true }),
     el("div", { class: "tiny" }, "الماركة"), brandInp,
     el("div", { class: "tiny" }, "رقم الموديل"), numInp,
+    el("div", { class: "tiny" }, "Model_ID"), idInp,
     el("div", { class: "tiny" }, "رقم المنتج"), prodInp,
-    el("div", { class: "section-title" }, "المصدر"),
-    el("div", { class: "tiny" }, "اسم المصدر"), srcName,
+    el("div", { class: "section-title" }, "المستند"),
+    el("div", { class: "tiny" }, "اسم المستند"), srcName,
     el("div", { class: "tiny" }, "الصفحة"), srcPage,
     el("div", { class: "tiny" }, "الرابط"), srcLink
   );
@@ -262,103 +326,73 @@ export function openModelForm(deviceName, existing) {
       const brandName = brandInp.value.trim();
       const key = [brandName || "—", deviceName, number].join("|");
       const payload = {
-        key, model_number: number, product_code: prodInp.value.trim(),
-        brand_name: brandName, appliance_name: deviceName,
-        fields,
+        key, kind: MODEL_KIND, model_id: idInp.value.trim(), model_number: number, product_code: prodInp.value.trim(),
+        brand_name: brandName, appliance_name: deviceName, fields,
         sources: srcName.value.trim() ? [{ name: srcName.value.trim(), page: srcPage.value.trim(), link: srcLink.value.trim(), type: "مرجع موديل" }] : (existing ? existing.sources || [] : []),
         updated_at: serverTimestamp()
       };
       try {
-        if (existing) {
-          await updateDoc(doc(db, MODELS_COL, existing.id), payload);
-          toast("تم تحديث الموديل");
-        } else {
+        if (existing) { await updateDoc(doc(db, MODELS_COL, existing.id), payload); toast("تم تحديث الموديل"); }
+        else {
           const dup = MODELS.find((x) => x.key === key);
           if (dup) { await updateDoc(doc(db, MODELS_COL, dup.id), payload); toast("الموديل موجود — تم تحديثه"); }
-          else { await setDoc(doc(collection(db, MODELS_COL)), { ...payload, kind: MODEL_KIND, created_at: serverTimestamp() }); toast("تم حفظ الموديل"); }
+          else { await setDoc(doc(collection(db, MODELS_COL)), { ...payload, created_at: serverTimestamp() }); toast("تم حفظ الموديل"); }
         }
         await logActivity(null, existing ? "تعديل موديل" : "إضافة موديل", number, [brandName, deviceName].filter(Boolean).join(" · "));
-        await loadModels(true);
-        close();
+        await loadModels(true); close();
         location.hash = "#/dx/" + encodeURIComponent(deviceName);
       } catch (e) { console.error(e); toast("فشل الحفظ: " + e.message, true); }
     } }, existing ? "حفظ التعديل" : "حفظ الموديل")
   ));
 }
 
-/* ---------- استيراد لصق من إكسل (TSV) — تحديث بدون تكرار ---------- */
+/* ---------- استيراد لصق من إكسل (TSV) ---------- */
 export function openImport(deviceName, modelId) {
-  const ta = el("textarea", { rows: 8, placeholder: "الصق الصفوف من إكسل (بما فيها صف العناوين).\nالأعمدة زي قالب الموديل/الأكواد/قيم القياس بالظبط." });
-  const hint = el("div", { class: "tiny" }, "المفتاح: ماركة + جهاز + رقم الموديل. نفس الموديل بيتحدّث مش بيتكرر.");
+  const ta = el("textarea", { rows: 8, placeholder: "الصق الصفوف من إكسل (بما فيها صف العناوين).\nالأعمدة زي جداول v2 بالظبط: Models / Fault_Codes / Model_Reference_Values / Model_Measurements ..." });
   openSheet("استيراد من إكسل", deviceName, (close) => el("div", {},
-    hint, ta,
+    el("div", { class: "tiny" }, "المفتاح: Model_ID — نفس الموديل بيتحدّث مش بيتكرر."),
+    ta,
     el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
       const rows = ta.value.trim().split(/\r?\n/).map((l) => l.split("\t"));
       if (rows.length < 2) return toast("الصق صف عناوين + صف بيانات على الأقل", true);
       const head = rows[0].map((h) => h.trim());
-      const recs = rows.slice(1).filter((r) => r.join("").trim()).map((r) => {
-        const o = {}; head.forEach((h, i) => { o[h] = (r[i] || "").trim(); }); return o;
-      });
+      const recs = rows.slice(1).filter((r) => r.join("").trim()).map((r) => { const o = {}; head.forEach((h, i) => { o[h] = (r[i] || "").trim(); }); return o; });
       try {
         const n = await importRecords(recs, deviceName, modelId);
         toast("تم استيراد " + arNum(n) + " صف");
-        await loadModels(true);
-        close();
-        location.reload();
+        await loadModels(true); close(); location.reload();
       } catch (e) { console.error(e); toast("فشل الاستيراد: " + e.message, true); }
     } }, "استيراد")
   ));
 }
 
-const ST_FROM_SHEET = (v) => {
-  const s = String(v || "").trim();
-  if (/مصنع|factory/i.test(s)) return "factory";
-  if (/مصدر فني|technical/i.test(s)) return "technical";
-  if (/غير مكتمل|incomplete/i.test(s)) return "incomplete";
-  if (/غير متاح|unavailable/i.test(s)) return "unavailable";
-  return "undocumented";
-};
-
 export async function importRecords(recs, deviceName, modelId) {
-  await loadSchema();
+  await loadDb2();
   await loadModels(true);
   let count = 0;
   for (const r of recs) {
-    const number = r.Model_Number || r["رقم الموديل"] || "";
-    const brand = r.Brand_Name_EN || r["الماركة"] || "";
+    const number = r.Model_Number || "";
+    const brand = r.Brand_Name_EN || "";
     const device = r.Appliance_Name_AR || deviceName;
     const status = ST_FROM_SHEET(r.Verification_Status || r.Model_Status);
     let model = modelId ? MODELS.find((m) => m.id === modelId)
       : MODELS.find((m) => (r.Model_ID && m.model_id === r.Model_ID) || (number && m.key === [brand || "—", device, number].join("|")));
     if (!model && number) {
       const payload = {
-        key: [brand || "—", device, number].join("|"), model_id: r.Model_ID || "",
+        key: [brand || "—", device, number].join("|"), kind: MODEL_KIND, model_id: r.Model_ID || "",
         model_number: number, product_code: r["Product_Code/Platform"] || "",
-        brand_name: brand, appliance_name: device, fields: {},
-        sources: [], refs: [], codes: [], diagrams: [], guides: [],
+        brand_name: brand, appliance_name: device, fields: {}, sources: [],
         created_at: serverTimestamp(), updated_at: serverTimestamp()
       };
       const ref = doc(collection(db, MODELS_COL));
-      await setDoc(ref, { ...payload, kind: MODEL_KIND });
+      await setDoc(ref, payload);
       model = { id: ref.id, ...payload };
       MODELS.push(model);
     }
     if (!model) continue;
     const patch = {};
-    if (r.Fault_Code) {
-      patch.codes = [...(model.codes || []), {
-        Code: r.Fault_Code, Text: r.Displayed_Text || "", Description: r.Manufacturer_Description || "",
-        Causes: r.Possible_Causes || "", Test: r.Confirmation_Test || "", Reset: r.Reset_or_Service_Procedure || "",
-        Source: r.Source_Document || "", Status: status
-      }];
-    }
-    if (r.Parameter) {
-      patch.refs = [...(model.refs || []), {
-        Component_ID: r.Component_ID || "", Parameter: r.Parameter, Min: r.Value_Min || "", Nominal: r.Value_Nominal || "",
-        Max: r.Value_Max || "", Unit: r.Unit || "", Condition: r.Test_Condition || "", Method_ID: r.Measurement_Method_ID || "",
-        Source: r.Source_Document || "", Page: r.Source_Page_or_Section || "", Status: status
-      }];
-    }
+    if (r.Fault_Code) patch.codes = [...(model.codes || []), { Code: r.Fault_Code, Text: r.Displayed_Text || "", Description: r.Manufacturer_Description || "", Causes: r.Possible_Causes || "", Test: r.Confirmation_Test || "", Source: r.Source_Document || "", Status: status }];
+    if (r.Parameter) patch.refs = [...(model.refs || []), { Component_ID: r.Component_ID || "", Parameter: r.Parameter, Min: r.Value_Min || "", Nominal: r.Value_Nominal || "", Max: r.Value_Max || "", Unit: r.Unit || "", Condition: r.Test_Condition || "", Method_ID: r.Measurement_Method_ID || "", Source: r.Source_Document || "", Page: r.Source_Page_or_Section || "", Status: status }];
     if (Object.keys(patch).length) await updateDoc(doc(db, MODELS_COL, model.id), { ...patch, updated_at: serverTimestamp() });
     count++;
   }

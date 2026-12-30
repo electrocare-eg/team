@@ -1,14 +1,14 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=50";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=50";
-import { logActivity } from "./store.js?v=50";
-import { modelsTab } from "./models.js?v=50";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=51";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=51";
+import { logActivity } from "./store.js?v=51";
+import { modelsTab } from "./models.js?v=51";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=50");
+  const r = await fetch("./seed/diagnosis.json?v=51");
   DX = await r.json();
   return DX;
 }
@@ -83,7 +83,8 @@ export async function renderDxLibrary(ME) {
       el("div", { class: "chips" },
         [["dev", "الأجهزة"], ["brand", "الماركات"]].map(([k, label]) =>
           el("button", { class: "chip" + (mode === k ? " on" : ""), onclick: () => { mode = k; draw(); } }, label)),
-        el("button", { class: "chip", onclick: () => location.hash = "#/coverage" }, "التغطية والجودة")),
+        el("button", { class: "chip", onclick: () => location.hash = "#/coverage" }, "التغطية والجودة"),
+        el("button", { class: "chip", onclick: () => location.hash = "#/search" }, "بحث فني")),
       el("div", { class: "search" }, el("input", { placeholder: mode === "dev" ? "دوّر على جهاز" : "دوّر على ماركة", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })),
       mode === "dev" ? listNode : brandCards(),
       el("div", { class: "tiny", style: "margin-top:12px" }, "الموديلات وأكواد الأعطال وقيم القياس المرجعية غير موثقة في المصدر — بتظهر «غير موثقة» ومفيش أي قيمة مخترعة.")
@@ -347,7 +348,7 @@ export function openFlow(flow, ctx = null) {
             state.confirmed = { componentName: c.Component_Name_AR, componentId: c.Component_ID, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
             if (ctx && ctx.wo) {
               try {
-                const { updateWorkOrder } = await import("./store.js?v=50");
+                const { updateWorkOrder } = await import("./store.js?v=51");
                 await updateWorkOrder(ctx.wo.id, {
                   diagnostics: { ...(ctx.wo.diagnostics || {}), confirmed: state.confirmed, flowId: f.Flow_ID, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" }
                 }, ctx.ME, "تشخيص مؤكد · " + c.Component_Name_AR);
