@@ -1,13 +1,13 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=103";
-import { importSheetBookings, listBookings } from "./store.js?v=103";
-import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=103";
+import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=104";
+import { importSheetBookings, listBookings } from "./store.js?v=104";
+import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=104";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("./seed/diagnosis.json?v=103").then((r) => r.json()).catch(() => null),
-    fetch("./seed/parts.json?v=103").then((r) => r.json()).catch(() => null)
+    fetch("./seed/diagnosis.json?v=104").then((r) => r.json()).catch(() => null),
+    fetch("./seed/parts.json?v=104").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];
@@ -50,8 +50,13 @@ export async function renderImport(ME) {
 
   const bkey = (code, phone) => String(code || "") + "|" + String(phone || "").replace(/\D/g, "");
   const have = new Set(existing.map((b) => bkey(b.orderCode, b.phone)).filter((k) => k !== "|"));
+  // أكواد قديمة اتشالت بعد إعادة الترقيم — بتتعرض «كود قديم» ومش بتتستورد
+  const retired = new Set();
+  for (const b of existing) for (const h of (b.codeHistory || [])) if (h && h.from) retired.add(String(h.from));
   const rows = Array.isArray(seed) ? seed : [];
-  const fresh = rows.filter((r) => r.orderCode && !have.has(bkey(r.orderCode, r.phone)));
+  const isOld = (r) => retired.has(String(r.orderCode || ""));
+  const fresh = rows.filter((r) => r.orderCode && !isOld(r) && !have.has(bkey(r.orderCode, r.phone)));
+  const oldCount = rows.filter(isOld).length;
 
   const kids = [
     el("h2", { class: "title" }, "استيراد الحجوزات من الشيت"),
@@ -63,11 +68,12 @@ export async function renderImport(ME) {
       el("div", { class: "tiny", style: "margin-top:4px" }, "الاستيراد بيقرا الحجوزات من الملف ده. محتاج تصدير الشيت أو ملف الـ٨ حجوزات الأول، وبعدها الاستيراد هيشتغل من غير أي إدخال يدوي.")));
   } else {
     kids.push(el("div", { class: "card" },
-      el("div", { class: "tiny", style: "font-weight:700" }, "في الملف: " + arNum(rows.length) + " حجز · جديد للاستيراد: " + arNum(fresh.length))));
+      el("div", { class: "tiny", style: "font-weight:700" }, "في الملف: " + arNum(rows.length) + " حجز · جديد للاستيراد: " + arNum(fresh.length)),
+      oldCount ? el("div", { class: "tiny", style: "margin-top:4px" }, arNum(oldCount) + " صف بكود قديم (قبل إعادة الترقيم) — بيتخطى تلقائيًا ومش بيتضاف تاني")):null));
     kids.push(el("div", {}, rows.slice(0, 40).map((r) => el("div", { class: "card" },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, r.name || "—"), el("div", { class: "tiny" }, (r.orderCode || "") + " · " + (r.phone || ""))),
-        el("span", { class: "pill " + (have.has(bkey(r.orderCode, r.phone)) ? "done" : "work") }, have.has(bkey(r.orderCode, r.phone)) ? "موجود" : "جديد")),
+        el("span", { class: "pill " + (isOld(r) || have.has(bkey(r.orderCode, r.phone)) ? "done" : "work") }, isOld(r) ? "كود قديم" : (have.has(bkey(r.orderCode, r.phone)) ? "موجود" : "جديد"))),
       el("div", { class: "tiny", style: "margin-top:4px" }, [r.device, r.city, r.village].filter(Boolean).join(" · "))))));
     kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
       try { const n = await importSheetBookings(ME); toast("اتضاف " + n + " حجز"); location.hash = "#/bookings"; }
