@@ -18,7 +18,8 @@ onAuthStateChanged(auth, async (user) => {
     ME = { uid: user.uid, email: user.email, name: user.email, role: "", pending: true };
     renderPending(); return;
   }
-  ME = { uid: user.uid, email: user.email, ...snap.data() };
+  const d = snap.data();
+  ME = { uid: user.uid, email: user.email, name: d.name || (user.email || "").split("@")[0], ...d };
   location.hash = location.hash && location.hash !== "#/" ? location.hash : "#/home";
   render();
 
@@ -137,7 +138,7 @@ async function renderHome() {
 
   root.replaceChildren(shell("home",
     el("div", { class: "page" },
-      el("h2", { class: "title" }, "أهلاً " + (ME.name || "").split(" ")[0]),
+      el("h2", { class: "title" }, "أهلاً " + ((ME.name || ME.email || "").split(" ")[0] || "")),
       el("div", { class: "subtitle" }, fmtDate(new Date()) + " — نظرة سريعة على الشغل"),
       el("div", { class: "stats" }, cards.map(([label, val, cls]) =>
         el("div", { class: "stat " + (cls || "") }, el("b", {}, arNum(val)), el("span", {}, label)))),
