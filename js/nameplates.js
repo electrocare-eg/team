@@ -1,11 +1,11 @@
 /* أرشيف لوحات المواصفات (صور) — الصور بتتخزن في درايف، واللينك بيتخزن مع بيانات الموديل.
    قاعدة التخزين: Firestore ← settings/np_<Model_ID> (قواعد المشروع بتسمح بالكتابة على settings).
    ممنوع الكتابة فوق لوحة قديمة — كل لوحة سطر مستقل. القيم الفاضية بتظهر «غير موثقة». */
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=113";
-import { el, toast, arNum, openSheet } from "./ui.js?v=113";
-import { logActivity } from "./store.js?v=113";
-import { ocrImage, shrink } from "./ocr.js?v=113";
-import { DEFAULT_ENDPOINT } from "./sync.js?v=113";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=114";
+import { el, toast, arNum, openSheet } from "./ui.js?v=114";
+import { logActivity } from "./store.js?v=114";
+import { ocrImage, shrink } from "./ocr.js?v=114";
+import { DEFAULT_ENDPOINT } from "./sync.js?v=114";
 
 const EMPTY = "غير موثقة";
 
@@ -142,9 +142,14 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
     const lab = (t, node) => el("div", { style: "margin-bottom:8px" }, el("div", { class: "tiny", style: "margin-bottom:4px" }, t), node);
 
     const cam = el("input", { type: "file", accept: "image/*", capture: "environment", class: "input", style: "margin-top:8px" });
+    let uploading = false;
     cam.addEventListener("change", async (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
+      // منع الرفع المكرر: نفس الملف (اسم+مقاس+وقت) أو رفع شغال بالفعل
+      const sig = [f.name, f.size, f.lastModified].join("|");
+      if (uploading || sig === state.lastSig) { e.target.value = ""; return; }
+      uploading = true; state.lastSig = sig;
       state.err = ""; state.text = "";
       state.busy = "رفع الصورة على درايف…"; state.prog = 0; draw();
       try {
@@ -166,6 +171,9 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
         else if (!filled.length) state.err = "الصورة مرفوعة، والنص اتقرأ بس مفيش قيمة اتطابقت — اكتب الخانات بإيدك.";
       } catch (err) {
         state.err = "الرفع فشل: " + (err && err.message ? err.message : "خطأ");
+      } finally {
+        uploading = false;
+        e.target.value = "";
       }
       state.busy = ""; draw();
     });
