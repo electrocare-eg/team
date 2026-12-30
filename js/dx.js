@@ -3,6 +3,7 @@ import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "
 import { logActivity } from "./store.js?v=80";
 import { modelsTab } from "./models.js?v=80";
 import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=80";
+import { openRefFlow } from "./refdx.js?v=80";
 
 let DX = null;
 let PARTS_BY_CODE = {};
@@ -27,6 +28,8 @@ async function loadPartsIndex() {
 const uniq = (arr) => [...new Set(arr.filter(Boolean))];
 
 /* ربط اسم الجهاز في التطبيق بفئة الجهاز في قاعدة التشخيص */
+export const COOLING = ["الثلاجة المنزلية", "الديب فريزر الأفقي", "الفريزر الرأسي", "ثلاجة العرض التجارية", "الميني بار", "كولدير / مبرد مياه"];
+
 export const APPLIANCE_MAP = {
   "ثلاجة": "الثلاجة المنزلية", "ثلاجة عرض": "ثلاجة العرض التجارية", "ديب فريزر": "الديب فريزر الأفقي",
   "فريزر رأسي": "الفريزر الرأسي", "ميني بار": "الميني بار", "كولر مياه": "كولدير / مبرد مياه",
@@ -371,6 +374,12 @@ export function openFlow(flow, ctx = null) {
       kids.push(el("div", { class: "card", style: "background:#F4F7FA" },
         el("h3", {}, "شكوى العميل"), el("div", { class: "muted" }, flow.Customer_Symptom),
         el("div", { class: "tiny", style: "margin-top:6px" }, "الأولوية: " + (flow.Priority || "—"))));
+      if (COOLING.includes(flow.Appliance_Name_AR)) {
+        kids.push(el("div", { class: "card", style: "background:#E8FBF7" },
+          el("h3", {}, "تشخيص دورة التبريد — قراءات ضغط/حرارة/أمبير"),
+          el("div", { class: "tiny", style: "margin-top:4px" }, "ابدأ من هنا: ضغط سكون، سحب، طرد، سوبرهيت، سبكولينج، أمبير، وفرق حرارة على الفلتر المجفف — مش أوم."),
+          el("button", { class: "btn primary sm", style: "margin-top:8px", onclick: () => openRefFlow(flow) }, "ابدأ قراءات دورة التبريد")));
+      }
 
       const questions = String(flow.Triage_Questions || "").split("؟").map((s) => s.trim()).filter(Boolean);
       kids.push(el("div", { class: "section-title" }, "أسئلة الفرز (١)"));
