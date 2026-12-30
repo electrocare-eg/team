@@ -1,12 +1,15 @@
-import { db, collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "./fb.js?v=31";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState } from "./ui.js?v=31";
-import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=31";
+import { db, collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "./fb.js?v=32";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState } from "./ui.js?v=32";
+import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=32";
 
 export async function renderTeam(ME) {
   const page = el("div", { class: "page" }, loadingState());
   const users = await listUsers().catch(() => []);
   const techs = users.filter((u) => u.role === "tech");
   const others = users.filter((u) => u.role !== "tech");
+  const activeAdmins = users.filter((u) => u.role === "admin" && u.active !== false);
+  /* المسح: مش لحسابك، ومش لآخر مدير نظام مفعّل */
+  const canRemove = (u) => can(ME, "users.manage") && u.id !== ME.uid && (u.role !== "admin" || activeAdmins.length > 1);
 
   const row = (u) => el("div", { class: "card" },
     el("div", { class: "row between" },
@@ -21,7 +24,7 @@ export async function renderTeam(ME) {
               toast(u.active === false ? "اتفعّل" : "اتوقف"); location.reload();
             } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
           } }, u.active === false ? "تفعيل" : "إيقاف"),
-          el("button", { class: "btn sm danger", onclick: () => removeUser(ME, u) }, "مسح"))
+          canRemove(u) ? el("button", { class: "btn sm danger", onclick: () => removeUser(ME, u) }, "مسح") : null)
       : null);
 
   page.replaceChildren(
