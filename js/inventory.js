@@ -1,19 +1,20 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=42";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState } from "./ui.js?v=42";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=42";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=43";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=43";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=43";
 
 let PARTS = [];
 let TAB = "part";
-let FAMILIES = [];
-let DEVICES = [];
+let GROUPS = [];
+let DEVICE_FILTER = "";
+let TEXT_FILTER = "";
 
-const serialText = (v) => (v === null || v === undefined || v === "") ? "" : String(v).replace(/\.0+$/, "");
+const num = (v) => (v === null || v === undefined || v === "") ? null : Number(v);
+const fmtNum = (v) => (v === null || v === undefined || v === "") ? "غير محددة" : arNum(v);
 
 export async function loadParts() {
-  const res = await getDocs(query(collection(db, "parts"), orderBy("serial", "asc"), limit(800)));
+  const res = await getDocs(query(collection(db, "parts"), orderBy("code", "asc"), limit(2000)));
   PARTS = res.docs.map((d) => ({ id: d.id, ...d.data() }));
-  FAMILIES = [...new Set(PARTS.map((p) => p.family).filter(Boolean))].sort();
-  DEVICES = [...new Set(PARTS.map((p) => p.device).filter(Boolean))].sort();
+  GROUPS = [...new Set(PARTS.map((p) => p.group).filter(Boolean))].sort();
   return PARTS;
 }
 
@@ -23,25 +24,35 @@ export async function renderInventory(ME) {
   if (!PARTS.length) await loadParts().catch(() => {});
 
   const draw = () => {
-    const list = PARTS.filter((p) => (p.kind || "part") === TAB);
-    const noQty = list.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
+    const tabList = PARTS.filter((p) => (p.kind || "part") === TAB);
+    const q = TEXT_FILTER.trim().toLowerCase();
+    const list = tabList.filter((p) => {
+      if (DEVICE_FILTER && p.device !== DEVICE_FILTER && p.deviceAlt !== DEVICE_FILTER) return false;
+      if (!q) return true;
+      return [p.name, p.alt, p.code, p.group, p.brand, p.oem].filter(Boolean).join(" ").toLowerCase().includes(q);
+    });
+    const noQty = tabList.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
+    const devCount = DEVICE_FILTER ? list.length : 0;
+
     page.replaceChildren(
       el("div", { class: "row between" },
         el("div", {}, el("h2", { class: "title" }, "المخزن"),
-          el("div", { class: "subtitle" }, arNum(list.length) + " صنف · " + arNum(noQty) + " بدون كمية")),
+          el("div", { class: "subtitle" }, arNum(tabList.length) + (TAB === "part" ? " قطعة غيار" : " معدة") + " · " + arNum(noQty) + " بدون كمية" + (DEVICE_FILTER ? " · " + DEVICE_FILTER + ": " + arNum(devCount) : ""))),
         el("div", { class: "row" },
           can(ME, "parts.write") && !PARTS.length ? el("button", { class: "btn ghost sm", onclick: () => importCatalog(ME, draw) }, "استيراد الكتالوج") : null,
           can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, draw) }, "+ إضافة") : null)),
       el("div", { class: "chips" },
         [["part", "قطع غيار"], ["equipment", "معدات"]].map(([k, label]) =>
-          el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; draw(); } }, label))),
-      el("div", { class: "search" }, el("input", { placeholder: "دوّر باسم الصنف", oninput: (e) => {
-        const q = e.target.value.trim();
-        listNode.replaceChildren(...(q ? list.filter((p) => (p.name || "").includes(q)) : list).map((p) => partCard(p, ME, draw)));
-      } })),
+          el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; DEVICE_FILTER = ""; draw(); } }, label))),
+      el("div", { class: "field" },
+        el("label", {}, "الجهاز"),
+        el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; draw(); } },
+          el("option", { value: "" }, "كل الأجهزة"),
+          DEVICES.map((d) => el("option", { value: d, selected: d === DEVICE_FILTER }, d)))),
+      el("div", { class: "search" }, el("input", { value: TEXT_FILTER, placeholder: "دوّر بالاسم أو المرادف أو الكود (SP-00001)", oninput: (e) => { TEXT_FILTER = e.target.value; draw(); } })),
       (listNode = el("div", {}, list.map((p) => partCard(p, ME, draw))))
     );
-    if (!list.length) listNode.replaceChildren(emptyState("مفيش أصناف في القسم ده."));
+    if (!list.length) listNode.replaceChildren(emptyState("مفيش أصناف مطابقة."));
   };
   let listNode;
   draw();
@@ -53,19 +64,23 @@ export function nextSerial() {
   return nums.length ? Math.max(...nums) + 1 : 1;
 }
 
-/* استيراد الكتالوج من seed/parts.json — بيستخدم مرة واحدة لو المخزن فاضي */
+function nextCode() {
+  const nums = PARTS.map((p) => /^SP-(\d+)$/.test(p.code || "") ? Number(p.code.slice(3)) : 0);
+  const max = nums.length ? Math.max(...nums) : 0;
+  return "SP-" + String(max + 1).padStart(5, "0");
+}
+
+/* استيراد قاموس قطع الغيار من seed/parts.json */
 async function importCatalog(ME, redraw) {
-  if (!confirm("استيراد كتالوج قطع الغيار كامل؟ (بيستخدم مرة واحدة لو المخزن فاضي)")) return;
+  if (!confirm("استيراد قاموس قطع الغيار كامل؟ (بيستخدم مرة واحدة لو المخزن فاضي)")) return;
   const res = await fetch("./seed/parts.json?v=" + Date.now());
   const rows = await res.json();
   let added = 0;
-  for (let i = 0; i < rows.length; i += 400) {
+  for (let i = 0; i < rows.length; i += 300) {
     const batch = writeBatch(db);
-    for (const r of rows.slice(i, i + 400)) {
+    for (const r of rows.slice(i, i + 300)) {
       batch.set(doc(collection(db, "parts")), {
-        serial: Number(r.serial) || null, name: r.name || "", family: r.family || "",
-        device: r.device || "غير محدد", brand: r.brand || "", spec: r.spec || "",
-        kind: r.kind || "part", qty: null, source: "seed",
+        ...r, serial: added + 1, active: true,
         createdAt: serverTimestamp(), createdBy: ME.uid
       });
       added++;
@@ -73,72 +88,78 @@ async function importCatalog(ME, redraw) {
     await batch.commit();
   }
   await logActivity(ME, "استيراد الكتالوج", String(added), "");
-  toast("اتستورد " + added + " صنف");
+  toast("اتستورد " + added + " قطعة");
+  await loadParts();
   redraw();
 }
 
 function partCard(p, ME, redraw) {
-  const qty = (p.qty === null || p.qty === undefined || p.qty === "") ? "غير محددة" : arNum(p.qty);
   return el("div", { class: "card" },
     el("div", { class: "row between" },
-      el("div", {}, el("h3", {}, p.name || "—"),
-        el("div", { class: "muted" }, [p.family, p.device, p.brand, p.spec].filter(Boolean).join(" · "))),
-      el("span", { class: "pill" + (qty === "غير محددة" ? " late" : "") }, qty)),
-    el("div", { class: "row between", style: "margin-top:6px" },
-      el("span", { class: "tiny" }, "مسلسل " + (serialText(p.serial) || "—")),
+      el("div", {},
+        el("h3", {}, p.name || "—"),
+        el("div", { class: "muted" }, [p.group, p.device].filter(Boolean).join(" · ")),
+        el("div", { class: "tiny" }, [p.code, p.alt].filter(Boolean).join(" · "))),
+      el("span", { class: "pill " + (p.qty ? "done" : "late") }, fmtNum(p.qty))),
+    el("div", { class: "row between", style: "margin-top:8px" },
+      el("span", { class: "tiny" }, [p.brand, p.model].filter(Boolean).join(" · ") || (p.nature || "")),
       can(ME, "parts.write") ? el("button", { class: "btn sm ghost", onclick: () => openEditPart(p, ME, redraw) }, "تعديل") : null));
 }
 
 function selectOrText(id, label, options, value = "") {
-  const sel = el("select", { id: "f_" + id }, el("option", { value: "" }, "—"),
-    options.map((o) => el("option", { value: o, selected: o === value }, o)),
-    el("option", { value: "__new" }, "قيمة جديدة…"));
-  const inp = el("input", { id: "f_" + id + "_new", placeholder: "اكتب القيمة الجديدة", hidden: true });
-  sel.onchange = () => { inp.hidden = sel.value !== "__new"; };
-  return el("div", { class: "field" }, el("label", {}, label), sel, inp);
+  return el("div", { class: "field" }, el("label", {}, label),
+    el("input", { id: "f_" + id, list: "l_" + id, value: value || "", autocomplete: "off" }),
+    el("datalist", { id: "l_" + id }, options.map((o) => el("option", { value: o }))));
 }
 
-const val = (id) => {
-  const s = document.getElementById("f_" + id), n = document.getElementById("f_" + id + "_new");
-  if (s && s.value === "__new") return (n && n.value.trim()) || "";
-  return s ? s.value : "";
-};
-
-function openAddPart(ME, kind, redraw) {
-  openSheet(kind === "equipment" ? "إضافة معدة" : "إضافة قطعة", "الشاشة تفضل مفتوحة بعد الحفظ — تضيف ورا بعض", (close) => {
+export function openAddPart(ME, kind, redraw) {
+  openSheet(kind === "equipment" ? "إضافة معدة" : "إضافة قطعة غيار", "الكود بيتحدد تلقائيًا", (close) => {
     const body = el("div", {},
-      el("div", { class: "field" }, el("label", {}, "الاسم"), el("input", { id: "f_name" })),
-      selectOrText("family", "نوع القطعة", FAMILIES),
-      selectOrText("device", "الجهاز", DEVICES.filter((d) => d !== "—")),
-      el("div", { class: "field" }, el("label", {}, "الماركة"), el("input", { id: "f_brand" })),
-      el("div", { class: "field" }, el("label", {}, "المقاس / الرقم"), el("input", { id: "f_spec" })),
+      selectOrText("device", "الجهاز", DEVICES, ""),
+      el("div", { class: "field" }, el("label", {}, "المجموعة"), el("input", { id: "f_group", list: "l_group" }),
+        el("datalist", { id: "l_group" }, GROUPS.map((g) => el("option", { value: g })))),
+      el("div", { class: "field" }, el("label", {}, "اسم القطعة"), el("input", { id: "f_name" })),
+      el("div", { class: "field" }, el("label", {}, "تسمية بديلة / مرادف"), el("input", { id: "f_alt" })),
       el("div", { class: "grid2" },
-        el("div", { class: "field" }, el("label", {}, "الكمية"), el("input", { id: "f_qty", type: "number", inputmode: "numeric" })),
-        el("div", { class: "field" }, el("label", {}, "الحد الأدنى"), el("input", { id: "f_min", type: "number", inputmode: "numeric" }))),
+        el("div", { class: "field" }, el("label", {}, "رقم OEM"), el("input", { id: "f_oem", dir: "ltr" })),
+        el("div", { class: "field" }, el("label", {}, "بديل / رقم مكافئ"), el("input", { id: "f_altCode", dir: "ltr" }))),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "الماركة المتوافقة"), el("input", { id: "f_brand" })),
+        el("div", { class: "field" }, el("label", {}, "الموديل المتوافق"), el("input", { id: "f_model", dir: "ltr" }))),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "أصلي أم بديل"), el("input", { id: "f_origin", list: "l_origin" }),
+          el("datalist", { id: "l_origin" }, ["أصلي", "بديل"].map((o) => el("option", { value: o })))),
+        el("div", { class: "field" }, el("label", {}, "وحدة القياس"), el("input", { id: "f_unit", value: "قطعة" }))),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "حد إعادة الطلب"), el("input", { id: "f_reorder", type: "number" })),
+        el("div", { class: "field" }, el("label", {}, "الكمية الحالية"), el("input", { id: "f_qty", type: "number" }))),
+      el("div", { class: "field" }, el("label", {}, "موقع التخزين"), el("input", { id: "f_location" })),
       el("div", { class: "grid2" },
         el("div", { class: "field" }, el("label", {}, "سعر الشراء"), el("input", { id: "f_cost", type: "number", inputmode: "decimal" })),
         el("div", { class: "field" }, el("label", {}, "سعر البيع"), el("input", { id: "f_price", type: "number", inputmode: "decimal" }))),
+      el("div", { class: "field" }, el("label", {}, "المورد"), el("input", { id: "f_supplier" })),
+      el("div", { class: "field" }, el("label", {}, "ملاحظات"), el("input", { id: "f_invNotes" })),
       el("button", { class: "btn primary block", id: "savePart" }, "حفظ وإضافة تانية")
     );
+    const g = (id) => document.getElementById("f_" + id).value.trim();
     body.querySelector("#savePart").onclick = async (e) => {
-      const name = document.getElementById("f_name").value.trim();
-      if (!name) { toast("اكتب اسم الصنف", true); return; }
+      const name = g("name");
+      if (!name) { toast("اكتب اسم القطعة", true); return; }
       e.target.disabled = true;
       try {
-        const num = (id) => { const v = document.getElementById("f_" + id).value; return v === "" ? null : Number(v); };
         const data = {
-          name, family: val("family"), device: val("device") || "غير محدد",
-          brand: document.getElementById("f_brand").value.trim(),
-          spec: document.getElementById("f_spec").value.trim(),
-          qty: num("qty"), minQty: num("min"), cost: num("cost"), price: num("price"),
-          kind, serial: nextSerial(), source: "manual",
-          createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
+          code: nextCode(), device: g("device") || "غير محدد", deviceAlt: "", group: g("group"),
+          name, alt: g("alt"), oem: g("oem"), altCode: g("altCode"), brand: g("brand"), model: g("model"),
+          origin: g("origin"), unit: g("unit") || "قطعة", reorderPoint: num(g("reorder")),
+          qty: num(g("qty")), location: g("location"), cost: num(g("cost")), price: num(g("price")),
+          supplier: g("supplier"), invNotes: g("invNotes"), kind, serial: nextSerial(), source: "manual",
+          active: true, createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
         };
         const ref = await addDoc(collection(db, "parts"), data);
         PARTS.push({ id: ref.id, ...data });
-        await logActivity(ME, kind === "equipment" ? "إضافة معدة" : "إضافة قطعة", name, "");
-        toast("اتحفظ: " + name);
-        ["name", "brand", "spec", "qty", "min", "cost", "price"].forEach((id) => { const n = document.getElementById("f_" + id); if (n) n.value = ""; });
+        await logActivity(ME, kind === "equipment" ? "إضافة معدة" : "إضافة قطعة", name, data.code);
+        toast("اتحفظ: " + data.code);
+        ["name", "alt", "oem", "altCode", "brand", "model", "qty", "reorder", "location", "cost", "price", "supplier", "invNotes"].forEach((id) => { const n = document.getElementById("f_" + id); if (n) n.value = ""; });
         e.target.disabled = false;
         redraw();
       } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + (err.message || err), true); e.target.disabled = false; }
@@ -148,38 +169,43 @@ function openAddPart(ME, kind, redraw) {
 }
 
 function openEditPart(p, ME, redraw) {
-  openSheet("تعديل " + (p.name || ""), "مسلسل " + (serialText(p.serial) || "—"), (close) => {
+  openSheet("تعديل " + (p.name || ""), p.code || "بدون كود", (close) => {
+    const f = (label, id, value, type = "text") => el("div", { class: "field" },
+      el("label", {}, label), el("input", { id: "f_e_" + id, type, value: value ?? "", dir: ["oem", "altCode", "model"].includes(id) ? "ltr" : "rtl" }));
     const body = el("div", {},
-      el("div", { class: "field" }, el("label", {}, "الاسم"), el("input", { id: "f_e_name", value: p.name || "" })),
-      selectOrText("e_device", "الجهاز", DEVICES.filter((d) => d !== "—"), p.device),
-      selectOrText("e_family", "نوع القطعة", FAMILIES, p.family),
-      el("div", { class: "field" }, el("label", {}, "الماركة"), el("input", { id: "f_e_brand", value: p.brand || "" })),
-      el("div", { class: "field" }, el("label", {}, "المقاس"), el("input", { id: "f_e_spec", value: p.spec || "" })),
-      el("div", { class: "field" }, el("label", {}, "الكمية الجديدة (بتتسجل كتسوية)"), el("input", { id: "f_e_qty", type: "number", value: p.qty ?? "" })),
-      el("div", { class: "field" }, el("label", {}, "سبب التسوية"), el("input", { id: "f_e_reason", placeholder: "جرد / تالف / تصحيح" })),
-      el("div", { class: "grid2" },
-        el("div", { class: "field" }, el("label", {}, "الحد الأدنى"), el("input", { id: "f_e_min", type: "number", value: p.minQty ?? "" })),
-        el("div", { class: "field" }, el("label", {}, "سعر الشراء"), el("input", { id: "f_e_cost", type: "number", value: p.cost ?? "" }))),
-      el("div", { class: "field" }, el("label", {}, "سعر البيع"), el("input", { id: "f_e_price", type: "number", value: p.price ?? "" })),
+      f("اسم القطعة", "name", p.name),
+      f("تسمية بديلة / مرادف", "alt", p.alt),
+      selectOrText("e_group", "المجموعة", GROUPS, p.group || ""),
+      selectOrText("e_device", "الجهاز", DEVICES, p.device || ""),
+      f("رقم OEM", "oem", p.oem),
+      f("بديل / رقم مكافئ", "altCode", p.altCode),
+      f("الماركة المتوافقة", "brand", p.brand),
+      f("الموديل المتوافق", "model", p.model),
+      f("أصلي أم بديل", "origin", p.origin),
+      f("وحدة القياس", "unit", p.unit || "قطعة"),
+      f("حد إعادة الطلب", "reorder", p.reorderPoint, "number"),
+      f("الكمية الحالية (بتتسجل كتسوية)", "qty", p.qty, "number"),
+      f("سبب التسوية", "reason", ""),
+      f("موقع التخزين", "location", p.location),
+      f("سعر الشراء", "cost", p.cost, "number"),
+      f("سعر البيع", "price", p.price, "number"),
+      f("المورد", "supplier", p.supplier),
+      f("ملاحظات", "invNotes", p.invNotes),
       el("button", { class: "btn primary block", onclick: async () => {
-        const g = (id) => { const v = document.getElementById("f_" + id).value; return v === "" ? null : Number(v); };
+        const g = (id) => document.getElementById("f_e_" + id).value.trim();
         const before = { ...p };
         const patch = {
-          name: document.getElementById("f_e_name").value.trim() || p.name,
-          device: val("e_device") || "غير محدد", family: val("e_family"),
-          brand: document.getElementById("f_e_brand").value.trim(),
-          spec: document.getElementById("f_e_spec").value.trim(),
-          minQty: g("e_min"), cost: g("e_cost"), price: g("e_price")
+          name: g("name") || p.name, alt: g("alt"), group: g("e_group"), device: g("e_device") || p.device,
+          oem: g("oem"), altCode: g("altCode"), brand: g("brand"), model: g("model"), origin: g("origin"),
+          unit: g("unit") || "قطعة", reorderPoint: num(g("reorder")), location: g("location"),
+          cost: num(g("cost")), price: num(g("price")), supplier: g("supplier"), invNotes: g("invNotes")
         };
-        await editRecord("parts", p.id, before, patch, ME, p.name || p.id,
-          ["name", "device", "family", "brand", "spec", "minQty", "cost", "price"]);
-        Object.assign(p, patch);
-        const qtyRaw = document.getElementById("f_e_qty").value;
-        if (qtyRaw !== "" && Number(qtyRaw) !== Number(p.qty ?? 0)) {
-          await adjustStock(p, Number(qtyRaw), document.getElementById("f_e_reason").value.trim(), ME);
-          p.qty = Number(qtyRaw);
+        await editRecord("parts", p.id, before, patch, ME, p.name || p.id, Object.keys(patch));
+        const newQty = num(g("qty"));
+        if (newQty !== null && newQty !== num(p.qty)) {
+          await adjustStock({ ...p, ...patch }, newQty, g("reason") || "تسوية من شاشة المخزن", ME);
         }
-        close(); toast("اتحفظ"); redraw();
+        close(); toast("اتحفظ"); await loadParts(); redraw();
       } }, "حفظ")
     );
     return body;
