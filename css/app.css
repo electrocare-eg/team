@@ -111,3 +111,5 @@ a{color:inherit}
 .toast.err{background:#8f2222}
 .loading{text-align:center;color:var(--mut);padding:30px 0;font-size:13px}
 .back{background:none;border:0;color:var(--acc-d);font-weight:700;font-size:13.5px;padding:4px 0;cursor:pointer;margin-bottom:6px}
+
+.boot[hidden]{display:none!important}
