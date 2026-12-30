@@ -1,12 +1,12 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=19";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=19";
-import { renderInventory } from "./inventory.js?v=19";
-import { renderCustomers, renderCustomer } from "./crm.js?v=19";
-import { renderSyncSettings } from "./sync.js?v=19";
-import { renderAudit } from "./audit.js?v=19";
-import { importSheetBookings } from "./store.js?v=19";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=20";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=20";
+import { renderInventory } from "./inventory.js?v=20";
+import { renderCustomers, renderCustomer } from "./crm.js?v=20";
+import { renderSyncSettings } from "./sync.js?v=20";
+import { renderAudit } from "./audit.js?v=20";
+import { importSheetBookings } from "./store.js?v=20";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=19";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=20";
 
 const root = $("#root");
 let ME = null;
@@ -29,7 +29,7 @@ onAuthStateChanged(auth, async (user) => {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=19").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20").catch(() => {}));
 }
 });
 
@@ -263,7 +263,7 @@ function openEditBooking(b) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=19").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20").catch(() => {}));
 }
       } }, "حفظ")
     );
@@ -312,13 +312,6 @@ function openNewBooking() {
           heardFrom: $("#f_heardFrom").value.trim(), source: $("#f_source").value
         }, ME, "manual");
         close(); toast("الحجز اتسجل — " + b.orderCode);
-        try {
-          const { pushBookingToSheet } = await import("./sync.js?v=19");
-          const r = await pushBookingToSheet(b, ME);
-          toast("اتسجل في الشيت — " + (r.orderCode || b.orderCode));
-        } catch (err) {
-          toast("اتسجل في التطبيق — هيتبعت للشيت لما المزامنة تظبط", true);
-        }
         location.hash = "#/bookings/" + b.id;
       } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + (err.message || err), true); e.target.disabled = false; }
     };
@@ -396,7 +389,7 @@ async function renderWorkOrder(id) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=19").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20").catch(() => {}));
 }
           } }, s === w.status ? "✓ " + s : s)))) : null,
       can(ME, "wo.assign") ? el("div", { class: "actions" },
@@ -415,7 +408,7 @@ async function openAssign(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=19").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20").catch(() => {}));
 }
       } }, t.name)))
   ));
@@ -443,7 +436,7 @@ function openDiagnostics(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=19").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20").catch(() => {}));
 }
       } }, "حفظ التشخيص")
     );
@@ -470,7 +463,7 @@ function openRepair(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=19").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20").catch(() => {}));
 }
     } }, "حفظ التقرير")
   ));
@@ -505,7 +498,7 @@ function openCreateWO(b) {
 /* ---------------- team ---------------- */
 async function renderTeam() {
   root.replaceChildren(shell("team", el("div", { class: "page" }, loadingState())));
-  const users = await (await import("./store.js?v=19")).listUsers();
+  const users = await (await import("./store.js?v=20")).listUsers();
   root.replaceChildren(shell("team",
     el("div", { class: "page" },
       el("h2", { class: "title" }, "الفريق"),
@@ -563,7 +556,7 @@ render();
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=19").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20").catch(() => {}));
 }
 
 
