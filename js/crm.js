@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=9";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=9";
-import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=9";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=10";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=10";
+import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=10";
 
 export async function listCustomers(max = 400) {
   const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
@@ -77,9 +77,9 @@ export async function renderCustomer(ME, id) {
     can(ME, "bookings.write")
       ? el("button", { class: "btn ghost sm", style: "margin-bottom:8px", onclick: () => openAddDevice(ME, c) }, "+ إضافة جهاز")
       : null,
-    deviceCards.length ? deviceCards : emptyState("مفيش أجهزة مسجلة."),
+    ...(deviceCards.length ? deviceCards : [emptyState("مفيش أجهزة مسجلة.")]),
     el("div", { class: "section-title" }, "حجوزات العميل"),
-    bookingCards.length ? bookingCards : emptyState("مفيش حجوزات.")
+    ...(bookingCards.length ? bookingCards : [emptyState("مفيش حجوزات.")])
   );
   return page;
 }
