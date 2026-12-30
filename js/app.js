@@ -1,5 +1,6 @@
 import { auth, db, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js";
 import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js";
+import { renderInventory } from "./inventory.js";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
   listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js";
 
@@ -114,6 +115,7 @@ async function render() {
     if (page === "bookings") return route[1] ? await renderBookingDetail(route[1]) : await renderBookings();
     if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
     if (page === "team") return await renderTeam();
+    if (page === "parts") return await renderParts();
     if (page === "more") return await renderMore();
     location.hash = "#/home";
   } catch (e) {
@@ -494,6 +496,10 @@ async function renderTeam() {
     )));
 }
 
+async function renderParts() {
+  root.replaceChildren(shell("more", await renderInventory(ME)));
+}
+
 /* ---------------- more ---------------- */
 async function renderMore() {
   const items = [
@@ -508,7 +514,9 @@ async function renderMore() {
     el("div", { class: "page" },
       el("h2", { class: "title" }, "المزيد"),
       el("div", { class: "subtitle" }, "وحدات النظام"),
-      items.map(([label]) => el("div", { class: "card row between" },
+      el("div", { class: "card row between tap", onclick: () => location.hash = "#/parts" },
+        el("h3", {}, "المخزن وقطع الغيار"), el("span", { class: "pill done" }, "مفتوح")),
+      items.filter(([_, k]) => k !== "parts").map(([label]) => el("div", { class: "card row between" },
         el("h3", {}, label), el("span", { class: "pill" }, "المرحلة الجاية"))),
       el("div", { class: "card" },
         el("h3", {}, "عن التطبيق"),
