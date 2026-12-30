@@ -1,16 +1,16 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=40";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=40";
-import { renderInventory } from "./inventory.js?v=40";
-import { renderCustomers, renderCustomer } from "./crm.js?v=40";
-import { renderSyncSettings } from "./sync.js?v=40";
-import { renderAudit } from "./audit.js?v=40";
-import { renderSettings } from "./settings.js?v=40";
-import { renderInvoices, renderInvoice } from "./money.js?v=40";
-import { renderTeam as renderTeamScreen } from "./team.js?v=40";
-import { renderCustody, renderTechCustody } from "./custody.js?v=40";
-import { importSheetBookings } from "./store.js?v=40";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=41";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=41";
+import { renderInventory } from "./inventory.js?v=41";
+import { renderCustomers, renderCustomer } from "./crm.js?v=41";
+import { renderSyncSettings } from "./sync.js?v=41";
+import { renderAudit } from "./audit.js?v=41";
+import { renderSettings } from "./settings.js?v=41";
+import { renderInvoices, renderInvoice } from "./money.js?v=41";
+import { renderTeam as renderTeamScreen } from "./team.js?v=41";
+import { renderCustody, renderTechCustody } from "./custody.js?v=41";
+import { importSheetBookings } from "./store.js?v=41";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=40";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=41";
 
 const root = $("#root");
 let ME = null;
@@ -599,5 +599,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=40").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=41").catch(() => {}));
 }
