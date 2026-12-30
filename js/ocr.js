@@ -1,12 +1,12 @@
 /* البحث بالصورة — تصوير ملصق الجهاز وقراءة رقم الموديل
    OCR: Tesseract.js (مفتوح المصدر، يشتغل في المتصفح، من غير مفتاح API ومن غير سيرفر مدفوع)
    ممنوع أي تعرّف على الجهاز من شكله — لازم نص على الملصق. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=93";
+import { el, openSheet, arNum, toast } from "./ui.js?v=94";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=93");
+  const r = await fetch("./seed/diagnosis.json?v=94");
   DATA = await r.json();
   return DATA;
 }
@@ -75,7 +75,10 @@ function brandOf(text) {
 }
 
 async function ocrImage(file, onProgress) {
-  const { createWorker } = await import("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.esm.min.js");
+  const mod = await import("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.esm.min.js");
+  const T = (mod && typeof mod.createWorker === "function") ? mod : ((mod && mod.default) || {});
+  const createWorker = T.createWorker;
+  if (typeof createWorker !== "function") throw new Error("محرك القراءة مش اتحمل — راجع الاتصال بالإنترنت");
   const worker = await createWorker("eng", 1, {
     logger: (m) => { if (m.status === "recognizing text" && onProgress) onProgress(Math.round((m.progress || 0) * 100)); }
   });
@@ -179,7 +182,7 @@ export async function openScanSheet(ctx) {
         if (ctx && ctx.wo) {
           kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=93");
+              const { updateWorkOrder } = await import("./store.js?v=94");
               const dx = Object.assign({}, ctx.wo.diagnostics || {});
               dx.scan = { modelId: m.Model_ID, modelNumber: m.Model_Number, brand: m.Brand_Name_EN, ocrText: state.text.slice(0, 1500), photo: state.photo && state.photo.length < 400000 ? state.photo : "", at: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" };
               await updateWorkOrder(ctx.wo.id, { diagnostics: dx }, ctx.ME, "تسجيل ملصق بالصورة");
