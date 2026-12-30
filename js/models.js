@@ -2,9 +2,9 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=51";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=51";
-import { logActivity } from "./store.js?v=51";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=52";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=52";
+import { logActivity } from "./store.js?v=52";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "settings";
@@ -38,14 +38,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=51");
+  const r = await fetch("./seed/models.json?v=52");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=51");
+  const r = await fetch("./seed/diagnosis.json?v=52");
   DB2 = await r.json();
   return DB2;
 }
@@ -58,7 +58,21 @@ export async function loadModels(force = false) {
     const res = await getDocs(query(collection(db, MODELS_COL), limit(2000)));
     docs = res.docs.map((d) => ({ id: d.id, ...d.data() })).filter((d) => d.kind === MODEL_KIND);
   } catch (e) { console.warn("models", e); }
-  MODELS = docs;
+  const seed = (DB2.models || []).map((m) => ({
+    id: "seed:" + m.Model_ID, seed: true, model_id: m.Model_ID,
+    model_number: m.Model_Number, product_code: m["Product_Code/Platform"] || "",
+    brand_name: m.Brand_Name_EN, appliance_name: m.Appliance_Name_AR,
+    key: [m.Brand_Name_EN || "—", m.Appliance_Name_AR, m.Model_Number].join("|"),
+    fields: {
+      Model_Number: { v: m.Model_Number, st: "incomplete" },
+      Model_Status: { v: m.Model_Status, st: "incomplete" },
+      Notes: m.Notes ? { v: m.Notes, st: "incomplete" } : undefined,
+      Serial_Range: m.Serial_Range ? { v: m.Serial_Range, st: "incomplete" } : undefined
+    },
+    sources: (DB2.modelDocuments || []).filter((x) => x.Model_ID === m.Model_ID)
+      .map((x) => ({ name: x.Document_Title, type: x.Document_Type, link: x.URL_or_File_Ref, page: x.Page_or_Section, status: x.Verification_Status }))
+  }));
+  MODELS = [...seed, ...docs];
   return MODELS;
 }
 
@@ -117,8 +131,8 @@ export async function renderCoverage() {
       card("ماركات", arNum(d.brands.length)),
       card("أجهزة", arNum(d.appliances.length)),
       card("روابط ماركة × جهاز", arNum(d.brandAppliances.length)),
-      card("موديلات محصورة", arNum(totalModels), arNum(identified.length) + " صف اتحدد فيه الموديلات"),
-      card("موديلات موثقة بالكامل", arNum((d.models || []).length), "صفوف Models المحمّلة"),
+      card("موديلات مسجلة", arNum((d.models || []).length), arNum(new Set((d.models || []).map((m) => m.Brand_Name_EN)).size) + " ماركة · " + arNum(new Set((d.models || []).map((m) => m.Appliance_Name_AR)).size) + " فئة"),
+      card("موديلات بمرجع فني مكتمل", arNum(MODELS.filter((m) => completeness(m) >= 70 && !m.seed).length), "المرجع الفني لسه ناقص للموديلات المرصودة"),
       card("ناقصها دليل خدمة", arNum(cov.length - st("Manual_Status"))),
       card("أكوادها كاملة", arNum(st("Fault_Codes_Status"))),
       card("قياساتها كاملة", arNum(st("Measurements_Status"))),
@@ -198,12 +212,17 @@ export async function renderModelRef(modelId) {
     el("div", { class: "row", style: "gap:8px;margin:8px 0" },
       el("button", { class: "btn ghost sm", onclick: () => openModelForm(m.appliance_name, m) }, "تعديل"),
       el("button", { class: "btn ghost sm", onclick: () => openImport(m.appliance_name, m.id) }, "إضافة بيانات")),
+    m.seed ? el("div", { class: "card" },
+      el("div", {}, "الموديل معروف — المرجع الفني لسه ناقص"),
+      el("div", { class: "tiny", style: "margin-top:4px" }, "اتعرف من صفحة الشركة الرسمية. المواصفات والقيم وأكواد الأعطال مش مستخرجة بعد، فكلها بتظهر «غير موثقة».")) : null,
     el("div", { class: "card", style: "border-color:#f0b" },
       el("div", { class: "tiny" }, "تحذير سلامة: R600a وR290 قابلين للاشتعال — ممنوع شرارة أو لحام قريب من الدائرة. دوائر الميكروويف فيها جهد عالي (HV) خطر حتى بعد الفصل.")),
     ...SCHEMA.groups.map((g) => el("div", {}, el("div", { class: "section-title" }, g.ar), el("div", { class: "card" }, ...g.fields.map(fieldRow)))),
     block("مستندات الموديل", docs, (x) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Document_Type || "—") + " · " + (x.Document_Title || "")),
-      el("div", { class: "tiny" }, [x.Document_Number_Revision, x.Publisher, x.Link].filter(Boolean).join(" · "))), "مفيش مستندات مربوطة بالموديل"),
+      el("div", { class: "tiny" }, [x.Document_Number_Revision, x.Publisher, x.URL_or_File_Ref].filter(Boolean).join(" · ")),
+      el("div", { class: "tiny" }, "حالة المستند: " + (x.Verification_Status || EMPTY)),
+      x.Notes ? el("div", { class: "tiny" }, x.Notes) : null), "مفيش مستندات مربوطة بالموديل"),
     block("مواصفات الموديل", specs, (x) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Parameter_Name || "—") + ": " + (x.Value || "—") + " " + (x.Unit || "")),
       el("div", { class: "tiny" }, [x.System_or_Component, x.Operating_Condition, x.Source_ID].filter(Boolean).join(" · "))), "مفيش مواصفات مسجلة"),

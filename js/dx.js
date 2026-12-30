@@ -1,14 +1,14 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=51";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=51";
-import { logActivity } from "./store.js?v=51";
-import { modelsTab } from "./models.js?v=51";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=52";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=52";
+import { logActivity } from "./store.js?v=52";
+import { modelsTab } from "./models.js?v=52";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=51");
+  const r = await fetch("./seed/diagnosis.json?v=52");
   DX = await r.json();
   return DX;
 }
@@ -348,7 +348,7 @@ export function openFlow(flow, ctx = null) {
             state.confirmed = { componentName: c.Component_Name_AR, componentId: c.Component_ID, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
             if (ctx && ctx.wo) {
               try {
-                const { updateWorkOrder } = await import("./store.js?v=51");
+                const { updateWorkOrder } = await import("./store.js?v=52");
                 await updateWorkOrder(ctx.wo.id, {
                   diagnostics: { ...(ctx.wo.diagnostics || {}), confirmed: state.confirmed, flowId: f.Flow_ID, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" }
                 }, ctx.ME, "تشخيص مؤكد · " + c.Component_Name_AR);
