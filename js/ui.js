@@ -32,8 +32,12 @@ export function toast(msg, isErr = false) {
   toast._t = setTimeout(() => { t.hidden = true; }, 2600);
 }
 
-const AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
-export const arNum = (n) => String(n ?? 0).replace(/\d/g, (d) => AR_DIGITS[+d]);
+/* أرقام إنجليزية (0-9) في كل التطبيق — الوضوح أهم من شكل الأرقام العربية */
+export const arNum = (n) => {
+  const v = Number(n);
+  if (Number.isFinite(v)) return v.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  return String(n ?? 0);
+};
 
 export function money(n) {
   const v = Number(n || 0);
