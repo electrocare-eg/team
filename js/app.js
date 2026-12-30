@@ -1,19 +1,20 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=97";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=97";
-import { renderInventory } from "./inventory.js?v=97";
-import { renderCustomers, renderCustomer } from "./crm.js?v=97";
-import { renderSyncSettings } from "./sync.js?v=97";
-import { renderAudit } from "./audit.js?v=97";
-import { renderSettings } from "./settings.js?v=97";
-import { renderInvoices, renderInvoice } from "./money.js?v=97";
-import { renderTeam as renderTeamScreen } from "./team.js?v=97";
-import { renderCustody, renderTechCustody } from "./custody.js?v=97";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=97";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=97";
-import { renderRefrig, renderBoards } from "./eref.js?v=97";
-import { importSheetBookings } from "./store.js?v=97";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=98";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=98";
+import { renderInventory } from "./inventory.js?v=98";
+import { renderCustomers, renderCustomer } from "./crm.js?v=98";
+import { renderSyncSettings } from "./sync.js?v=98";
+import { renderAudit } from "./audit.js?v=98";
+import { renderCatalog, renderImport } from "./admin.js?v=98";
+import { renderSettings } from "./settings.js?v=98";
+import { renderInvoices, renderInvoice } from "./money.js?v=98";
+import { renderTeam as renderTeamScreen } from "./team.js?v=98";
+import { renderCustody, renderTechCustody } from "./custody.js?v=98";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=98";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=98";
+import { renderRefrig, renderBoards } from "./eref.js?v=98";
+import { importSheetBookings } from "./store.js?v=98";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=97";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=98";
 
 const root = $("#root");
 let ME = null;
@@ -148,6 +149,8 @@ async function render() {
     }
     if (page === "settings") { const v = await renderSettings(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "audit") { const v = await renderAudit(ME); return root.replaceChildren(shell("more", v)); }
+    if (page === "catalog") { const v = await renderCatalog(ME); return root.replaceChildren(shell("more", v)); }
+    if (page === "import") { const v = await renderImport(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "sync") { const v = await renderSyncSettings(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "customers") {
       if (route[1]) { const v = await renderCustomer(ME, route[1]); return root.replaceChildren(shell("more", v)); }
@@ -575,6 +578,10 @@ async function renderMore() {
         el("h3", {}, "سجل النشاط"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/sync" },
         el("h3", {}, "المزامنة مع الشيت"), el("span", { class: "pill done" }, "مفتوح")),
+      el("div", { class: "card row between tap", onclick: () => location.hash = "#/catalog" },
+        el("h3", {}, "كتالوج الأجهزة"), el("span", { class: "pill done" }, "مفتوح")),
+      el("div", { class: "card row between tap", onclick: () => location.hash = "#/import" },
+        el("h3", {}, "استيراد الحجوزات"), el("span", { class: "pill work" }, "محتاج ملف")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/customers" },
         el("h3", {}, "العملاء والأجهزة"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/parts" },
@@ -623,5 +630,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=97").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=98").catch(() => {}));
 }
