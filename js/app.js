@@ -1,16 +1,16 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=37";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=37";
-import { renderInventory } from "./inventory.js?v=37";
-import { renderCustomers, renderCustomer } from "./crm.js?v=37";
-import { renderSyncSettings } from "./sync.js?v=37";
-import { renderAudit } from "./audit.js?v=37";
-import { renderSettings } from "./settings.js?v=37";
-import { renderInvoices, renderInvoice } from "./money.js?v=37";
-import { renderTeam as renderTeamScreen } from "./team.js?v=37";
-import { renderCustody, renderTechCustody } from "./custody.js?v=37";
-import { importSheetBookings } from "./store.js?v=37";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=38";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=38";
+import { renderInventory } from "./inventory.js?v=38";
+import { renderCustomers, renderCustomer } from "./crm.js?v=38";
+import { renderSyncSettings } from "./sync.js?v=38";
+import { renderAudit } from "./audit.js?v=38";
+import { renderSettings } from "./settings.js?v=38";
+import { renderInvoices, renderInvoice } from "./money.js?v=38";
+import { renderTeam as renderTeamScreen } from "./team.js?v=38";
+import { renderCustody, renderTechCustody } from "./custody.js?v=38";
+import { importSheetBookings } from "./store.js?v=38";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=37";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=38";
 
 const root = $("#root");
 let ME = null;
@@ -30,11 +30,6 @@ onAuthStateChanged(auth, async (user) => {
   ME = { uid: user.uid, email: user.email, name: d.name || (user.email || "").split("@")[0], ...d };
   location.hash = location.hash && location.hash !== "#/" ? location.hash : "#/home";
   render();
-
-/* PWA: تسجيل الـservice worker */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=37").catch(() => {}));
-}
 });
 
 /* ---------------- login ---------------- */
@@ -274,10 +269,6 @@ function openEditBooking(b) {
         await updateBooking(b.id, patch, ME, "تعديل بيانات الحجز");
         close(); toast("اتحفظ"); render();
 
-/* PWA: تسجيل الـservice worker */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=37").catch(() => {}));
-}
       } }, "حفظ")
     );
     return f;
@@ -412,10 +403,6 @@ async function renderWorkOrder(id) {
             await updateWorkOrder(w.id, { status: s }, ME, s);
             toast("الحالة: " + s); render();
 
-/* PWA: تسجيل الـservice worker */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=37").catch(() => {}));
-}
           } }, s === w.status ? "✓ " + s : s)))) : null,
       can(ME, "wo.assign") ? el("div", { class: "actions" },
         el("button", { class: "btn ghost", onclick: () => openAssign(w) }, w.technicianName ? "إعادة توزيع" : "تعيين فني")) : null
@@ -431,10 +418,6 @@ async function openAssign(w) {
         await updateWorkOrder(w.id, { technicianId: t.id, technicianName: t.name, status: "تم تعيين الفني" }, ME, "تعيين " + t.name);
         close(); toast("اتعين " + t.name); render();
 
-/* PWA: تسجيل الـservice worker */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=37").catch(() => {}));
-}
       } }, t.name)))
   ));
 }
@@ -443,6 +426,8 @@ function openDiagnostics(w) {
   const d = w.diagnostics || {};
   openSheet("الفحص والتشخيص", w.device + " — " + w.woCode, (close) => {
     const body = el("div", {},
+      field("ماركة الجهاز", "brand", w.brand || d.brand || "", "text", [...BRANDS, "أخرى"]),
+      el("div", { class: "field" }, el("label", {}, "ماركة تانية (لو مش في القايمة)"), el("input", { id: "f_brandOther", value: BRANDS.includes(w.brand || "") ? "" : (w.brand || "") })),
       field("حالة الجهاز عند الوصول", "cond", d.condition),
       field("الأعراض الظاهرة", "symptoms", d.symptoms, "textarea"),
       field("خطوات الفحص", "steps", d.steps, "textarea"),
@@ -450,19 +435,27 @@ function openDiagnostics(w) {
       field("العطل المؤكد", "fault", d.fault),
       field("التوصية الفنية", "rec", d.recommendation, "textarea"),
       el("button", { class: "btn primary block", onclick: async () => {
+        const brandSel = $("#f_brand").value.trim();
+        const brand = brandSel === "أخرى" ? ($("#f_brandOther").value.trim() || "أخرى") : brandSel;
         const diagnostics = {
+          brand,
           condition: $("#f_cond").value.trim(), symptoms: $("#f_symptoms").value.trim(),
           steps: $("#f_steps").value.trim(), measures: $("#f_measures").value.trim(),
           fault: $("#f_fault").value.trim(), recommendation: $("#f_rec").value.trim(),
           savedAt: new Date().toISOString(), by: ME.name || ME.email
         };
-        await updateWorkOrder(w.id, { diagnostics }, ME, "تسجيل تشخيص");
-        close(); toast("التشخيص اتسجل"); render();
+        const brandChanged = brand && brand !== (w.brand || "");
+        await updateWorkOrder(w.id, brandChanged ? { diagnostics, brand } : { diagnostics }, ME,
+          brandChanged ? "تسجيل تشخيص · ماركة: " + brand : "تسجيل تشخيص");
+        if (brandChanged) {
+          try {
+            if (w.deviceId && w.customerId) {
+              await updateDoc(doc(db, "customers", w.customerId, "devices", w.deviceId), { brand });
+            }
+          } catch (err) { console.warn("device brand", err); }
+        }
+        close(); toast(brandChanged ? "التشخيص اتسجل · ماركة الجهاز: " + brand : "التشخيص اتسجل"); render();
 
-/* PWA: تسجيل الـservice worker */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=37").catch(() => {}));
-}
       } }, "حفظ التشخيص")
     );
     return body;
@@ -486,10 +479,6 @@ function openRepair(w) {
       await updateWorkOrder(w.id, { repair }, ME, "تسجيل إصلاح");
       close(); toast("تقرير الإصلاح اتسجل"); render();
 
-/* PWA: تسجيل الـservice worker */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=37").catch(() => {}));
-}
     } }, "حفظ التقرير")
   ));
 }
@@ -574,10 +563,6 @@ async function renderMore() {
 
 render();
 
-/* PWA: تسجيل الـservice worker */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=37").catch(() => {}));
-}
 
 
 function openChangePassword() {
@@ -608,4 +593,9 @@ function openChangePassword() {
     };
     return body;
   });
+}
+
+/* PWA */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=38").catch(() => {}));
 }
