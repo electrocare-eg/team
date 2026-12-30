@@ -1,14 +1,14 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=25";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=25";
-import { renderInventory } from "./inventory.js?v=25";
-import { renderCustomers, renderCustomer } from "./crm.js?v=25";
-import { renderSyncSettings } from "./sync.js?v=25";
-import { renderAudit } from "./audit.js?v=25";
-import { renderSettings } from "./settings.js?v=25";
-import { renderInvoices, renderInvoice } from "./money.js?v=25";
-import { importSheetBookings } from "./store.js?v=25";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=26";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=26";
+import { renderInventory } from "./inventory.js?v=26";
+import { renderCustomers, renderCustomer } from "./crm.js?v=26";
+import { renderSyncSettings } from "./sync.js?v=26";
+import { renderAudit } from "./audit.js?v=26";
+import { renderSettings } from "./settings.js?v=26";
+import { renderInvoices, renderInvoice } from "./money.js?v=26";
+import { importSheetBookings } from "./store.js?v=26";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=25";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=26";
 
 const root = $("#root");
 let ME = null;
@@ -31,7 +31,7 @@ onAuthStateChanged(auth, async (user) => {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=25").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=26").catch(() => {}));
 }
 });
 
@@ -236,7 +236,7 @@ async function renderBookingDetail(id) {
       el("div", { class: "card" },
         el("dl", { class: "kv" },
           kv("التليفون", b.phone), kv("المركز", b.city), kv("القرية/الحي", b.village), kv("العنوان", b.address),
-          kv("الجهاز", b.device), kv("العطل", b.problem), kv("ملاحظات", b.notes), kv("الميعاد المناسب", b.preferredTime),
+          kv("الجهاز", [b.device, b.brand].filter(Boolean).join(" — ")), kv("العطل", b.problem), kv("ملاحظات", b.notes), kv("الميعاد المناسب", b.preferredTime),
           kv("عرفت عننا منين", b.heardFrom), kv("المصدر", b.source), kv("كود التوصية", b.referralCode),
           kv("تاريخ الحجز", fmtDateTime(b.createdAt)), kv("آخر تحديث", fmtDateTime(b.updatedAt)))),
       can(ME, "wo.assign") ? el("div", { class: "actions" },
@@ -270,7 +270,7 @@ function openEditBooking(b) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=25").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=26").catch(() => {}));
 }
       } }, "حفظ")
     );
@@ -296,7 +296,7 @@ function openNewBooking() {
       field("التليفون", "phone", "", "tel"),
       el("div", { class: "grid2" }, field("المركز", "city"), field("القرية/الحي", "village")),
       field("العنوان", "address"),
-      field("الجهاز", "device", "", "text", DEVICES),
+      el("div", { class: "grid2" }, field("الجهاز", "device", "", "text", DEVICES), field("ماركة الجهاز", "brand", "", "text", BRANDS)),
       field("العطل", "problem", "textarea"),
       field("ملاحظات", "notes", "textarea"),
       field("الميعاد المناسب", "preferredTime"),
@@ -314,7 +314,7 @@ function openNewBooking() {
       try {
         const b = await createBooking({
           name, phone, city: $("#f_city").value.trim(), village: $("#f_village").value.trim(),
-          address: $("#f_address").value.trim(), device: $("#f_device").value, problem: $("#f_problem").value.trim(),
+          address: $("#f_address").value.trim(), device: $("#f_device").value, brand: $("#f_brand").value, problem: $("#f_problem").value.trim(),
           notes: $("#f_notes").value.trim(), preferredTime: $("#f_preferredTime").value.trim(),
           heardFrom: $("#f_heardFrom").value.trim(), source: $("#f_source").value
         }, ME, "manual");
@@ -369,7 +369,7 @@ async function renderWorkOrder(id) {
           w.phone ? el("a", { class: "btn sm ghost", href: waLink(w.phone), target: "_blank" }, "واتساب") : null)),
       el("div", { class: "card" },
         el("dl", { class: "kv" },
-          el("dt", {}, "الجهاز"), el("dd", {}, w.device || "—"),
+          el("dt", {}, "الجهاز"), el("dd", {}, [w.device, w.brand].filter(Boolean).join(" — ") || "—"),
           el("dt", {}, "العطل"), el("dd", {}, w.problem || "—"),
           el("dt", {}, "العنوان"), el("dd", {}, [w.village, w.address].filter(Boolean).join(" — ") || "—"),
           el("dt", {}, "الفني"), el("dd", {}, w.technicianName || "غير مسند"),
@@ -377,6 +377,7 @@ async function renderWorkOrder(id) {
           el("dt", {}, "الميعاد"), el("dd", {}, w.scheduledAt || "—"))),
       can(ME, "diag.write") ? el("div", { class: "card" },
         el("div", { class: "row between" }, el("h3", {}, "الفحص والتشخيص"),
+          el("span", { class: "tiny" }, [w.device, w.brand].filter(Boolean).join(" — ")),
           el("button", { class: "btn sm ghost", onclick: () => openDiagnostics(w) }, d.savedAt ? "تعديل" : "تسجيل")),
         d.savedAt ? el("div", { class: "tiny", style: "margin-top:6px" },
           "آخر تحديث: " + fmtDateTime(d.savedAt) + (d.fault ? " · العطل: " + d.fault : ""))
@@ -396,7 +397,7 @@ async function renderWorkOrder(id) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=25").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=26").catch(() => {}));
 }
           } }, s === w.status ? "✓ " + s : s)))) : null,
       can(ME, "wo.assign") ? el("div", { class: "actions" },
@@ -415,7 +416,7 @@ async function openAssign(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=25").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=26").catch(() => {}));
 }
       } }, t.name)))
   ));
@@ -443,7 +444,7 @@ function openDiagnostics(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=25").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=26").catch(() => {}));
 }
       } }, "حفظ التشخيص")
     );
@@ -470,7 +471,7 @@ function openRepair(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=25").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=26").catch(() => {}));
 }
     } }, "حفظ التقرير")
   ));
@@ -505,7 +506,7 @@ function openCreateWO(b) {
 /* ---------------- team ---------------- */
 async function renderTeam() {
   root.replaceChildren(shell("team", el("div", { class: "page" }, loadingState())));
-  const users = await (await import("./store.js?v=25")).listUsers();
+  const users = await (await import("./store.js?v=26")).listUsers();
   root.replaceChildren(shell("team",
     el("div", { class: "page" },
       el("h2", { class: "title" }, "الفريق"),
@@ -567,7 +568,7 @@ render();
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=25").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=26").catch(() => {}));
 }
 
 

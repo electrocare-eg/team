@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=25";
+  serverTimestamp, runTransaction } from "./fb.js?v=26";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -147,6 +147,7 @@ export async function createBooking(form, user, source = "manual") {
     village: form.village || "",
     address: form.address || "",
     device: form.device || "",
+    brand: form.brand || "",
     problem: form.problem || "",
     notes: form.notes || "",
     preferredTime: form.preferredTime || "",
@@ -193,6 +194,7 @@ export async function createWorkOrder(booking, user, extra = {}) {
     village: booking.village || "",
     address: booking.address || "",
     device: booking.device || "",
+    brand: booking.brand || "",
     problem: booking.problem || "",
     technicianId: extra.technicianId || "",
     technicianName: extra.technicianName || "",

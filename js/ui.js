@@ -107,3 +107,6 @@ export function openSheet(title, subtitle, bodyBuilder) {
 
 export const phoneLink = (p) => String(p || "").replace(/[^\d+]/g, "");
 export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "").replace(/^0/, "");
+
+export const BRANDS = ["توشيبا","LG","سامسونج","زانوسي","كريازي","وايت بوينت","بيكو","أريستون","إنديست",
+  "فريش","شارب","هيتاشي","تورنادو","العبد","يونيون إير","جاك","ميديا","هاير","بوش","سيمنز","فيليبس","براون","أخرى"];
