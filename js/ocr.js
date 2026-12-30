@@ -1,12 +1,12 @@
 /* البحث بالصورة — تصوير ملصق الجهاز وقراءة رقم الموديل
    OCR: Tesseract.js (مفتوح المصدر، يشتغل في المتصفح، من غير مفتاح API ومن غير سيرفر مدفوع)
    ممنوع أي تعرّف على الجهاز من شكله — لازم نص على الملصق. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=105";
+import { el, openSheet, arNum, toast } from "./ui.js?v=106";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=105");
+  const r = await fetch("./seed/diagnosis.json?v=106");
   DATA = await r.json();
   return DATA;
 }
@@ -74,7 +74,7 @@ function brandOf(text) {
   return BRANDS.filter((b) => t.indexOf(b) >= 0)[0] || "";
 }
 
-async function ocrImage(file, onProgress) {
+export async function ocrImage(file, onProgress) {
   const mod = await import("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.esm.min.js");
   const T = (mod && typeof mod.createWorker === "function") ? mod : ((mod && mod.default) || {});
   const createWorker = T.createWorker;
@@ -87,7 +87,7 @@ async function ocrImage(file, onProgress) {
   return data && data.text ? data.text : "";
 }
 
-function shrink(file) {
+export function shrink(file) {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => {
@@ -182,7 +182,7 @@ export async function openScanSheet(ctx) {
         if (ctx && ctx.wo) {
           kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=105");
+              const { updateWorkOrder } = await import("./store.js?v=106");
               const dx = Object.assign({}, ctx.wo.diagnostics || {});
               dx.scan = { modelId: m.Model_ID, modelNumber: m.Model_Number, brand: m.Brand_Name_EN, ocrText: state.text.slice(0, 1500), photo: state.photo && state.photo.length < 400000 ? state.photo : "", at: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" };
               await updateWorkOrder(ctx.wo.id, { diagnostics: dx }, ctx.ME, "تسجيل ملصق بالصورة");

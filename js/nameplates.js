@@ -1,9 +1,11 @@
 /* أرشيف لوحات المواصفات (صور) — الصور بتتخزن في درايف، واللينك بيتخزن مع بيانات الموديل.
    قاعدة التخزين: Firestore ← settings/np_<Model_ID> (قواعد المشروع بتسمح بالكتابة على settings).
    ممنوع الكتابة فوق لوحة قديمة — كل لوحة سطر مستقل. القيم الفاضية بتظهر «غير موثقة». */
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=105";
-import { el, toast, arNum, openSheet } from "./ui.js?v=105";
-import { logActivity } from "./store.js?v=105";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=106";
+import { el, toast, arNum, openSheet } from "./ui.js?v=106";
+import { logActivity } from "./store.js?v=106";
+import { ocrImage, shrink } from "./ocr.js?v=106";
+import { DEFAULT_ENDPOINT } from "./sync.js?v=106";
 
 const EMPTY = "غير موثقة";
 
@@ -43,6 +45,8 @@ export async function addNameplate(modelId, entry, user) {
     shotDate: entry.shotDate || new Date().toISOString().slice(0, 10),
     plate: entry.plate || {},
     note: entry.note || "",
+    ocrFields: Array.isArray(entry.ocrFields) ? entry.ocrFields : [],
+    ocrText: entry.ocrText || "",
     addedAt: new Date().toISOString(),
     addedBy: user?.name || user?.email || ""
   };
@@ -66,9 +70,67 @@ export function findConflicts(items) {
   return out;
 }
 
+/* ---------- الرفع على درايف عن طريق Apps Script (action: uploadNameplate) ---------- */
+async function uploadConfig() {
+  try {
+    const s = await getDoc(doc(db, "settings", "sync"));
+    const d = s.exists() ? s.data() : {};
+    return { endpoint: d.endpoint || DEFAULT_ENDPOINT, token: d.token || "" };
+  } catch (e) { return { endpoint: DEFAULT_ENDPOINT, token: "" }; }
+}
+
+export async function uploadNameplatePhoto(file, modelId) {
+  const cfg = await uploadConfig();
+  if (!cfg.token) throw new Error("مفتاح المزامنة مش متسجل — اكتبه من إعدادات المزامنة الأول");
+  const dataUrl = await shrink(file);
+  if (!dataUrl) throw new Error("الصورة مش مقروءة");
+  const base64 = String(dataUrl).split(",")[1] || "";
+  const name = modelId + "_" + new Date().toISOString().slice(0, 10) + ".jpg";
+  const res = await fetch(cfg.endpoint, {
+    method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ action: "uploadNameplate", token: cfg.token, name, mimeType: "image/jpeg", base64 })
+  });
+  const txt = await res.text();
+  let out;
+  try { out = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت"); }
+  if (!out || out.ok !== true) throw new Error((out && out.error) || "الرفع فشل");
+  return { link: out.link || out.url, name: out.name || name, id: out.id || "" };
+}
+
+/* ---------- قراءة القيم من الصورة (OCR) — القيمة اللي مش مقروءة تفضل فاضية ---------- */
+export function parsePlateText(text, fallbackModel) {
+  const t = String(text || "");
+  const out = { values: {}, read: [] };
+  const ref = t.match(/R\s*-?\s*(\d{2,3})\s*([a-zA-Z]{0,3})/);
+  if (ref) {
+    const num = ref[1], suf = String(ref[2] || "").toLowerCase();
+    out.values.refrigerant = "R" + num + suf;
+    out.read.push("refrigerant");
+  }
+  const gram = t.match(/(\d{2,4})\s*(?:g|gr|gram|grams|جرام|جم)\b/i);
+  if (gram) { out.values.chargeGrams = gram[1]; out.read.push("chargeGrams"); }
+  const volt = t.match(/(\d{2,3})\s*V\b/i);
+  if (volt) { out.values.voltage = volt[1] + "V"; out.read.push("voltage"); }
+  const pow = t.match(/(\d{2,4})\s*W\b/i);
+  if (pow) { out.values.power = pow[1] + "W"; out.read.push("power"); }
+  const lines = t.split(/\n/);
+  for (const ln of lines) {
+    const idx = ln.search(/MODEL|MODEL\s*NO|TYPE|موديل|الطراز/i);
+    if (idx >= 0) {
+      const after = ln.slice(idx).replace(/MODEL|MODEL\s*NO|NO\.?|TYPE|موديل|الطراز|[:#.]/gi, " ").trim();
+      const tok = (after.match(/[A-Z0-9][A-Z0-9\-\/\.]{3,}/i) || [])[0];
+      if (tok) { out.values.model = tok.toUpperCase(); out.read.push("model"); break; }
+    }
+  }
+  if (!out.values.model && fallbackModel) { out.values.model = String(fallbackModel); }
+  return out;
+}
+
 function openAddForm(modelId, modelLabel, ME, onDone) {
   const today = new Date().toISOString().slice(0, 10);
+  const state = { busy: "", prog: 0, uploaded: "", ocrFields: [], err: "", text: "" };
   openSheet("إضافة لوحة مواصفات", modelLabel + " · " + modelId, (close) => {
+    const body = el("div", {});
     const fLink = el("input", { class: "input", placeholder: "لينك صورة اللوحة على درايف", dir: "ltr" });
     const fDate = el("input", { class: "input", type: "date", value: today });
     const fModel = el("input", { class: "input", placeholder: "رقم الموديل المكتوب على اللوحة", dir: "ltr" });
@@ -79,40 +141,83 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
     const fNote = el("textarea", { class: "input", rows: "2", placeholder: "ملاحظة (اختياري)" });
     const lab = (t, node) => el("div", { style: "margin-bottom:8px" }, el("div", { class: "tiny", style: "margin-bottom:4px" }, t), node);
 
-    return el("div", {},
-      el("div", { class: "card", style: "background:#E7F8F4" },
-        el("div", { class: "tiny", style: "font-weight:700" }, "ارفع الصورة في فولدر درايف الأول، وبعدين الصق اللينك هنا."),
-        el("div", { class: "tiny", style: "margin-top:4px" }, "اسم الملف: " + modelId + "_" + today + ".jpg"),
-        el("a", { class: "tiny", href: NAMEPLATE_FOLDER_URL, target: "_blank", rel: "noopener", style: "display:inline-block;margin-top:6px" }, "افتح فولدر «لوحات المواصفات» على درايف")),
-      lab("لينك الصورة *", fLink),
-      lab("تاريخ التصوير", fDate),
-      lab("القيم اللي على اللوحة — سيب أي خانة فاضية لو مش مكتوبة (هتظهر «غير موثقة»)", el("div", {})),
-      lab("رقم الموديل", fModel),
-      lab("نوع الشحنة", fRef),
-      lab("شحنة الشحنة (جرام)", fGram),
-      lab("الجهد", fVolt),
-      lab("القدرة", fPow),
-      lab("ملاحظة", fNote),
-      el("button", { class: "btn primary", style: "width:100%", onclick: async (ev) => {
-        const link = fLink.value.trim();
-        if (!link) { toast("لينك الصورة مطلوب"); return; }
-        if (!/^https?:\/\//i.test(link)) { toast("اللينك لازم يبدأ بـ https"); return; }
-        ev.target.disabled = true;
-        try {
-          await addNameplate(modelId, {
-            driveLink: link, shotDate: fDate.value,
-            plate: { model: fModel.value.trim(), refrigerant: fRef.value.trim(), chargeGrams: fGram.value.trim(),
-              voltage: fVolt.value.trim(), power: fPow.value.trim() },
-            note: fNote.value.trim()
-          }, ME);
-          toast("اللوحة اتسجلت");
-          close();
-          if (onDone) onDone();
-        } catch (e) { ev.target.disabled = false; toast("الحفظ فشل: " + (e && e.message ? e.message : "خطأ")); }
-      } }, "حفظ اللوحة")
-    );
+    const cam = el("input", { type: "file", accept: "image/*", capture: "environment", style: "display:none" });
+    cam.addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      state.err = ""; state.text = "";
+      state.busy = "رفع الصورة على درايف…"; state.prog = 0; draw();
+      try {
+        const up = await uploadNameplatePhoto(f, modelId);
+        state.uploaded = up.link;
+        fLink.value = up.link;
+        state.busy = "قراءة النص من الصورة…"; draw();
+        const text = await ocrImage(f, (pr) => { state.prog = pr; draw(); });
+        state.text = String(text || "").trim();
+        const parsed = parsePlateText(state.text, "");
+        const filled = [];
+        if (parsed.values.model) { fModel.value = parsed.values.model; filled.push("رقم الموديل"); }
+        if (parsed.values.refrigerant) { fRef.value = parsed.values.refrigerant; filled.push("نوع الشحنة"); }
+        if (parsed.values.chargeGrams) { fGram.value = parsed.values.chargeGrams; filled.push("شحنة الجرام"); }
+        if (parsed.values.voltage) { fVolt.value = parsed.values.voltage; filled.push("الجهد"); }
+        if (parsed.values.power) { fPow.value = parsed.values.power; filled.push("القدرة"); }
+        state.ocrFields = filled;
+        if (!state.text) state.err = "الصورة مرفوعة، بس مفيش نص مقروء — صوّر اللوحة أقرب وبإضاءة أحسن، أو اكتب الخانات بإيدك.";
+        else if (!filled.length) state.err = "الصورة مرفوعة، والنص اتقرأ بس مفيش قيمة اتطابقت — اكتب الخانات بإيدك.";
+      } catch (err) {
+        state.err = "الرفع فشل: " + (err && err.message ? err.message : "خطأ");
+      }
+      state.busy = ""; draw();
+    });
+
+    const draw = () => {
+      body.replaceChildren(
+        el("div", { class: "card", style: "background:#E7F8F4" },
+          el("div", { class: "tiny", style: "font-weight:700" }, "١) صوّر لوحة المواصفات بالكاميرا"),
+          el("div", { class: "tiny", style: "margin-top:4px" }, "الصورة بتترفع على درايف في فولدر «لوحات المواصفات» باسم " + modelId + "_" + today + ".jpg، وبتتشارك باللينك أوتوماتيك."),
+          el("button", { class: "btn primary", style: "width:100%;margin-top:8px", onclick: () => cam.click() }, "صوّر اللوحة"),
+          state.busy ? el("div", { class: "tiny", style: "margin-top:6px" }, state.busy + (state.prog ? " " + arNum(state.prog) + "%" : "")) : null,
+          state.uploaded ? el("div", { class: "tiny", style: "margin-top:6px", color: "#0E7C66" },
+            "اترفعت على درايف ✓ ",
+            el("a", { href: state.uploaded, target: "_blank", rel: "noopener" }, "افتح الصورة")) : null,
+          state.err ? el("div", { class: "tiny", style: "margin-top:6px", color: "#B42318" }, state.err) : null,
+          state.ocrFields.length ? el("div", { class: "tiny", style: "margin-top:6px", color: "#8A5A00" },
+            "قيم اتقرت من الصورة (OCR): " + state.ocrFields.join("، ") + " — راجعها قبل الحفظ.") : null,
+          el("a", { class: "tiny", href: NAMEPLATE_FOLDER_URL, target: "_blank", rel: "noopener", style: "display:inline-block;margin-top:6px" }, "فولدر «لوحات المواصفات» على درايف")),
+        el("div", { class: "tiny", style: "margin:10px 0 4px;font-weight:700" }, "٢) القيم اللي على اللوحة — سيب أي خانة فاضية لو مش مكتوبة (هتظهر «غير موثقة»)"),
+        lab("لينك الصورة *", fLink),
+        lab("تاريخ التصوير", fDate),
+        lab("رقم الموديل", fModel),
+        lab("نوع الشحنة", fRef),
+        lab("شحنة الشحنة (جرام)", fGram),
+        lab("الجهد", fVolt),
+        lab("القدرة", fPow),
+        lab("ملاحظة", fNote),
+        el("button", { class: "btn primary", style: "width:100%", onclick: async (ev) => {
+          const link = fLink.value.trim();
+          if (!link) { toast("لينك الصورة مطلوب — صوّر اللوحة أو الصق اللينك"); return; }
+          if (!/^https?:\/\//i.test(link)) { toast("اللينك لازم يبدأ بـ https"); return; }
+          ev.target.disabled = true;
+          try {
+            await addNameplate(modelId, {
+              driveLink: link, shotDate: fDate.value,
+              plate: { model: fModel.value.trim(), refrigerant: fRef.value.trim(), chargeGrams: fGram.value.trim(),
+                voltage: fVolt.value.trim(), power: fPow.value.trim() },
+              note: fNote.value.trim(), ocrFields: state.ocrFields, ocrText: state.text.slice(0, 500)
+            }, ME);
+            toast("اللوحة اتسجلت");
+            close();
+            if (onDone) onDone();
+          } catch (e) { ev.target.disabled = false; toast("الحفظ فشل: " + (e && e.message ? e.message : "خطأ")); }
+        } }, "حفظ اللوحة"),
+        cam
+      );
+    };
+    draw();
+    return body;
   });
 }
+
 
 /** بلوك العرض اللي بيتحط في صفحة الموديل — بيعيد رسم نفسه بعد أي إضافة */
 export async function nameplateBlock(modelId, modelLabel, ME) {
@@ -141,9 +246,13 @@ export async function nameplateBlock(modelId, modelLabel, ME) {
                  "شحنة: " + ((it.plate && it.plate.chargeGrams) || EMPTY),
                  "جهد: " + ((it.plate && it.plate.voltage) || EMPTY),
                  "قدرة: " + ((it.plate && it.plate.power) || EMPTY)].join(" · ")),
+              (it.ocrFields && it.ocrFields.length)
+                ? el("div", { class: "tiny", style: "color:#8A5A00" }, "قيم مقروءة بالOCR — راجعها: " + it.ocrFields.join("، "))
+                : null,
               it.note ? el("div", { class: "tiny" }, it.note) : null)))
           : el("div", { class: "muted" }, EMPTY + " — مفيش لوحات مرفوعة للموديل ده"),
-        el("button", { class: "btn ghost sm", style: "margin-top:8px", onclick: () => openAddForm(modelId, modelLabel, ME, mount) }, "أضف لوحة مواصفات")),
+        el("button", { class: "btn primary sm", style: "margin-top:8px", onclick: () => openAddForm(modelId, modelLabel, ME, mount) }, "صوّر اللوحة"),
+        el("button", { class: "btn ghost sm", style: "margin-top:8px;margin-inline-start:6px", onclick: () => openAddForm(modelId, modelLabel, ME, mount) }, "أضف باللينك")),
       el("div", { class: "tiny", style: "margin-top:4px" },
         "الصور في درايف (مش Firebase Storage)، وبتدخل مع النسخة الاحتياطية. كل لوحة سطر مستقل — مفيش كتابة فوق لوحة قديمة.")
     );
