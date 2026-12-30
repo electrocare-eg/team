@@ -1,13 +1,13 @@
 /* المرجع الكهربائي الاسترشادي — من electrocare_electrical_measurement_reference.pdf
    القيم هنا استرشادية على مستوى نوع الجهاز، مش موثقة لموديل. أي قراءة برّه النطاق = «احتمال قوي — محتاج تأكيد». */
-import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=102";
+import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=103";
 
 let EREF = null;
 let ACK = false; // بوابة السلامة — بتتفتح مرة في الجلسة
 
 export async function loadERef() {
   if (EREF) return EREF;
-  const r = await fetch("./seed/electrical_ref.json?v=102");
+  const r = await fetch("./seed/electrical_ref.json?v=103");
   EREF = await r.json();
   return EREF;
 }
@@ -108,7 +108,7 @@ export async function renderERef(deviceName) {
 let RREF = null;
 export async function loadRefrig() {
   if (RREF) return RREF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=102");
+  const r = await fetch("./seed/refrigeration_ref.json?v=103");
   RREF = await r.json();
   return RREF;
 }
@@ -169,7 +169,7 @@ export async function renderRefrig() {
 let BREF = null;
 export async function loadBoards() {
   if (BREF) return BREF;
-  const r = await fetch("./seed/control_boards_ref.json?v=102");
+  const r = await fetch("./seed/control_boards_ref.json?v=103");
   BREF = await r.json();
   return BREF;
 }

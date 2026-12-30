@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=102";
+  serverTimestamp, runTransaction } from "./fb.js?v=103";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -288,10 +288,15 @@ export async function importSheetBookings(user) {
   const rows = await res.json();
   // منع التكرار بكود الطلب + التليفون مع بعض: الشيت فيه أكواد مكررة لعميلين مختلفين
   const key = (code, phone) => String(code || "") + "|" + String(phone || "").replace(/\D/g, "");
-  const existing = new Set((await listBookings(500)).map((b) => key(b.orderCode, b.phone)).filter((k) => k !== "|"));
-  let added = 0;
+  const all = await listBookings(500);
+  const existing = new Set(all.map((b) => key(b.orderCode, b.phone)).filter((k) => k !== "|"));
+  // أكواد قديمة اتشالت من العرض بعد إعادة الترقيم — مايصحش ترجع تاني كحجز جديد
+  const retired = new Set();
+  for (const b of all) for (const h of (b.codeHistory || [])) if (h && h.from) retired.add(String(h.from));
+  let added = 0, skippedRetired = 0;
   for (const r of rows) {
     if (!r.orderCode || existing.has(key(r.orderCode, r.phone))) continue;
+    if (retired.has(String(r.orderCode))) { skippedRetired++; continue; }
     const customer = await upsertCustomer(r.phone, {
       name: r.name, city: r.city || "", village: r.village || "", address: r.address || ""
     }, user);
@@ -307,7 +312,7 @@ export async function importSheetBookings(user) {
     });
     existing.add(key(r.orderCode, r.phone)); added++;
   }
-  await logActivity(user, "استيراد حجوزات", "bookings", "أضيف " + added);
+  await logActivity(user, "استيراد حجوزات", "bookings", "أضيف " + added + (skippedRetired ? " — متخطى (كود قديم بعد الترقيم) " + skippedRetired : ""));
   return added;
 }
 
