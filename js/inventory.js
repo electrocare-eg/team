@@ -7,6 +7,8 @@ let TAB = "part";
 let FAMILIES = [];
 let DEVICES = [];
 
+const serialText = (v) => (v === null || v === undefined || v === "") ? "" : String(v).replace(/\.0+$/, "");
+
 export async function loadParts() {
   const res = await getDocs(query(collection(db, "parts"), orderBy("serial", "asc"), limit(800)));
   PARTS = res.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -54,7 +56,7 @@ function partCard(p, ME, redraw) {
         el("div", { class: "muted" }, [p.family, p.device, p.brand, p.spec].filter(Boolean).join(" · "))),
       el("span", { class: "pill" + (qty === "غير محددة" ? " late" : "") }, qty)),
     el("div", { class: "row between", style: "margin-top:6px" },
-      el("span", { class: "tiny" }, "مسلسل " + (p.serial || "—")),
+      el("span", { class: "tiny" }, "مسلسل " + (serialText(p.serial) || "—")),
       can(ME, "parts.write") ? el("button", { class: "btn sm ghost", onclick: () => openEditPart(p, ME, redraw) }, "تعديل") : null));
 }
 
@@ -117,7 +119,7 @@ function openAddPart(ME, kind, redraw) {
 }
 
 function openEditPart(p, ME, redraw) {
-  openSheet("تعديل " + (p.name || ""), "مسلسل " + (p.serial || "—"), (close) => {
+  openSheet("تعديل " + (p.name || ""), "مسلسل " + (serialText(p.serial) || "—"), (close) => {
     const body = el("div", {},
       selectOrText("e_device", "الجهاز", DEVICES.filter((d) => d !== "—"), p.device),
       selectOrText("e_family", "نوع القطعة", FAMILIES, p.family),
@@ -152,7 +154,7 @@ export async function importCatalog(ME, redraw) {
       if (existing.has(key)) { skipped++; continue; }
       const ref = doc(collection(db, "parts"));
       batch.set(ref, {
-        serial: r.serial, name: r.name, family: r.family,
+        serial: String(r.serial ?? ""), name: r.name, family: r.family,
         device: r.device === "—" ? "غير محدد" : r.device,
         brand: r.brand || "", spec: r.spec || "",
         qty: null, minQty: null, cost: null, price: null,
