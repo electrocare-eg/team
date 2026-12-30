@@ -1,15 +1,16 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=28";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=28";
-import { renderInventory } from "./inventory.js?v=28";
-import { renderCustomers, renderCustomer } from "./crm.js?v=28";
-import { renderSyncSettings } from "./sync.js?v=28";
-import { renderAudit } from "./audit.js?v=28";
-import { renderSettings } from "./settings.js?v=28";
-import { renderInvoices, renderInvoice } from "./money.js?v=28";
-import { renderTeam as renderTeamScreen } from "./team.js?v=28";
-import { importSheetBookings } from "./store.js?v=28";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=29";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, BRANDS, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=29";
+import { renderInventory } from "./inventory.js?v=29";
+import { renderCustomers, renderCustomer } from "./crm.js?v=29";
+import { renderSyncSettings } from "./sync.js?v=29";
+import { renderAudit } from "./audit.js?v=29";
+import { renderSettings } from "./settings.js?v=29";
+import { renderInvoices, renderInvoice } from "./money.js?v=29";
+import { renderTeam as renderTeamScreen } from "./team.js?v=29";
+import { renderCustody, renderTechCustody } from "./custody.js?v=29";
+import { importSheetBookings } from "./store.js?v=29";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=28";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=29";
 
 const root = $("#root");
 let ME = null;
@@ -32,7 +33,7 @@ onAuthStateChanged(auth, async (user) => {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=28").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=29").catch(() => {}));
 }
 });
 
@@ -128,6 +129,10 @@ async function render() {
     if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
     if (page === "team") return await renderTeam();
     if (page === "parts") return await renderParts();
+    if (page === "custody") {
+      if (route[1]) { const v = await renderTechCustody(ME, route[1]); return root.replaceChildren(shell("more", v)); }
+      const v = await renderCustody(ME); return root.replaceChildren(shell("more", v));
+    }
     if (page === "invoices") {
       if (route[1]) { const v = await renderInvoice(ME, route[1]); return root.replaceChildren(shell("more", v)); }
       const v = await renderInvoices(ME); return root.replaceChildren(shell("more", v));
@@ -271,7 +276,7 @@ function openEditBooking(b) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=28").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=29").catch(() => {}));
 }
       } }, "حفظ")
     );
@@ -398,7 +403,7 @@ async function renderWorkOrder(id) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=28").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=29").catch(() => {}));
 }
           } }, s === w.status ? "✓ " + s : s)))) : null,
       can(ME, "wo.assign") ? el("div", { class: "actions" },
@@ -417,7 +422,7 @@ async function openAssign(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=28").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=29").catch(() => {}));
 }
       } }, t.name)))
   ));
@@ -445,7 +450,7 @@ function openDiagnostics(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=28").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=29").catch(() => {}));
 }
       } }, "حفظ التشخيص")
     );
@@ -472,7 +477,7 @@ function openRepair(w) {
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=28").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=29").catch(() => {}));
 }
     } }, "حفظ التقرير")
   ));
@@ -534,6 +539,8 @@ async function renderMore() {
     el("div", { class: "page" },
       el("h2", { class: "title" }, "المزيد"),
       el("div", { class: "subtitle" }, "وحدات النظام"),
+      el("div", { class: "card row between tap", onclick: () => location.hash = "#/custody" },
+        el("h3", {}, "عهدة الفنيين"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/invoices" },
         el("h3", {}, "الفواتير والتحصيل"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/settings" },
@@ -558,7 +565,7 @@ render();
 
 /* PWA: تسجيل الـservice worker */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=28").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=29").catch(() => {}));
 }
 
 
