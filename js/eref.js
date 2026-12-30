@@ -1,13 +1,13 @@
 /* المرجع الكهربائي الاسترشادي — من electrocare_electrical_measurement_reference.pdf
    القيم هنا استرشادية على مستوى نوع الجهاز، مش موثقة لموديل. أي قراءة برّه النطاق = «احتمال قوي — محتاج تأكيد». */
-import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=55";
+import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=56";
 
 let EREF = null;
 let ACK = false; // بوابة السلامة — بتتفتح مرة في الجلسة
 
 export async function loadERef() {
   if (EREF) return EREF;
-  const r = await fetch("./seed/electrical_ref.json?v=55");
+  const r = await fetch("./seed/electrical_ref.json?v=56");
   EREF = await r.json();
   return EREF;
 }
@@ -96,5 +96,66 @@ export async function renderERef(deviceName) {
   kids.push(el("div", { class: "tiny", style: "margin-top:10px" },
     "القيم دي استرشادية من المرجع المرفق — مش موثقة لموديل. التأكيد النهائي محتاج قيمة موثقة للموديل بمصدرها."));
   page.replaceChildren(...kids);
+  return page;
+}
+
+/* ---------- مرجع التبريد الميكانيكي ---------- */
+let RREF = null;
+export async function loadRefrig() {
+  if (RREF) return RREF;
+  const r = await fetch("./seed/refrigeration_ref.json?v=56");
+  RREF = await r.json();
+  return RREF;
+}
+
+const coolingDevices = ["الثلاجة المنزلية", "ثلاجة العرض التجارية", "الديب فريزر الأفقي", "الفريزر الرأسي", "الميني بار", "كولدير / مبرد مياه"];
+export const isCooling = (device) => coolingDevices.includes(device);
+
+export async function renderRefrig() {
+  const page = el("div", { class: "page" }, loadingState());
+  const d = await loadRefrig();
+  page.replaceChildren(
+    el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
+    el("h2", { class: "title" }, "مرجع التبريد الميكانيكي"),
+    el("div", { class: "subtitle" }, "مرجع استرشادي — " + d.meta.source),
+    el("div", { class: "card", style: "background:#FFF1F1;border-color:#e55" },
+      el("div", { class: "tiny", style: "font-weight:700" }, d.safety.title),
+      ...d.safety.rules.map((r) => el("div", { class: "tiny", style: "margin-top:6px" }, "• " + r)),
+      ...d.safety.critical.map((r) => el("div", { class: "tiny", style: "margin-top:6px" }, "• " + r))),
+    el("div", { class: "section-title" }, "دورة التبريد (الأربع خطوات)"),
+    el("div", {}, d.cycle.map((c, i) => el("div", { class: "card" },
+      el("h3", {}, arNum(i + 1) + ". " + c.component),
+      el("div", { class: "tiny", style: "margin-top:4px" }, c.role)))),
+    el("div", { class: "section-title" }, "جدول الضغوط حسب نوع الفريون"),
+    el("div", { class: "tiny", style: "margin-bottom:6px" }, d.pressure.note),
+    el("div", {}, d.pressure.table.map((p) => el("div", { class: "card" },
+      el("div", { class: "row between" }, el("h3", {}, p.refrigerant), el("span", { class: "pill" }, p.device)),
+      el("div", { class: "tiny", style: "margin-top:6px" }, "السحب: " + p.low),
+      el("div", { class: "tiny" }, "الطرد: " + p.high),
+      el("div", { class: "tiny" }, "السكون: " + p.static)))),
+    el("div", { class: "section-title" }, "السوبرهيت والسابكول"),
+    ...["superheat", "subcool"].map((k) => {
+      const x = d.superheatSubcool[k];
+      return el("div", { class: "card" },
+        el("h3", {}, x.title),
+        el("div", { class: "tiny", style: "margin-top:4px" }, "المعادلة: " + x.formula),
+        el("div", { class: "tiny" }, "القيم السليمة: " + x.healthy),
+        ...x.steps.map((s, i) => el("div", { class: "tiny" }, arNum(i + 1) + ". " + s)),
+        el("div", { class: "tiny", style: "margin-top:4px" }, x.high),
+        el("div", { class: "tiny" }, x.low));
+    }),
+    el("div", { class: "section-title" }, "الأعطال الميكانيكية السبعة"),
+    el("div", {}, d.faults.map((f) => el("div", { class: "card" },
+      el("h3", {}, f.name),
+      el("div", { class: "tiny", style: "margin-top:6px" }, "السحب: " + f.low + " · الأمبير: " + f.amp + " · السوبرهيت: " + f.superheat),
+      el("div", { class: "tiny" }, "الملاحظات: " + f.visual),
+      el("div", { class: "tiny" }, "الإجراء: " + f.action)))),
+    el("div", { class: "section-title" }, "خطوات الخدمة القياسية"),
+    el("div", {}, d.serviceSteps.map((s) => el("div", { class: "card" },
+      el("h3", {}, s.title),
+      ...s.steps.map((x, i) => el("div", { class: "tiny", style: "margin-top:4px" }, arNum(i + 1) + ". " + x))))),
+    el("div", { class: "tiny", style: "margin-top:12px" },
+      "كل الأرقام هنا استرشادية على مستوى نوع الجهاز/الفريون — مش موثقة لموديل. القراءة برّه النطاق = «احتمال قوي — محتاج تأكيد».")
+  );
   return page;
 }
