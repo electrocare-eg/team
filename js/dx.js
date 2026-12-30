@@ -1,0 +1,285 @@
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=45";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=45";
+import { logActivity } from "./store.js?v=45";
+
+let DX = null;
+let PARTS_BY_CODE = {};
+
+export async function loadDx() {
+  if (DX) return DX;
+  const r = await fetch("./seed/diagnosis.json?v=45");
+  DX = await r.json();
+  return DX;
+}
+
+async function loadPartsIndex() {
+  if (Object.keys(PARTS_BY_CODE).length) return PARTS_BY_CODE;
+  const res = await getDocs(query(collection(db, "parts"), limit(2000)));
+  for (const d of res.docs) {
+    const p = d.data();
+    if (p.code) PARTS_BY_CODE[p.code] = { id: d.id, ...p };
+  }
+  return PARTS_BY_CODE;
+}
+
+const uniq = (arr) => [...new Set(arr.filter(Boolean))];
+
+function componentsOf(device) {
+  return DX.components.filter((c) => c.Appliance_Name_AR === device);
+}
+function flowsOf(device) {
+  return DX.flows.filter((f) => f.Appliance_Name_AR === device);
+}
+
+/* ---------------- مكتبة فنية ---------------- */
+export async function renderDxLibrary(ME) {
+  const page = el("div", { class: "page" }, loadingState());
+  await loadDx();
+  let q = "";
+  const draw = () => {
+    const list = DX.appliances.filter((a) => !q || a.Appliance_Name_AR.includes(q) || String(a.Appliance_Family || "").includes(q));
+    const listNode = el("div", {}, list.map((a) => {
+      const comps = componentsOf(a.Appliance_Name_AR).length;
+      const flows = flowsOf(a.Appliance_Name_AR).length;
+      return el("div", { class: "card tap", onclick: () => location.hash = "#/dx/" + encodeURIComponent(a.Appliance_Name_AR) },
+        el("div", { class: "row between" },
+          el("div", {}, el("h3", {}, a.Appliance_Name_AR),
+            el("div", { class: "muted" }, [a.Appliance_Family, a.Appliance_ID].filter(Boolean).join(" · ")),
+            el("div", { class: "tiny" }, arNum(comps) + " مكوّن · " + arNum(flows) + " مسار تشخيص")),
+          el("span", { class: "pill done" }, a.In_Service_Catalog === "نعم" || a.In_Service_Catalog === "Yes" ? "داخل الخدمة" : "خارج الخدمة")));
+    }));
+    page.replaceChildren(
+      el("button", { class: "back", onclick: () => location.hash = "#/more" }, "→ رجوع"),
+      el("h2", { class: "title" }, "المكتبة الفنية"),
+      el("div", { class: "subtitle" }, arNum(DX.appliances.length) + " جهاز · " + arNum(DX.components.length) + " مكوّن · " + arNum(DX.flows.length) + " مسار تشخيص · " + arNum(DX.measurements.length) + " طريقة قياس"),
+      el("div", { class: "search" }, el("input", { placeholder: "دوّر على جهاز", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })),
+      listNode,
+      el("div", { class: "tiny", style: "margin-top:12px" }, "الموديلات وأكواد الأعطال وقيم القياس المرجعية غير موثقة في المصدر — بتظهر «غير موثقة» ومفيش أي قيمة مخترعة.")
+    );
+  };
+  draw();
+  return page;
+}
+
+export async function renderDxDevice(ME, device) {
+  const page = el("div", { class: "page" }, loadingState());
+  await loadDx();
+  const app = DX.appliances.find((a) => a.Appliance_Name_AR === device);
+  if (!app) { page.replaceChildren(emptyState("الجهاز مش موجود في المكتبة.")); return page; }
+  const comps = componentsOf(device);
+  const flows = flowsOf(device);
+  const groups = uniq(comps.map((c) => c.Component_Group));
+  let tab = "comp";
+  let q = "";
+
+  const draw = () => {
+    let body;
+    if (tab === "comp") {
+      const filtered = comps.filter((c) => !q || [c.Component_Name_AR, c.Technical_Alias, c.Component_Group].join(" ").includes(q));
+      const byGroup = {};
+      for (const c of filtered) (byGroup[c.Component_Group] = byGroup[c.Component_Group] || []).push(c);
+      body = el("div", {}, Object.keys(byGroup).map((g) =>
+        el("div", {}, el("div", { class: "section-title" }, g),
+          byGroup[g].map((c) => el("div", { class: "card tap", onclick: () => openComponent(c) },
+            el("div", { class: "row between" },
+              el("div", {}, el("h3", {}, c.Component_Name_AR),
+                el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · "))),
+              el("span", { class: "pill" }, c.Component_Type || "—")))))));
+    } else if (tab === "meas") {
+      body = el("div", {}, DX.measurements.map((m) => el("div", { class: "card" },
+        el("div", { class: "row between" },
+          el("div", {}, el("h3", {}, m.Measurement_Type_AR),
+            el("div", { class: "tiny" }, m.Measurement_ID + " · " + m.Meter_Mode_EN)),
+          el("span", { class: "pill" }, m.Unit || "—")),
+        el("div", { class: "muted", style: "margin-top:6px" }, m.Purpose),
+        el("div", { class: "tiny", style: "margin-top:6px" }, "القراءة المرجعية: " + (m.Reference_Reading || "غير موثقة")),
+        el("div", { class: "tiny" }, "السلامة: " + (m.Safety || "—")))));
+    } else {
+      const flowCards = flows.map((f) => el("div", { class: "card" },
+        el("div", { class: "row between" },
+          el("div", {},
+            el("h3", {}, f.Customer_Symptom),
+            el("div", { class: "tiny" }, f.Flow_ID + " · " + (f.Priority || ""))),
+          el("button", { class: "btn primary sm", onclick: () => openFlow(f) }, "ابدأ")),
+        el("div", { class: "muted", style: "margin-top:6px" }, "الاحتمالات: " + String(f.Potential_Causes || "—").slice(0, 160))));
+      body = el("div", {}, ...(flowCards.length ? flowCards : [emptyState("مفيش مسارات لهذا الجهاز.")]));
+    }
+    page.replaceChildren(
+      el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
+      el("h2", { class: "title" }, device),
+      el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps) + " مكوّن", arNum(flows) + " مسار"].filter(Boolean).join(" · ")),
+      el("div", { class: "chips" },
+        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"]].map(([k, label]) =>
+          el("button", { class: "chip" + (tab === k ? " on" : ""), onclick: () => { tab = k; draw(); } }, label))),
+      tab === "comp" ? el("div", { class: "search" }, el("input", { placeholder: "دوّر على مكوّن أو مرادف", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })) : null,
+      tab === "comp" ? el("div", { class: "tiny" }, arNum(groups.length) + " مجموعة") : null,
+      body
+    );
+  };
+  draw();
+  return page;
+}
+
+function openComponent(c) {
+  openSheet(c.Component_Name_AR, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · "), () => el("div", {},
+    row("المجموعة", c.Component_Group), row("النوع", c.Component_Type), row("المرادف", c.Technical_Alias),
+    row("الوظيفة", c.Function), row("طريقة القياس", c.Measurement_Method),
+    row("أعراض التلف", c.Typical_Symptoms), row("الأعطال المحتملة", c.Potential_Causes),
+    row("تحذير السلامة", c.Diagnostic_Caution), row("ملاحظة المطابقة", c.Matching_Note),
+    row("حالة الموديل", c.Model_Specific_Status || "غير موثقة"),
+    el("div", { class: "tiny", style: "margin-top:10px" }, "القطعة في المخزن بكود " + (c.SparePart_Ref || "—"))
+  ));
+}
+
+const row = (k, v) => v ? el("div", { style: "margin-bottom:8px" }, el("div", { class: "tiny" }, k), el("div", {}, v)) : null;
+
+/* ---------------- محرك التشخيص ---------------- */
+function rankCandidates(flow, comps) {
+  const causes = String(flow.Potential_Causes || "").split(/[؛;،,]/).map((s) => s.trim()).filter(Boolean);
+  const scored = comps.map((c) => {
+    const hay = [c.Component_Name_AR, c.Technical_Alias, c.Typical_Symptoms, c.Component_Group].join(" ");
+    let score = 0; const why = [];
+    for (const cause of causes) {
+      const words = cause.split(/\s+/).filter((w) => w.length > 2);
+      const hit = words.some((w) => hay.includes(w)) || hay.includes(cause);
+      if (hit) { score += 1; why.push(cause); }
+    }
+    return { c, score, why };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+  return scored.slice(0, 6);
+}
+
+function bestMeasurement(component) {
+  const text = String(component.Measurement_Method || "");
+  const map = [["جهد", "جهد متردد"], ["تيار", "تيار متردد"], ["مقاومة", "مقاومة"], ["استمرارية", "استمرارية"], ["عزل", "عزل"], ["سعة", "سعة"], ["ضغط", "ضغط"], ["حرارة", "حرارة"]];
+  for (const [k, t] of map) if (text.includes(k)) {
+    const m = DX.measurements.find((x) => String(x.Measurement_Type_AR).includes(t));
+    if (m) return m;
+  }
+  return null;
+}
+
+export function openFlow(flow) {
+  const comps = componentsOf(flow.Appliance_Name_AR);
+  const ranked = rankCandidates(flow, comps);
+  const answers = {};
+  const state = { steps: [], confirmed: null };
+
+  openSheet("تشخيص: " + flow.Customer_Symptom, flow.Flow_ID + " · " + flow.Appliance_Name_AR, (close) => {
+    const body = el("div", {});
+
+    const render = () => {
+      const kids = [];
+      kids.push(el("div", { class: "card", style: "background:#F4F7FA" },
+        el("h3", {}, "شكوى العميل"), el("div", { class: "muted" }, flow.Customer_Symptom),
+        el("div", { class: "tiny", style: "margin-top:6px" }, "الأولوية: " + (flow.Priority || "—"))));
+
+      // 1) أسئلة الفرز
+      const questions = String(flow.Triage_Questions || "").split("؟").map((s) => s.trim()).filter(Boolean);
+      kids.push(el("div", { class: "section-title" }, "أسئلة الفرز (١)"));
+      kids.push(el("div", { class: "card" }, questions.map((qq, i) =>
+        el("div", { class: "field" },
+          el("label", {}, qq + "؟"),
+          el("input", { value: answers[i] || "", oninput: (e) => { answers[i] = e.target.value; } })))));
+
+      // 2) الاحتمالات المرشحة
+      kids.push(el("div", { class: "section-title" }, "الاحتمالات المرشحة (٢) — مش تشخيص"));
+      if (!ranked.length) {
+        kids.push(el("div", { class: "card" }, el("div", { class: "muted" }, "الاحتمالات في المسار عامة، ومفيش ربط مباشر بمكونات موثقة. راجع قائمة المكونات واختار اللي تختبره.")));
+      } else {
+        kids.push(el("div", {}, ranked.map(({ c, why }, i) => {
+          const st = state.steps.filter((s) => s.componentId === c.Component_ID).pop();
+          return el("div", { class: "card" },
+            el("div", { class: "row between" },
+              el("div", {}, el("h3", {}, arNum(i + 1) + ". " + c.Component_Name_AR),
+                el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref].filter(Boolean).join(" · ")),
+                el("div", { class: "tiny" }, "سبب الترشيح: " + why.slice(0, 2).join(" / "))),
+              el("span", { class: "pill " + (st ? (st.result === "support" ? "late" : "done") : "") },
+                st ? (st.result === "support" ? "مدعوم باختبار" : st.result === "exclude" ? "مستبعد" : "اختبار غير حاسم") : "مفتوح")),
+            el("div", { class: "actions" },
+              el("button", { class: "btn sm ghost", onclick: () => openTest(flow, c) }, "اختبر المكوّن")));
+        })));
+      }
+
+      // 3) الاختبارات المسجلة
+      if (state.steps.length) {
+        kids.push(el("div", { class: "section-title" }, "الاختبارات والقراءات (٣)"));
+        kids.push(el("div", {}, state.steps.map((s) => el("div", { class: "card" },
+          el("div", { class: "row between" },
+            el("div", {}, el("h3", {}, s.componentName),
+              el("div", { class: "tiny" }, s.method + " · القراءة: " + s.value + " " + s.unit)),
+            el("span", { class: "pill " + (s.result === "support" ? "late" : "done") },
+              s.result === "support" ? "يدعم" : s.result === "exclude" ? "يستبعد" : "غير حاسم")),
+          el("div", { class: "tiny", style: "margin-top:6px" }, "التفسير: " + s.interpretation)))));
+      }
+
+      // 4) الحالة النهائية
+      kids.push(el("div", { class: "section-title" }, "الخلاصة (٤)"));
+      if (state.confirmed) {
+        const p = PARTS_BY_CODE[state.confirmed.partRef];
+        kids.push(el("div", { class: "card", style: "border:2px solid #2ED9C3" },
+          el("h3", {}, "تشخيص مدعوم بدليل"),
+          el("div", { class: "muted" }, state.confirmed.componentName),
+          el("div", { class: "tiny", style: "margin-top:6px" }, "الدليل: " + state.confirmed.evidence),
+          el("div", { class: "tiny" }, "القطعة: " + (state.confirmed.partRef || "—") + " — " +
+            (p ? (p.name + " · المتاح: " + (p.qty ?? "غير محددة")) : "مش موجودة في المخزن — اطلب شراء"))));
+      } else {
+        kids.push(el("div", { class: "card" },
+          el("div", { class: "muted" }, "مفيش تشخيص نهائي قبل اختبار يؤكده. الاحتمالات تفضل مفتوحة، وكل اختبار إما يدعم أو يستبعد."),
+          el("div", { class: "tiny", style: "margin-top:6px" }, "الخطوة التالية: " + (flow.Next_Action || "—"))));
+      }
+
+      kids.push(el("div", { class: "section-title" }, "السلامة"));
+      kids.push(el("div", { class: "card", style: "background:#FFF6E5" }, el("div", {}, flow.Safety_Requirements || "—")));
+
+      body.replaceChildren(...kids);
+    };
+
+    const openTest = (f, c) => {
+      const m = bestMeasurement(c);
+      const unit = m ? m.Unit : "";
+      openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
+        const wrap = el("div", {},
+          el("div", { class: "card", style: "background:#F4F7FA" },
+            el("div", { class: "tiny" }, "طريقة القياس"),
+            el("select", { id: "t_method" }, DX.measurements.map((x) => el("option", { value: x.Measurement_ID, selected: m && x.Measurement_ID === m.Measurement_ID }, x.Measurement_Type_AR + " (" + x.Unit + ")")))),
+          m ? el("div", { class: "card" }, el("div", { class: "tiny" }, "الإجراء: " + m.Procedure), el("div", { class: "tiny", style: "margin-top:6px" }, "السلامة: " + m.Safety)) : null,
+          el("div", { class: "card", style: "background:#FFF6E5" },
+            el("div", { class: "tiny" }, "القراءة المرجعية: غير متاحة — مفيش موديل موثق للجهاز ده. سجّل القراءة الفعلية والتفسير بيتم وفق طريقة القياس، مش برقم عام.")),
+          el("div", { class: "field" }, el("label", {}, "القراءة الفعلية"), el("input", { id: "t_value", type: "number", inputmode: "decimal" })),
+          el("div", { class: "field" }, el("label", {}, "ملاحظة / شرط الاختبار"), el("input", { id: "t_note" })),
+          el("div", { class: "section-title" }, "نتيجة الاختبار"),
+          el("div", { class: "actions" },
+            el("button", { class: "btn ghost sm", onclick: () => saveTest("support") }, "يدعم الاحتمال"),
+            el("button", { class: "btn ghost sm", onclick: () => saveTest("exclude") }, "يستبعد الاحتمال"),
+            el("button", { class: "btn ghost sm", onclick: () => saveTest("inconclusive") }, "غير حاسم")));
+        const saveTest = async (result) => {
+          const mid = document.getElementById("t_method").value;
+          const method = DX.measurements.find((x) => x.Measurement_ID === mid);
+          const value = document.getElementById("t_value").value;
+          const note = document.getElementById("t_note").value.trim();
+          if (value === "") { toast("سجّل القراءة الأول", true); return; }
+          const interpretation = result === "support"
+            ? "قراءة غير طبيعية وفق " + method.Measurement_Type_AR + " — " + (method.Abnormal_Reading_Interpretation || "")
+            : result === "exclude"
+              ? "قراءة سليمة وفق " + method.Measurement_Type_AR + " — المكوّن مستبعد كسبب رئيسي"
+              : "القراءة غير حاسمة — الاحتمال يفضل مفتوح ويحتاج اختبار إضافي";
+          const step = { componentId: c.Component_ID, componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, method: method.Measurement_Type_AR, value, unit: method.Unit, result, interpretation, note, at: new Date().toISOString() };
+          state.steps.push(step);
+          if (result === "support") {
+            state.confirmed = { componentName: c.Component_Name_AR, partRef: c.SparePart_Ref, evidence: method.Measurement_Type_AR + " = " + value + " " + method.Unit + (note ? " (" + note + ")" : "") };
+          } else if (result === "exclude" && state.confirmed && state.confirmed.componentName === c.Component_Name_AR) {
+            state.confirmed = null;
+          }
+          closeTest();
+          render();
+          try { await logActivity({ uid: "", name: "فني" }, "اختبار تشخيصي", f.Flow_ID, c.Component_Name_AR + " · " + result); } catch (e) {}
+        };
+        return wrap;
+      });
+    };
+
+    render();
+    return body;
+  });
+}

@@ -1,16 +1,17 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=44";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=44";
-import { renderInventory } from "./inventory.js?v=44";
-import { renderCustomers, renderCustomer } from "./crm.js?v=44";
-import { renderSyncSettings } from "./sync.js?v=44";
-import { renderAudit } from "./audit.js?v=44";
-import { renderSettings } from "./settings.js?v=44";
-import { renderInvoices, renderInvoice } from "./money.js?v=44";
-import { renderTeam as renderTeamScreen } from "./team.js?v=44";
-import { renderCustody, renderTechCustody } from "./custody.js?v=44";
-import { importSheetBookings } from "./store.js?v=44";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=45";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=45";
+import { renderInventory } from "./inventory.js?v=45";
+import { renderCustomers, renderCustomer } from "./crm.js?v=45";
+import { renderSyncSettings } from "./sync.js?v=45";
+import { renderAudit } from "./audit.js?v=45";
+import { renderSettings } from "./settings.js?v=45";
+import { renderInvoices, renderInvoice } from "./money.js?v=45";
+import { renderTeam as renderTeamScreen } from "./team.js?v=45";
+import { renderCustody, renderTechCustody } from "./custody.js?v=45";
+import { renderDxLibrary, renderDxDevice } from "./dx.js?v=45";
+import { importSheetBookings } from "./store.js?v=45";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=44";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=45";
 
 const root = $("#root");
 let ME = null;
@@ -125,6 +126,10 @@ async function render() {
     if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
     if (page === "team") return await renderTeam();
     if (page === "parts") return await renderParts();
+    if (page === "dx") {
+      if (route[1]) { const v = await renderDxDevice(ME, decodeURIComponent(route[1])); return root.replaceChildren(shell("more", v)); }
+      const v = await renderDxLibrary(ME); return root.replaceChildren(shell("more", v));
+    }
     if (page === "custody") {
       if (route[1]) { const v = await renderTechCustody(ME, route[1]); return root.replaceChildren(shell("more", v)); }
       const v = await renderCustody(ME); return root.replaceChildren(shell("more", v));
@@ -541,6 +546,8 @@ async function renderMore() {
     el("div", { class: "page" },
       el("h2", { class: "title" }, "المزيد"),
       el("div", { class: "subtitle" }, "وحدات النظام"),
+      el("div", { class: "card row between tap", onclick: () => location.hash = "#/dx" },
+        el("h3", {}, "المكتبة الفنية والتشخيص"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/custody" },
         el("h3", {}, "عهدة الفنيين"), el("span", { class: "pill done" }, "مفتوح")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/invoices" },
@@ -599,5 +606,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=44").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=45").catch(() => {}));
 }
