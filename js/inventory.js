@@ -141,7 +141,6 @@ function openEditPart(p, ME, redraw) {
 
 
 export async function importCatalog(ME, redraw) {
-  if (!confirm("استيراد كتالوج قطع الغيار؟ (٥٤١ صنف، من غير كمية أو سعر)")) return;
   const res = await fetch("./seed/parts.json?x=" + Date.now());
   const rows = await res.json();
   const existing = new Set(PARTS.map((p) => p.serial + "|" + p.name));
