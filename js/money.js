@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=23";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=23";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=23";
-import { getSettings } from "./settings.js?v=23";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=24";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=24";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=24";
+import { getSettings } from "./settings.js?v=24";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -152,7 +152,7 @@ function openNewInvoice(ME) {
         const code = await nextInvoiceCode();
         const woId = document.getElementById("i_wo").value;
         const wo = woId ? (await getDoc(doc(db, "work_orders", woId))).data() : null;
-        await addDoc(collection(db, "invoices"), {
+        const ref = await addDoc(collection(db, "invoices"), {
           invoiceCode: code, workOrderId: woId, woCode: wo?.woCode || "",
           customerName: document.getElementById("i_name").value.trim() || wo?.customerName || "",
           customerId: wo?.customerId || "", phone: wo?.phone || "",
@@ -164,7 +164,7 @@ function openNewInvoice(ME) {
           createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
         });
         await logActivity(ME, "إنشاء فاتورة", code, document.getElementById("i_name").value.trim());
-        close(); toast("الفاتورة " + code); location.hash = "#/invoices";
+        close(); toast("الفاتورة " + code); location.hash = "#/invoices/" + ref.id;
       } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
     };
     return body;
