@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=59";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=59";
-import { logActivity } from "./store.js?v=59";
-import { modelsTab } from "./models.js?v=59";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=59";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=60";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=60";
+import { logActivity } from "./store.js?v=60";
+import { modelsTab } from "./models.js?v=60";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=60";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=59");
+  const r = await fetch("./seed/diagnosis.json?v=60");
   DX = await r.json();
   return DX;
 }
@@ -215,6 +215,21 @@ function rankCandidates(flow, comps) {
   return scored.slice(0, 6);
 }
 
+function expectedKinds(mode) {
+  const t = String(mode || "");
+  const out = [];
+  if (t.includes("بزر") || t.includes("استمرارية")) out.push("استمرارية");
+  if (/Ω|أوم/.test(t)) out.push("مقاومة");
+  if (/kΩ|MΩ/.test(t)) out.push("مقاومة");
+  if (/أمبير|\bA\b/.test(t)) out.push("تيار");
+  if (/\bV\b|فولت|جهد/.test(t)) out.push("جهد");
+  if (/µF|سعة/.test(t)) out.push("سعة");
+  if (/bar|kPa|psig|ضغط/.test(t)) out.push("ضغط");
+  if (/Hz|تردد/.test(t)) out.push("تردد");
+  if (/rpm|سرعة/.test(t)) out.push("سرعة");
+  return out.length ? out : null;
+}
+
 function bestMeasurement(component) {
   const text = String(component.Measurement_Method || "");
   const map = [["جهد", "جهد متردد"], ["تيار", "تيار متردد"], ["مقاومة", "مقاومة"], ["استمرارية", "استمرارية"], ["عزل", "عزل"], ["سعة", "سعة"], ["ضغط", "ضغط"], ["حرارة", "حرارة"]];
@@ -297,7 +312,11 @@ const VERDICT_LABEL = {
 
 export function openFlow(flow, ctx = null) {
   const comps = componentsOf(flow.Appliance_Name_AR);
-  const ranked = rankCandidates(flow, comps);
+  const mapRow = (DX.flowMap || []).find((m) => m.Flow_ID === flow.Flow_ID);
+  const mappedIds = mapRow && /CP-/.test(String(mapRow.Candidate_Component_IDs || ""))
+    ? String(mapRow.Candidate_Component_IDs).split(/[,،]/).map((x) => x.trim()).filter(Boolean) : [];
+  const mapped = mappedIds.map((id) => comps.find((c) => c.Component_ID === id)).filter(Boolean);
+  const ranked = mapped.length ? mapped.map((c) => ({ c, why: ["مرشّح حسب العرض"] })) : rankCandidates(flow, comps);
   const answers = {};
   const state = { steps: [], confirmed: null };
 
@@ -381,10 +400,22 @@ export function openFlow(flow, ctx = null) {
       const m = bestMeasurement(c);
       const adv = advisoryFor(f.Appliance_Name_AR, c.Component_Name_AR + " " + (c.Technical_Alias || ""));
       openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
+        const advKinds = adv ? expectedKinds(adv.mode) : null;
+        const warnBox = el("div", { class: "card", style: "background:#FFF6E5;display:none" },
+          el("div", { class: "tiny", style: "font-weight:700" }, "تنبيه: طريقة القياس المختارة مختلفة عن اللي المرجع الاسترشادي بيوصي بيها"),
+          el("div", { class: "tiny", style: "margin-top:4px" }, adv ? ("المرجع بيقول: وضع القياس " + adv.mode + " — راجع اختيارك قبل ما تقيس.") : ""));
+        const refreshWarn = () => {
+          if (!advKinds) { warnBox.style.display = "none"; return; }
+          const sel = document.getElementById("t_method");
+          const mm = DX.measurements.find((x) => x.Measurement_ID === (sel && sel.value));
+          const ok = mm && advKinds.some((t) => String(mm.Measurement_Type_AR).includes(t));
+          warnBox.style.display = ok ? "none" : "block";
+        };
         const wrap = el("div", {},
           el("div", { class: "card", style: "background:#F4F7FA" },
             el("div", { class: "tiny" }, "طريقة القياس"),
-            el("select", { id: "t_method" }, DX.measurements.map((x) => el("option", { value: x.Measurement_ID, selected: m && x.Measurement_ID === m.Measurement_ID }, x.Measurement_Type_AR + " (" + x.Unit + ")")))),
+            el("select", { id: "t_method", onchange: refreshWarn }, DX.measurements.map((x) => el("option", { value: x.Measurement_ID, selected: m && x.Measurement_ID === m.Measurement_ID }, x.Measurement_Type_AR + " (" + x.Unit + ")")))),
+          warnBox,
           m ? el("div", { class: "card" }, el("div", { class: "tiny" }, "الإجراء: " + m.Procedure), el("div", { class: "tiny", style: "margin-top:6px" }, "السلامة: " + m.Safety)) : null,
           adv ? el("div", { class: "card", style: "background:#EEF6FF" },
             el("div", { class: "tiny", style: "font-weight:700" }, "مرجع استرشادي — " + adv.element),
@@ -402,6 +433,7 @@ export function openFlow(flow, ctx = null) {
           el("div", { class: "section-title" }, "نتيجة التحليل"),
           el("div", { id: "t_result" }, el("div", { class: "muted" }, "سجّل القراءة — التحليل بيتم وفق النطاق الموثق للموديل، ولو مفيش نطاق وفق نص طريقة القياس.")),
           el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: () => saveTest() }, "سجّل القراءة وحلّل"));
+        setTimeout(refreshWarn, 0);
         const saveTest = async () => {
           const mid = document.getElementById("t_method").value;
           const method = DX.measurements.find((x) => x.Measurement_ID === mid);
@@ -423,7 +455,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=59");
+              const { updateWorkOrder } = await import("./store.js?v=60");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
