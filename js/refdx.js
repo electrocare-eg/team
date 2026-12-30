@@ -2,13 +2,13 @@
    النطاقات كلها من المرجع الاسترشادي للتبريد (electrocare_refrigeration_guide.md):
    استرشادية على مستوى نوع الفريون، مش موثقة لأي موديل.
    ممنوع أي تأكيد نهائي بدون قيمة مرجعية موثقة للموديل بمصدرها. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=85";
+import { el, openSheet, arNum, toast } from "./ui.js?v=86";
 
 let REF = null;
 
 async function loadRef() {
   if (REF) return REF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=85");
+  const r = await fetch("./seed/refrigeration_ref.json?v=86");
   REF = await r.json();
   return REF;
 }
@@ -102,6 +102,13 @@ function analyse(rd, v, faults) {
   return { causes: causes, excluded: excluded, missing: missing };
 }
 
+
+function chargeRow(ce, appliance) {
+  const rows = (ce && ce.ranges) || [];
+  for (const r of rows) if ((r.appliances || []).indexOf(appliance) >= 0) return r;
+  return null;
+}
+
 function card(kids, node) { kids.push(node); }
 
 export async function openRefFlow(flow) {
@@ -129,10 +136,10 @@ export async function openRefFlow(flow) {
         state.estimate
           ? el("div", { class: "tiny", style: "margin-top:8px;color:#9a6200;font-weight:700" }, "محدد مسبقًا كتقدير: R600a — " + MARKET_NOTE + ". حالة الموديل لسه «غير موثق».")
           : null,
-        (state.ref === "R600a" && ref.chargeEstimate)
+        (state.ref === "R600a" && ref.chargeEstimate && chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR))
           ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
-              el("div", { class: "tiny", style: "font-weight:700" }, ref.chargeEstimate.text),
-              el("div", { class: "tiny", style: "margin-top:4px" }, "استرشادي فقط — " + ref.chargeEstimate.status + ". النطاق لسه محتاج توضيح من بلال: كل التلاجات المنزلية أم الصغيرة فقط."))
+              el("div", { class: "tiny", style: "font-weight:700" }, chargeRow(ref.chargeEstimate, flow.Appliance_Name_AR).text),
+              el("div", { class: "tiny", style: "margin-top:4px" }, "استرشادي فقط — " + ref.chargeEstimate.status + " (تقدير " + ref.chargeEstimate.attributed_to + "، " + ref.chargeEstimate.date + ")."))
           : null);
 
       if (state.ref) {
