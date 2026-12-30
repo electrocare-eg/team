@@ -1,15 +1,15 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=65";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=65";
-import { logActivity } from "./store.js?v=65";
-import { modelsTab } from "./models.js?v=65";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=65";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=66";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=66";
+import { logActivity } from "./store.js?v=66";
+import { modelsTab } from "./models.js?v=66";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=66";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=65");
+  const r = await fetch("./seed/diagnosis.json?v=66");
   DX = await r.json();
   return DX;
 }
@@ -402,7 +402,8 @@ export function openFlow(flow, ctx = null) {
     const openTest = (f, c) => safetyGate(() => {
       const adv = advisoryFor(f.Appliance_Name_AR, c.Component_Name_AR + " " + (c.Technical_Alias || ""));
       const autoKinds = adv ? expectedKinds(adv.mode) : null;
-      const m = autoKinds ? DX.measurements.find((x) => autoKinds.some((t) => String(x.Measurement_Type_AR).includes(t))) : null;
+      let m = null;
+      if (autoKinds) for (const k of autoKinds) { m = DX.measurements.find((x) => String(x.Measurement_Type_AR).includes(k)); if (m) break; }
       openSheet("اختبار: " + c.Component_Name_AR, c.Component_ID + " · " + f.Flow_ID, (closeTest) => {
         const advKinds = adv ? expectedKinds(adv.mode) : null;
         const warnBox = el("div", { class: "card", style: "background:#FFF6E5;display:none" },
@@ -471,7 +472,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=65");
+              const { updateWorkOrder } = await import("./store.js?v=66");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
