@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=56";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=56";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=56";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=57";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=57";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=57";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -181,7 +181,7 @@ export async function pushBookingToSheet(booking, user, opts = {}) {
   try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت — جرّب تاني"); }
   if (!data || data.ok !== true) throw new Error((data && data.error) || "السكربت رفض الحجز");
 
-  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=56");
+  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=57");
   await ud(d(db, "bookings", booking.id), {
     orderCode: data.orderCode || booking.orderCode || "",
     customerCode: data.customerCode || booking.customerCode || "",
@@ -208,7 +208,7 @@ const BACKUP_COLLECTIONS = ["users","customers","bookings","work_orders","parts"
 
 /** ينزّل نسخة كاملة من بيانات Firestore كملف JSON على الجهاز */
 export async function downloadBackup(ME) {
-  const { getDocs: gd, collection: cl } = await import("./fb.js?v=56");
+  const { getDocs: gd, collection: cl } = await import("./fb.js?v=57");
   const dump = { exportedAt: new Date().toISOString(), project: "electrocare-app-32457", collections: {} };
   let total = 0;
   for (const c of BACKUP_COLLECTIONS) {
@@ -226,7 +226,7 @@ export async function downloadBackup(ME) {
   a.download = `electrocare-team-firestore-${stamp}.json`;
   document.body.append(a); a.click(); a.remove();
   try {
-    const { addDoc: ad } = await import("./fb.js?v=56");
+    const { addDoc: ad } = await import("./fb.js?v=57");
     await ad(collection(db, "sync_logs"), {
       type: "backup", documents: total, fileName: a.download,
       at: serverTimestamp(), by: ME.uid, byName: ME.name || ME.email || ""

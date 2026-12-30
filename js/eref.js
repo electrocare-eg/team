@@ -1,13 +1,13 @@
 /* المرجع الكهربائي الاسترشادي — من electrocare_electrical_measurement_reference.pdf
    القيم هنا استرشادية على مستوى نوع الجهاز، مش موثقة لموديل. أي قراءة برّه النطاق = «احتمال قوي — محتاج تأكيد». */
-import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=56";
+import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=57";
 
 let EREF = null;
 let ACK = false; // بوابة السلامة — بتتفتح مرة في الجلسة
 
 export async function loadERef() {
   if (EREF) return EREF;
-  const r = await fetch("./seed/electrical_ref.json?v=56");
+  const r = await fetch("./seed/electrical_ref.json?v=57");
   EREF = await r.json();
   return EREF;
 }
@@ -103,7 +103,7 @@ export async function renderERef(deviceName) {
 let RREF = null;
 export async function loadRefrig() {
   if (RREF) return RREF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=56");
+  const r = await fetch("./seed/refrigeration_ref.json?v=57");
   RREF = await r.json();
   return RREF;
 }
@@ -156,6 +156,53 @@ export async function renderRefrig() {
       ...s.steps.map((x, i) => el("div", { class: "tiny", style: "margin-top:4px" }, arNum(i + 1) + ". " + x))))),
     el("div", { class: "tiny", style: "margin-top:12px" },
       "كل الأرقام هنا استرشادية على مستوى نوع الجهاز/الفريون — مش موثقة لموديل. القراءة برّه النطاق = «احتمال قوي — محتاج تأكيد».")
+  );
+  return page;
+}
+
+/* ---------- مرجع لوحات التحكم والإنفرتر ---------- */
+let BREF = null;
+export async function loadBoards() {
+  if (BREF) return BREF;
+  const r = await fetch("./seed/control_boards_ref.json?v=57");
+  BREF = await r.json();
+  return BREF;
+}
+
+export async function renderBoards() {
+  const page = el("div", { class: "page" }, loadingState());
+  const d = await loadBoards();
+  const rowCard = (r, extra) => el("div", { class: "card" },
+    el("div", { class: "row between" }, el("h3", {}, r.element || r.item), el("span", { class: "pill" }, r.mode)),
+    r.check ? el("div", { class: "tiny", style: "margin-top:4px" }, "طريقة الفحص: " + r.check) : null,
+    el("div", { class: "tiny" }, "القراءة السليمة: " + r.healthy),
+    el("div", { class: "tiny" }, "التشخيص: " + r.diagnosis));
+  page.replaceChildren(
+    el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
+    el("h2", { class: "title" }, "لوحات التحكم والإنفرتر"),
+    el("div", { class: "subtitle" }, "مرجع استرشادي — " + d.meta.source),
+    el("div", { class: "card", style: "background:#FFF1F1;border-color:#e55" },
+      el("div", { class: "tiny", style: "font-weight:700" }, d.safety.title),
+      ...d.safety.rules.map((r) => el("div", { class: "tiny", style: "margin-top:6px" }, "• " + r))),
+    el("div", { class: "section-title" }, d.powerStage.title),
+    el("div", {}, d.powerStage.rows.map((r) => rowCard(r))),
+    el("div", { class: "section-title" }, d.ipm.title),
+    el("div", { class: "card" },
+      el("div", { class: "tiny" }, d.ipm.terminals),
+      el("div", { style: "margin-top:6px;font-weight:700" }, d.ipm.upper.name),
+      ...d.ipm.upper.steps.map((s) => el("div", { class: "tiny" }, "• " + s)),
+      el("div", { style: "margin-top:6px;font-weight:700" }, d.ipm.lower.name),
+      ...d.ipm.lower.steps.map((s) => el("div", { class: "tiny" }, "• " + s)),
+      ...d.ipm.verdicts.map((s) => el("div", { class: "tiny", style: "margin-top:6px;color:#b00" }, "★ " + s))),
+    el("div", { class: "section-title" }, d.liveVoltages.title),
+    el("div", {}, d.liveVoltages.rows.map((r) => rowCard(r))),
+    el("div", { class: "section-title" }, d.loads.title),
+    el("div", {}, d.loads.rows.map((r) => rowCard(r))),
+    el("div", { class: "section-title" }, d.decisionTree.title),
+    el("div", {}, d.decisionTree.steps.map((s) => el("div", { class: "card" },
+      el("h3", {}, "الخطوة " + s.step + " — " + s.title),
+      el("div", { class: "tiny", style: "margin-top:4px" }, s.detail)))),
+    el("div", { class: "tiny", style: "margin-top:12px" }, "قيم استرشادية على مستوى الكارتة — مش موثقة لموديل.")
   );
   return page;
 }
