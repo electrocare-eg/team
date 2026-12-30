@@ -2,9 +2,10 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=104";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=104";
-import { logActivity } from "./store.js?v=104";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=105";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=105";
+import { logActivity } from "./store.js?v=105";
+import { nameplateBlock } from "./nameplates.js?v=105";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -38,14 +39,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=104");
+  const r = await fetch("./seed/models.json?v=105");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=104");
+  const r = await fetch("./seed/diagnosis.json?v=105");
   DB2 = await r.json();
   return DB2;
 }
@@ -181,7 +182,7 @@ export function modelsTab(deviceName) {
 }
 
 /* ---------- مرجع الموديل ---------- */
-export async function renderModelRef(modelId) {
+export async function renderModelRef(modelId, ME) {
   const page = el("div", { class: "page" }, loadingState());
   await loadSchema();
   const d = await loadDb2();
@@ -194,6 +195,7 @@ export async function renderModelRef(modelId) {
         meas = pick(d.modelMeasurements), tests = pick(d.modelDiagnosticTests), codes = pick(d.modelFaultCodeDetails),
         repairs = pick(d.modelRepairProcedures), compat = pick(d.modelPartsCompatibility);
   const pct = completeness(m);
+  const npBlock = await nameplateBlock(mid, [m.brand_name, m.model_number].filter(Boolean).join(" "), ME);
   const fieldRow = (f) => {
     const v = valOf(m, f.k); const s = stOf(m, f.k);
     return el("div", { style: "margin-bottom:8px" },
@@ -217,6 +219,7 @@ export async function renderModelRef(modelId) {
       el("div", { class: "tiny", style: "margin-top:4px" }, "اتعرف من صفحة الشركة الرسمية. المواصفات والقيم وأكواد الأعطال مش مستخرجة بعد، فكلها بتظهر «غير موثقة».")) : null,
     el("div", { class: "card", style: "border-color:#f0b" },
       el("div", { class: "tiny" }, "تحذير سلامة: R600a وR290 قابلين للاشتعال — ممنوع شرارة أو لحام قريب من الدائرة. دوائر الميكروويف فيها جهد عالي (HV) خطر حتى بعد الفصل.")),
+    npBlock,
     ...SCHEMA.groups.map((g) => el("div", {}, el("div", { class: "section-title" }, g.ar), el("div", { class: "card" }, ...g.fields.map(fieldRow)))),
     block("مستندات الموديل", docs, (x) => el("div", { style: "margin-bottom:8px" },
       el("div", {}, (x.Document_Type || "—") + " · " + (x.Document_Title || "")),
