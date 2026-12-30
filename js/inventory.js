@@ -1,4 +1,4 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit } from "./fb.js";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js";
 import { el, toast, arNum, money, openSheet, emptyState, loadingState } from "./ui.js";
 import { can, logActivity } from "./store.js";
 
@@ -27,7 +27,9 @@ export async function renderInventory(ME) {
       el("div", { class: "row between" },
         el("div", {}, el("h2", { class: "title" }, "المخزن"),
           el("div", { class: "subtitle" }, arNum(list.length) + " صنف · " + arNum(noQty) + " بدون كمية")),
-        can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, draw) }, "+ إضافة") : null),
+        el("div", { class: "row" },
+          can(ME, "parts.write") && !PARTS.length ? el("button", { class: "btn ghost sm", onclick: () => importCatalog(ME, draw) }, "استيراد الكتالوج") : null,
+          can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, draw) }, "+ إضافة") : null)),
       el("div", { class: "chips" },
         [["part", "قطع غيار"], ["equipment", "معدات"]].map(([k, label]) =>
           el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; draw(); } }, label))),
@@ -135,4 +137,34 @@ function openEditPart(p, ME, redraw) {
     );
     return body;
   });
+}
+
+
+export async function importCatalog(ME, redraw) {
+  if (!confirm("استيراد كتالوج قطع الغيار؟ (٥٤١ صنف، من غير كمية أو سعر)")) return;
+  const res = await fetch("./seed/parts.json?x=" + Date.now());
+  const rows = await res.json();
+  const existing = new Set(PARTS.map((p) => p.serial + "|" + p.name));
+  let added = 0, skipped = 0;
+  for (let i = 0; i < rows.length; i += 400) {
+    const batch = writeBatch(db);
+    for (const r of rows.slice(i, i + 400)) {
+      const key = r.serial + "|" + r.name;
+      if (existing.has(key)) { skipped++; continue; }
+      const ref = doc(collection(db, "parts"));
+      batch.set(ref, {
+        serial: r.serial, name: r.name, family: r.family,
+        device: r.device === "—" ? "غير محدد" : r.device,
+        brand: r.brand || "", spec: r.spec || "",
+        qty: null, minQty: null, cost: null, price: null,
+        kind: r.kind, source: "catalog", active: true,
+        createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
+      });
+      existing.add(key); added++;
+    }
+    await batch.commit();
+  }
+  await logActivity(ME, "استيراد كتالوج", "parts", "أضيف " + added + " — اتخطى " + skipped);
+  toast("اتسجل " + added + " صنف");
+  await loadParts(); redraw();
 }
