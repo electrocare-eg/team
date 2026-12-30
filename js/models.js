@@ -1,9 +1,14 @@
 /* موسوعة الموديلات — مرجع فني كامل لكل موديل: ماركة ← جهاز ← موديل ← المرجع
    كل خانة ليها حالة: موثقة من المصنع / موثقة من مصدر فني / غير مكتملة / غير متاحة / غير موثقة
    ممنوع أي قيمة من غير مصدر — الفاضي بيظهر «غير موثقة» */
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=49";
-import { db, collection, getDocs, doc, getDoc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=49";
-import { logActivity } from "./store.js?v=49";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=50";
+import { db, collection, getDocs, doc, getDoc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=50";
+import { logActivity } from "./store.js?v=50";
+
+/* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — فسجلات الموسوعة بتتخزن هناك بنوع model_ref
+   لحد ما تتضاف مجموعة models في القواعد */
+export const MODELS_COL = "settings";
+export const MODEL_KIND = "model_ref";
 
 let SCHEMA = null;
 let MODELS = null;      // [{id, ...}]
@@ -21,7 +26,7 @@ export const statusCls = (s) => (STATUS[s] ? STATUS[s].cls : "bad");
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=49");
+  const r = await fetch("./seed/models.json?v=50");
   SCHEMA = await r.json();
   return SCHEMA;
 }
@@ -31,8 +36,8 @@ export async function loadModels(force = false) {
   await loadSchema();
   let docs = [];
   try {
-    const res = await getDocs(query(collection(db, "models"), limit(2000)));
-    docs = res.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const res = await getDocs(query(collection(db, MODELS_COL), limit(2000)));
+    docs = res.docs.map((d) => ({ id: d.id, ...d.data() })).filter((d) => d.kind === MODEL_KIND);
   } catch (e) { console.warn("models", e); docs = []; }
   MODELS = docs;
   return MODELS;
@@ -265,12 +270,12 @@ export function openModelForm(deviceName, existing) {
       };
       try {
         if (existing) {
-          await updateDoc(doc(db, "models", existing.id), payload);
+          await updateDoc(doc(db, MODELS_COL, existing.id), payload);
           toast("تم تحديث الموديل");
         } else {
           const dup = MODELS.find((x) => x.key === key);
-          if (dup) { await updateDoc(doc(db, "models", dup.id), payload); toast("الموديل موجود — تم تحديثه"); }
-          else { await setDoc(doc(collection(db, "models")), { ...payload, created_at: serverTimestamp() }); toast("تم حفظ الموديل"); }
+          if (dup) { await updateDoc(doc(db, MODELS_COL, dup.id), payload); toast("الموديل موجود — تم تحديثه"); }
+          else { await setDoc(doc(collection(db, MODELS_COL)), { ...payload, kind: MODEL_KIND, created_at: serverTimestamp() }); toast("تم حفظ الموديل"); }
         }
         await logActivity(null, existing ? "تعديل موديل" : "إضافة موديل", number, [brandName, deviceName].filter(Boolean).join(" · "));
         await loadModels(true);
@@ -333,8 +338,8 @@ export async function importRecords(recs, deviceName, modelId) {
         sources: [], refs: [], codes: [], diagrams: [], guides: [],
         created_at: serverTimestamp(), updated_at: serverTimestamp()
       };
-      const ref = doc(collection(db, "models"));
-      await setDoc(ref, payload);
+      const ref = doc(collection(db, MODELS_COL));
+      await setDoc(ref, { ...payload, kind: MODEL_KIND });
       model = { id: ref.id, ...payload };
       MODELS.push(model);
     }
@@ -354,7 +359,7 @@ export async function importRecords(recs, deviceName, modelId) {
         Source: r.Source_Document || "", Page: r.Source_Page_or_Section || "", Status: status
       }];
     }
-    if (Object.keys(patch).length) await updateDoc(doc(db, "models", model.id), { ...patch, updated_at: serverTimestamp() });
+    if (Object.keys(patch).length) await updateDoc(doc(db, MODELS_COL, model.id), { ...patch, updated_at: serverTimestamp() });
     count++;
   }
   return count;

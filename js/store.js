@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=49";
+  serverTimestamp, runTransaction } from "./fb.js?v=50";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {

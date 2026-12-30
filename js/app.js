@@ -1,18 +1,18 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=49";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=49";
-import { renderInventory } from "./inventory.js?v=49";
-import { renderCustomers, renderCustomer } from "./crm.js?v=49";
-import { renderSyncSettings } from "./sync.js?v=49";
-import { renderAudit } from "./audit.js?v=49";
-import { renderSettings } from "./settings.js?v=49";
-import { renderInvoices, renderInvoice } from "./money.js?v=49";
-import { renderTeam as renderTeamScreen } from "./team.js?v=49";
-import { renderCustody, renderTechCustody } from "./custody.js?v=49";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=49";
-import { renderModelRef, renderCoverage } from "./models.js?v=49";
-import { importSheetBookings } from "./store.js?v=49";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=50";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=50";
+import { renderInventory } from "./inventory.js?v=50";
+import { renderCustomers, renderCustomer } from "./crm.js?v=50";
+import { renderSyncSettings } from "./sync.js?v=50";
+import { renderAudit } from "./audit.js?v=50";
+import { renderSettings } from "./settings.js?v=50";
+import { renderInvoices, renderInvoice } from "./money.js?v=50";
+import { renderTeam as renderTeamScreen } from "./team.js?v=50";
+import { renderCustody, renderTechCustody } from "./custody.js?v=50";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=50";
+import { renderModelRef, renderCoverage } from "./models.js?v=50";
+import { importSheetBookings } from "./store.js?v=50";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=49";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=50";
 
 const root = $("#root");
 let ME = null;
@@ -615,5 +615,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=49").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=50").catch(() => {}));
 }
