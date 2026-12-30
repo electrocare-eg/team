@@ -499,7 +499,14 @@ async function renderTeam() {
 }
 
 async function renderParts() {
-  root.replaceChildren(shell("more", await renderInventory(ME)));
+  try {
+    const view = await renderInventory(ME);
+    root.replaceChildren(shell("more", view));
+  } catch (e) {
+    console.error("inventory", e);
+    root.replaceChildren(shell("more", el("div", { class: "page" },
+      emptyState("شاشة المخزن مش جاهزة دلوقتي — " + (e.message || e)))));
+  }
 }
 
 /* ---------------- more ---------------- */
