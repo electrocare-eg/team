@@ -1,6 +1,6 @@
-import { db, collection, doc, getDocs, setDoc, serverTimestamp } from "./fb.js?v=29";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState } from "./ui.js?v=29";
-import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=29";
+import { db, collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "./fb.js?v=30";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState } from "./ui.js?v=30";
+import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=30";
 
 export async function renderTeam(ME) {
   const page = el("div", { class: "page" }, loadingState());
@@ -20,7 +20,8 @@ export async function renderTeam(ME) {
               await editRecord("users", u.id, u, { active: u.active === false }, ME, u.email || u.id, ["active"]);
               toast(u.active === false ? "اتفعّل" : "اتوقف"); location.reload();
             } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
-          } }, u.active === false ? "تفعيل" : "إيقاف"))
+          } }, u.active === false ? "تفعيل" : "إيقاف"),
+          el("button", { class: "btn sm danger", onclick: () => removeUser(ME, u) }, "مسح"))
       : null);
 
   page.replaceChildren(
@@ -36,6 +37,21 @@ export async function renderTeam(ME) {
     ...(others.length ? others.map(row) : [emptyState("—")])
   );
   return page;
+}
+
+async function removeUser(ME, u) {
+  if (u.id === ME.uid) { toast("مش ممكن تمسح حسابك انت.", true); return; }
+  const label = u.name || u.email || u.id;
+  if (!confirm(`مسح «${label}» نهائي؟\n\nهيتشال من التطبيق، وهيتوقف دخوله خالص. مش هيقدر يدخل تاني.`)) return;
+  try {
+    await deleteDoc(doc(db, "users", u.id));
+  } catch (err) {
+    toast("مقدرتش أمسح: " + (err.code || err.message || err), true);
+    return;
+  }
+  try { await logActivity(ME, "مسح حساب", u.email || u.id, label); } catch (err) {}
+  toast("اتمسح — الحساب اتوقف ومش هيقدر يدخل");
+  setTimeout(() => location.reload(), 900);
 }
 
 function genPassword() {
