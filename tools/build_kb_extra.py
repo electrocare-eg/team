@@ -77,3 +77,112 @@ print("kb_extra.json: %d test_modes · %d measurements" % (len(extra["test_modes
 print("kb_extra.json: %d devices · %d symptoms · %d causes · %d patterns · %d KB"
       % (len(devices), sum(len(d["symptoms"]) for d in devices.values()), len(causes),
          len(patterns), os.path.getsize(OUT) // 1024))
+
+# ---------- ملفات أخف للشاشات ----------
+# شاشة النتيجة بتفتح جهاز واحد بس، فمحتاجة ملف الجهاز ده لوحده مش الـdiagnosis كله.
+DIAGDIR = os.path.join(ROOT, "seed/diag/diag")
+os.makedirs(DIAGDIR, exist_ok=True)
+written = []
+for key, dev in (k.get("diagnosis") or {}).items():
+    one = {
+        "v": 1, "key": key, "device": dev.get("device") or "",
+        "symptoms": dev.get("symptoms") or [],
+        "general_causes": (k.get("general_causes") or {}).get(key) or [],
+    }
+    path = os.path.join(DIAGDIR, key + ".json")
+    json.dump(one, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    written.append(("seed/diag/diag/%s.json" % key, os.path.getsize(path)))
+
+# أسماء الأسباب لوحدها: شاشة الكود بتحتاجها ومش محتاجة الـkb التقيل
+json.dump({"v": 1, "causes": causes},
+          open(os.path.join(ROOT, "seed/diag/kb_causes.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written.append(("seed/diag/kb_causes.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_causes.json"))))
+
+# فهرس القياسات: نوع المكوّن + الجهاز + الموديل + نقطة القياس — صفوف بس اللي ليها نقطة قياس
+MFIELDS = ["device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page"]
+cl = k.get("component_library") or {}
+comps = {c.get("component_id"): c for c in (cl.get("components") or [])}
+mrows = []
+for dc in (cl.get("device_components") or []):
+    dname = (dc.get("device") or "").strip()
+    if not dname:
+        continue
+    for cid in (dc.get("component_ids") or []):
+        c = comps.get(cid)
+        if not c:
+            continue
+        ctype = (c.get("component_type") or "").strip()
+        if not ctype:
+            continue
+        for sp in (c.get("specs") or []):
+            point = str(sp.get("measure_point") or "").strip()
+            if not point:
+                continue
+            mrows.append([dname, dc.get("brand") or "", dc.get("model") or "", ctype, point,
+                          "" if sp.get("value") is None else str(sp.get("value")),
+                          sp.get("unit") or "", sp.get("tolerance") or "",
+                          sp.get("measure_method") or "", sp.get("source_page") or ""])
+json.dump({"v": 1, "fields": MFIELDS, "rows": mrows},
+          open(os.path.join(ROOT, "seed/diag/kb_measure.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written.append(("seed/diag/kb_measure.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_measure.json"))))
+print("kb_diag: %d ملف جهاز · kb_measure %d صف" % (len(written) - 2, len(mrows)))
+
+# قايمة المكتبة أوفلاين: نضيف/نحدّث ملفات التشخيص
+MAN = os.path.join(ROOT, "seed/lib_manifest.json")
+try:
+    man = json.load(open(MAN, encoding="utf-8"))
+except FileNotFoundError:
+    man = {"files": [], "total_bytes": 0}
+files = [f for f in man.get("files", []) if not str(f.get("path", "")).startswith("./seed/diag/diag/")
+         and f.get("path") not in ("./seed/diag/kb_causes.json", "./seed/diag/kb_measure.json")]
+for rel, size in written:
+    files.append({"path": "./" + rel, "bytes": size})
+man["files"] = files
+man["total_bytes"] = sum(int(f.get("bytes") or 0) for f in files)
+json.dump(man, open(MAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("lib_manifest: %d ملف · %.1f ميجا" % (len(files), man["total_bytes"] / 1048576))
+
+# تفاصيل الأكواد اللي الفهرس مش مغطيها (الخروج من الوضع · ملاحظة · أسباب · فعل الجهاز · إعادة الضبط).
+# الفهرس هو الأول؛ الملف ده بيكمّل الفراغ بس — عشان شاشة الكود ماتحمّلش الـkb التقيل.
+def _normc(c):
+    return str(c or "").upper().replace("0X", "").replace(" ", "").strip()
+
+IDX = os.path.join(ROOT, "seed/diag/kb_index.json")
+col, idx_rows = {}, None
+try:
+    ji = json.load(open(IDX, encoding="utf-8"))
+    col = {n: i for i, n in enumerate(ji.get("fields") or [])}
+    idx_rows = {}
+    for r in ji.get("codes") or []:
+        idx_rows[str(r[col["brand"]] or "") + "|" + _normc(r[col["code"]])] = r
+except FileNotFoundError:
+    idx_rows = None
+
+def _empty(row, name):
+    if row is None or name not in col:
+        return True
+    v = row[col[name]]
+    if name == "causes":
+        return not (isinstance(v, list) and v)
+    return v in (None, "")
+
+gaps = []
+for c in k.get("error_codes") or []:
+    row = idx_rows.get((c.get("brand") or "") + "|" + _normc(c.get("code"))) if idx_rows is not None else None
+    out = {"brand": c.get("brand") or "", "code": c.get("code") or ""}
+    added = False
+    for f in ("how_to_exit", "note", "machine_action", "reset"):
+        if c.get(f) and _empty(row, f):
+            out[f] = c[f]
+            added = True
+    if c.get("causes") and _empty(row, "causes"):
+        out["causes"] = c["causes"]
+        added = True
+    if added:
+        gaps.append(out)
+json.dump({"v": 1, "codes": gaps}, open(os.path.join(ROOT, "seed/diag/kb_codes.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written.append(("seed/diag/kb_codes.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_codes.json"))))
+print("kb_codes.json: %d كود بيكمّل الفهرس" % len(gaps))

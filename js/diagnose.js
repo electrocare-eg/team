@@ -1,26 +1,48 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=244";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=244";
-import { buildMeasureIndex, measuresFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=244";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=245";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=245";
+import { buildMeasureIndex, measuresFor, modelsFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=245";
 
-/* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
-let K = null, K_PROMISE = null;
-function kb() {
-  if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=244", { cache: "no-store" })
-    .then((r) => r.json()).then((j) => { K = j; return j; })
-    .catch(() => { K_PROMISE = null; return null; });
-  return K_PROMISE;
+/* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
+const DEV = new Map();
+function kbDev(key) {
+  if (!key) return Promise.resolve(null);
+  if (!DEV.has(key)) {
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=245", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => { DEV.delete(key); return null; }));
+  }
+  return DEV.get(key);
 }
-/* نجيب التقيل في الخلفية والفني لسه بيتصفّح — عشان الضغط على العَرَض يبقى فوري */
-function prefetchKb() { kb(); }
+/* نجيب ملف الجهاز والفني لسه بيختار العَرَض — عشان النتيجة تفتح فورًا */
+function prefetchDev(key) { if (key) kbDev(key); }
+
+/* تفاصيل الأكواد اللي الفهرس مش مغطيها — ملف صغير (كيلو ونص) بدل الـkb التقيل */
+let KC = null, KC_PROMISE = null;
+function kbCodes() {
+  if (KC) return Promise.resolve(KC);
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=245", { cache: "no-store" })
+    .then((r) => r.json()).then((j) => { KC = j; return j; })
+    .catch(() => { KC_PROMISE = null; return null; });
+  return KC_PROMISE;
+}
+
+/* قياسات المكوّنات: بتتحمّل بس لما يكون فيه سبب عنده نوع مكوّن */
+let KM = null, KM_PROMISE = null;
+function kbMeasure() {
+  if (KM) return Promise.resolve(KM);
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=245", { cache: "no-store" })
+    .then((r) => r.json()).then((j) => { KM = j; return j; })
+    .catch(() => { KM_PROMISE = null; return null; });
+  return KM_PROMISE;
+}
 
 /* فهرس الأكواد الخفيف (بيجي من صاحب الباندل): صفوف [ماركة, كود, معنى, جهاز, مفتاح عَرَض, 1/0] */
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=244", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=245", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -49,7 +71,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=244", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=245", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -65,7 +87,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=244", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=245", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -117,7 +139,6 @@ export async function renderDiagnose() {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const k = await kbExtra();
   if (!k) return el("div", { class: "page" }, appbar("مساعد التشخيص", null, { hideBack: true, hideSearch: true }), emptyState("قاعدة التشخيص مش محمّلة — نزّل المكتبة."));
-  prefetchKb();
   const keys = Object.keys(k.devices || {});
   page.replaceChildren(
     appbar("مساعد التشخيص", null, { hideBack: true, hideSearch: true }),
@@ -157,7 +178,7 @@ export async function renderDiagSymptoms(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const k = await kbExtra();
   if (!k) return el("div", { class: "page" }, appbar("مساعد التشخيص", "#/diag"), emptyState("قاعدة التشخيص مش محمّلة."));
-  prefetchKb();
+  prefetchDev(devKey);
   const S = k.S;
   if (!devKey) {
     page.replaceChildren(appbar("مساعد التشخيص", "#/diag"),
@@ -220,10 +241,10 @@ export async function renderDiagSymptoms(devKey) {
 }
 
 async function showGeneral(devKey) {
-  const k = await kb();
+  const k = await kbDev(devKey);
   if (!k) { toast("محتاج نت… جرّب تاني", true); return; }
-  const gens = (k.general_causes || {})[devKey] || [];
-  openSheet("أسباب عامة", (k.diagnosis[devKey] || {}).device || "", () => el("div", {},
+  const gens = k.general_causes || [];
+  openSheet("أسباب عامة", k.device || "", () => el("div", {},
     ...gens.map((c) => el("div", { class: "ds-card" },
       el("bdi", { dir: "auto", class: "t-title bidi", style: "display:block" }, c.cause),
       el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + (c.check || "—")),
@@ -251,8 +272,8 @@ export async function renderDiagRun(devKey, symKey) {
   return shell;
 }
 async function hydrateDiagRun(page, devKey, symKey) {
-  const k = await kb();
-  const dev = k && k.diagnosis[devKey];
+  const k = await kbDev(devKey);
+  const dev = k && { device: k.device, symptoms: k.symptoms || [] };
   const sym = dev && (dev.symptoms || []).find((s) => s.symptom_key === symKey);
   if (!sym) { page.replaceChildren(appbar("مساعد التشخيص", "#/diag"), emptyState("العَرَض مش موجود.")); return; }
   let qi = 0; const elim = new Set(), fav = new Set(), removed = new Set();
@@ -266,11 +287,14 @@ async function hydrateDiagRun(page, devKey, symKey) {
   const body = el("div", {});
   /* سطر القياس: نوع المكوّن + الجهاز + نقطة القياس — من غير أي مطابقة بالاسم المشابه.
      مفيش تطابق = مفيش سطر، والسطر الغلط أسوأ من عدمه. */
-  const ex = await kbExtra();
-  const midx = buildMeasureIndex(ex && ex.component_library);
   const devNames = (DEVICE_ALIAS[devKey] || [dev.device]).filter(Boolean);
+  /* الموديل لازم يكون مختار — مفيش «قياسات محتملة» من كل موديلات الماركة */
+  const hasType = (sym.causes || []).some((c) => causeTypes(c).length);
+  const midx = hasType ? buildMeasureIndex(await kbMeasure()) : null;
+  const models = hasType ? modelsFor(midx, devNames) : [];
+  let mySel = null;
   const measLine = (c) => {
-    const hits = measuresFor(midx, devNames, causeTypes(c));
+    const hits = measuresFor(midx, devNames, causeTypes(c), mySel);
     if (!hits.length) return null;
     const many = hits.length > 1;
     return el("div", { style: "margin-top:10px;padding-top:10px;border-top:1px dashed #e3e9ef" },
@@ -351,8 +375,18 @@ async function hydrateDiagRun(page, devKey, symKey) {
         el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "أسباب عامة للجهاز")),
         el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })));
   };
+  /* اختيار الموديل: بيظهر بس لما يكون فيه سبب عنده نوع مكوّن وفيه موديلات ليها قياسات */
+  const picker = models.length ? el("div", { class: "field", style: "margin-bottom:14px" },
+    el("label", {}, "موديل الجهاز"),
+    el("select", { onchange: (e) => {
+      const v = e.target.value;
+      mySel = v ? (models.find((m) => (m.brand + "|" + m.model) === v) || null) : null;
+      render();
+    } }, el("option", { value: "" }, "اختار الموديل — تظهر القياسات"),
+      ...models.map((m) => el("option", { value: m.brand + "|" + m.model }, m.brand + " " + m.model)))) : null;
   page.replaceChildren(appbar("التشخيص", "#/diag/s/" + devKey),
-    el("div", { class: "t-title", style: "margin:-2px 0 14px;line-height:1.5" }, sym.symptom_colloquial || sym.symptom), body);
+    el("div", { class: "t-title", style: "margin:-2px 0 14px;line-height:1.5" }, sym.symptom_colloquial || sym.symptom),
+    picker, body);
   render();
   return page;
 }
@@ -775,27 +809,6 @@ export async function renderDiagLights(devKey) {
   return page;
 }
 
-/* خريطة الأسباب بتتبني مرة واحدة لكل نسخة من الـkb — مش مع كل صف */
-let CAUSE_MAP = null, CAUSE_MAP_FOR = null;
-export function buildCauseMap(k) {
-  const byId = new Map();
-  for (const dev of Object.values((k && k.diagnosis) || {})) {
-    for (const sym of (dev.symptoms || [])) for (const c of (sym.causes || [])) byId.set(c.id, c.cause);
-  }
-  for (const list of Object.values((k && k.general_causes) || {})) for (const c of (list || [])) byId.set(c.id, c.cause);
-  return byId;
-}
-function causeMapFor(k) {
-  if (CAUSE_MAP_FOR !== k) { CAUSE_MAP = buildCauseMap(k); CAUSE_MAP_FOR = k; }
-  return CAUSE_MAP;
-}
-function causeNames(k, codeRow) {
-  const ids = codeRow.causes || [];
-  if (!ids.length) return [];
-  const byId = causeMapFor(k);
-  return ids.map((id) => byId.get(id)).filter(Boolean);
-}
-
 /* فهرس الأكواد: ماركة+كود → صفوف، بيتبني مرة واحدة فالكتابة بتبقى بحث مباشر */
 export function buildCodeIndex(codes) {
   const m = new Map();
@@ -824,12 +837,11 @@ export async function renderDiagCode(brand, code, dev) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const ki = await kbIndex();
   if (!ki) return el("div", { class: "page" }, appbar("عندي كود", "#/diag"), emptyState("فهرس الأكواد مش محمّل — نزّل المكتبة."));
-  prefetchKb();
   const rows = ki.rows;
   const codeIndex = buildCodeIndex(rows);
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort();
   const out = el("div", {});
-  let heavyIdx = null, causeName = null, extraCause = null;
+  let heavyIdx = null, extraCause = null;
   const brandSel = el("select", {}, el("option", { value: "" }, "اختار الماركة"), ...brands.map((b) => el("option", { value: b }, b)));
   const devSel = el("select", {}, el("option", { value: "" }, "كل الأجهزة"));
   const codeInput = el("input", { dir: "ltr", placeholder: "اكتب الكود (مثال: E15)", value: code || "" });
@@ -853,7 +865,7 @@ export async function renderDiagCode(brand, code, dev) {
     const hv = heavyIdx ? (heavyIdx.get(brandSel.value + "|" + normCode(codeInput.value)) || []) : [];
     const h = hv.find((x) => normCode(x.code) === normCode(c.c)) || null;
     const ids = (c.cs && c.cs.length) ? c.cs : (h ? (h.causes || []) : []);
-    const names = ids.map((id) => (extraCause && extraCause[id]) || (causeName && causeName.get(id)) || "").filter(Boolean);
+    const names = ids.map((id) => (extraCause && extraCause[id]) || "").filter(Boolean);
     const fieldSrc = /مصدر ميداني/.test(String(c.nt || "") + " " + String((h && h.note) || ""));
     return el("div", { class: "ds-card", style: fieldSrc ? "background:#fffdf6;border-right:4px solid #b98a00" : (c.f === 0 ? "background:#eef7f5" : "") },
       el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
@@ -919,10 +931,9 @@ export async function renderDiagCode(brand, code, dev) {
     }
     if (brandSel.value && codeInput.value.trim()) run();
   });
-  kb().then((k) => {
+  kbCodes().then((k) => {
     if (!k) return;
-    heavyIdx = buildCodeIndex(k.error_codes || []);
-    causeName = buildCauseMap(k);
+    heavyIdx = buildCodeIndex(k.codes || []);
     if (brandSel.value && codeInput.value.trim()) run();
   });
   return page;
