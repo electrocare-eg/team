@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=137";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=138";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=137").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=137").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=138").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=138").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -26,14 +26,14 @@ async function load() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=137").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=138").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=137").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=138").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -180,9 +180,12 @@ export async function renderTechGuide(ME) {
         ...unclassified.map((u) => card(byUrl.get(u.url) || { url: u.url, title: u.title, images: [] }, "غير مصنّف"))];
     } else if (!type) {
       const dv = [...devices, ...standalone].find((x) => x.name === dev) || { types: [] };
+      const exTypes = Object.keys((extra.devices || {})[dev] || (extra.standalone || {})[dev] || {});
+      const typeList = [...(dv.types || [])];
+      for (const t of exTypes) if (!typeList.some((x) => x.name === t)) typeList.push({ name: t, posts: 0, images: 0 });
       body = [
         el("div", { class: "section-title" }, "أنواع المحتوى في «" + dev + "»"),
-        el("div", { class: "grid2" }, ...(dv.types || []).map((tp) => el("button", {
+        el("div", { class: "grid2" }, ...typeList.map((tp) => el("button", {
           class: "card tap block", style: "width:100%;text-align:right", onclick: () => { type = tp.name; limit = 60; draw(); },
         }, el("div", { class: "row between" }, el("h3", {}, tp.name), el("span", { class: "pill" }, arNum(tp.posts) + " مقال")),
           el("div", { class: "tiny" }, arNum(tp.images) + " صورة" + (exCount(dev, tp.name) ? " · +" + arNum(exCount(dev, tp.name)) + " من قواعد البيانات" : ""))))),
