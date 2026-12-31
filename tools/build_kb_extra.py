@@ -241,7 +241,7 @@ def _add_curves(brand, arr, kind):
             v = p.get("voltage")
             if v not in (None, ""):
                 has_v = True
-            rows.append([str(p.get("temp", "")), str(p.get("value", "")), "" if v is None else str(v), str(p.get("unit") or "")])
+            rows.append([str(p.get("temp", "")), str(p.get("value", "")), "" if v is None else str(v), str(p.get("unit") or ""), str(p.get("page") or "")])
         CURVES.append({
             "brand": brand or "", "model": c.get("model") or "", "device": c.get("device") or "",
             "type": c.get("component_type") or "", "point": c.get("measure_point") or "",
