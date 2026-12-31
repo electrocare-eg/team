@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=210";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=210";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=211";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=211";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=210", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=211", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -15,17 +15,33 @@ function kb() {
 /* نجيب التقيل في الخلفية والفني لسه بيتصفّح — عشان الضغط على العَرَض يبقى فوري */
 function prefetchKb() { kb(); }
 
-/* الفهرس الخفيف: كل اللي شاشة البداية والعَرَض والكود واللمبات محتاجاه.
-   النصوص متخزّنة مرة واحدة في k.s والصفوف بتشاور عليها برقم — عشان التنزيل يبقى صغير. */
+/* فهرس الأكواد الخفيف (بيجي من صاحب الباندل): صفوف [ماركة, كود, معنى, جهاز, مفتاح عَرَض, 1/0] */
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=210", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=211", { cache: "no-store" })
     .then((r) => r.json())
-    .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KI = j; return j; })
+    .then((j) => {
+      const rows = (j.codes || []).map((r) => ({ b: r[0] || "", c: r[1] || "", m: r[2] || "", d: r[3] || "", sk: r[4] || "", f: r[5] }));
+      KI = { rows };
+      return KI;
+    })
     .catch(() => { KI_PROMISE = null; return null; });
   return KI_PROMISE;
 }
+
+/* ملف تاني خفيف: الأجهزة والأعراض وأسماء الأسباب وأنماط اللمبات — من غير أكواد.
+   النصوص متخزّنة مرة واحدة في k.s والصفوف بتشاور عليها برقم. */
+let KE = null, KE_PROMISE = null;
+function kbExtra() {
+  if (KE) return Promise.resolve(KE);
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=211", { cache: "no-store" })
+    .then((r) => r.json())
+    .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
+    .catch(() => { KE_PROMISE = null; return null; });
+  return KE_PROMISE;
+}
+
 const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
 const FREQ = { "شائع": 0, "متكرر": 1, "نادر": 2 };
 const normCode = (c) => String(c || "").toUpperCase().replace(/\s|0X/g, "");
@@ -46,7 +62,7 @@ function stats(id) {
 /* ---------- شاشة البداية ---------- */
 export async function renderDiagnose() {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kbIndex();
+  const k = await kbExtra();
   if (!k) return el("div", { class: "page" }, appbar("مساعد التشخيص", null, { hideBack: true, hideSearch: true }), emptyState("قاعدة التشخيص مش محمّلة — نزّل المكتبة."));
   prefetchKb();
   const keys = Object.keys(k.devices || {});
@@ -71,7 +87,7 @@ export async function renderDiagnose() {
 /* ---------- اختيار الجهاز ثم العَرَض ---------- */
 export async function renderDiagSymptoms(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kbIndex();
+  const k = await kbExtra();
   if (!k) return el("div", { class: "page" }, appbar("مساعد التشخيص", "#/diag"), emptyState("قاعدة التشخيص مش محمّلة."));
   prefetchKb();
   const S = k.S;
@@ -248,7 +264,7 @@ function bulbIcon(pattern, color) {
 
 export async function renderDiagLights(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kbIndex();
+  const k = await kbExtra();
   const S = k ? k.S : (() => "");
   const all = Array.isArray(k && k.patterns) ? k.patterns : [];
   const byDev = new Map();
@@ -328,15 +344,18 @@ export function buildCodeIndex(codes) {
 }
 
 /* ---------- عندي كود ---------- */
+/* البحث بيتم على الفهرس الخفيف (بيوصل أول حاجة)، والتفاصيل الكاملة
+   (الخروج من الوضع · ملاحظة · الأسباب المرتبطة) بتتحمّل في الخلفية وتظهر أول ما توصل. */
 export async function renderDiagCode(brand, code) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kbIndex();
-  const S = k ? k.S : (() => "");
-  const codes = (k && k.codes) || [];
-  const codeIndex = buildCodeIndex(codes);
-  const brands = [...new Set(codes.map((c) => c.b).filter(Boolean))].sort();
-  const causeNames = (row) => (row.cs || []).map((id) => (typeof k.causes[id] === "number" ? S(k.causes[id]) : "")).filter(Boolean);
+  const ki = await kbIndex();
+  if (!ki) return el("div", { class: "page" }, appbar("عندي كود", "#/diag"), emptyState("فهرس الأكواد مش محمّل — نزّل المكتبة."));
+  prefetchKb();
+  const rows = ki.rows;
+  const codeIndex = buildCodeIndex(rows);
+  const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort();
   const out = el("div", {});
+  let heavyIdx = null, causeName = null;
   const brandSel = el("select", {}, el("option", { value: "" }, "اختار الماركة"), ...brands.map((b) => el("option", { value: b }, b)));
   const codeInput = el("input", { dir: "ltr", placeholder: "اكتب الكود (مثال: E15)", value: code || "" });
   if (brand && brands.includes(brand)) brandSel.value = brand;
@@ -350,14 +369,19 @@ export async function renderDiagCode(brand, code) {
         el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => { location.hash = "#/diag/s"; } }, "دوّر بالعَرَض")));
       return;
     }
-    out.replaceChildren(...hits.map((c) => el("div", { class: "ds-card", style: c.is_fault === false ? "background:#eef7f5" : "" },
-      el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
-      el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, S(c.d) || "غير واضح")),
-      el("div", { class: "t-title", style: "margin-top:8px" }, S(c.m) || "غير واضح"),
-      c.f === false ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
-      S(c.x) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + S(c.x)) : null,
-      S(c.nt) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, S(c.nt)) : null,
-      causeNames(c).length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + causeNames(c).join(" · ")) : null)));
+    const hv = heavyIdx ? (heavyIdx.get(brandSel.value + "|" + q) || []) : [];
+    out.replaceChildren(...hits.map((c) => {
+      const h = hv.find((x) => normCode(x.code) === normCode(c.c)) || null;
+      const names = h && causeName ? (h.causes || []).map((id) => causeName.get(id)).filter(Boolean) : [];
+      return el("div", { class: "ds-card", style: c.f === 0 ? "background:#eef7f5" : "" },
+        el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
+        el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.d || "غير واضح")),
+        el("div", { class: "t-title", style: "margin-top:8px" }, c.m || "غير واضح"),
+        c.f === 0 ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
+        h && h.how_to_exit ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + h.how_to_exit) : null,
+        h && h.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, h.note) : null,
+        names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null);
+    }));
   };
   codeInput.addEventListener("input", run);
   brandSel.addEventListener("change", run);
@@ -365,5 +389,11 @@ export async function renderDiagCode(brand, code) {
     el("div", { class: "field" }, el("label", {}, "الماركة"), brandSel),
     el("div", { class: "field" }, el("label", {}, "الكود"), codeInput), out);
   if (code) run();
+  kb().then((k) => {
+    if (!k) return;
+    heavyIdx = buildCodeIndex(k.error_codes || []);
+    causeName = buildCauseMap(k);
+    if (brandSel.value && codeInput.value.trim()) run();
+  });
   return page;
 }

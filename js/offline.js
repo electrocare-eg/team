@@ -1,5 +1,5 @@
 /* المكتبة أوفلاين: حالة واحدة في أي لحظة (مش متنزّلة / بتنزّل / جاهزة) + تنزيل صريح بالحجم. */
-import { el, arNum, toast, openSheet } from "./ui.js?v=209";
+import { el, arNum, toast, openSheet } from "./ui.js?v=211";
 
 const CACHE = "ec-lib-v2";
 let MAN = null;
