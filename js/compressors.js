@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=124";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=125";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/compressors.json?v=124");
+  const r = await fetch("./seed/compressors.json?v=125");
   DATA = await r.json();
   return DATA;
 }
@@ -40,7 +40,7 @@ function specRows(c) {
     ["سعة عند -23°C", show(c.w23, "W")],
     ["سعة عند -5°C", show(c.w5, "W")],
     ["سعة عند +7°C", show(c.w7, "W")],
-    ["التطبيق", (c.app || "—") + ((c.at || []).length ? " — " + c.at.join(" / ") : "")],
+    ["التطبيق", c.app || "—"],
     ["الفريون", c.ref || "—"],
     ["زيت (cm³)", show(c.oil, "cm³")],
     ["الكابستور", c.cap || "—"],
@@ -56,7 +56,7 @@ function openCompressor(c, all) {
       el("div", { class: "row between" },
         el("h3", {}, c.m || "—"),
         el("span", { class: "pill" }, c.b || "—")),
-      el("div", { class: "tiny", style: "margin-top:4px" }, [c.ref, c.app, (c.at || []).join(" / ")].filter(Boolean).join(" · "))),
+      el("div", { class: "tiny", style: "margin-top:4px" }, [c.ref, c.app].filter(Boolean).join(" · "))),
     el("div", { class: "card" },
       ...specRows(c).map(([k, v]) => el("div", { class: "row between", style: "padding:6px 0;border-bottom:1px solid #eef2f6" },
         el("div", { class: "tiny", style: "color:#5c6b7a" }, k),
