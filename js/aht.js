@@ -1,6 +1,6 @@
 /* فريزر عرض AHT — بيانات المصنع + الوحدة المصوّرة + الضاغطات + الكنترولر + الأعطال.
    null يعني غير مؤكد/غير موجود في مصدر موثوق — بيتعرض «—»، مفيش تخمين. */
-import { el, arNum, loadingState, emptyState } from "./ui.js?v=168";
+import { el, arNum, loadingState, emptyState } from "./ui.js?v=169";
 
 let DATA = null;
 const nz = (v) => (v === null || v === undefined || v === "" ? "—" : v);
@@ -32,7 +32,7 @@ const tidy = (k, v) => {
 
 async function load() {
   if (DATA) return DATA;
-  DATA = await fetch("./seed/display_freezer.json?v=168").then((r) => r.json()).catch(() => null);
+  DATA = await fetch("./seed/display_freezer.json?v=169").then((r) => r.json()).catch(() => null);
   return DATA;
 }
 
@@ -55,7 +55,7 @@ export async function renderAHT() {
   const draw = () => {
     const family = fams[fam] || {};
     page.replaceChildren(
-      el("button", { class: "back", onclick: () => location.hash = "#/techguide" }, "→ رجوع لدليلك الفني"),
+      appbar("فريزر عرض", "#/techguide"),
       el("div", { class: "t-screen" }, "فريزر عرض — AHT"),
       el("div", { class: "t-small" }, (d.brand || "") + " · " + arNum(fams.reduce((n, f) => n + (f.models || []).length, 0)) + " موديل في " + arNum(fams.length) + " عائلات"),
       el("div", { class: "ds-card", style: "background:#FFF6E5" },
