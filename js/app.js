@@ -1,27 +1,27 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=171";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=171";
-import { renderInventory } from "./inventory.js?v=171";
-import { renderCustomers, renderCustomer } from "./crm.js?v=171";
-import { renderSyncSettings } from "./sync.js?v=171";
-import { renderAudit } from "./audit.js?v=171";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=171";
-import { renderSettings } from "./settings.js?v=171";
-import { renderInvoices, renderInvoice } from "./money.js?v=171";
-import { renderTeam as renderTeamScreen } from "./team.js?v=171";
-import { renderCustody, renderTechCustody } from "./custody.js?v=171";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=171";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=171";
-import { renderRefrig, renderBoards } from "./eref.js?v=171";
-import { renderQuality } from "./quality.js?v=171";
-import { renderTraining } from "./training.js?v=171";
-import { renderCompressors } from "./compressors.js?v=171";
-import { renderRefs } from "./refs.js?v=171";
-import { renderTechGuide } from "./techguide.js?v=171";
-import { renderAHT } from "./aht.js?v=171";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=171";
-import { importSheetBookings } from "./store.js?v=171";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=172";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=172";
+import { renderInventory } from "./inventory.js?v=172";
+import { renderCustomers, renderCustomer } from "./crm.js?v=172";
+import { renderSyncSettings } from "./sync.js?v=172";
+import { renderAudit } from "./audit.js?v=172";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=172";
+import { renderSettings } from "./settings.js?v=172";
+import { renderInvoices, renderInvoice } from "./money.js?v=172";
+import { renderTeam as renderTeamScreen } from "./team.js?v=172";
+import { renderCustody, renderTechCustody } from "./custody.js?v=172";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=172";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=172";
+import { renderRefrig, renderBoards } from "./eref.js?v=172";
+import { renderQuality } from "./quality.js?v=172";
+import { renderTraining } from "./training.js?v=172";
+import { renderCompressors } from "./compressors.js?v=172";
+import { renderRefs } from "./refs.js?v=172";
+import { renderTechGuide } from "./techguide.js?v=172";
+import { renderAHT } from "./aht.js?v=172";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=172";
+import { importSheetBookings } from "./store.js?v=172";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=171";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=172";
 
 const root = $("#root");
 let ME = null;
@@ -182,24 +182,18 @@ async function renderHome() {
   const s = await dashboardStats(ME);
   CACHE.wos = s.wos;
   const isTech = ME.role === "tech";
-  const cards = isTech
-    ? [["مهامي النهاردة", s.today, "acc"], ["شغال عليها", s.active, ""], ["خلصت", s.done, ""]]
-    : [["حجوزات جديدة", s.newBookings, "acc"], ["أوامر شغل مفتوحة", s.active, ""], ["متأخرة", s.late, "warn"]];
-
+  const open = s.wos.filter((w) => !/مكتمل|مسلّم|ملغي/.test(String(w.status || "")));
   root.replaceChildren(shell("home",
     el("div", { class: "page" },
-      el("h2", { class: "title" }, "أهلاً " + ((ME.name || ME.email || "").split(" ")[0] || "")),
-      el("div", { class: "subtitle" }, fmtDate(new Date()) + " — نظرة سريعة على الشغل"),
-      el("div", { class: "stats" }, cards.map(([label, val, cls]) =>
-        el("div", { class: "stat " + (cls || "") }, el("b", {}, arNum(val)), el("span", {}, label)))),
-      el("div", { class: "section-title" }, isTech ? "مهامي" : "آخر أوامر الشغل"),
-      s.wos.slice(0, 6).map(woCard),
-      s.wos.length === 0 ? emptyState("مفيش أوامر شغل لسه.") : null,
-      el("div", { class: "section-title" }, "اختصارات"),
-      el("div", { class: "grid2" },
-        el("button", { class: "btn ghost", onclick: () => location.hash = "#/bookings" }, "الحجوزات"),
-        can(ME, "bookings.write") ? el("button", { class: "btn primary", onclick: () => openNewBooking() }, "+ حجز جديد") : null
-      )
+      appbar("الرئيسية", null, { hideBack: true }),
+      can(ME, "bookings.write")
+        ? el("button", { class: "btn primary block", onclick: () => openNewBooking() }, "+ حجز جديد")
+        : el("button", { class: "btn primary block", onclick: () => { location.hash = "#/bookings"; } }, "الحجوزات"),
+      el("div", { class: "t-section" }, isTech ? "شغلي المفتوح" : "شغل مفتوح"),
+      open.length ? open.slice(0, 5).map(woCard) : emptyState("مفيش شغل مفتوح دلوقتي."),
+      el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/bookings"; } },
+        el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "الحجوزات")),
+        el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }))
     )));
 }
 
@@ -225,19 +219,20 @@ async function renderBookings() {
       el("header", { class: "appbar" }, el("span", { style: "width:36px" }),
         el("div", { class: "ab-title" }, "الحجوزات"),
         can(ME, "bookings.write") ? el("button", { onclick: () => openNewBooking(), html: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>' }) : null,
+        el("button", { onclick: () => { const w = $("#bSearchWrap"); if (!w) return; w.hidden = !w.hidden; if (!w.hidden) w.querySelector("input").focus(); }, html: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' }),
         el("button", { onclick: () => openSheet("أدوات الحجوزات", "", () => el("div", {},
           el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/sync"; } }, el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "المزامنة مع الشيت"))),
           el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/import"; } }, el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "استيراد الحجوزات"))),
           el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/renumber"; } }, el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "إعادة ترقيم الحجوزات"))))),
           html: '<svg viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg>' })),
-      el("div", { class: "t-meta", style: "margin:-6px 0 8px" }, bookCount(all.length)),
       el("div", { class: "chips" }, ["الكل", ...BOOKING_STATUS, "النهاردة", "اختبارات"].map((f) =>
         el("button", { class: "chip" + (f === bookingFilter ? " on" : ""), onclick: (e) => {
           bookingFilter = f;
           [...e.target.parentNode.children].forEach((c) => c.classList.remove("on"));
           e.target.classList.add("on"); draw();
         } }, f))),
-      el("div", { class: "search" }, el("input", { placeholder: "دوّر بالاسم أو التليفون أو كود الطلب", oninput: (e) => { bookingQuery = e.target.value; draw(); } })),
+      el("div", { class: "search", id: "bSearchWrap", hidden: true, style: "margin-bottom:12px" },
+        el("input", { placeholder: "دوّر بالاسم أو التليفون أو كود الطلب", oninput: (e) => { bookingQuery = e.target.value; draw(); } })),
       el("div", { id: "bList" })
     )));
   draw();
@@ -663,5 +658,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=171").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=172").catch(() => {}));
 }
