@@ -120,7 +120,7 @@ export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "")
 let BRAND_INDEX = {};
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=149");
+    const r = await fetch("./seed/brands.json?v=150");
     BRAND_INDEX = (await r.json()).devices || {};
   } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
   return BRAND_INDEX;
@@ -153,4 +153,15 @@ export function readBrand(id = "f_brand") {
   const raw = (document.getElementById(id)?.value || "").trim();
   if (!raw) return "";
   return (raw.split("—")[0] || raw).trim();
+}
+
+export function appbar(title, backHash, opts = {}) {
+  const back = el("button", { title: "رجوع", onclick: () => { if (backHash) location.hash = backHash; else history.back(); } });
+  back.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  const search = el("button", { title: "بحث", onclick: () => { location.hash = "#/search"; } });
+  search.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+  return el("header", { class: "appbar" },
+    opts.hideBack ? el("span", { style: "width:36px" }) : back,
+    el("div", { class: "ab-title" }, title || ""),
+    search);
 }

@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=149";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=150";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=149").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=149").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=150").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=150").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -27,8 +27,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=149").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=149").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=150").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=150").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -36,14 +36,14 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=149").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=150").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=149").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=150").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -178,11 +178,10 @@ export async function renderTechGuide(ME) {
       body = [
         el("div", { class: "t-section" }, "الأجهزة"),
         el("div", { class: "ds-grid" }, ...devices.map((dv) => el("button", {
-          class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; draw(); },
-        }, el("div", { class: "row between" },
-          el("h3", {}, dv.name),
-          el("span", { class: "pill" + (dv.posts ? "" : " warn") }, arNum(dv.posts) + " مقال")),
-          el("div", { class: "t-small" }, arNum(dv.images) + " صورة · " + arNum((dv.types || []).length) + " نوع محتوى")))),
+          class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; draw(); },
+        }, el("span", { class: "dev-ic", html: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>' }),
+          el("div", {}, el("div", { class: "dev-name" }, dv.name),
+            el("div", { class: "dev-meta" }, arNum(dv.posts) + " مقال · " + arNum(dv.images) + " صورة · " + arNum((dv.types || []).length) + " أنواع"))))),
         el("div", { class: "t-section" }, "أقسام مستقلة (بتخدم كل الأجهزة)"),
         el("div", { class: "ds-grid" }, ...standalone.map((dv) => el("button", {
           class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; draw(); },
@@ -247,11 +246,12 @@ export async function renderTechGuide(ME) {
     }
 
     page.replaceChildren(
-      el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
-      el("div", { class: "t-screen" }, "دليلك الفني"),
-      el("div", { class: "t-small" }, arNum(totals.posts || posts.length) + " مقال · " + arNum(devices.length) + " جهاز · " + arNum(totals.images || 0) + " صورة — مرتب على محورين: الجهاز ونوع المحتوى"),
-      search,
-      el("div", { class: "chips" }, ...crumbs),
+      appbar(type || dev || "دليلك الفني", type ? "#/techguide" : dev ? "#/techguide" : "#/more"),
+      dev && !type ? el("div", { class: "t-small", style: "margin-bottom:8px" },
+        arNum(([...devices, ...standalone].find((x) => x.name === dev)?.posts) || 0) + " مقال · " +
+        arNum(([...devices, ...standalone].find((x) => x.name === dev)?.images) || 0) + " صورة · " +
+        arNum(([...devices, ...standalone].find((x) => x.name === dev)?.types || []).length) + " أنواع") : null,
+      !dev ? el("div", { class: "t-section" }, "الأجهزة") : null,
       ...body,
     );
   };
