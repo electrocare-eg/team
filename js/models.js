@@ -2,11 +2,12 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=158";
-import { openPost } from "./techguide.js?v=158";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=158";
-import { logActivity } from "./store.js?v=158";
-import { nameplateBlock } from "./nameplates.js?v=158";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=159";
+import { openPost } from "./techguide.js?v=159";
+import { splitTitle } from "./textfix.js?v=159";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=159";
+import { logActivity } from "./store.js?v=159";
+import { nameplateBlock } from "./nameplates.js?v=159";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -40,14 +41,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=158");
+  const r = await fetch("./seed/models.json?v=159");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=158");
+  const r = await fetch("./seed/diagnosis.json?v=159");
   DB2 = await r.json();
   return DB2;
 }
@@ -279,8 +280,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=158").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=158").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=159").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=159").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
@@ -316,16 +317,34 @@ export async function renderSearch() {
       return;
     }
     const hit = (v) => nArS(v).includes(s);
-    const arts = posts.filter((p) => hit(p.title) || hit(p.text) || (p.brands || []).some(hit)).slice(0, 20);
-    const codes = [...((d.faultCodes) || []), ...((d.modelFaultCodeDetails) || [])]
-      .filter((c) => hit(c.Fault_Code) || hit(c.Displayed_Text) || hit(c.Manufacturer_Description) || hit(c.Manufacturer_Meaning)).slice(0, 20);
+    const codeScore = (v) => {
+      const c = nArS(v).replace(/[^a-z0-9]/g, "");
+      if (!c) return 0;
+      if (c === s) return 100;
+      if (c.startsWith(s)) return 70;
+      if (c.includes(s)) return 40;
+      return 0;
+    };
+    const arts = posts.map((p) => {
+      const t = nArS(p.title || "");
+      let sc = 0;
+      if (t.includes(s)) sc = t.startsWith(s) ? 26 : 20;
+      else if ((p.brands || []).some(hit)) sc = 12;
+      else if (nArS(p.text).includes(s)) sc = 6;
+      return [sc, p];
+    }).filter(([sc]) => sc > 0).sort((a, b) => b[0] - a[0]).slice(0, 20).map(([, p]) => p);
+    const codes = [...((d.faultCodes) || []), ...((d.modelFaultCodeDetails) || [])].map((c) => {
+      let sc = codeScore(c.Fault_Code);
+      if (!sc && (hit(c.Displayed_Text) || hit(c.Manufacturer_Description) || hit(c.Manufacturer_Meaning))) sc = 5;
+      return [sc, c];
+    }).filter(([sc]) => sc > 0).sort((a, b) => b[0] - a[0]).slice(0, 20).map(([, c]) => c);
     const comps = ((d.components) || []).filter((c) => hit(c.Component_Name_AR) || hit(c.Technical_Alias) || hit(c.SparePart_Ref) || hit(c.Component_ID) || hit(c.Component_Group)).slice(0, 20);
     const models = (typeof MODELS !== "undefined" ? MODELS : []).filter((m) => hit(m.model_number) || hit(m.model_id) || hit(m.product_code)).slice(0, 20);
     const vals = [...((d.modelReferenceValues) || []), ...((d.modelMeasurements) || [])].filter((r) => hit(r.Parameter) || hit(r.Value_Nominal) || hit(r.Value_Min) || hit(r.Test_Name)).slice(0, 20);
     const flows = ((d.flows) || []).filter((f) => hit(f.Customer_Symptom) || hit(f.Potential_Causes)).slice(0, 20);
 
     const groups = {
-      art: [arts.length, "مقالات", () => arts.map((p) => card(p.title || "—", [(p.brands || []).slice(0, 2).join(" · "), (p.images || []).length ? ((p.images || []).length === 1 ? "صورة واحدة" : (p.images || []).length === 2 ? "صورتان" : (p.images || []).length <= 10 ? arNum((p.images || []).length) + " صور" : arNum((p.images || []).length) + " صورة") : ""].filter(Boolean).join(" · "), () => openPost(p)))],
+      art: [arts.length, "مقالات", () => arts.map((p) => card(splitTitle(p.title || "").title || "—", [(p.brands || []).slice(0, 2).join(" · "), (p.images || []).length ? ((p.images || []).length === 1 ? "صورة واحدة" : (p.images || []).length === 2 ? "صورتان" : (p.images || []).length <= 10 ? arNum((p.images || []).length) + " صور" : arNum((p.images || []).length) + " صورة") : ""].filter(Boolean).join(" · "), () => openPost(p)))],
       code: [codes.length, "أكواد", () => codes.map((c) => el("div", { class: "ds-card" },
         el("div", { class: "ds-row" }, el("bdi", { dir: "ltr", class: "t-title", style: "font-weight:800" }, c.Fault_Code || "—"), c.Displayed_Text ? el("span", { class: "pill" }, c.Displayed_Text) : null),
         el("div", { class: "t-meta", dir: "auto", style: "margin-top:3px" }, c.Manufacturer_Description || c.Manufacturer_Meaning || "غير واضح")))],
@@ -347,7 +366,9 @@ export async function renderSearch() {
     }).filter(Boolean));
     const out = [];
     const emit = (k) => { const g = groups[k]; if (!g || !g[0]) return; out.push(el("div", { class: "t-section" }, g[1] + " · " + arNum(g[0])), ...g[2]()); };
-    if (kind === "all") { for (const [k] of KIND_ORDER) if (k !== "all") emit(k); }
+    const looksLikeCode = /^[a-z]{0,2}[0-9]{1,3}[a-z]?$/i.test(s.replace(/\s+/g, ""));
+    const order = looksLikeCode ? ["code", "art", "model", "comp", "val", "flow"] : ["art", "code", "comp", "model", "val", "flow"];
+    if (kind === "all") { for (const k of order) emit(k); }
     else emit(kind);
     box.replaceChildren(...(out.length ? out : [el("div", { class: "empty" }, "مفيش نتيجة بالكلمة دي.")]));
   };

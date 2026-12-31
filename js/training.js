@@ -1,13 +1,13 @@
 /* تدريب واختبار — بنك الأسئلة الفنية (٢١٩٢ سؤال، منها ٢٠٦٧ قابلة للتقييم).
    الاختبار بيتم بالكامل في المتصفح، والنتيجة بتتسجل في Firestore كملف تدريب للفني. */
-import { el, arNum, toast, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=158";
-import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=158";
-import { logActivity } from "./store.js?v=158";
+import { el, arNum, toast, openSheet, loadingState, emptyState, appbar, arCount } from "./ui.js?v=159";
+import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=159";
+import { logActivity } from "./store.js?v=159";
 
 let BANK = null;
 async function loadBank() {
   if (BANK) return BANK;
-  const r = await fetch("./seed/questions.json?v=158");
+  const r = await fetch("./seed/questions.json?v=159");
   BANK = await r.json();
   return BANK;
 }
@@ -80,7 +80,7 @@ async function loadAttempts(ME) {
 function runQuiz(ME, questions, meta, onDone) {
   const answers = new Array(questions.length).fill(null);
   let i = 0;
-  openSheet("اختبار: " + meta.title, questions.length + " سؤال · " + meta.sub, (close) => {
+  openSheet("اختبار: " + meta.title, arCount(questions.length, "q") + " · " + meta.sub, (close) => {
     const body = el("div", {});
     const draw = () => {
       const q = questions[i];
@@ -183,7 +183,7 @@ export async function renderTraining(ME) {
     lvSel.addEventListener("change", (e) => { state.level = e.target.value; draw(); });
 
     const nSel = el("select", {});
-    for (const n of [10, 20, 30]) nSel.append(el("option", { value: n }, arNum(n) + " سؤال"));
+    for (const n of [10, 20, 30]) nSel.append(el("option", { value: n }, arCount(n, "q")));
     nSel.value = state.count;
     nSel.addEventListener("change", (e) => { state.count = Number(e.target.value); });
 
@@ -203,27 +203,24 @@ export async function renderTraining(ME) {
 
     page.replaceChildren(
       appbar("تدريب واختبار", "#/more"),
-      el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arNum(usable.length) + " سؤال · " + arNum(cats.length) + " أقسام · محاولاتك " + arNum(myRows.length) + " · أعلى نتيجة " + arNum(best) + "%"),
+      el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arCount(usable.length, "q") + " · " + arNum(cats.length) + " أقسام · محاولاتك " + arNum(myRows.length) + " · أعلى نتيجة " + arNum(best) + "%"),
       el("div", { class: "card" },
         el("div", { class: "tiny", style: "font-weight:700" }, "القسم"), catSel,
         el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "المستوى"), lvSel,
         el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "عدد الأسئلة (الاختبار القصير)"), nSel,
         el("div", { class: "actions", style: "margin-top:10px" },
-          el("button", { class: "btn primary sm", onclick: () => start(false) }, "ابدأ اختبار " + arNum(state.count) + " سؤال"),
+          el("button", { class: "btn primary sm", onclick: () => start(false) }, "ابدأ اختبار " + arCount(state.count, "q")),
           el("button", { class: "btn ghost sm", onclick: () => start(true) }, "اختبار كامل للقسم"))),
-      noKey > 0 ? el("div", { class: "card", style: "background:#FFF6E5" },
-        el("div", { class: "tiny", style: "font-weight:700" }, "⚠️ " + arNum(noKey) + " سؤال مش داخلين الاختبار"),
-        el("div", { class: "tiny", style: "margin-top:4px" }, "الأسئلة دي (قسم «بنك شامل») مفيش لها إجابة صحيحة محددة في الملف، فمينفعش تتصحح. مسجلة في البنك ومستنية الإجابة المرجعية من بلال.")) : null,
+      noKey > 0 ? el("div", { class: "t-meta", style: "margin:2px 0 10px" }, arCount(noKey, "q") + " مش داخلين التصحيح") : null,
       el("div", { class: "section-title" }, canSeeAll ? "محاولات الفريق" : "محاولاتي"),
       rows.length ? el("div", {}, ...rows.slice(0, 30).map((r) => el("div", { class: "card" },
         el("div", { class: "row between" },
           el("div", {},
-            el("h3", {}, (r.userName || "—") + " · " + arNum(r.correct) + "/" + arNum(r.total)),
-            el("div", { class: "tiny" }, (r.categoryName || r.category || "") + " · " + (r.levelName || r.level || "شامل")),
+            el("h3", {}, (r.userName || "—")),
+            el("div", { class: "tiny" }, [r.categoryName || r.category || "", r.levelName || r.level || "شامل"].filter(Boolean).join(" · ")),
             el("div", { class: "t-meta" }, r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleString("ar-EG") : (r.createdAt ? new Date(r.createdAt).toLocaleString("ar-EG") : ""))),
-          el("span", { class: "pill " + (Number(r.percent) >= 70 ? "done" : "warn") }, arNum(r.percent) + "%"))))) :
+          el("span", { class: "pill " + (Number(r.percent) >= 70 ? "done" : "warn") }, arNum(r.correct) + "/" + arNum(r.total) + " · " + arNum(r.percent) + "%"))))) :
         emptyState("مفيش محاولات لسه — ابدأ أول اختبار."),
-      el("div", { class: "tiny", style: "margin-top:12px" }, "المصدر: " + (bank.source || "بنك الأسئلة الفنية") + " — كل محاولة بتتسجل باسم الفني ووقتها ونتيجتها.")
     );
   };
   await draw();

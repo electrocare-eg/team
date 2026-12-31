@@ -1,13 +1,14 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=158";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=159";
+import { fixText, splitTitle } from "./textfix.js?v=159";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=158").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=158").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=159").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=159").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -27,8 +28,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=158").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=158").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=159").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=159").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -36,20 +37,19 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=158").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=159").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=158").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=159").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
 
 const KIND = { washing: "غسالة", fridge: "ثلاجة / فريزر" };
-const imgWord = (n) => (n === 1 ? "صورة واحدة" : n === 2 ? "صورتان" : n <= 10 ? arNum(n) + " صور" : arNum(n) + " صورة");
 const nAr = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const imgSrc = (im) => (im.f ? "./" + im.f : im.u);
 
@@ -58,9 +58,9 @@ function renderText(text) {
   for (const raw of String(text || "").split("\n")) {
     const line = raw.trim();
     if (!line) continue;
-    if (line.startsWith("##")) box.append(el("div", { class: "t-section", style: "margin-top:10px" }, line.replace(/^#+\s*/, "")));
-    else if (line.startsWith("#")) box.append(el("h3", {}, line.replace(/^#+\s*/, "")));
-    else box.append(el("div", { class: "muted", style: "margin-top:4px;line-height:1.7" }, line));
+    if (line.startsWith("##")) box.append(el("div", { class: "t-section", style: "margin-top:10px" }, fixText(line.replace(/^#+\s*/, ""))));
+    else if (line.startsWith("#")) box.append(el("h3", {}, fixText(line.replace(/^#+\s*/, ""))));
+    else box.append(el("div", { class: "muted", style: "margin-top:4px;line-height:1.7" }, fixText(line)));
   }
   return box;
 }
@@ -101,10 +101,18 @@ function photo(im, i) {
 }
 
 export function openPost(p) {
-  openSheet(p.title || "مقال", [KIND[p.kind] || "", (p.brands || []).slice(0, 3).join(" · "), (p.images || []).length ? imgWord((p.images || []).length) : ""].filter(Boolean).join(" · "),
-    () => el("div", {},
-      (p.images || []).length ? el("div", {}, ...p.images.map((im, i) => photo(im, i))) : null,
-      p.text ? el("div", { class: "ds-card", style: "margin-top:10px" }, renderText(p.text)) : null));
+  const tt = splitTitle(p.title || "");
+  openSheet(tt.title || "مقال", [KIND[p.kind] || "", (p.brands || []).slice(0, 3).join(" · "), (p.images || []).length ? arCount((p.images || []).length, "img") : ""].filter(Boolean).join(" · "),
+    () => {
+      const seen = new Set();
+      const imgs = (p.images || []).filter((im) => { const k = im.u || im.f; if (!k || seen.has(k)) return false; seen.add(k); return true; });
+      let body = String(p.text || "");
+      const firstLine = body.split("\n").map((x) => x.trim()).filter(Boolean)[0] || "";
+      if (firstLine && splitTitle(firstLine).title === tt.title) body = body.split("\n").slice(1).join("\n");
+      return el("div", {},
+        imgs.length ? el("div", {}, ...imgs.map((im, i) => photo(im, i))) : null,
+        body.trim() ? el("div", { class: "ds-card", style: "margin-top:10px" }, renderText(body)) : null);
+    });
 }
 
 export async function renderTechGuide(ME) {
@@ -130,16 +138,19 @@ export async function renderTechGuide(ME) {
   const exOfAll = (name, tp) => (tp ? exOf(name, tp) : typeNames(name).flatMap((t) => exOf(name, t)));
   const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>';
 
-  const artCard = (p, sub) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => openPost(p) },
-    el("div", { class: "t-title" }, p.title || "—"),
-    el("div", { class: "t-meta" }, sub));
+  const artCard = (p, sub) => {
+    const tt = splitTitle(p.title || "");
+    return el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => openPost(p) },
+      el("div", { class: "t-title" }, tt.title || "—"),
+      el("div", { class: "t-meta" }, [tt.sub, sub].filter(Boolean).join(" · ")));
+  };
 
   const devTile = (dv) => {
     const list = postsOf(dv.name);
     return el("button", { class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; limit = 60; draw(); } },
       el("span", { class: "dev-ic", html: ICON }),
       el("div", {}, el("div", { class: "dev-name" }, dv.name),
-        el("div", { class: "dev-meta" }, arNum(list.length) + " مقال · " + imgWord(imgsOf(list)) + " · " + arNum(typeNames(dv.name).length) + " أنواع")));
+        el("div", { class: "dev-meta" }, arCount(list.length, "art") + " · " + arCount(imgsOf(list), "img"))));
   };
 
   const draw = () => {
@@ -165,13 +176,12 @@ export async function renderTechGuide(ME) {
     const tabCount = (t) => postsOf(dev, t).length + exOf(dev, t).length;
     const chip = (label, n, on, fn) => el("button", { class: "chip" + (on ? " on" : ""), onclick: fn }, label, el("span", { class: "c" }, arNum(n)));
 
-    let brandSel = null;
-    if (brands.length) {
-      brandSel = el("select", {});
-      brandSel.append(el("option", { value: "" }, "كل الماركات"));
-      for (const b of brands) brandSel.append(el("option", { value: b }, b + " (" + arNum(list.filter((p) => (p.brands || []).includes(b)).length) + ")"));
-      brandSel.value = brand;
-      brandSel.addEventListener("change", (e) => { brand = e.target.value; draw(); });
+    let brandRow = null;
+    if (brands.length > 1) {
+      const bchip = (label, val, n) => el("button", { class: "chip" + (brand === val ? " on" : ""), onclick: () => { brand = val; draw(); } }, label, el("span", { class: "c" }, arNum(n)));
+      brandRow = el("div", { class: "chips brand-chips" },
+        bchip("كل الماركات", "", list.length),
+        ...brands.map((b) => bchip(b, b, list.filter((p) => (p.brands || []).includes(b)).length)));
     }
 
     page.replaceChildren(head,
@@ -179,7 +189,7 @@ export async function renderTechGuide(ME) {
         el("span", { class: "dev-ic big", html: ICON }),
         el("div", { class: "dev-hd-txt" },
           el("div", { class: "dh-name" }, arNum(all.length) + " مقال"),
-          el("div", { class: "dh-meta" }, imgWord(imgsOf(all)) + " · " + arNum(names.length) + " أنواع"))),
+          el("div", { class: "dh-meta" }, arCount(imgsOf(all), "img")))),
       el("div", { class: "chips type-tabs" },
         chip("الكل", all.length + exOfAll(dev, null).filter((i) => i.kind).length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
         ...names.map((n) => chip(n, tabCount(n), type === n, () => { type = n; limit = 60; brand = ""; draw(); }))),
@@ -195,13 +205,11 @@ export async function renderTechGuide(ME) {
         el("div", { class: "t-meta", dir: "auto", style: "margin-top:3px" }, c.desc || "غير واضح"),
         c.action ? el("div", { class: "t-meta", dir: "auto", style: "margin-top:4px" }, String(c.action).slice(0, 220) + (String(c.action).length > 220 ? "…" : "")) : null)),
       codeItems.length > codesShown.length ? el("button", { class: "ds-card tap block", style: "width:100%;margin:6px 0;text-align:center", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(codeItems.length - codesShown.length) + " فاضل)") : null,
-      (brandSel || shown.length) ? el("div", { class: "ds-row", style: "margin:10px 0 6px" },
-        el("div", { class: "t-section", style: "margin:0" }, arNum(shown.length) + " مقال"),
-        brandSel ? el("div", { class: "sel-wrap" }, brandSel) : null) : null,
+      brandRow,
       ...(shown.length ? shownAll.map((p) => artCard(p, [
         type ? "" : (devAssign(dev).find((a) => a.url === p.url) || {}).types?.join(" · ") || "",
         (p.brands || []).slice(0, 2).join(" · "),
-        (p.images || []).length ? imgWord((p.images || []).length) : "",
+        (p.images || []).length ? arCount((p.images || []).length, "img") : "",
       ].filter(Boolean).join(" · "))) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
       shown.length > shownAll.length ? el("button", { class: "ds-card tap block", style: "width:100%;margin-top:8px;text-align:center", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(shown.length - shownAll.length) + " فاضل)") : null);
   };

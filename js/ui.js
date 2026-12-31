@@ -97,6 +97,20 @@ export function statusPill(status) {
 
 export function emptyState(text) { return el("div", { class: "empty" }, text); }
 export function loadingState(text = "جاري التحميل…") { return el("div", { class: "loading" }, text); }
+const UNITS = {
+  img: ["صورة", "صورتين", "صور", "صورة"],
+  q: ["سؤال", "سؤالين", "أسئلة", "سؤال"],
+  art: ["مقال", "مقالين", "مقالات", "مقال"],
+  dev: ["جهاز", "جهازين", "أجهزة", "جهاز"]
+};
+export function arCount(n, unit) {
+  const u = UNITS[unit] || ["", "", "", ""];
+  const v = Number(n) || 0;
+  if (v === 1) return "1 " + u[0];
+  if (v === 2) return "2 " + u[1];
+  if (v >= 3 && v <= 10) return arNum(v) + " " + u[2];
+  return arNum(v) + " " + u[3];
+}
 export function skeletonList(n = 5) {
   return el("div", {}, ...Array.from({ length: n }, () => el("div", { class: "sk" },
     el("div", { class: "sk-line w70" }), el("div", { class: "sk-line w40" }))));
@@ -124,7 +138,7 @@ export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "")
 let BRAND_INDEX = {};
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=158");
+    const r = await fetch("./seed/brands.json?v=159");
     BRAND_INDEX = (await r.json()).devices || {};
   } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
   return BRAND_INDEX;
