@@ -1,7 +1,8 @@
 /* بحث بصورة لوحة الموديل + بحث بالكود المكتوب، على فهرس seed/model_index.json (تحميل lazy).
    مفيش تخمين: ثقة عالية تفتح الموديل، متوسطة «هل تقصد»، وفشل يطلب الكود بالإيد ويسجّل مرشّح. */
-import { el, arNum, appbar, emptyState, loadingState, toast, openSheet } from "./ui.js?v=180";
-import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=180";
+import { el, arNum, appbar, emptyState, loadingState, toast, openSheet } from "./ui.js?v=181";
+import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=181";
+import { openOfflineSheet } from "./offline.js?v=181";
 
 const NORM = (s) => String(s || "").toUpperCase()
   .replace(/[OQ]/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2")
@@ -20,7 +21,7 @@ export const INDEX_DEVICE_MAP = {
 let IDX = null;
 export async function loadIndex() {
   if (IDX) return IDX;
-  const d = await fetch("./seed/model_index.json?v=180").then((r) => r.json()).catch(() => ({ devices: {} }));
+  const d = await fetch("./seed/model_index.json?v=181").then((r) => r.json()).catch(() => ({ devices: {} }));
   const rows = [];
   for (const [key, dev] of Object.entries(d.devices || {})) {
     for (const [brand, list] of Object.entries((dev && dev.brands) || {})) {
@@ -237,7 +238,17 @@ export async function renderPlateSearch() {
     const high = results.filter((r) => conf(r.score) === "high");
     const mid = results.filter((r) => conf(r.score) === "mid");
     if (!results.length) {
-      out.replaceChildren(el("div", { class: "empty" }, ocrText ? "مفيش مطابقة — اكتب الكود بالإيد أو سجّل اللوحة." : "صوّر لوحة الموديل أو اكتب الكود."));
+      if (!IDX.rows.length) {
+        out.replaceChildren(el("div", { class: "empty" },
+          el("div", { class: "t-title" }, "الفهرس مش محمّل"),
+          el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => openOfflineSheet() }, "نزّل المكتبة")));
+        return;
+      }
+      if (!ocrText && !codeInput.value.trim()) { out.replaceChildren(); return; }
+      out.replaceChildren(el("div", { class: "empty" },
+        el("div", { class: "t-title" }, ocrText ? "مقدرتش أطابق اللوحة" : "مفيش موديل بالكود ده"),
+        el("button", { class: "btn ghost block", style: "margin-top:12px", onclick: () => file.click() }, "جرّب تصوّر اللوحة"),
+        el("button", { class: "btn ghost block", style: "margin-top:8px", onclick: () => saveCandidate(codeInput.value.trim() || ocrText) }, "أضف الموديل")));
       return;
     }
     out.replaceChildren(
@@ -261,13 +272,36 @@ export async function renderPlateSearch() {
   });
 
   draw();
+  const recent = el("div", {});
+  const drawRecent = () => {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem("ec_plate_recent") || "[]"); } catch (_) {}
+    recent.replaceChildren(...(list.length ? [
+      el("div", { class: "t-section" }, "آخر موديلات بحثت عنها"),
+      ...list.slice(0, 5).map((code) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right",
+        onclick: () => { codeInput.value = code; results = matchText(code); draw(); } },
+        el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, code)))
+    ] : []));
+  };
+  const remember = (code) => {
+    if (!code) return;
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem("ec_plate_recent") || "[]"); } catch (_) {}
+    list = [code, ...list.filter((x) => x !== code)].slice(0, 5);
+    try { localStorage.setItem("ec_plate_recent", JSON.stringify(list)); } catch (_) {}
+    drawRecent();
+  };
+  const origDraw = draw;
+  codeInput.addEventListener("change", () => remember(codeInput.value.trim().toUpperCase()));
+  codeInput.placeholder = "صوّر لوحة الموديل أو اكتب الكود";
+  drawRecent();
   page.replaceChildren(
     appbar("بحث بلوحة الموديل", "#/search"),
-    el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arNum(IDX.rows.length) + " موديل في الفهرس"),
-    el("button", { class: "btn primary block", onclick: () => file.click() }, "صوّر اللوحة"),
+    el("div", { class: "search-bar" }, el("div", { class: "search" }, codeInput)),
+    el("button", { class: "btn primary block", style: "margin:10px 0 4px", onclick: () => file.click() }, "صوّر اللوحة"),
     file,
-    el("div", { class: "search-bar", style: "margin-top:10px" }, el("div", { class: "search" }, codeInput)),
-    out);
+    out,
+    recent);
   return page;
 }
 
