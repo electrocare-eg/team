@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=233";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=233";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=234";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=234";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=233", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=234", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=233", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=234", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=233", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=234", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=233", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=234", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -378,6 +378,25 @@ export async function renderDiagTestMode(devKey) {
 }
 
 /* ---------- المكوّنات والقياسات ---------- */
+/* اسم الدليل مش اسم الملف: «دليل خدمة Beko · ص 14»، والاسم الكامل عند الضغط */
+let BRANDS_FOR_SRC = [];
+const DOC_KINDS = { "دليل خدمة": "دليل خدمة", "دليل مالك": "دليل مالك", "كتالوج": "كتالوج", "مرجع فني": "مرجع فني" };
+function shortSource(src, page, brands) {
+  const raw = String(src || "").trim();
+  if (!raw) return "";
+  const kindMatch = raw.match(/^([^:]{2,25}):/);
+  const kind = kindMatch ? kindMatch[1].trim() : "";
+  const tail = raw.split("—").pop().trim();
+  const pagePart = page || (/^ص\s/.test(tail) ? tail : "");
+  let brand = "";
+  for (const b of brands || []) {
+    const nb = String(b || "").trim();
+    if (nb && nb.length > 1 && raw.toLowerCase().includes(nb.toLowerCase())) { brand = nb; break; }
+  }
+  const head = [kind || "دليل", brand].filter(Boolean).join(" ");
+  return head + (pagePart ? " · " + pagePart : "");
+}
+
 const COL_AR = {
   temp_c: "الحرارة °C", rt_r25: "نسبة المقاومة R/R25", r_dev_pct: "الانحراف %",
   resistance_kohm: "المقاومة (كيلو أوم)", resistance_ohm: "المقاومة (أوم)",
@@ -401,6 +420,7 @@ export async function renderDiagComponents(devKey) {
   const S = e ? e.S : (() => "");
   const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
   const lib = (e && e.component_library && e.component_library.components) || [];
+  BRANDS_FOR_SRC = (((e && e.brand_schools && e.brand_schools.brands) || []).map((b) => b.brand).filter(Boolean));
   /* الموديلات المتاحة = اللي ظهرت في found_in، وكل مكوّن ليه سجل مستقل بموديله */
   const models = [];
   const byModel = new Map();
@@ -438,7 +458,8 @@ export async function renderDiagComponents(devKey) {
       ? el("div", { class: "t-meta", style: "color:#0c6b5e;margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "القيمة: " + [sp.value, sp.unit].filter((x) => x !== "" && x != null).join(" "))) : null,
     sp.tolerance ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "السماحية: " + sp.tolerance)) : null,
     sp.measure_point ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "مكان القياس: " + sp.measure_point)) : null,
-    sp.source ? el("div", { class: "t-meta", style: "margin-top:2px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "المصدر: " + sp.source)) : null);
+    sp.source ? el("button", { class: "t-meta", style: "margin-top:2px;color:var(--mut);background:none;border:0;padding:0;text-align:right;font:inherit", onclick: () => openSheet("المصدر", shortSource(sp.source, sp.source_page, BRANDS_FOR_SRC), () => el("div", { class: "t-meta", dir: "auto" }, sp.source)) },
+      el("bdi", { dir: "auto", class: "bidi" }, "المصدر: " + shortSource(sp.source, sp.source_page, BRANDS_FOR_SRC))) : null);
 
   const out = el("div", {});
   const showModel = (model) => {
@@ -520,10 +541,30 @@ export async function renderDiagSchools() {
   const bs = (e && e.brand_schools) || {};
   const brands = bs.brands || [];
   const testBrands = ((e && e.test_modes) || []).map((t) => norm(t.brand));
+  const lib = ((e && e.component_library && e.component_library.components) || []);
+  const codesByBrand = new Map();
+  const ki = await kbIndex();
+  for (const row of ((ki && ki.rows) || [])) codesByBrand.set(norm(row.b), (codesByBrand.get(norm(row.b)) || 0) + 1);
+  const modelsByBrand = new Map();
+  for (const c of lib) {
+    for (const m of (c.found_in && c.found_in.length ? c.found_in : [c.model])) {
+      const nm = norm(String(m || ""));
+      if (!nm) continue;
+      for (const b of brands) {
+        const nb = norm(b.brand);
+        if (nb && nm.includes(nb)) {
+          if (!modelsByBrand.has(nb)) modelsByBrand.set(nb, new Set());
+          modelsByBrand.get(nb).add(nm);
+          break;
+        }
+      }
+    }
+  }
   const rows = brands.map((b) => {
-    const comps = Number(b.our_component_models || 0);
-    const codes = Number(b.our_codes || 0);
-    const tests = testBrands.filter((t) => t && t === norm(b.brand)).length;
+    const nb = norm(b.brand);
+    const comps = (modelsByBrand.get(nb) || new Set()).size;
+    const codes = codesByBrand.get(nb) || 0;
+    const tests = testBrands.filter((t) => t && t === nb).length;
     const missing = [];
     if (!comps) missing.push("مكوّنات وقيم قياس");
     if (!tests) missing.push("بروتوكول تست");
@@ -647,7 +688,7 @@ export async function renderDiagTable(id) {
     t.component ? el("div", { class: "t-meta", style: "margin-bottom:10px" }, el("bdi", { dir: "auto", class: "bidi" }, t.component)) : null,
     el("div", { class: "ds-card", style: "padding:12px 8px" }, head, ...body),
     t.note ? el("div", { class: "t-meta", style: "margin-top:10px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, t.note)) : null,
-    t.source ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, "المصدر: " + t.source + (t.source_page ? " — " + t.source_page : "")) : null);
+    t.source ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, "المصدر: " + shortSource(t.source, t.source_page, ((e && e.brand_schools && e.brand_schools.brands) || []).map((b) => b.brand))) : null);
   return page;
 }
 
