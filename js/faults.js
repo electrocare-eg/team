@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=423";
-import { norm } from "./chat.js?v=423";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=424";
+import { norm } from "./chat.js?v=424";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=423")
+    PTSP = fetch("./seed/diag/symptoms.json?v=424")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=423")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=424")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=423")
+    IDXP = fetch("./seed/diag/kb_index.json?v=424")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -99,6 +99,13 @@ const symLabel = (k) => {
   return m[k] || "";
 };
 
+/* الملاحظات فيها أحيانًا مفاتيح داخلية (drain_pump → no_drain) — بنشيل الجزء ده ومبنعرضوش */
+const cleanNote = (t) => String(t || "")
+  .split(/\s*·\s*/)
+  .filter((part) => part && !/→/.test(part) && !/[a-z]{2,}_[a-z]{2,}/i.test(part))
+  .join(" · ")
+  .trim();
+
 const oneLine = (t, n = 62) => {
   const s = String(t || "").replace(/\s+/g, " ").trim();
   if (s.length <= n) return s;
@@ -111,7 +118,7 @@ const card = (row, likely) => {
     row.how ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, row.how)) : null,
     row.action ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, row.action)) : null,
     row.reset ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "إعادة الضبط: " + row.reset)) : null,
-    row.note ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.note)) : null,
+    cleanNote(row.note) ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, cleanNote(row.note))) : null,
     (likely && likely.length)
       ? el("div", { class: "cc-likely" },
           el("div", { class: "cc-h" }, "قطع محتملة لنوع العطل ده — مش القطعة المؤكدة للموديل"),
@@ -189,13 +196,6 @@ export async function renderDiagFaults(deviceArg, brandArg) {
       for (const [name, n] of b) merged.set(name, Math.max(merged.get(name) || 0, n));
     };
     for (const m of keys) take(m + "|" + row.symptom);
-    if (!merged.size) {
-      /* مفيش مطابقة للجهاز: نعرض العائلة نفسها من غير فلتر جهاز */
-      for (const [mk, b] of partsFor) {
-        if (!mk.endsWith("|" + row.symptom)) continue;
-        for (const [name, n] of b) merged.set(name, Math.max(merged.get(name) || 0, n));
-      }
-    }
     return [...merged.entries()].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n).slice(0, 6);
   };
   const brand = brandArg ? decodeURIComponent(brandArg) : "";
