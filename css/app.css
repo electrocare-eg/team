@@ -214,3 +214,4 @@ a{color:inherit}
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .page-head .title{margin:0}
 .page-head .btn{flex:0 0 auto;white-space:nowrap}
+.sel-field{width:100%;background:#F7F9FA;border:1.5px solid #dbe3e9;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none;font-size:15px}

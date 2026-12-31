@@ -1,11 +1,11 @@
 /* المراجع الفنية — ترموستات، حاسبة كابيلاري، أداة المكثف، أعطال التكييف، رموز الإلكترونيات، الومضات، والصفحات.
    كل الأرقام من الداتا المستخرجة؛ واللي مش في الداتا بيتقال إنه غير موثق. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=205";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=206";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/refs.json?v=205");
+  const r = await fetch("./seed/refs.json?v=206");
   DATA = await r.json();
   return DATA;
 }
@@ -76,7 +76,7 @@ export async function renderRefs(ME) {
       const nq = norm(q);
       const rows = all.filter((t) => (!cat || t.categoryLabel === cat) &&
         (!nq || norm(t.code).includes(nq) || (t.aliases || []).some((a) => norm(a).includes(nq))));
-      const catSel = el("select", {});
+      const catSel = el("select", { class: "sel-field" });
       catSel.append(el("option", { value: "" }, "كل الأنواع (" + arNum(all.length) + ")"));
       for (const c of cats) catSel.append(el("option", { value: c }, c));
       catSel.value = cat;

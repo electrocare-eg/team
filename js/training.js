@@ -1,13 +1,13 @@
 /* تدريب واختبار — بنك الأسئلة الفنية (٢١٩٢ سؤال، منها ٢٠٦٧ قابلة للتقييم).
    الاختبار بيتم بالكامل في المتصفح، والنتيجة بتتسجل في Firestore كملف تدريب للفني. */
-import { el, arNum, toast, openSheet, loadingState, emptyState, appbar, arCount } from "./ui.js?v=205";
-import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=205";
-import { logActivity } from "./store.js?v=205";
+import { el, arNum, toast, openSheet, loadingState, emptyState, appbar, arCount } from "./ui.js?v=206";
+import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=206";
+import { logActivity } from "./store.js?v=206";
 
 let BANK = null;
 async function loadBank() {
   if (BANK) return BANK;
-  const r = await fetch("./seed/questions.json?v=205");
+  const r = await fetch("./seed/questions.json?v=206");
   BANK = await r.json();
   return BANK;
 }
@@ -210,7 +210,6 @@ export async function renderTraining(ME) {
         el("div", { class: "actions", style: "margin-top:10px" },
           el("button", { class: "btn primary sm", onclick: () => start(false) }, "ابدأ اختبار " + arCount(state.count, "q")),
           el("button", { class: "btn ghost sm", onclick: () => start(true) }, "اختبار كامل للقسم"))),
-      noKey > 0 ? el("div", { class: "t-meta", style: "margin:2px 0 10px" }, arCount(noKey, "q") + " مش داخلين التصحيح") : null,
     );
   };
   await draw();

@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=205";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=206";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/compressors.json?v=205");
+  const r = await fetch("./seed/compressors.json?v=206");
   DATA = await r.json();
   return DATA;
 }
@@ -96,13 +96,13 @@ export async function renderCompressors(ME) {
     if (min !== null) rows = rows.filter((c) => num(c.btu) !== null && num(c.btu) >= min);
     if (max !== null) rows = rows.filter((c) => num(c.btu) !== null && num(c.btu) <= max);
 
-    const brandSel = el("select", {});
+    const brandSel = el("select", { class: "sel-field" });
     brandSel.append(el("option", { value: "" }, "كل الماركات"));
     for (const b of brands) brandSel.append(el("option", { value: b }, b));
     brandSel.value = state.brand;
     brandSel.addEventListener("change", (e) => { state.brand = e.target.value; draw(); });
 
-    const refSel = el("select", {});
+    const refSel = el("select", { class: "sel-field" });
     refSel.append(el("option", { value: "" }, "كل الفريونات"));
     for (const r of refs) refSel.append(el("option", { value: r }, r));
     refSel.value = state.ref;
@@ -116,16 +116,16 @@ export async function renderCompressors(ME) {
     const activeFilters = () => [state.brand, state.ref, state.min !== "" || state.max !== "" ? "1" : ""].filter(Boolean).length;
 
     const openFilters = () => {
-      const brandSel = el("select", {});
+      const brandSel = el("select", { class: "sel-field" });
       brandSel.append(el("option", { value: "" }, "كل الماركات"));
       for (const b of brands) brandSel.append(el("option", { value: b }, b));
       brandSel.value = state.brand;
-      const refSel = el("select", {});
+      const refSel = el("select", { class: "sel-field" });
       refSel.append(el("option", { value: "" }, "كل الفريونات"));
       for (const r of refs) refSel.append(el("option", { value: r }, r));
       refSel.value = state.ref;
-      const minI = el("input", { placeholder: "من", inputmode: "numeric", value: state.min });
-      const maxI = el("input", { placeholder: "إلى", inputmode: "numeric", value: state.max });
+      const minI = el("input", { class: "sel-field", placeholder: "من", inputmode: "numeric", value: state.min });
+      const maxI = el("input", { class: "sel-field", placeholder: "إلى", inputmode: "numeric", value: state.max });
       const close = openSheet("تصفية", "الفلاتر بتتطبق على القايمة", () => el("div", {},
         el("div", { class: "tiny", style: "font-weight:700" }, "الماركة"), brandSel,
         el("div", { class: "tiny", style: "margin-top:10px;font-weight:700" }, "الفريون"), refSel,
@@ -148,7 +148,7 @@ export async function renderCompressors(ME) {
         placeholder: "اكتب الموديل (مثال: B22H)", value: state.q,
         oninput: (e) => { state.q = e.target.value; draw(); },
       })),
-      el("div", { class: "chips", style: "margin:8px 0 6px;flex-wrap:nowrap;overflow-x:auto" }, ...chips),
+      el("div", { class: "chips", style: "margin:8px 0 6px;flex-wrap:wrap;overflow:visible;row-gap:6px" }, ...chips),
       el("div", { class: "row", style: "margin-bottom:6px" },
         el("button", { class: "btn ghost sm", onclick: openFilters }, activeFilters() ? "تصفية (" + arNum(activeFilters()) + ")" : "تصفية")),
       el("div", { class: "tiny", style: "margin:6px 0" }, arNum(rows.length) + " نتيجة" + (rows.length > 60 ? " — بيظهر أول ٦٠" : "")),
