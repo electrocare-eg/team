@@ -1,6 +1,6 @@
 /* فريزر عرض AHT — بيانات المصنع + الوحدة المصوّرة + الضاغطات + الكنترولر + الأعطال.
    null يعني غير مؤكد/غير موجود في مصدر موثوق — بيتعرض «—»، مفيش تخمين. */
-import { el, arNum, loadingState, emptyState } from "./ui.js?v=138";
+import { el, arNum, loadingState, emptyState } from "./ui.js?v=139";
 
 let DATA = null;
 const nz = (v) => (v === null || v === undefined || v === "" ? "—" : v);
@@ -14,13 +14,15 @@ const LBL = {
   lra_a: "LRA (أمبير)", run_cap_uf: "مكثف التشغيل (µF)", start_cap_uf: "مكثف البدء (µF)",
   displacement_cm3: "الإزاحة (سم³)", winding_main_ohm: "مقاومة الملف الرئيسي (Ω)",
   winding_aux_ohm: "مقاومة الملف المساعد (Ω)", motor: "نوع الموتور", oil: "الزيت", code: "الكود",
+  voltage: "الجهد", climate_class: "فئة المناخ", net_content_dm3: "السعة الصافية (لتر)",
+  light_a: "تيار الإضاءة (أمبير)", made_in: "بلد الصنع", protection_class: "فئة الحماية",
   meaning_ar: "المعنى", check_ar: "الفحص", title_ar: "العطل", symptoms_ar: "الأعراض", causes_ordered_ar: "الأسباب بالترتيب",
 };
 const label = (k) => LBL[k] || k;
 
 async function load() {
   if (DATA) return DATA;
-  DATA = await fetch("./seed/display_freezer.json?v=138").then((r) => r.json()).catch(() => null);
+  DATA = await fetch("./seed/display_freezer.json?v=139").then((r) => r.json()).catch(() => null);
   return DATA;
 }
 
