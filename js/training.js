@@ -1,13 +1,13 @@
 /* تدريب واختبار — بنك الأسئلة الفنية (٢١٩٢ سؤال، منها ٢٠٦٧ قابلة للتقييم).
    الاختبار بيتم بالكامل في المتصفح، والنتيجة بتتسجل في Firestore كملف تدريب للفني. */
-import { el, arNum, toast, openSheet, loadingState, emptyState, appbar, arCount } from "./ui.js?v=195";
-import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=195";
-import { logActivity } from "./store.js?v=195";
+import { el, arNum, toast, openSheet, loadingState, emptyState, appbar, arCount } from "./ui.js?v=196";
+import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=196";
+import { logActivity } from "./store.js?v=196";
 
 let BANK = null;
 async function loadBank() {
   if (BANK) return BANK;
-  const r = await fetch("./seed/questions.json?v=195");
+  const r = await fetch("./seed/questions.json?v=196");
   BANK = await r.json();
   return BANK;
 }
