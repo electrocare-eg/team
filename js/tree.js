@@ -1,12 +1,12 @@
 /* شجرة الأعراض — كلها من ملف الباندل المحلي (seed/diag/symptoms.json). مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=409";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=410";
 
 let TR = null, TRP = null, EX = null, EXP = null;
 
 function kbTree() {
   if (TR) return Promise.resolve(TR);
   if (!TRP) {
-    TRP = fetch("./seed/diag/symptoms.json?v=409")
+    TRP = fetch("./seed/diag/symptoms.json?v=410")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { TR = j; return j; })
       .catch(() => { TRP = null; return null; });
@@ -17,7 +17,7 @@ function kbTree() {
 function kbNames() {
   if (EX) return Promise.resolve(EX);
   if (!EXP) {
-    EXP = fetch("./seed/diag/kb_extra.json?v=409")
+    EXP = fetch("./seed/diag/kb_extra.json?v=410")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -60,7 +60,9 @@ export async function renderDiagTree(symId) {
         el("bdi", { dir: "auto", class: "bidi" }, node.text || ""),
         ...(node.options || []).map((o) => el("button", {
           class: "chat-opt",
-          onclick: () => {
+          onclick: (ev) => {
+            /* بعد ما تجاوب، أزرار السؤال ده بتتقفل — المسار يفضل خط واحد */
+            [...(ev.currentTarget.parentElement || ev.currentTarget).querySelectorAll(".chat-opt")].forEach((b) => { b.disabled = true; });
             push(bubble(o.label, "me"));
             if (o.goto) { location.hash = "#/diag/tree/" + encodeURIComponent(o.goto); return; }
             showNode(o.next);
