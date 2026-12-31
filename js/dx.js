@@ -1,19 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=221";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=221";
-import { logActivity } from "./store.js?v=221";
-import { modelsTab } from "./models.js?v=221";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=221";
-import { openRefFlow } from "./refdx.js?v=221";
-import { openScanSheet } from "./ocr.js?v=221";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=221";
-import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=221";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=222";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=222";
+import { logActivity } from "./store.js?v=222";
+import { modelsTab } from "./models.js?v=222";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=222";
+import { openRefFlow } from "./refdx.js?v=222";
+import { openScanSheet } from "./ocr.js?v=222";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=222";
+import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=222";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=221");
+  const r = await fetch("./seed/diagnosis.json?v=222");
   DX = await r.json();
   return DX;
 }
@@ -558,7 +558,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=221");
+              const { updateWorkOrder } = await import("./store.js?v=222");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
