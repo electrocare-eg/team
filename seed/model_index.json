@@ -3,9 +3,9 @@
  "scope_devices": 26,
  "rules": "كل موديل مؤكد من مصدرين مستقلين على الأقل من دومينين مختلفين؛ الكود منسوخ زي ما هو مطبوع؛ مفيش توليد.",
  "counts": {
-  "fridge_home": 176,
+  "fridge_home": 174,
   "fridge_display": 6,
-  "freezer_chest": 63,
+  "freezer_chest": 61,
   "freezer_upright": 42,
   "water_cooler": 19,
   "minibar": 24,
@@ -13,24 +13,24 @@
   "washer_top": 41,
   "washer_twin": 22,
   "dryer": 4,
-  "cooker": 91,
+  "cooker": 90,
   "oven_electric": 9,
   "microwave": 39,
   "hob_gas": 30,
   "hob_electric": 4,
-  "hood": 151,
+  "hood": 150,
   "dishwasher": 51,
-  "heater_gas": 30,
-  "heater_electric": 81,
-  "vacuum": 76,
+  "heater_gas": 25,
+  "heater_electric": 78,
+  "vacuum": 78,
   "mixer": 11,
   "chopper": 52,
-  "coffee": 47,
-  "screens": 55,
+  "coffee": 49,
+  "screens": 53,
   "oven_builtin": 97,
-  "air_cooler": 33
+  "air_cooler": 31
  },
- "total": 1371,
+ "total": 1357,
  "devices": {
   "fridge_home": {
    "label_ar": "تلاجة منزلية",
@@ -4861,58 +4861,6 @@
       ],
       "code_evidence": "url"
      }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "RDNE455M20XBIDEGB",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "406 لتر",
-       "type_tags": [
-        "نوفروست",
-        "انفرتر"
-       ]
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d8%ab%d9%84%d8%a7%d8%ac%d8%a9-%d8%a8%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d8%b9%d9%84%d9%88%d9%8a-%d8%a8%d9%8a%d9%83%d9%88-%d8%8c-%d8%b3%d8%b9%d8%a9-406-%d9%84%d8%aa%d8%b1-%d8%8c-%d9%86%d9%88%d9%81%d8%b1/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%AB%D9%84%D8%A7%D8%AC%D8%A9",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "RF-45FTV-BK",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "351 لتر",
-       "type_tags": [
-        "نوفروست",
-        "انفرتر"
-       ]
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%ab%d9%84%d8%a7%d8%ac%d8%a7%d8%aa/%d8%ab%d9%84%d8%a7%d8%ac%d8%a9-%d8%aa%d9%88%d8%b1%d9%86%d9%8a%d8%af%d9%88-%d8%a7%d9%86%d9%81%d8%b1%d8%aa%d8%b1-%d9%86%d9%88%d9%81%d8%b1%d9%88%d8%b3%d8%aa-351-%d9%84%d8%aa%d8%b1-%d8%a3%d8%b3%d9%88/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%AB%D9%84%D8%A7%D8%AC%D8%A9",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     }
     ]
    },
    "collection_mode": "catalog"
@@ -6716,50 +6664,6 @@
        }
       ],
       "code_evidence": "url"
-     }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "500018363",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "200 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d8%a7%d9%81%d9%82%d9%89/%d9%81%d8%b1%d9%8a%d8%b4-%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1%d9%85%d8%a7%d8%aa%d8%b1%d9%8a%d9%83%d8%b3-%d8%a5%d9%83%d8%b3%d8%aa%d8%b1%d8%a7-270-p-d-%d8%a3%d9%81%d9%82%d9%89-%d9%81%d8%b1/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%81%D8%B1%D9%8A%D8%B2%D8%B1",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "MDRU528FEN46",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "392 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1/%d8%af%d9%8a%d8%a8-%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d8%b1%d8%a7%d8%b3%d9%89/%d9%81%d8%b1%d9%8a%d8%b2%d8%b1-%d9%85%d9%8a%d8%af%d9%8a%d8%a7-4-%d8%b1%d9%81-%d8%af%d8%b1%d8%ac-392-%d9%84%d8%aa%d8%b1-%d8%b3%d8%aa%d8%a7%d9%86%d9%84%d8%b3-%d8%af%d9%8a%d8%ac%d9%8a%d8%aa%d8%a7%d9%84/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%81%D8%B1%D9%8A%D8%B2%D8%B1",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
      }
     ]
    },
@@ -9264,10 +9168,10 @@
       "code_evidence": "url"
      }
     ],
-    "كاندي": [
+    "CANDY": [
      {
       "code": "CSH083TBR4-ELA",
-      "brand": "كاندي",
+      "brand": "CANDY",
       "attrs": {
        "capacity_raw": "8 كجم"
       },
@@ -9288,7 +9192,7 @@
      },
      {
       "code": "CSS1072DC3B-ELA",
-      "brand": "كاندي",
+      "brand": "CANDY",
       "attrs": {
        "capacity_raw": "7 كجم"
       },
@@ -9314,7 +9218,7 @@
      },
      {
       "code": "CSS1072DC3R-ELA",
-      "brand": "كاندي",
+      "brand": "CANDY",
       "attrs": {
        "capacity_raw": "7 كجم"
       },
@@ -16088,27 +15992,6 @@
       ],
       "code_evidence": "page_content"
      }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "ZCG64396XB",
-      "brand": null,
-      "attrs": {},
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%a7%d9%84%d8%a8%d9%88%d8%aa%d8%a7%d8%ac%d8%a7%d8%b2%d8%a7%d8%aa/%d8%a8%d9%88%d8%aa%d8%a7%d8%ac%d8%a7%d8%b2-%d8%ba%d8%a7%d8%b2-%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a-%d9%83%d9%88%d9%84-%d9%85%d8%a7%d9%83%d8%b3%d8%8c-4-%d8%b4%d8%b9%d9%84%d8%a9%d8%8c-%d8%b3%d8%aa%d8%a7/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%81%D8%B1%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     }
     ]
    },
    "collection_mode": "catalog"
@@ -22353,32 +22236,6 @@
       ],
       "code_evidence": "url"
      }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "FLATO PRO 60 cm",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "60 سم",
-       "type_tags": [
-        "بلت إن"
-       ]
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%a8%d9%84%d8%aa-%d8%a7%d9%86/%d8%b4%d9%81%d8%a7%d8%b7-%d8%a8%d9%84%d8%aa-%d8%a3%d9%86/%d8%b4%d9%81%d8%a7%d8%b7-%d8%a8%d9%84%d8%aa-%d8%a7%d9%86-%d8%a8%d9%8a%d9%88%d8%b1%d8%aa%d9%8a%d8%8c-3-%d8%b3%d8%b1%d8%b9%d8%a7%d8%aa%d8%8c-60-%d8%b3%d9%85%d8%8c-%d8%a7%d8%b6%d8%a7%d8%a1%d8%a9-%d9%84-3/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%85%D8%B3%D8%B7%D8%AD",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     }
     ]
    },
    "collection_mode": "catalog"
@@ -24300,113 +24157,6 @@
        }
       ],
       "code_evidence": "url"
-     }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "5567",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "6 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d8%ba%d8%a7%d8%b2/%d8%b3%d8%ae%d8%a7%d9%86-%d9%85%d9%8a%d8%a7%d9%87-%d8%ba%d8%a7%d8%b2-%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a-%d8%af%d9%8a%d8%ac%d9%8a%d8%aa%d8%a7%d9%84%d8%8c-%d8%b3%d8%b9%d8%a9-6-%d9%84%d8%aa%d8%b1%d8%8c/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "5569",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "10 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d8%ba%d8%a7%d8%b2/%d8%b3%d8%ae%d8%a7%d9%86-%d8%ba%d8%a7%d8%b2-%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a10%d9%84%d8%aa%d8%b1-%d8%a8%d9%85%d8%af%d8%ae%d9%86%d8%a9-%d8%a7%d8%a8%d9%8a%d8%b6-%d9%85%d8%b2%d9%88%d8%af-%d8%a8%d9%85/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "5570",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "6 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d8%ba%d8%a7%d8%b2/%d8%b3%d8%ae%d8%a7%d9%86-%d8%ba%d8%a7%d8%b2-%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a%d8%8c-%d8%b3%d8%b9%d8%a9-6-%d9%84%d8%aa%d8%b1%d8%8c-%d8%b1%d9%85%d8%a7%d8%af%d9%8a-5570/",
-        "code_in_url": true
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "url"
-     },
-     {
-      "code": "5585",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "6 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d8%ba%d8%a7%d8%b2/%d8%b3%d8%ae%d8%a7%d9%86-%d8%ba%d8%a7%d8%b2-%d8%a7%d9%88%d9%84%d9%85%d8%a8%d9%8a%d9%83-%d8%a7%d9%84%d9%83%d8%aa%d8%b1%d9%8a%d9%83-%d8%af%d9%84%d8%aa%d8%a7-6-%d9%84%d8%aa%d8%b1-%d8%a7%d9%86%d8%a8%d9%88/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "5586",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "6 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d8%ba%d8%a7%d8%b2/%d8%a3%d9%88%d9%84%d9%8a%d9%85%d8%a8%d9%83-%d8%b3%d8%ae%d8%a7%d9%86-%d8%ba%d8%a7%d8%b2-%d8%af%d9%8a%d8%ac%d9%8a%d8%aa%d8%a7%d9%84-6-%d9%84%d8%aa%d8%b1-%d8%a3%d8%a8%d9%8a%d8%b6-%d9%85%d9%88%d8%af/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
      }
     ]
    },
@@ -26393,71 +26143,6 @@
       ],
       "code_evidence": "url"
      }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "5411",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "50 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1/%d8%b3%d8%ae%d8%a7%d9%86-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d8%a7%d9%88%d9%84%d9%8a%d9%85%d8%a8%d9%8a%d9%83-%d8%a7%d9%84%d9%83%d8%aa%d8%b1%d9%8a%d9%83-%d9%87%d9%8a%d8%b1%d9%88-50-%d9%84%d8%aa%d8%b1/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "5422",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "50 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1/%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a-%d8%b3%d8%ae%d8%a7%d9%86-%d8%a8%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-50-%d9%84%d8%aa%d8%b1-termo-plus-%d8%a8%d8%b4%d8%a7%d8%b4%d8%a9-%d8%af%d9%8a/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "5441",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "50 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa/%d8%b3%d8%ae%d8%a7%d9%86%d8%a7%d8%aa-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1/%d8%b3%d8%ae%d8%a7%d9%86-%d9%85%d9%8a%d8%a7%d9%87-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d8%b2%d8%a7%d9%86%d9%88%d8%b3%d9%8a-termo-smart-%d8%af%d9%8a%d8%ac%d9%8a%d8%aa%d8%a7%d9%84%d8%8c-50-%d9%84%d8%aa/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%B3%D8%AE%D8%A7%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     }
     ]
    },
    "collection_mode": "catalog"
@@ -28208,6 +27893,46 @@
       "code_evidence": "url"
      }
     ],
+    "WINNING STAR": [
+     {
+      "code": "ST-5030",
+      "brand": "WINNING STAR",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/winning-star-bagged-drum-vacuum-cleaner-1800-watt-dark-red-st-5030-international-warranty-4",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d9%83%d9%86%d8%b3%d8%a9-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a6%d9%8a%d8%a9-%d9%88%d9%8a%d9%86%d9%8a%d9%86%d8%ac-%d8%b3%d8%aa%d8%a7%d8%b1%d8%8c-1800-%d9%88%d8%a7%d8%aa%d8%8c-21-%d9%84%d8%aa%d8%b1/",
+        "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     },
+     {
+      "code": "ST-5036",
+      "brand": "WINNING STAR",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/winning-star-bagged-drum-vacuum-cleaner-1400-watt-black-yellow-st-5036-international-warranty-3",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d9%83%d9%86%d8%b3%d8%a9-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a6%d9%8a%d8%a9-%d9%88%d9%8a%d9%86%d9%8a%d9%86%d8%ac-%d8%b3%d8%aa%d8%a7%d8%b1%d8%8c-1400-%d9%88%d8%a7%d8%aa%d8%8c-15-%d9%84%d8%aa%d8%b1/",
+        "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "MIDEA": [
      {
       "code": "16A",
@@ -28537,7 +28262,7 @@
       "code_evidence": "page_content"
      }
     ],
-    "Black &amp; White": [
+    "Black & White": [
      {
       "code": "SV-1020D",
       "brand": "Black &amp; White",
@@ -30587,6 +30312,51 @@
       "code_evidence": "url"
      }
     ],
+    "ORAIMO": [
+     {
+      "code": "OCB-221A",
+      "brand": "ORAIMO",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/oraimo-beangrind-2-in-1-coffee-grinder-and-maker-2000-mah-black-ocb-221a-ocb-221a-02ab9e05",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d8%b7%d8%ad%d9%86%d8%a9-%d9%82%d9%87%d9%88%d8%a9-%d8%a3%d9%88%d8%b1%d8%a7%d9%8a%d9%85%d9%88%d8%8c-350-%d9%85%d9%84%d8%8c-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d9%85%d8%ad%d9%85%d9%88%d9%84%d8%8c-ocb/",
+        "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     },
+     {
+      "code": "OCF-221A",
+      "brand": "ORAIMO",
+      "attrs": {},
+      "n_domains": 3,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/oraimo-brewsnap-espresso-coffee-machine-1200-watt-graphite-black-ocf-221a-ocf-221a-64fdac37",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d8%a7%d8%b3%d8%a8%d8%b1%d9%8a%d8%b3%d9%88-%d8%a3%d9%88%d8%b1%d8%a7%d9%8a%d9%85%d9%88%d8%8c-1200-%d9%88%d8%a7%d8%aa%d8%8c-500-%d9%85%d9%84%d8%8c-ocf-221a-%d8%a3/",
+        "code_in_url": true
+       },
+       {
+        "domain": "2b.com.eg",
+        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9+%D9%82%D9%87%D9%88%D8%A9",
+        "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "SOKANY": [
      {
       "code": "SK-0137",
@@ -30886,6 +30656,27 @@
       "code_evidence": "url"
      }
     ],
+    "WINNING STAR": [
+     {
+      "code": "ST-9897",
+      "brand": "WINNING STAR",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/winning-star-turkish-coffee-maker-550-watt-250-ml-grey-st-9897-international-warranty-1",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d9%82%d9%87%d9%88%d8%a9-%d8%aa%d8%b1%d9%83%d9%8a%d8%a9-%d9%88%d9%8a%d9%86%d9%86%d8%ac-%d8%b3%d8%aa%d8%a7%d8%b1-%d8%a8%d8%b3%d8%b9%d8%a9-0-25-%d9%84%d8%aa%d8%b1/",
+        "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "OKKA": [
      {
       "code": "OK0026-K",
@@ -30959,27 +30750,6 @@
        {
         "domain": "alhaythamgroup.com",
         "url": "https://alhaythamgroup.com/المنتجات/%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d9%82%d9%87%d9%88%d8%a9-%d9%85%d9%8a%d8%af%d9%8a%d8%a7-%d8%af%d9%8a%d8%ac%d9%8a%d8%aa%d8%a7%d9%84-10-%d8%a8%d8%b1%d8%a7%d9%85%d8%ac-%d8%a8%d8%b7%d8%a7%d8%ad%d9%88/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9+%D9%82%D9%87%D9%88%D8%A9",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "OK004",
-      "brand": null,
-      "attrs": {},
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b1%d9%81%d8%a7%d9%8a%d8%b9/%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a7%d8%aa-%d8%aa%d8%ad%d8%b6%d9%8a%d8%b1/%d9%85%d8%a7%d9%83%d9%8a%d9%86%d8%a9-%d9%82%d9%87%d9%88%d8%a9-%d8%aa%d8%b1%d9%83%d9%8a-%d8%a7%d8%b1%d8%b2%d9%88%d9%85-%d8%a7%d9%88%d9%83%d8%a7-%d9%85%d9%8a%d9%86%d9%8a%d9%88-%d8%8c-%d8%b3%d8%b9%d8%a9/",
         "code_in_url": false
        },
        {
@@ -31151,6 +30921,27 @@
         "domain": "rayashop.com",
         "url": "https://www.rayashop.com/ar/fresh-50-inch-fhd-smart-qled-tv-50mfq435g-1-90614454-cdd84494-40796ed1",
         "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "GROUHY": [
+     {
+      "code": "GLD32ND",
+      "brand": "GROUHY",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/grouhy-32-inch-hd-led-tv-with-built-in-receiver-gld32nd-8298",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d8%aa%d9%84%d9%81%d8%b2%d9%8a%d9%88%d9%86-%d8%ac%d8%b1%d9%88%d9%87%d9%89-32-%d8%a8%d9%88%d8%b5%d8%a9-hd-led-%d9%85%d8%b2%d9%88%d8%af-%d8%a8%d8%b1%d8%b3%d9%8a%d9%81%d8%b1-%d8%af%d8%a7%d8%ae%d9%84/",
+        "code_in_url": false
        }
       ],
       "code_evidence": "url"
@@ -32103,69 +31894,6 @@
        }
       ],
       "code_evidence": "url"
-     }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "40MF423C",
-      "brand": null,
-      "attrs": {},
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%a7%d9%84%d8%b4%d8%a7%d8%b4%d8%a7%d8%aa/%d8%b4%d8%a7%d8%b4%d9%87-%d9%81%d8%b1%d9%8a%d8%b4-fhd-%d9%83%d9%88%d9%84%d9%8a%d8%aa%d8%a7-40-%d8%a8%d9%88%d8%b5%d9%87-%d8%a8%d8%af%d9%88%d9%86-%d8%a7%d8%b7%d8%a7%d8%b1-40mf423c/",
-        "code_in_url": true
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "url"
-     },
-     {
-      "code": "KF-AF70RT-ES2",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "7 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b1%d9%81%d8%a7%d9%8a%d8%b9/%d9%82%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a6%d9%8a%d9%87/%d9%82%d9%84%d8%a7%d9%8a%d8%a9-%d9%87%d9%88%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a8%d8%af%d9%88%d9%86-%d8%b2%d9%8a%d8%aa-%d8%b4%d8%a7%d8%b1%d8%a8-1650-%d9%88%d8%a7%d8%aa-7-%d9%84%d8%aa%d8%b1-%d8%b4%d8%a7%d8%b4/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=TOUCH",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
-     },
-     {
-      "code": "KF-DF80RT-EK2",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "8 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d8%b1%d9%81%d8%a7%d9%8a%d8%b9/%d9%82%d9%84%d8%a7%d9%8a%d8%a7%d8%aa-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a6%d9%8a%d9%87/%d9%82%d9%84%d8%a7%d9%8a%d8%a9-%d9%87%d9%88%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a8%d8%af%d9%88%d9%86-%d8%b2%d9%8a%d8%aa-%d8%b4%d8%a7%d8%b1%d8%a8-%d8%b7%d9%87%d9%8a-%d9%85%d8%b2%d8%af%d9%88%d8%ac-1800-%d9%88/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=TOUCH",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
      }
     ]
    },
@@ -35600,50 +35328,6 @@
        }
       ],
       "code_evidence": "url"
-     }
-    ],
-    "UNKNOWN": [
-     {
-      "code": "13833",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "40 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d9%85%d8%a8%d8%b1%d8%af%d8%a7%d8%aa-%d9%88%d8%aa%d9%87%d9%88%d9%8a%d9%87/%d9%85%d8%a8%d8%b1%d8%af%d8%a7%d8%aa-%d9%87%d9%88%d8%a7%d8%a1/%d9%85%d8%a8%d8%b1%d8%af-%d9%87%d9%88%d8%a7%d8%a1-%d9%81%d8%b1%d9%8a%d8%b4-%d8%aa%d8%b1%d8%a8%d9%88-40-%d9%84%d8%aa%d8%b1-%d9%8a%d8%af%d9%88%d9%89-13833/",
-        "code_in_url": true
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%85%D8%A8%D8%B1%D8%AF+%D9%87%D9%88%D8%A7%D8%A1",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "url"
-     },
-     {
-      "code": "DC102",
-      "brand": null,
-      "attrs": {
-       "capacity_raw": "70 لتر"
-      },
-      "n_domains": 2,
-      "sources": [
-       {
-        "domain": "elfares-store.com",
-        "url": "https://elfares-store.com/shop/%d9%85%d8%a8%d8%b1%d8%af%d8%a7%d8%aa-%d9%88%d8%aa%d9%87%d9%88%d9%8a%d9%87/%d9%85%d8%a8%d8%b1%d8%af%d8%a7%d8%aa-%d9%87%d9%88%d8%a7%d8%a1/%d9%85%d8%a8%d8%b1%d8%af-%d9%87%d9%88%d8%a7%d8%a1-%d8%a8%d8%b1%d9%8a%d9%81%d9%83%d8%b3-%d9%85%d8%b2%d8%af%d9%88%d8%ac-70-%d9%84%d8%aa%d8%b1-3-%d8%b3%d8%b1%d8%b9%d8%a7%d8%aa-%d8%a3%d8%a8%d9%8a%d8%b6-dc/",
-        "code_in_url": false
-       },
-       {
-        "domain": "2b.com.eg",
-        "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%85%D8%A8%D8%B1%D8%AF+%D9%87%D9%88%D8%A7%D8%A1",
-        "code_in_url": false
-       }
-      ],
-      "code_evidence": "page_content"
      }
     ]
    },

@@ -1,0 +1,4659 @@
+{
+ "generated": "2026-12-31",
+ "note": "المرجع الوحيد لأسماء الماركات. name_ar = الاسم اللي على رف المحل في مصر. name_en_confirmed=false معناها إن مفيش لاتيني مؤكد للماركة.",
+ "counts": {
+  "visible": 124,
+  "hidden_pending": 172
+ },
+ "checks": {
+  "null_fields": 0,
+  "html_entities": 0
+ },
+ "brands": [
+  {
+   "brand_id": "tornado",
+   "name_en": "TORNADO",
+   "name_ar": "تورنيدو",
+   "aliases": [
+    "TORNADO",
+    "تورنادو",
+    "تورنيدو"
+   ],
+   "devices": [
+    "air_cooler",
+    "chopper",
+    "coffee",
+    "dishwasher",
+    "freezer_upright",
+    "fridge_home",
+    "heater_electric",
+    "heater_gas",
+    "hood",
+    "microwave",
+    "minibar",
+    "oven_electric",
+    "screens",
+    "vacuum",
+    "washer_front",
+    "washer_top",
+    "washer_twin",
+    "water_cooler"
+   ],
+   "models_count": 119,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ecomatic",
+   "name_en": "ECOMATIC",
+   "name_ar": "إيكوماتيك",
+   "aliases": [
+    "ECOMATIC",
+    "إيكوماتيك",
+    "ايكوماتيك"
+   ],
+   "devices": [
+    "cooker",
+    "hob_gas",
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 103,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "fresh",
+   "name_en": "FRESH",
+   "name_ar": "فريش",
+   "aliases": [
+    "FRESH",
+    "فرش",
+    "فريش"
+   ],
+   "devices": [
+    "air_cooler",
+    "chopper",
+    "coffee",
+    "cooker",
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "heater_electric",
+    "heater_gas",
+    "hood",
+    "microwave",
+    "minibar",
+    "mixer",
+    "oven_builtin",
+    "oven_electric",
+    "screens",
+    "vacuum",
+    "washer_top",
+    "washer_twin",
+    "water_cooler"
+   ],
+   "models_count": 80,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "bosch",
+   "name_en": "BOSCH",
+   "name_ar": "بوش",
+   "aliases": [
+    "BOSCH",
+    "بوش"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "cooker",
+    "dishwasher",
+    "freezer_upright",
+    "fridge_home",
+    "hob_electric",
+    "hob_gas",
+    "hood",
+    "oven_builtin",
+    "vacuum",
+    "washer_front"
+   ],
+   "models_count": 67,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "purity",
+   "name_en": "PURITY",
+   "name_ar": "بيورتي",
+   "aliases": [
+    "PURITY",
+    "بيورتي"
+   ],
+   "devices": [
+    "cooker",
+    "heater_electric",
+    "hob_electric",
+    "hob_gas",
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 55,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "toshiba",
+   "name_en": "TOSHIBA",
+   "name_ar": "توشيبا",
+   "aliases": [
+    "TOSHIBA",
+    "توشيبا"
+   ],
+   "devices": [
+    "cooker",
+    "dishwasher",
+    "freezer_upright",
+    "fridge_home",
+    "microwave",
+    "screens",
+    "vacuum",
+    "washer_front",
+    "washer_top",
+    "washer_twin",
+    "water_cooler"
+   ],
+   "models_count": 55,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "lg",
+   "name_en": "LG",
+   "name_ar": "إل جي",
+   "aliases": [
+    "LG",
+    "إل جي",
+    "ال جى",
+    "ال جي"
+   ],
+   "devices": [
+    "dishwasher",
+    "dryer",
+    "fridge_home",
+    "microwave",
+    "oven_builtin",
+    "screens",
+    "vacuum",
+    "washer_front",
+    "washer_top"
+   ],
+   "models_count": 53,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "zanussi",
+   "name_en": "ZANUSSI",
+   "name_ar": "زانوسي",
+   "aliases": [
+    "ZANUSSI",
+    "ايديال زانوسي",
+    "زانوسي"
+   ],
+   "devices": [
+    "cooker",
+    "dishwasher",
+    "fridge_home",
+    "heater_electric",
+    "heater_gas",
+    "hood",
+    "oven_builtin",
+    "washer_front"
+   ],
+   "models_count": 48,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sharp",
+   "name_en": "SHARP",
+   "name_ar": "شارب",
+   "aliases": [
+    "SHARP",
+    "شارب"
+   ],
+   "devices": [
+    "dishwasher",
+    "fridge_home",
+    "microwave",
+    "screens",
+    "vacuum",
+    "washer_front",
+    "washer_top"
+   ],
+   "models_count": 39,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "midea",
+   "name_en": "MIDEA",
+   "name_ar": "ميديا",
+   "aliases": [
+    "MIDEA",
+    "ميديا"
+   ],
+   "devices": [
+    "coffee",
+    "cooker",
+    "dishwasher",
+    "freezer_upright",
+    "fridge_home",
+    "heater_gas",
+    "microwave",
+    "vacuum",
+    "washer_front",
+    "washer_top",
+    "washer_twin"
+   ],
+   "models_count": 37,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "unionaire",
+   "name_en": "UNIONAIRE",
+   "name_ar": "يونيون إير",
+   "aliases": [
+    "UNIONAIRE",
+    "يونيون إير",
+    "يونيون اير"
+   ],
+   "devices": [
+    "air_cooler",
+    "cooker",
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "heater_electric",
+    "oven_builtin"
+   ],
+   "models_count": 32,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "beko",
+   "name_en": "BEKO",
+   "name_ar": "بيكو",
+   "aliases": [
+    "BEKO",
+    "بيكو"
+   ],
+   "devices": [
+    "chopper",
+    "cooker",
+    "dishwasher",
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "heater_gas",
+    "hood",
+    "minibar"
+   ],
+   "models_count": 25,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "penguin",
+   "name_en": "PENGUIN",
+   "name_ar": "بنجوين",
+   "aliases": [
+    "PENGUIN",
+    "بنجوين"
+   ],
+   "devices": [
+    "freezer_chest",
+    "fridge_home",
+    "minibar",
+    "water_cooler"
+   ],
+   "models_count": 24,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "samsung",
+   "name_en": "SAMSUNG",
+   "name_ar": "سامسونج",
+   "aliases": [
+    "SAMSUNG",
+    "سامسونج"
+   ],
+   "devices": [
+    "fridge_home",
+    "screens",
+    "vacuum",
+    "washer_front"
+   ],
+   "models_count": 24,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "alaska",
+   "name_en": "ALASKA",
+   "name_ar": "ألاسكا",
+   "aliases": [
+    "ALASKA",
+    "ألاسكا",
+    "دابليو الاسكا"
+   ],
+   "devices": [
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "minibar"
+   ],
+   "models_count": 21,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hoover",
+   "name_en": "HOOVER",
+   "name_ar": "هوفر",
+   "aliases": [
+    "HOOVER",
+    "هوفر"
+   ],
+   "devices": [
+    "dryer",
+    "hood",
+    "vacuum",
+    "washer_front"
+   ],
+   "models_count": 20,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "kenwood",
+   "name_en": "KENWOOD",
+   "name_ar": "كينوود",
+   "aliases": [
+    "KENWOOD",
+    "كينوود"
+   ],
+   "devices": [
+    "chopper",
+    "microwave",
+    "mixer",
+    "vacuum"
+   ],
+   "models_count": 20,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ocean",
+   "name_en": "OCEAN",
+   "name_ar": "أوشن",
+   "aliases": [
+    "OCEAN",
+    "أوشن",
+    "اوشن"
+   ],
+   "devices": [
+    "cooker",
+    "dishwasher",
+    "freezer_upright",
+    "fridge_home",
+    "hob_electric",
+    "hob_gas",
+    "hood",
+    "minibar",
+    "oven_builtin",
+    "washer_front"
+   ],
+   "models_count": 20,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "gorenje",
+   "name_en": "GORENJE",
+   "name_ar": "جورنجي",
+   "aliases": [
+    "GORENJE",
+    "جورنجي"
+   ],
+   "devices": [
+    "cooker",
+    "hood",
+    "microwave",
+    "minibar",
+    "oven_builtin"
+   ],
+   "models_count": 19,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "siltal",
+   "name_en": "SILTAL",
+   "name_ar": "سيلتال",
+   "aliases": [
+    "SILTAL",
+    "سيلتال"
+   ],
+   "devices": [
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "minibar"
+   ],
+   "models_count": 19,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sokany",
+   "name_en": "SOKANY",
+   "name_ar": "سوكاني",
+   "aliases": [
+    "SOKANY",
+    "سوكاني"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 19,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "delonghi",
+   "name_en": "DELONGHI",
+   "name_ar": "ديلونجي",
+   "aliases": [
+    "DELONGHI",
+    "ديلونجي"
+   ],
+   "devices": [
+    "coffee",
+    "heater_electric"
+   ],
+   "models_count": 18,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "haier",
+   "name_en": "HAIER",
+   "name_ar": "هاير",
+   "aliases": [
+    "HAIER",
+    "هاير"
+   ],
+   "devices": [
+    "fridge_home",
+    "screens",
+    "washer_front",
+    "washer_top"
+   ],
+   "models_count": 18,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "mianta",
+   "name_en": "MIANTA",
+   "name_ar": "ميانتا",
+   "aliases": [
+    "MIANTA",
+    "ميانتا"
+   ],
+   "devices": [
+    "air_cooler",
+    "chopper",
+    "coffee",
+    "heater_electric",
+    "mixer",
+    "vacuum"
+   ],
+   "models_count": 18,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "whitepoint",
+   "name_en": "WHITE POINT",
+   "name_ar": "وايت بوينت",
+   "aliases": [
+    "WHITE POINT",
+    "وايت بوينت"
+   ],
+   "devices": [
+    "air_cooler",
+    "cooker",
+    "dishwasher",
+    "freezer_upright",
+    "minibar",
+    "washer_front",
+    "washer_top"
+   ],
+   "models_count": 18,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hamburg",
+   "name_en": "HAMBURG",
+   "name_ar": "هامبورج",
+   "aliases": [
+    "HAMBURG",
+    "هامبورج"
+   ],
+   "devices": [
+    "air_cooler",
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "minibar",
+    "washer_twin"
+   ],
+   "models_count": 16,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "electrostar",
+   "name_en": "ELECTROSTAR",
+   "name_ar": "إلكتروستار",
+   "aliases": [
+    "ELECTROSTAR",
+    "إلكتروستار"
+   ],
+   "devices": [
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home"
+   ],
+   "models_count": 15,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "casil",
+   "name_en": "CASIL",
+   "name_ar": "كاسيل",
+   "aliases": [
+    "CASIL",
+    "كاسيل"
+   ],
+   "devices": [
+    "air_cooler",
+    "freezer_chest",
+    "heater_electric",
+    "minibar",
+    "washer_top"
+   ],
+   "models_count": 14,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "olympicelectric",
+   "name_en": "OLYMPIC ELECTRIC",
+   "name_ar": "اوليمبيك الكتريك",
+   "aliases": [
+    "OLYMPIC ELECTRIC",
+    "اوليمبيك الكتريك"
+   ],
+   "devices": [
+    "heater_electric",
+    "heater_gas"
+   ],
+   "models_count": 13,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tiva",
+   "name_en": "TIVA",
+   "name_ar": "تيفا",
+   "aliases": [
+    "TIVA",
+    "تيفا"
+   ],
+   "devices": [
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 13,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "kiriazi",
+   "name_en": "KIRIAZI",
+   "name_ar": "كريازي",
+   "aliases": [
+    "KIRIAZI",
+    "كريازى",
+    "كريازي"
+   ],
+   "devices": [
+    "cooker",
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "washer_top"
+   ],
+   "models_count": 12,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "whitewhale",
+   "name_en": "WHITE WHALE",
+   "name_ar": "وايت ويل",
+   "aliases": [
+    "WHITE WHALE",
+    "وايت ويل"
+   ],
+   "devices": [
+    "dishwasher",
+    "freezer_chest",
+    "fridge_home",
+    "minibar"
+   ],
+   "models_count": 12,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hitachi",
+   "name_en": "HITACHI",
+   "name_ar": "هيتاشي",
+   "aliases": [
+    "HITACHI",
+    "هيتاشى",
+    "هيتاشي"
+   ],
+   "devices": [
+    "dishwasher",
+    "freezer_upright",
+    "fridge_home",
+    "vacuum",
+    "washer_front"
+   ],
+   "models_count": 11,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ariston",
+   "name_en": "ARISTON",
+   "name_ar": "أريستون",
+   "aliases": [
+    "ARISTON",
+    "أريستون",
+    "اريستون"
+   ],
+   "devices": [
+    "dishwasher",
+    "heater_electric",
+    "hood",
+    "oven_builtin",
+    "washer_front"
+   ],
+   "models_count": 10,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "panasonic",
+   "name_en": "PANASONIC",
+   "name_ar": "باناسونيك",
+   "aliases": [
+    "PANASONIC",
+    "باناسونيك"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 10,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "franky",
+   "name_en": "FRANKY",
+   "name_ar": "فرانكي",
+   "aliases": [
+    "FRANKY",
+    "فرانكي"
+   ],
+   "devices": [
+    "dishwasher",
+    "hood",
+    "microwave",
+    "oven_builtin"
+   ],
+   "models_count": 9,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "jac",
+   "name_en": "JAC",
+   "name_ar": "جاك",
+   "aliases": [
+    "JAC",
+    "جاك"
+   ],
+   "devices": [
+    "air_cooler",
+    "heater_electric",
+    "mixer",
+    "screens",
+    "vacuum",
+    "washer_twin"
+   ],
+   "models_count": 8,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "jetair",
+   "name_en": "JET AIR",
+   "name_ar": "جيت اير",
+   "aliases": [
+    "JET AIR",
+    "جيت اير"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 7,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "moulinex",
+   "name_en": "MOULINEX",
+   "name_ar": "مولينكس",
+   "aliases": [
+    "MOULINEX",
+    "مولينكس"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 7,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "onelife",
+   "name_en": "ONE LIFE",
+   "name_ar": "وان لايف",
+   "aliases": [
+    "ONE LIFE",
+    "وان لايف"
+   ],
+   "devices": [
+    "chopper",
+    "mixer",
+    "vacuum"
+   ],
+   "models_count": 7,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sonai",
+   "name_en": "SONAI",
+   "name_ar": "سوناي",
+   "aliases": [
+    "SONAI",
+    "سوناي"
+   ],
+   "devices": [
+    "air_cooler",
+    "coffee",
+    "heater_electric"
+   ],
+   "models_count": 7,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ata",
+   "name_en": "ATA",
+   "name_ar": "إيه تي إيه",
+   "aliases": [
+    "ATA",
+    "إيه تي إيه",
+    "ايه تي ايه"
+   ],
+   "devices": [
+    "air_cooler",
+    "washer_twin"
+   ],
+   "models_count": 6,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "blackdecker",
+   "name_en": "BLACK+DECKER",
+   "name_ar": "بلاك أند ديكر",
+   "aliases": [
+    "BLACK+DECKER",
+    "بلاك أند ديكر",
+    "بلاك+ديكر"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 6,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hyundai",
+   "name_en": "HYUNDAI",
+   "name_ar": "هيونداي",
+   "aliases": [
+    "HYUNDAI",
+    "هيونداي"
+   ],
+   "devices": [
+    "screens",
+    "vacuum",
+    "water_cooler"
+   ],
+   "models_count": 6,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "lagermania",
+   "name_en": "LAGERMANIA",
+   "name_ar": "لاجيرمانيا",
+   "aliases": [
+    "LAGERMANIA",
+    "لاجيرمانيا"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 6,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "technofire",
+   "name_en": "TECHNO FIRE",
+   "name_ar": "تكنو فاير",
+   "aliases": [
+    "TECHNO FIRE",
+    "تكنو فاير"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 6,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "basab",
+   "name_en": "BASAB",
+   "name_ar": "باساب",
+   "aliases": [
+    "BASAB",
+    "باساب"
+   ],
+   "devices": [
+    "freezer_chest",
+    "freezer_upright",
+    "fridge_home",
+    "minibar"
+   ],
+   "models_count": 5,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "blackwhite",
+   "name_en": "BLACK & WHITE",
+   "name_ar": "بلاك اند وايت",
+   "aliases": [
+    "BLACK & WHITE",
+    "بلاك اند وايت"
+   ],
+   "devices": [
+    "air_cooler",
+    "chopper",
+    "hood"
+   ],
+   "models_count": 5,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "fulgor",
+   "name_en": "FULGOR",
+   "name_ar": "فولجور",
+   "aliases": [
+    "FULGOR",
+    "فولجور"
+   ],
+   "devices": [
+    "hood",
+    "microwave",
+    "oven_builtin"
+   ],
+   "models_count": 5,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hisense",
+   "name_en": "HISENSE",
+   "name_ar": "هايسنس",
+   "aliases": [
+    "HISENSE",
+    "هايسنس"
+   ],
+   "devices": [
+    "fridge_home",
+    "washer_front"
+   ],
+   "models_count": 5,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "levon",
+   "name_en": "LEVON",
+   "name_ar": "ليفون",
+   "aliases": [
+    "LEVON",
+    "ليفون"
+   ],
+   "devices": [
+    "dishwasher",
+    "heater_electric",
+    "heater_gas"
+   ],
+   "models_count": 5,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "nardi",
+   "name_en": "NARDI",
+   "name_ar": "ناردي",
+   "aliases": [
+    "NARDI",
+    "ناردي"
+   ],
+   "devices": [
+    "hob_gas",
+    "oven_builtin"
+   ],
+   "models_count": 5,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "starmax",
+   "name_en": "STAR MAX",
+   "name_ar": "ستار ماكس",
+   "aliases": [
+    "STAR MAX",
+    "ستار ماكس"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 5,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "akai",
+   "name_en": "AKAI",
+   "name_ar": "أكاي",
+   "aliases": [
+    "AKAI",
+    "أكاي",
+    "اكاي"
+   ],
+   "devices": [
+    "heater_electric",
+    "oven_electric"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "braun",
+   "name_en": "BRAUN",
+   "name_ar": "براون",
+   "aliases": [
+    "BRAUN",
+    "براون"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "brefex",
+   "name_en": "BREFEX",
+   "name_ar": "بريفكس",
+   "aliases": [
+    "BREFEX",
+    "بريفكس"
+   ],
+   "devices": [
+    "cooker",
+    "washer_top",
+    "washer_twin"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "galanz",
+   "name_en": "GALANZ",
+   "name_ar": "جالانز",
+   "aliases": [
+    "GALANZ",
+    "جالانز"
+   ],
+   "devices": [
+    "dishwasher",
+    "minibar"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ido",
+   "name_en": "I DO",
+   "name_ar": "أي دو",
+   "aliases": [
+    "I DO",
+    "أي دو"
+   ],
+   "devices": [
+    "air_cooler",
+    "oven_electric"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "indesit",
+   "name_en": "INDESIT",
+   "name_ar": "إنديسيت",
+   "aliases": [
+    "INDESIT",
+    "إنديسيت"
+   ],
+   "devices": [
+    "dishwasher",
+    "freezer_upright",
+    "oven_builtin"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "realtech",
+   "name_en": "REAL TECH",
+   "name_ar": "ريال تك",
+   "aliases": [
+    "REAL TECH",
+    "ريال تك"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "royalgas",
+   "name_en": "ROYAL GAS",
+   "name_ar": "رويال جاز",
+   "aliases": [
+    "ROYAL GAS",
+    "رويال جاز"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 4,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "arzumokka",
+   "name_en": "ARZUM OKKA",
+   "name_ar": "أرزوم اوكا",
+   "aliases": [
+    "ARZUM OKKA",
+    "أرزوم اوكا"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "bomann",
+   "name_en": "BOMANN",
+   "name_ar": "بومان",
+   "aliases": [
+    "BOMANN",
+    "بومان"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "candy",
+   "name_en": "CANDY",
+   "name_ar": "كاندي",
+   "aliases": [
+    "CANDY",
+    "كاندي"
+   ],
+   "devices": [
+    "washer_front"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "castle",
+   "name_en": "CASTLE",
+   "name_ar": "CASTLE",
+   "aliases": [
+    "CASTLE"
+   ],
+   "devices": [
+    "chopper",
+    "screens"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "elba",
+   "name_en": "ELBA",
+   "name_ar": "البا",
+   "aliases": [
+    "ELBA",
+    "البا"
+   ],
+   "devices": [
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "heller",
+   "name_en": "HELLER",
+   "name_ar": "هيلر",
+   "aliases": [
+    "HELLER",
+    "هيلر"
+   ],
+   "devices": [
+    "microwave"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "icook",
+   "name_en": "I COOK",
+   "name_ar": "اي كوك",
+   "aliases": [
+    "I COOK",
+    "اي كوك"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "mediatech",
+   "name_en": "MEDIA TECH",
+   "name_ar": "ميديا تك",
+   "aliases": [
+    "MEDIA TECH",
+    "ميديا تك"
+   ],
+   "devices": [
+    "air_cooler",
+    "coffee",
+    "water_cooler"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "mingetti",
+   "name_en": "MINGETTI",
+   "name_ar": "مينجيتي",
+   "aliases": [
+    "MINGETTI",
+    "مينجيتي"
+   ],
+   "devices": [
+    "oven_builtin"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "okka",
+   "name_en": "OKKA",
+   "name_ar": "OKKA",
+   "aliases": [
+    "OKKA"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "richhome",
+   "name_en": "RICH HOME",
+   "name_ar": "ريتش هوم",
+   "aliases": [
+    "RICH HOME",
+    "ريتش هوم"
+   ],
+   "devices": [
+    "freezer_chest"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "rim",
+   "name_en": "RIM",
+   "name_ar": "ريم",
+   "aliases": [
+    "RIM",
+    "ريم"
+   ],
+   "devices": [
+    "heater_gas"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "smeg",
+   "name_en": "SMEG",
+   "name_ar": "سميج",
+   "aliases": [
+    "SMEG",
+    "سميج"
+   ],
+   "devices": [
+    "hood",
+    "microwave",
+    "oven_electric"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "thomson",
+   "name_en": "THOMSON",
+   "name_ar": "طومسون",
+   "aliases": [
+    "THOMSON",
+    "طومسون"
+   ],
+   "devices": [
+    "heater_electric",
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "true",
+   "name_en": "TRUE",
+   "name_ar": "TRUE",
+   "aliases": [
+    "TRUE"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "turboair",
+   "name_en": "TURBO AIR",
+   "name_ar": "تربو اير",
+   "aliases": [
+    "TURBO AIR",
+    "تربو اير"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "turboline",
+   "name_en": "TURBOLINE",
+   "name_ar": "تربولاين",
+   "aliases": [
+    "TURBOLINE",
+    "تربولاين"
+   ],
+   "devices": [
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ultra",
+   "name_en": "ULTRA",
+   "name_ar": "الترا",
+   "aliases": [
+    "ULTRA",
+    "الترا"
+   ],
+   "devices": [
+    "air_cooler",
+    "screens",
+    "water_cooler"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "winningstar",
+   "name_en": "WINNING STAR",
+   "name_ar": "ويننج ستار",
+   "aliases": [
+    "WINNING STAR",
+    "ويننج ستار"
+   ],
+   "devices": [
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "alahram",
+   "name_en": "AL AHRAM",
+   "name_ar": "الأهرام",
+   "aliases": [
+    "AL AHRAM",
+    "الأهرام",
+    "الاهرام"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "atlantic",
+   "name_en": "ATLANTIC",
+   "name_ar": "اتلانتيك",
+   "aliases": [
+    "ATLANTIC",
+    "اتلانتيك"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "blizzard",
+   "name_en": "BLIZZARD",
+   "name_ar": "BLIZZARD",
+   "aliases": [
+    "BLIZZARD"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "colder",
+   "name_en": "COLDER",
+   "name_ar": "كولدير",
+   "aliases": [
+    "COLDER",
+    "كولدير"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "denx",
+   "name_en": "DENX",
+   "name_ar": "دينكس",
+   "aliases": [
+    "DENX",
+    "دينكس"
+   ],
+   "devices": [
+    "chopper",
+    "fridge_home"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "haiss",
+   "name_en": "HAISS",
+   "name_ar": "هايس",
+   "aliases": [
+    "HAISS",
+    "هايس"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ideal",
+   "name_en": "IDEAL",
+   "name_ar": "ايديال",
+   "aliases": [
+    "IDEAL",
+    "ايديال"
+   ],
+   "devices": [
+    "fridge_home"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "kitchenline",
+   "name_en": "KITCHEN LINE",
+   "name_ar": "كيتشين لاين",
+   "aliases": [
+    "KITCHEN LINE",
+    "كيتشين لاين"
+   ],
+   "devices": [
+    "microwave",
+    "oven_builtin"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "mediatech-2",
+   "name_en": "MEDIATECH",
+   "name_ar": "MEDIATECH",
+   "aliases": [
+    "MEDIATECH"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "oraimo",
+   "name_en": "ORAIMO",
+   "name_ar": "اورايمو",
+   "aliases": [
+    "ORAIMO",
+    "اورايمو"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "royal",
+   "name_en": "ROYAL",
+   "name_ar": "رويال",
+   "aliases": [
+    "ROYAL",
+    "رويال"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sary",
+   "name_en": "SARY",
+   "name_ar": "ساري",
+   "aliases": [
+    "SARY",
+    "ساري"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "skyline",
+   "name_en": "SKY LINE",
+   "name_ar": "سكاي لاين",
+   "aliases": [
+    "SKY LINE",
+    "سكاي لاين"
+   ],
+   "devices": [
+    "air_cooler",
+    "screens"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tcl",
+   "name_en": "TCL",
+   "name_ar": "تي سي إل",
+   "aliases": [
+    "TCL",
+    "تي سي إل",
+    "تي سي ال"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "universal",
+   "name_en": "UNIVERSAL",
+   "name_ar": "يونيفرسال",
+   "aliases": [
+    "UNIVERSAL",
+    "يونيفرسال"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "whirlpool",
+   "name_en": "WHIRLPOOL",
+   "name_ar": "ويرلبول",
+   "aliases": [
+    "WHIRLPOOL",
+    "ويرلبول"
+   ],
+   "devices": [
+    "oven_builtin",
+    "washer_top"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "xiaomi",
+   "name_en": "XIAOMI",
+   "name_ar": "شاومي",
+   "aliases": [
+    "XIAOMI",
+    "شاومي"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "armadillo",
+   "name_en": "ARMADILLO",
+   "name_ar": "أرماديللو",
+   "aliases": [
+    "ARMADILLO",
+    "أرماديللو",
+    "ارماديللو"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "aura",
+   "name_en": "AURA",
+   "name_ar": "اورا",
+   "aliases": [
+    "AURA",
+    "اورا"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "bergen",
+   "name_en": "BERGEN",
+   "name_ar": "بيرجن",
+   "aliases": [
+    "BERGEN",
+    "بيرجن"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "blackwhite-2",
+   "name_en": "Black & White",
+   "name_ar": "بلاك أند وايت",
+   "aliases": [
+    "Black & White",
+    "بلاك أند وايت"
+   ],
+   "devices": [
+    "mixer"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "brandt",
+   "name_en": "BRANDT",
+   "name_ar": "براندت",
+   "aliases": [
+    "BRANDT",
+    "براندت"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "elica",
+   "name_en": "ELICA",
+   "name_ar": "إليكا",
+   "aliases": [
+    "ELICA",
+    "إليكا"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "evolve",
+   "name_en": "EVOLVE",
+   "name_ar": "ايفولف",
+   "aliases": [
+    "EVOLVE",
+    "ايفولف"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "fagor",
+   "name_en": "FAGOR",
+   "name_ar": "فاجور",
+   "aliases": [
+    "FAGOR",
+    "فاجور"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "generalstar",
+   "name_en": "GENERAL STAR",
+   "name_ar": "GENERAL STAR",
+   "aliases": [
+    "GENERAL STAR"
+   ],
+   "devices": [
+    "minibar"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "glemgas",
+   "name_en": "GLEM GAS",
+   "name_ar": "جليم جاز",
+   "aliases": [
+    "GLEM GAS",
+    "جليم جاز"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "grand",
+   "name_en": "GRAND",
+   "name_ar": "جراند",
+   "aliases": [
+    "GRAND",
+    "جراند"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "grouhy",
+   "name_en": "GROUHY",
+   "name_ar": "جروهى",
+   "aliases": [
+    "GROUHY",
+    "جروهى"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "home",
+   "name_en": "HOME",
+   "name_ar": "هوم",
+   "aliases": [
+    "HOME",
+    "هوم"
+   ],
+   "devices": [
+    "air_cooler"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "insta",
+   "name_en": "INSTA",
+   "name_ar": "انستا",
+   "aliases": [
+    "INSTA",
+    "انستا"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "isberg",
+   "name_en": "ISBERG",
+   "name_ar": "ايسبيرج",
+   "aliases": [
+    "ISBERG",
+    "ايسبيرج"
+   ],
+   "devices": [
+    "fridge_home"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "kumtel",
+   "name_en": "KUMTEL",
+   "name_ar": "KUMTEL",
+   "aliases": [
+    "KUMTEL"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "mirage",
+   "name_en": "MIRAGE",
+   "name_ar": "ميراج",
+   "aliases": [
+    "MIRAGE",
+    "ميراج"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "nespresso",
+   "name_en": "NESPRESSO",
+   "name_ar": "نسبرسو",
+   "aliases": [
+    "NESPRESSO",
+    "نسبرسو"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "noor",
+   "name_en": "NOOR",
+   "name_ar": "نور",
+   "aliases": [
+    "NOOR",
+    "نور"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "philips",
+   "name_en": "PHILIPS",
+   "name_ar": "فيليبس",
+   "aliases": [
+    "PHILIPS",
+    "فيليبس"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "pluto",
+   "name_en": "PLUTO",
+   "name_ar": "بلوتو",
+   "aliases": [
+    "PLUTO",
+    "بلوتو"
+   ],
+   "devices": [
+    "minibar"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "prefix",
+   "name_en": "PREFIX",
+   "name_ar": "PREFIX",
+   "aliases": [
+    "PREFIX"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "premium",
+   "name_en": "PREMIUM",
+   "name_ar": "بريميوم",
+   "aliases": [
+    "PREMIUM",
+    "بريميوم"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "raf",
+   "name_en": "RAF",
+   "name_ar": "راف",
+   "aliases": [
+    "RAF",
+    "راف"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "stiebel",
+   "name_en": "STIEBEL",
+   "name_ar": "ستيبل",
+   "aliases": [
+    "STIEBEL",
+    "ستيبل"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "technogas",
+   "name_en": "TECHNOGAS",
+   "name_ar": "تكنوجاز",
+   "aliases": [
+    "TECHNOGAS",
+    "تكنوجاز"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "williams",
+   "name_en": "WILLIAMS",
+   "name_ar": "WILLIAMS",
+   "aliases": [
+    "WILLIAMS"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "akane",
+   "name_en": "AKANE",
+   "name_ar": "AKANE",
+   "aliases": [
+    "AKANE"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "mixer",
+    "oven_electric",
+    "screens",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "alwaleed",
+   "name_en": "AL WALEED",
+   "name_ar": "الوليد",
+   "aliases": [
+    "AL WALEED",
+    "الوليد"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ar-b00515991",
+   "name_en": "سيتي",
+   "name_ar": "سيتي",
+   "aliases": [
+    "سيتي"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b01642040",
+   "name_en": "لامبورجيني",
+   "name_ar": "لامبورجيني",
+   "aliases": [
+    "لامبورجيني"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b03118525",
+   "name_en": "أرزوم",
+   "name_ar": "أرزوم",
+   "aliases": [
+    "أرزوم"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b03801680",
+   "name_en": "ام اس اي",
+   "name_ar": "ام اس اي",
+   "aliases": [
+    "ام اس اي"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b03847814",
+   "name_en": "ارشيا",
+   "name_ar": "ارشيا",
+   "aliases": [
+    "ارشيا"
+   ],
+   "devices": [
+    "chopper",
+    "cooker",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b03854192",
+   "name_en": "فورستار",
+   "name_ar": "فورستار",
+   "aliases": [
+    "فورستار"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b06098292",
+   "name_en": "داهوا",
+   "name_ar": "داهوا",
+   "aliases": [
+    "داهوا"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b06355709",
+   "name_en": "بسمارك",
+   "name_ar": "بسمارك",
+   "aliases": [
+    "بسمارك"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b08773393",
+   "name_en": "إكسبر",
+   "name_ar": "إكسبر",
+   "aliases": [
+    "إكسبر"
+   ],
+   "devices": [
+    "washer_front"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b10435218",
+   "name_en": "ساترن",
+   "name_ar": "ساترن",
+   "aliases": [
+    "ساترن"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b11258693",
+   "name_en": "جنرال ستار",
+   "name_ar": "جنرال ستار",
+   "aliases": [
+    "جنرال ستار"
+   ],
+   "devices": [
+    "minibar"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b12477682",
+   "name_en": "اوتشا",
+   "name_ar": "اوتشا",
+   "aliases": [
+    "اوتشا"
+   ],
+   "devices": [
+    "cooker",
+    "freezer_chest",
+    "hob_gas"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b12721729",
+   "name_en": "هانز",
+   "name_ar": "هانز",
+   "aliases": [
+    "هانز"
+   ],
+   "devices": [
+    "dishwasher",
+    "hob_gas",
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b12801854",
+   "name_en": "أى دو",
+   "name_ar": "أى دو",
+   "aliases": [
+    "أى دو"
+   ],
+   "devices": [
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b13452819",
+   "name_en": "هوم جولد",
+   "name_ar": "هوم جولد",
+   "aliases": [
+    "هوم جولد"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b14734943",
+   "name_en": "ار تي هوم",
+   "name_ar": "ار تي هوم",
+   "aliases": [
+    "ار تي هوم"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b15554189",
+   "name_en": "روا",
+   "name_ar": "روا",
+   "aliases": [
+    "روا"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b16233413",
+   "name_en": "اسوس",
+   "name_ar": "اسوس",
+   "aliases": [
+    "اسوس"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b17341906",
+   "name_en": "كوكيتا",
+   "name_ar": "كوكيتا",
+   "aliases": [
+    "كوكيتا"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b21257962",
+   "name_en": "جرونكس",
+   "name_ar": "جرونكس",
+   "aliases": [
+    "جرونكس"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b23274835",
+   "name_en": "لومابيلا",
+   "name_ar": "لومابيلا",
+   "aliases": [
+    "لومابيلا"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b23749636",
+   "name_en": "تيسلا",
+   "name_ar": "تيسلا",
+   "aliases": [
+    "تيسلا"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b24204170",
+   "name_en": "ناتشرال سكاي",
+   "name_ar": "ناتشرال سكاي",
+   "aliases": [
+    "ناتشرال سكاي"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b24220324",
+   "name_en": "السيف",
+   "name_ar": "السيف",
+   "aliases": [
+    "السيف"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b26102955",
+   "name_en": "كاراكا",
+   "name_ar": "كاراكا",
+   "aliases": [
+    "كاراكا"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b26632016",
+   "name_en": "دريم",
+   "name_ar": "دريم",
+   "aliases": [
+    "دريم"
+   ],
+   "devices": [
+    "microwave"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b27302673",
+   "name_en": "هيرفي",
+   "name_ar": "هيرفي",
+   "aliases": [
+    "هيرفي"
+   ],
+   "devices": [
+    "chopper",
+    "microwave"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b27795212",
+   "name_en": "سيمسان",
+   "name_ar": "سيمسان",
+   "aliases": [
+    "سيمسان"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b30070201",
+   "name_en": "كاشن",
+   "name_ar": "كاشن",
+   "aliases": [
+    "كاشن"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b32344168",
+   "name_en": "سي ماكس",
+   "name_ar": "سي ماكس",
+   "aliases": [
+    "سي ماكس"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b32593095",
+   "name_en": "داناتا",
+   "name_ar": "داناتا",
+   "aliases": [
+    "داناتا"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b32646743",
+   "name_en": "تانك",
+   "name_ar": "تانك",
+   "aliases": [
+    "تانك"
+   ],
+   "devices": [
+    "chopper",
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b32826004",
+   "name_en": "فيرولي",
+   "name_ar": "فيرولي",
+   "aliases": [
+    "فيرولي"
+   ],
+   "devices": [
+    "heater_electric",
+    "heater_gas"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b34652138",
+   "name_en": "اوركا",
+   "name_ar": "اوركا",
+   "aliases": [
+    "اوركا"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b34833106",
+   "name_en": "يسون",
+   "name_ar": "يسون",
+   "aliases": [
+    "يسون"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b35956098",
+   "name_en": "يونيون تك",
+   "name_ar": "يونيون تك",
+   "aliases": [
+    "يونيون تك"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b36776962",
+   "name_en": "يوفي",
+   "name_ar": "يوفي",
+   "aliases": [
+    "يوفي"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b37029530",
+   "name_en": "وايت لاين",
+   "name_ar": "وايت لاين",
+   "aliases": [
+    "وايت لاين"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b38542442",
+   "name_en": "ماجيفيسا",
+   "name_ar": "ماجيفيسا",
+   "aliases": [
+    "ماجيفيسا"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b38865992",
+   "name_en": "ستار",
+   "name_ar": "ستار",
+   "aliases": [
+    "ستار"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b39080192",
+   "name_en": "فيو ساوند",
+   "name_ar": "فيو ساوند",
+   "aliases": [
+    "فيو ساوند"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b40490406",
+   "name_en": "بيرلا",
+   "name_ar": "بيرلا",
+   "aliases": [
+    "بيرلا"
+   ],
+   "devices": [
+    "oven_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b42053251",
+   "name_en": "هوهو",
+   "name_ar": "هوهو",
+   "aliases": [
+    "هوهو"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b42418525",
+   "name_en": "بيلتون",
+   "name_ar": "بيلتون",
+   "aliases": [
+    "بيلتون"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b44724002",
+   "name_en": "يونيون جاز",
+   "name_ar": "يونيون جاز",
+   "aliases": [
+    "يونيون جاز"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b45507921",
+   "name_en": "ميلا",
+   "name_ar": "ميلا",
+   "aliases": [
+    "ميلا"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b46873656",
+   "name_en": "جيم ماكس",
+   "name_ar": "جيم ماكس",
+   "aliases": [
+    "جيم ماكس"
+   ],
+   "devices": [
+    "air_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b47328472",
+   "name_en": "جولدن",
+   "name_ar": "جولدن",
+   "aliases": [
+    "جولدن"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b48874494",
+   "name_en": "سمارت",
+   "name_ar": "سمارت",
+   "aliases": [
+    "سمارت"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "microwave",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b49197830",
+   "name_en": "توروس",
+   "name_ar": "توروس",
+   "aliases": [
+    "توروس"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b49600297",
+   "name_en": "جاماكي",
+   "name_ar": "جاماكي",
+   "aliases": [
+    "جاماكي"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b49700222",
+   "name_en": "بوينت",
+   "name_ar": "بوينت",
+   "aliases": [
+    "بوينت"
+   ],
+   "devices": [
+    "air_cooler",
+    "cooker",
+    "dishwasher",
+    "freezer_upright",
+    "fridge_home",
+    "minibar",
+    "washer_front",
+    "washer_top",
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b50709167",
+   "name_en": "سونيفير",
+   "name_ar": "سونيفير",
+   "aliases": [
+    "سونيفير"
+   ],
+   "devices": [
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b51264473",
+   "name_en": "ورانتي ورلد",
+   "name_ar": "ورانتي ورلد",
+   "aliases": [
+    "ورانتي ورلد"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b52377179",
+   "name_en": "ديو بريب",
+   "name_ar": "ديو بريب",
+   "aliases": [
+    "ديو بريب"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b53082932",
+   "name_en": "قادوس",
+   "name_ar": "قادوس",
+   "aliases": [
+    "قادوس"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b54755026",
+   "name_en": "ماكسيل",
+   "name_ar": "ماكسيل",
+   "aliases": [
+    "ماكسيل"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b54816515",
+   "name_en": "فيلتروكس",
+   "name_ar": "فيلتروكس",
+   "aliases": [
+    "فيلتروكس"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b55451763",
+   "name_en": "اريون",
+   "name_ar": "اريون",
+   "aliases": [
+    "اريون"
+   ],
+   "devices": [
+    "heater_electric",
+    "oven_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b55893213",
+   "name_en": "لوكسيل",
+   "name_ar": "لوكسيل",
+   "aliases": [
+    "لوكسيل"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b56738948",
+   "name_en": "الكترو جولد",
+   "name_ar": "الكترو جولد",
+   "aliases": [
+    "الكترو جولد"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b58539178",
+   "name_en": "كلاج",
+   "name_ar": "كلاج",
+   "aliases": [
+    "كلاج"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b59296991",
+   "name_en": "ايدو",
+   "name_ar": "ايدو",
+   "aliases": [
+    "ايدو"
+   ],
+   "devices": [
+    "chopper",
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b60344211",
+   "name_en": "كوكوم",
+   "name_ar": "كوكوم",
+   "aliases": [
+    "كوكوم"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b60831377",
+   "name_en": "دومينكس",
+   "name_ar": "دومينكس",
+   "aliases": [
+    "دومينكس"
+   ],
+   "devices": [
+    "hob_gas",
+    "hood"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b61461112",
+   "name_en": "جوتيك",
+   "name_ar": "جوتيك",
+   "aliases": [
+    "جوتيك"
+   ],
+   "devices": [
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b61601853",
+   "name_en": "انيرجى الحداد",
+   "name_ar": "انيرجى الحداد",
+   "aliases": [
+    "انيرجى الحداد"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b63520903",
+   "name_en": "ستار ماكس برو",
+   "name_ar": "ستار ماكس برو",
+   "aliases": [
+    "ستار ماكس برو"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b64131056",
+   "name_en": "اي كافيلاس",
+   "name_ar": "اي كافيلاس",
+   "aliases": [
+    "اي كافيلاس"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b65930831",
+   "name_en": "لوكسيكال",
+   "name_ar": "لوكسيكال",
+   "aliases": [
+    "لوكسيكال"
+   ],
+   "devices": [
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b66893279",
+   "name_en": "ليكسيكال",
+   "name_ar": "ليكسيكال",
+   "aliases": [
+    "ليكسيكال"
+   ],
+   "devices": [
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b68051975",
+   "name_en": "ثيرموفلو",
+   "name_ar": "ثيرموفلو",
+   "aliases": [
+    "ثيرموفلو"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b70126147",
+   "name_en": "كرنفال",
+   "name_ar": "كرنفال",
+   "aliases": [
+    "كرنفال"
+   ],
+   "devices": [
+    "vacuum",
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b70536937",
+   "name_en": "فيو",
+   "name_ar": "فيو",
+   "aliases": [
+    "فيو"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b72073308",
+   "name_en": "اياكس",
+   "name_ar": "اياكس",
+   "aliases": [
+    "اياكس"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b72557830",
+   "name_en": "سوبر ام",
+   "name_ar": "سوبر ام",
+   "aliases": [
+    "سوبر ام"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b73361567",
+   "name_en": "لوما بيلا",
+   "name_ar": "لوما بيلا",
+   "aliases": [
+    "لوما بيلا"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b73650982",
+   "name_en": "اخرى",
+   "name_ar": "اخرى",
+   "aliases": [
+    "اخرى"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "heater_electric",
+    "oven_electric",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b73721432",
+   "name_en": "فيرست كوك",
+   "name_ar": "فيرست كوك",
+   "aliases": [
+    "فيرست كوك"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b74674730",
+   "name_en": "كلفينيتور",
+   "name_ar": "كلفينيتور",
+   "aliases": [
+    "كلفينيتور"
+   ],
+   "devices": [
+    "dishwasher"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b75514420",
+   "name_en": "فيندا",
+   "name_ar": "فيندا",
+   "aliases": [
+    "فيندا"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b76872423",
+   "name_en": "اكيل",
+   "name_ar": "اكيل",
+   "aliases": [
+    "اكيل"
+   ],
+   "devices": [
+    "oven_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b78087920",
+   "name_en": "دي اس بي",
+   "name_ar": "دي اس بي",
+   "aliases": [
+    "دي اس بي"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b79790731",
+   "name_en": "توتال",
+   "name_ar": "توتال",
+   "aliases": [
+    "توتال"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b79949766",
+   "name_en": "بيست اير",
+   "name_ar": "بيست اير",
+   "aliases": [
+    "بيست اير"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b81342766",
+   "name_en": "رويال تك",
+   "name_ar": "رويال تك",
+   "aliases": [
+    "رويال تك"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b82306093",
+   "name_en": "بريفيكس",
+   "name_ar": "بريفيكس",
+   "aliases": [
+    "بريفيكس"
+   ],
+   "devices": [
+    "cooker",
+    "screens",
+    "vacuum",
+    "washer_twin"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b83159129",
+   "name_en": "روفو",
+   "name_ar": "روفو",
+   "aliases": [
+    "روفو"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b83288061",
+   "name_en": "هوود",
+   "name_ar": "هوود",
+   "aliases": [
+    "هوود"
+   ],
+   "devices": [
+    "hood"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b83987526",
+   "name_en": "اي هوم",
+   "name_ar": "اي هوم",
+   "aliases": [
+    "اي هوم"
+   ],
+   "devices": [
+    "oven_electric",
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b88013024",
+   "name_en": "ديل",
+   "name_ar": "ديل",
+   "aliases": [
+    "ديل"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b88107450",
+   "name_en": "إيه أو سي",
+   "name_ar": "إيه أو سي",
+   "aliases": [
+    "إيه أو سي"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b88673178",
+   "name_en": "بيسيل",
+   "name_ar": "بيسيل",
+   "aliases": [
+    "بيسيل"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b89761677",
+   "name_en": "نوتريكوك",
+   "name_ar": "نوتريكوك",
+   "aliases": [
+    "نوتريكوك"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b90828808",
+   "name_en": "جيجابايت",
+   "name_ar": "جيجابايت",
+   "aliases": [
+    "جيجابايت"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b91816497",
+   "name_en": "إلكترو جولد",
+   "name_ar": "إلكترو جولد",
+   "aliases": [
+    "إلكترو جولد"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b93781620",
+   "name_en": "هيرو",
+   "name_ar": "هيرو",
+   "aliases": [
+    "هيرو"
+   ],
+   "devices": [
+    "cooker",
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b94433517",
+   "name_en": "بلاك لاين",
+   "name_ar": "بلاك لاين",
+   "aliases": [
+    "بلاك لاين"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b94542233",
+   "name_en": "كايزين",
+   "name_ar": "كايزين",
+   "aliases": [
+    "كايزين"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b96656192",
+   "name_en": "كاچيتو",
+   "name_ar": "كاچيتو",
+   "aliases": [
+    "كاچيتو"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b97400176",
+   "name_en": "لينوفو",
+   "name_ar": "لينوفو",
+   "aliases": [
+    "لينوفو"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b97546001",
+   "name_en": "مور",
+   "name_ar": "مور",
+   "aliases": [
+    "مور"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b97639691",
+   "name_en": "تاتش الزينوكي",
+   "name_ar": "تاتش الزينوكي",
+   "aliases": [
+    "تاتش الزينوكي"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b98046900",
+   "name_en": "برومو",
+   "name_ar": "برومو",
+   "aliases": [
+    "برومو"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ariete",
+   "name_en": "ARIETE",
+   "name_ar": "ارييت",
+   "aliases": [
+    "ARIETE",
+    "ارييت"
+   ],
+   "devices": [
+    "chopper",
+    "mixer",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "arion",
+   "name_en": "ARION",
+   "name_ar": "ARION",
+   "aliases": [
+    "ARION"
+   ],
+   "devices": [
+    "chopper",
+    "heater_electric",
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "arshia",
+   "name_en": "ARSHIA",
+   "name_ar": "ARSHIA",
+   "aliases": [
+    "ARSHIA"
+   ],
+   "devices": [
+    "mixer",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "arzum",
+   "name_en": "ARZUM",
+   "name_ar": "ARZUM",
+   "aliases": [
+    "ARZUM"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "atlantic-2",
+   "name_en": "ATLANTIC",
+   "name_ar": "ATLANTIC",
+   "aliases": [
+    "ATLANTIC"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "bissell",
+   "name_en": "BISSELL",
+   "name_ar": "BISSELL",
+   "aliases": [
+    "BISSELL"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "city",
+   "name_en": "CITY",
+   "name_ar": "CITY",
+   "aliases": [
+    "CITY"
+   ],
+   "devices": [
+    "chopper",
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "coldstar",
+   "name_en": "COLDSTAR",
+   "name_ar": "كول ستار",
+   "aliases": [
+    "COLDSTAR",
+    "كول ستار"
+   ],
+   "devices": [
+    "minibar"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "delonghi-2",
+   "name_en": "De'Longhi",
+   "name_ar": "De'Longhi",
+   "aliases": [
+    "De'Longhi"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "dream",
+   "name_en": "DREAM",
+   "name_ar": "DREAM",
+   "aliases": [
+    "DREAM"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "dsp",
+   "name_en": "DSP",
+   "name_ar": "DSP",
+   "aliases": [
+    "DSP"
+   ],
+   "devices": [
+    "chopper",
+    "mixer",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "elba-2",
+   "name_en": "ELBA",
+   "name_ar": "إلبا",
+   "aliases": [
+    "ELBA",
+    "إلبا"
+   ],
+   "devices": [
+    "cooker",
+    "hob_electric",
+    "hob_gas",
+    "hood",
+    "oven_builtin"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "eufy",
+   "name_en": "EUFY",
+   "name_ar": "EUFY",
+   "aliases": [
+    "EUFY"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "franke",
+   "name_en": "FRANKE",
+   "name_ar": "FRANKE",
+   "aliases": [
+    "FRANKE"
+   ],
+   "devices": [
+    "hob_gas"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "general",
+   "name_en": "GENERAL",
+   "name_ar": "جنرال",
+   "aliases": [
+    "GENERAL",
+    "جنرال"
+   ],
+   "devices": [
+    "fridge_home",
+    "heater_electric",
+    "hob_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "generic",
+   "name_en": "GENERIC",
+   "name_ar": "جينيريك",
+   "aliases": [
+    "GENERIC",
+    "جينيريك"
+   ],
+   "devices": [
+    "coffee",
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "global",
+   "name_en": "GLOBAL",
+   "name_ar": "GLOBAL",
+   "aliases": [
+    "GLOBAL"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "gorenje-2",
+   "name_en": "GORENJE",
+   "name_ar": "جورنجي",
+   "aliases": [
+    "GORENJE",
+    "جورنجي"
+   ],
+   "devices": [
+    "cooker",
+    "dishwasher",
+    "dryer",
+    "fridge_home",
+    "hob_electric",
+    "hob_gas",
+    "hood",
+    "oven_builtin",
+    "oven_electric",
+    "washer_front"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hamburg-2",
+   "name_en": "HAMBURG",
+   "name_ar": "هامبورج",
+   "aliases": [
+    "HAMBURG",
+    "هامبورج"
+   ],
+   "devices": [
+    "fridge_home"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hawaii",
+   "name_en": "HAWAII",
+   "name_ar": "HAWAII",
+   "aliases": [
+    "HAWAII"
+   ],
+   "devices": [
+    "coffee",
+    "heater_electric",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "highway",
+   "name_en": "HIGHWAY",
+   "name_ar": "هاي واي",
+   "aliases": [
+    "HIGHWAY",
+    "هاي واي"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hometech",
+   "name_en": "HOMETECH",
+   "name_ar": "هوم تك",
+   "aliases": [
+    "HOMETECH",
+    "هوم تك",
+    "هوموتك"
+   ],
+   "devices": [
+    "chopper",
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "hone",
+   "name_en": "H ONE",
+   "name_ar": "H ONE",
+   "aliases": [
+    "H ONE"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ihome",
+   "name_en": "I HOME",
+   "name_ar": "I HOME",
+   "aliases": [
+    "I HOME"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ilock",
+   "name_en": "I LOCK",
+   "name_ar": "I LOCK",
+   "aliases": [
+    "I LOCK"
+   ],
+   "devices": [
+    "microwave"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "indesit-2",
+   "name_en": "INDESIT",
+   "name_ar": "إنديست",
+   "aliases": [
+    "INDESIT",
+    "إنديست",
+    "اندست",
+    "انديزيت"
+   ],
+   "devices": [
+    "oven_builtin"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "jack",
+   "name_en": "JACK",
+   "name_ar": "JACK",
+   "aliases": [
+    "JACK"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "jamaky",
+   "name_en": "JAMAKY",
+   "name_ar": "JAMAKY",
+   "aliases": [
+    "JAMAKY"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "karcher",
+   "name_en": "KARCHER",
+   "name_ar": "كارشر",
+   "aliases": [
+    "KARCHER",
+    "كارشر"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "kassel",
+   "name_en": "KASSEL",
+   "name_ar": "KASSEL",
+   "aliases": [
+    "KASSEL"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "koldair",
+   "name_en": "KOLDAIR",
+   "name_ar": "KOLDAIR",
+   "aliases": [
+    "KOLDAIR"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "lagermania-2",
+   "name_en": "LA GERMANIA",
+   "name_ar": "LA GERMANIA",
+   "aliases": [
+    "LA GERMANIA"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "longlife",
+   "name_en": "LONG LIFE",
+   "name_ar": "لونج لايف",
+   "aliases": [
+    "LONG LIFE",
+    "لونج لايف"
+   ],
+   "devices": [
+    "cooker",
+    "fridge_home",
+    "heater_gas",
+    "minibar"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "mega",
+   "name_en": "MEGA",
+   "name_ar": "ميجا",
+   "aliases": [
+    "MEGA",
+    "ميجا"
+   ],
+   "devices": [
+    "air_cooler",
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "miele",
+   "name_en": "MIELE",
+   "name_ar": "ميلي",
+   "aliases": [
+    "MIELE",
+    "ميلي"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "nouval",
+   "name_en": "NOUVAL",
+   "name_ar": "NOUVAL",
+   "aliases": [
+    "NOUVAL"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "nova",
+   "name_en": "NOVA",
+   "name_ar": "نوفا",
+   "aliases": [
+    "NOVA",
+    "نوفا"
+   ],
+   "devices": [
+    "heater_electric",
+    "heater_gas"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "olympic",
+   "name_en": "OLYMPIC",
+   "name_ar": "اوليمبيك",
+   "aliases": [
+    "OLYMPIC",
+    "اولمبيك",
+    "اوليمبيك"
+   ],
+   "devices": [
+    "heater_electric",
+    "heater_gas"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "onal",
+   "name_en": "ONAL",
+   "name_ar": "ONAL",
+   "aliases": [
+    "ONAL"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "passap",
+   "name_en": "PASSAP",
+   "name_ar": "PASSAP",
+   "aliases": [
+    "PASSAP"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "pluto-2",
+   "name_en": "PLUTO",
+   "name_ar": "PLUTO",
+   "aliases": [
+    "PLUTO"
+   ],
+   "devices": [
+    "chopper",
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "power",
+   "name_en": "POWER",
+   "name_ar": "باور",
+   "aliases": [
+    "POWER",
+    "باور"
+   ],
+   "devices": [
+    "oven_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "rafal",
+   "name_en": "RAFAL",
+   "name_ar": "RAFAL",
+   "aliases": [
+    "RAFAL"
+   ],
+   "devices": [
+    "coffee",
+    "hob_gas",
+    "hood",
+    "mixer",
+    "oven_builtin",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "roborock",
+   "name_en": "ROBOROCK",
+   "name_ar": "ROBOROCK",
+   "aliases": [
+    "ROBOROCK"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sary-2",
+   "name_en": "SARY",
+   "name_ar": "SARY",
+   "aliases": [
+    "SARY"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "siltal-2",
+   "name_en": "SILTAL",
+   "name_ar": "سيلتال",
+   "aliases": [
+    "SILTAL",
+    "سيلتال"
+   ],
+   "devices": [
+    "fridge_home",
+    "minibar"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "silvercrest",
+   "name_en": "SILVER CREST",
+   "name_ar": "SILVER CREST",
+   "aliases": [
+    "SILVER CREST"
+   ],
+   "devices": [
+    "chopper",
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sinbo",
+   "name_en": "SINBO",
+   "name_ar": "SINBO",
+   "aliases": [
+    "SINBO"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "smartcool",
+   "name_en": "SMART COOL",
+   "name_ar": "SMART COOL",
+   "aliases": [
+    "SMART COOL"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sonifer",
+   "name_en": "SONIFER",
+   "name_ar": "SONIFER",
+   "aliases": [
+    "SONIFER"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ssmart",
+   "name_en": "S SMART",
+   "name_ar": "S SMART",
+   "aliases": [
+    "S SMART"
+   ],
+   "devices": [
+    "chopper",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "stargate",
+   "name_en": "STARGATE",
+   "name_ar": "STARGATE",
+   "aliases": [
+    "STARGATE"
+   ],
+   "devices": [
+    "chopper",
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "swisspro",
+   "name_en": "SWISS PRO",
+   "name_ar": "سويس برو",
+   "aliases": [
+    "SWISS PRO",
+    "سويس برو"
+   ],
+   "devices": [
+    "chopper",
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tank",
+   "name_en": "TANK",
+   "name_ar": "TANK",
+   "aliases": [
+    "TANK"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tecnofire",
+   "name_en": "TECNO FIRE",
+   "name_ar": "TECNO FIRE",
+   "aliases": [
+    "TECNO FIRE"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tecnogas",
+   "name_en": "TECNOGAS",
+   "name_ar": "TECNOGAS",
+   "aliases": [
+    "TECNOGAS"
+   ],
+   "devices": [
+    "cooker"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tefal",
+   "name_en": "TEFAL",
+   "name_ar": "تيفال",
+   "aliases": [
+    "TEFAL",
+    "تيفال"
+   ],
+   "devices": [
+    "oven_electric",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "touch",
+   "name_en": "TOUCH",
+   "name_ar": "TOUCH",
+   "aliases": [
+    "TOUCH"
+   ],
+   "devices": [
+    "cooker",
+    "heater_electric",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "touchelzenouki",
+   "name_en": "TOUCH EL ZENOUKI",
+   "name_ar": "TOUCH EL ZENOUKI",
+   "aliases": [
+    "TOUCH EL ZENOUKI"
+   ],
+   "devices": [
+    "chopper",
+    "heater_electric",
+    "mixer"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tromma",
+   "name_en": "TROMMA",
+   "name_ar": "TROMMA",
+   "aliases": [
+    "TROMMA"
+   ],
+   "devices": [
+    "chopper",
+    "coffee"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "turboair-2",
+   "name_en": "TURBO AIR",
+   "name_ar": "تربو إير",
+   "aliases": [
+    "TURBO AIR",
+    "تربو إير"
+   ],
+   "devices": [
+    "cooker",
+    "hood"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "viewsonic",
+   "name_en": "VIEW SONIC",
+   "name_ar": "فيو سونيك",
+   "aliases": [
+    "VIEW SONIC",
+    "فيو سونيك"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "vito",
+   "name_en": "VITO",
+   "name_ar": "فيتو",
+   "aliases": [
+    "VITO",
+    "فيتو"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "vito-2",
+   "name_en": "VITO",
+   "name_ar": "VITO",
+   "aliases": [
+    "VITO"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "whitelife",
+   "name_en": "WHITE LIFE",
+   "name_ar": "WHITE LIFE",
+   "aliases": [
+    "WHITE LIFE"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "zada",
+   "name_en": "ZADA",
+   "name_ar": "زادا",
+   "aliases": [
+    "ZADA",
+    "زادا"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "heater_electric",
+    "mixer",
+    "vacuum"
+   ],
+   "models_count": 0,
+   "status": "hidden_pending",
+   "name_en_confirmed": true
+  }
+ ]
+}

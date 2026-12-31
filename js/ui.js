@@ -134,26 +134,60 @@ export function openSheet(title, subtitle, bodyBuilder) {
 export const phoneLink = (p) => String(p || "").replace(/[^\d+]/g, "");
 export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "").replace(/^0/, "");
 
-/* ماركات الأجهزة — بتتحمّل من seed/brands.json (دليل ماركات إلكتروكير) */
+/* ماركات الأجهزة — المرجع الوحيد seed/brand_registry.json (الظاهر بس) */
+const REG_DEVICE = {
+  fridge_home: "ثلاجة", fridge_display: "ثلاجة عرض", freezer_chest: "ديب فريزر", freezer_upright: "فريزر رأسي",
+  water_cooler: "كولر مياه", minibar: "ميني بار", washer_front: "غسالة أوتوماتيك", washer_top: "غسالة فوق أوتوماتيك",
+  washer_twin: "غسالة حوضين", dryer: "مجفف", cooker: "بوتاجاز", oven_electric: "فرن كهربائي", oven_builtin: "فرن بلت إن",
+  microwave: "ميكروويف", hob_gas: "مسطح غاز", hob_electric: "مسطح سيراميك", hood: "شفاط مطبخ",
+  dishwasher: "غسالة أطباق", heater_electric: "سخان كهرباء", heater_gas: "سخان غاز", vacuum: "مكنسة كهربائية",
+  mixer: "عجان", chopper: "كبة ومحضر طعام", coffee: "ماكينة قهوة", screens: "تليفزيون", air_cooler: "مبرد هواء"
+};
 let BRAND_INDEX = {};
+let BRAND_ALL = [];
+const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=201");
-    BRAND_INDEX = (await r.json()).devices || {};
-  } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
+    const r = await fetch("./seed/brand_registry.json?v=202");
+    const reg = await r.json();
+    const byDev = {};
+    BRAND_ALL = [];
+    for (const b of reg.brands || []) {
+      if (b.status !== "visible") continue;
+      const row = { ar: b.name_ar || "", en: b.name_en || "", id: b.brand_id || "", aliases: b.aliases || [] };
+      if (!row.ar) continue;
+      BRAND_ALL.push(row);
+      for (const dev of b.devices || []) {
+        const label = REG_DEVICE[dev];
+        if (!label) continue;
+        (byDev[label] = byDev[label] || []).push(row);
+      }
+    }
+    for (const k of Object.keys(byDev)) {
+      const seen = new Set();
+      byDev[k] = byDev[k].filter((x) => (seen.has(x.id) ? false : (seen.add(x.id), true)))
+        .sort((a, b) => a.ar.localeCompare(b.ar, "ar"));
+    }
+    BRAND_INDEX = byDev;
+  } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; BRAND_ALL = []; }
   return BRAND_INDEX;
 }
 export const brandsFor = (device) => BRAND_INDEX[device] || [];
-export const brandLabel = (b) => (b.en ? b.ar + " — " + b.en : b.ar);
+export const brandLabel = (b) => b.ar || b.en || "";
 export const BRANDS = [];
-
-/* حقل ماركة الجهاز: بحث بالعربي والإنجليزي + كتابة حرة */
+/* كل الأسماء اللي المستخدم ممكن يكتبها لماركة واحدة */
+const brandOptions = (b) => {
+  const out = [b.ar];
+  for (const a of b.aliases || []) if (a && !out.includes(a)) out.push(a);
+  if (b.en && !out.includes(b.en)) out.push(b.en);
+  return out;
+};
 export function brandField(value, device, id = "f_brand") {
   const list = brandsFor(device);
   return el("div", { class: "field" },
     el("label", {}, "ماركة الجهاز"),
     el("input", { id, list: id + "_list", value: value || "", autocomplete: "off", placeholder: "اكتب أو اختار الماركة" }),
-    el("datalist", { id: id + "_list" }, list.map((b) => el("option", { value: brandLabel(b) }))),
+    el("datalist", { id: id + "_list" }, list.flatMap((b) => brandOptions(b).map((v) => el("option", { value: v })))),
     el("div", { class: "tiny", id: id + "_hint" }, list.length
       ? arNum(list.length) + " ماركة متاحة للجهاز ده — «ماركة أخرى» تكتبها بنفسك"
       : "ماركة الجهاز ده مش في الدليل — اكتبها بنفسك"));
@@ -162,7 +196,7 @@ export function refreshBrandList(id = "f_brand", device = "") {
   const dl = document.getElementById(id + "_list");
   const hint = document.getElementById(id + "_hint");
   const list = brandsFor(device);
-  if (dl) dl.replaceChildren(...list.map((b) => el("option", { value: brandLabel(b) })));
+  if (dl) dl.replaceChildren(...list.flatMap((b) => brandOptions(b).map((v) => el("option", { value: v }))));
   if (hint) hint.textContent = list.length
     ? arNum(list.length) + " ماركة متاحة للجهاز ده — «ماركة أخرى» تكتبها بنفسك"
     : "ماركة الجهاز ده مش في الدليل — اكتبها بنفسك";
@@ -170,7 +204,9 @@ export function refreshBrandList(id = "f_brand", device = "") {
 export function readBrand(id = "f_brand") {
   const raw = (document.getElementById(id)?.value || "").trim();
   if (!raw) return "";
-  return (raw.split("—")[0] || raw).trim();
+  const k = brandKey(raw);
+  const hit = BRAND_ALL.find((b) => brandOptions(b).some((v) => brandKey(v) === k));
+  return hit ? hit.ar : raw;
 }
 
 export function appbar(title, backHash, opts = {}) {
