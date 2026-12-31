@@ -1,22 +1,23 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=122";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=122";
-import { renderInventory } from "./inventory.js?v=122";
-import { renderCustomers, renderCustomer } from "./crm.js?v=122";
-import { renderSyncSettings } from "./sync.js?v=122";
-import { renderAudit } from "./audit.js?v=122";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=122";
-import { renderSettings } from "./settings.js?v=122";
-import { renderInvoices, renderInvoice } from "./money.js?v=122";
-import { renderTeam as renderTeamScreen } from "./team.js?v=122";
-import { renderCustody, renderTechCustody } from "./custody.js?v=122";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=122";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=122";
-import { renderRefrig, renderBoards } from "./eref.js?v=122";
-import { renderQuality } from "./quality.js?v=122";
-import { renderTraining } from "./training.js?v=122";
-import { importSheetBookings } from "./store.js?v=122";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=123";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=123";
+import { renderInventory } from "./inventory.js?v=123";
+import { renderCustomers, renderCustomer } from "./crm.js?v=123";
+import { renderSyncSettings } from "./sync.js?v=123";
+import { renderAudit } from "./audit.js?v=123";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=123";
+import { renderSettings } from "./settings.js?v=123";
+import { renderInvoices, renderInvoice } from "./money.js?v=123";
+import { renderTeam as renderTeamScreen } from "./team.js?v=123";
+import { renderCustody, renderTechCustody } from "./custody.js?v=123";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=123";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=123";
+import { renderRefrig, renderBoards } from "./eref.js?v=123";
+import { renderQuality } from "./quality.js?v=123";
+import { renderTraining } from "./training.js?v=123";
+import { renderCompressors } from "./compressors.js?v=123";
+import { importSheetBookings } from "./store.js?v=123";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=122";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=123";
 
 const root = $("#root");
 let ME = null;
@@ -143,6 +144,7 @@ async function render() {
     if (page === "search") { const v = await renderSearch(); return root.replaceChildren(shell("more", v)); }
     if (page === "quality") { const v = await renderQuality(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "training") { const v = await renderTraining(ME); return root.replaceChildren(shell("more", v)); }
+    if (page === "compressors") { const v = await renderCompressors(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "custody") {
       if (route[1]) { const v = await renderTechCustody(ME, route[1]); return root.replaceChildren(shell("more", v)); }
       const v = await renderCustody(ME); return root.replaceChildren(shell("more", v));
@@ -573,6 +575,8 @@ async function renderMore() {
     el("div", { class: "page" },
       el("h2", { class: "title" }, "المزيد"),
       el("div", { class: "subtitle" }, "وحدات النظام"),
+      el("div", { class: "card row between tap", onclick: () => location.hash = "#/compressors" },
+        el("h3", {}, "دليل الضواغط"), el("span", { class: "pill done" }, "٩٥٩٩ ضاغط")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/training" },
         el("h3", {}, "تدريب واختبار"), el("span", { class: "pill done" }, "٢١٩٢ سؤال")),
       el("div", { class: "card row between tap", onclick: () => location.hash = "#/custody" },
@@ -639,5 +643,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=122").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=123").catch(() => {}));
 }

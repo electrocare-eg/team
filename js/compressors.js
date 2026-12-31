@@ -1,0 +1,146 @@
+/* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
+   البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=123";
+
+let DATA = null;
+async function load() {
+  if (DATA) return DATA;
+  const r = await fetch("./seed/compressors.json?v=123");
+  DATA = await r.json();
+  return DATA;
+}
+const norm = (s) => String(s || "").toUpperCase().replace(/[\s\-_.\/]/g, "");
+const num = (v) => (v === null || v === undefined || v === "" ? null : Number(v));
+const show = (v, unit) => (v === null || v === undefined || v === "" ? "—" : arNum(v) + (unit ? " " + unit : ""));
+const APP_LABEL = { LBP: "LBP — تبريد منخفض", MBP: "MBP — تبريد متوسط", HBP: "HBP — تبريد عالي", AC: "AC — تكييف", CBP: "CBP — تجاري" };
+
+function altCandidates(c, all) {
+  const base = num(c.btu);
+  if (!base) return [];
+  return all
+    .filter((x) => x !== c && x.ref && c.ref && x.ref === c.ref && (x.at || []).some((t) => (c.at || []).includes(t)))
+    .map((x) => ({ x, d: Math.abs((num(x.btu) || 0) - base), ratio: (num(x.btu) || 0) / base }))
+    .filter((o) => o.ratio >= 0.9 && o.ratio <= 1.1)
+    .sort((a, b) => a.d - b.d)
+    .slice(0, 5)
+    .map((o) => o.x);
+}
+
+function specRows(c) {
+  const rows = [
+    ["الموديل", c.m || "—"],
+    ["الماركة", c.b + (c.br && c.br !== c.b ? " (" + c.br + ")" : "")],
+    ["الحصان (HP)", show(c.hp)],
+    ["القدرة (W)", show(c.w, "W")],
+    ["التردد", show(c.f, "Hz")],
+    ["تيار التشغيل RLA", show(c.a, "A")],
+    ["إزاحة (cc)", show(c.cc, "cc")],
+    ["سعة التبريد BTU", show(c.btu, "BTU")],
+    ["سعة التبريد kcal", show(c.kcal, "kcal")],
+    ["سعة عند -23°C", show(c.w23, "W")],
+    ["سعة عند -5°C", show(c.w5, "W")],
+    ["سعة عند +7°C", show(c.w7, "W")],
+    ["التطبيق", (c.app || "—") + ((c.at || []).length ? " — " + c.at.join(" / ") : "")],
+    ["الفريون", c.ref || "—"],
+    ["زيت (cm³)", show(c.oil, "cm³")],
+    ["الكابستور", c.cap || "—"],
+    ["ملاحظات", c.n || "—"],
+  ];
+  return rows;
+}
+
+function openCompressor(c, all) {
+  const alts = altCandidates(c, all);
+  openSheet("ضاغط: " + (c.m || "—"), (c.b || "") + " · " + (c.ref || "فريون غير محدد"), () => el("div", {},
+    el("div", { class: "card" },
+      el("div", { class: "row between" },
+        el("h3", {}, c.m || "—"),
+        el("span", { class: "pill" }, c.b || "—")),
+      el("div", { class: "tiny", style: "margin-top:4px" }, [c.ref, c.app, (c.at || []).join(" / ")].filter(Boolean).join(" · "))),
+    el("div", { class: "card" },
+      ...specRows(c).map(([k, v]) => el("div", { class: "row between", style: "padding:6px 0;border-bottom:1px solid #eef2f6" },
+        el("div", { class: "tiny", style: "color:#5c6b7a" }, k),
+        el("div", { class: "tiny", style: "font-weight:700;text-align:left;max-width:60%" }, v)))),
+    el("div", { class: "section-title" }, "البدائل (أقرب ٥)"),
+    el("div", { class: "card", style: "background:#FFF6E5" },
+      el("div", { class: "tiny" }, "محسوبة من نفس الداتا: نفس الفريون + نفس التطبيق + كاباسيتي BTU في حدود ±١٠٪، مرتبة بالأقرب. ده ترشيح هندسي مش توصية مصنع — راجع أبعاد ووصلات وزيت الموديل قبل التركيب.")),
+    ...(alts.length ? alts.map((x) => el("div", { class: "card tap", onclick: () => openCompressor(x, all) },
+      el("div", { class: "row between" },
+        el("div", {}, el("h3", {}, x.m || "—"),
+          el("div", { class: "tiny" }, x.b + " · " + (x.ref || "—") + " · " + (x.app || "—"))),
+        el("div", { style: "text-align:left" },
+          el("div", { class: "tiny", style: "font-weight:700" }, arNum(x.btu) + " BTU"),
+          el("div", { class: "tiny", style: "color:#9a6200" }, (num(x.btu) >= num(c.btu) ? "+" : "") + arNum(Math.round(((num(x.btu) - num(c.btu)) / num(c.btu)) * 100)) + "%")))))
+      : [el("div", { class: "card" }, el("div", { class: "muted" }, "مفيش بدائل مطابقة في الداتا للضاغط ده."))]),
+    el("div", { class: "tiny", style: "margin-top:10px" }, "المصدر: " + ((DATA && DATA.source) || "داتا الضواغط المستخرجة"))
+  ));
+}
+
+export async function renderCompressors(ME) {
+  const page = el("div", { class: "page" }, loadingState());
+  const d = await load();
+  const all = d.compressors || [];
+  const brands = [...new Set(all.map((c) => c.b).filter(Boolean))].sort();
+  const refs = [...new Set(all.map((c) => c.ref).filter(Boolean))].sort();
+  const state = { q: "", brand: "", ref: "", app: "", min: "", max: "" };
+
+  const draw = () => {
+    const q = norm(state.q);
+    const min = state.min === "" ? null : Number(state.min);
+    const max = state.max === "" ? null : Number(state.max);
+    let rows = all;
+    if (q) rows = rows.filter((c) => norm(c.m).includes(q));
+    if (state.brand) rows = rows.filter((c) => c.b === state.brand);
+    if (state.ref) rows = rows.filter((c) => c.ref === state.ref);
+    if (state.app) rows = rows.filter((c) => (c.at || []).includes(state.app));
+    if (min !== null) rows = rows.filter((c) => num(c.btu) !== null && num(c.btu) >= min);
+    if (max !== null) rows = rows.filter((c) => num(c.btu) !== null && num(c.btu) <= max);
+
+    const brandSel = el("select", {});
+    brandSel.append(el("option", { value: "" }, "كل الماركات"));
+    for (const b of brands) brandSel.append(el("option", { value: b }, b));
+    brandSel.value = state.brand;
+    brandSel.addEventListener("change", (e) => { state.brand = e.target.value; draw(); });
+
+    const refSel = el("select", {});
+    refSel.append(el("option", { value: "" }, "كل الفريونات"));
+    for (const r of refs) refSel.append(el("option", { value: r }, r));
+    refSel.value = state.ref;
+    refSel.addEventListener("change", (e) => { state.ref = e.target.value; draw(); });
+
+    const chips = ["", "LBP", "MBP", "HBP", "AC"].map((k) => el("button", {
+      class: "chip" + (state.app === k ? " on" : ""),
+      onclick: () => { state.app = k; draw(); },
+    }, k || "كل التطبيقات"));
+
+    page.replaceChildren(
+      el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
+      el("h2", { class: "title" }, "دليل الضواغط"),
+      el("div", { class: "subtitle" }, arNum(all.length) + " ضاغط · " + arNum(brands.length) + " ماركة · " + arNum(refs.length) + " فريون"),
+      el("div", { class: "search" }, el("input", {
+        placeholder: "اكتب الموديل (مثال: B22H)", value: state.q,
+        oninput: (e) => { state.q = e.target.value; draw(); },
+      })),
+      el("div", { class: "card" },
+        el("div", { class: "tiny", style: "font-weight:700" }, "الماركة"), brandSel,
+        el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "الفريون"), refSel,
+        el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "مدى الكاباسيتي BTU"),
+        el("div", { class: "row", style: "gap:8px;margin-top:4px" },
+          el("input", { placeholder: "من", inputmode: "numeric", value: state.min, oninput: (e) => { state.min = e.target.value; draw(); } }),
+          el("input", { placeholder: "إلى", inputmode: "numeric", value: state.max, oninput: (e) => { state.max = e.target.value; draw(); } }))),
+      el("div", { class: "chips" }, ...chips),
+      el("div", { class: "tiny", style: "margin:6px 0" }, arNum(rows.length) + " نتيجة" + (rows.length > 60 ? " — بيظهر أول ٦٠" : "")),
+      el("div", {}, ...(rows.length ? rows.slice(0, 60).map((c) => el("div", { class: "card tap", onclick: () => openCompressor(c, all) },
+        el("div", { class: "row between" },
+          el("div", {},
+            el("h3", {}, c.m || "—"),
+            el("div", { class: "tiny" }, [c.b, c.ref, c.app].filter(Boolean).join(" · ")),
+            el("div", { class: "tiny", style: "color:#7e8ea1" }, [c.cc ? arNum(c.cc) + " cc" : "", c.hp ? arNum(c.hp) + " HP" : ""].filter(Boolean).join(" · "))),
+          el("span", { class: "pill " + ((c.at || []).length ? "done" : "") }, c.btu ? arNum(c.btu) + " BTU" : "—"))))
+        : [emptyState("مفيش ضاغط مطابق — جرّب موديل تاني أو شيل الفلاتر.")])),
+      el("div", { class: "tiny", style: "margin-top:12px" }, "المصدر: " + (d.source || "—") + " — البيانات زي ما هي من الملف، والقيم الفاضية بتظهر «—» مش متخمّنة.")
+    );
+  };
+  draw();
+  return page;
+}
