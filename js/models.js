@@ -2,11 +2,11 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=156";
-import { openPost } from "./techguide.js?v=156";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=156";
-import { logActivity } from "./store.js?v=156";
-import { nameplateBlock } from "./nameplates.js?v=156";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=157";
+import { openPost } from "./techguide.js?v=157";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=157";
+import { logActivity } from "./store.js?v=157";
+import { nameplateBlock } from "./nameplates.js?v=157";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -40,14 +40,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=156");
+  const r = await fetch("./seed/models.json?v=157");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=156");
+  const r = await fetch("./seed/diagnosis.json?v=157");
   DB2 = await r.json();
   return DB2;
 }
@@ -279,8 +279,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=156").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=156").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=157").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=157").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
@@ -325,7 +325,7 @@ export async function renderSearch() {
     const flows = ((d.flows) || []).filter((f) => hit(f.Customer_Symptom) || hit(f.Potential_Causes)).slice(0, 20);
 
     const groups = {
-      art: [arts.length, "مقالات", () => arts.map((p) => card(p.title || "—", [(p.brands || []).slice(0, 2).join(" · "), (p.images || []).length ? arNum((p.images || []).length) + " صورة" : ""].filter(Boolean).join(" · "), () => openPost(p)))],
+      art: [arts.length, "مقالات", () => arts.map((p) => card(p.title || "—", [(p.brands || []).slice(0, 2).join(" · "), (p.images || []).length ? ((p.images || []).length === 1 ? "صورة واحدة" : (p.images || []).length === 2 ? "صورتان" : (p.images || []).length <= 10 ? arNum((p.images || []).length) + " صور" : arNum((p.images || []).length) + " صورة") : ""].filter(Boolean).join(" · "), () => openPost(p)))],
       code: [codes.length, "أكواد", () => codes.map((c) => el("div", { class: "ds-card" },
         el("div", { class: "ds-row" }, el("bdi", { dir: "ltr", class: "t-title", style: "font-weight:800" }, c.Fault_Code || "—"), c.Displayed_Text ? el("span", { class: "pill" }, c.Displayed_Text) : null),
         el("div", { class: "t-meta", dir: "auto", style: "margin-top:3px" }, c.Manufacturer_Description || c.Manufacturer_Meaning || "غير واضح")))],

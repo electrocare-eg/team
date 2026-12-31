@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=156";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=157";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=156").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=156").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=157").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=157").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -27,8 +27,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=156").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=156").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=157").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=157").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -36,14 +36,14 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=156").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=157").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=156").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=157").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -127,6 +127,7 @@ export async function renderTechGuide(ME) {
   const postsOf = (name, tp) => devAssign(name).filter((a) => !tp || (a.types || []).includes(tp)).map((a) => byUrl.get(a.url)).filter(Boolean);
   const imgsOf = (list) => list.reduce((n, p) => n + (p.images || []).length, 0);
   const exOfAll = (name, tp) => (tp ? exOf(name, tp) : typeNames(name).flatMap((t) => exOf(name, t)));
+  const imgWord = (n) => (n === 1 ? "صورة واحدة" : n === 2 ? "صورتان" : n <= 10 ? arNum(n) + " صور" : arNum(n) + " صورة");
   const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>';
 
   const artCard = (p, sub) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => openPost(p) },
@@ -138,7 +139,7 @@ export async function renderTechGuide(ME) {
     return el("button", { class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; limit = 60; draw(); } },
       el("span", { class: "dev-ic", html: ICON }),
       el("div", {}, el("div", { class: "dev-name" }, dv.name),
-        el("div", { class: "dev-meta" }, arNum(list.length) + " مقال · " + arNum(imgsOf(list)) + " صورة · " + arNum(typeNames(dv.name).length) + " أنواع")));
+        el("div", { class: "dev-meta" }, arNum(list.length) + " مقال · " + imgWord(imgsOf(list)) + " · " + arNum(typeNames(dv.name).length) + " أنواع")));
   };
 
   const draw = () => {
@@ -178,7 +179,7 @@ export async function renderTechGuide(ME) {
         el("span", { class: "dev-ic big", html: ICON }),
         el("div", { class: "dev-hd-txt" },
           el("div", { class: "dh-name" }, arNum(all.length) + " مقال"),
-          el("div", { class: "dh-meta" }, arNum(imgsOf(all)) + " صورة · " + arNum(names.length) + " أنواع"))),
+          el("div", { class: "dh-meta" }, imgWord(imgsOf(all)) + " · " + arNum(names.length) + " أنواع"))),
       el("div", { class: "chips type-tabs" },
         chip("الكل", all.length + exOfAll(dev, null).filter((i) => i.kind).length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
         ...names.map((n) => chip(n, tabCount(n), type === n, () => { type = n; limit = 60; brand = ""; draw(); }))),
@@ -194,12 +195,13 @@ export async function renderTechGuide(ME) {
         el("div", { class: "t-meta", dir: "auto", style: "margin-top:3px" }, c.desc || "غير واضح"),
         c.action ? el("div", { class: "t-meta", dir: "auto", style: "margin-top:4px" }, String(c.action).slice(0, 220) + (String(c.action).length > 220 ? "…" : "")) : null)),
       codeItems.length > codesShown.length ? el("button", { class: "ds-card tap block", style: "width:100%;margin:6px 0;text-align:center", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(codeItems.length - codesShown.length) + " فاضل)") : null,
-      brandSel ? el("div", { style: "margin:10px 0 6px" }, brandSel) : null,
-      shown.length ? el("div", { class: "t-section" }, arNum(shown.length) + " مقال") : null,
+      (brandSel || shown.length) ? el("div", { class: "ds-row", style: "margin:10px 0 6px" },
+        el("div", { class: "t-section", style: "margin:0" }, arNum(shown.length) + " مقال"),
+        brandSel ? el("div", { class: "sel-wrap" }, brandSel) : null) : null,
       ...(shown.length ? shownAll.map((p) => artCard(p, [
         type ? "" : (devAssign(dev).find((a) => a.url === p.url) || {}).types?.join(" · ") || "",
         (p.brands || []).slice(0, 2).join(" · "),
-        (p.images || []).length ? arNum((p.images || []).length) + " صورة" : "",
+        (p.images || []).length ? imgWord((p.images || []).length) : "",
       ].filter(Boolean).join(" · "))) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
       shown.length > shownAll.length ? el("button", { class: "ds-card tap block", style: "width:100%;margin-top:8px;text-align:center", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(shown.length - shownAll.length) + " فاضل)") : null);
   };
