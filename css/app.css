@@ -215,3 +215,15 @@ a{color:inherit}
 .page-head .title{margin:0}
 .page-head .btn{flex:0 0 auto;white-space:nowrap}
 .sel-field{width:100%;background:#F7F9FA;border:1.5px solid #dbe3e9;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none;font-size:15px}
+
+/* ---------- المساعد: محادثة ---------- */
+.chat-feed{display:flex;flex-direction:column;gap:6px;padding:6px 2px 10px}
+.chat-b{max-width:84%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.65;box-shadow:0 1px 2px rgba(8,15,27,.06)}
+.chat-b.bot{align-self:flex-start;background:#fff;border-bottom-right-radius:4px}
+.chat-b.me{align-self:flex-end;background:#d9fdd3;border-bottom-left-radius:4px}
+.chat-b .t-title,.chat-b .t-meta{color:inherit}
+.chat-opt{display:block;width:100%;text-align:right;background:#f2f7f5;border:1px solid #d7e6e1;border-radius:10px;padding:9px 11px;margin-top:8px;font:inherit;font-size:13.5px;color:#0c5a4f}
+.chat-opt:active{background:#e6f2ee}
+.chat-bar{position:fixed;left:0;right:0;bottom:56px;display:flex;gap:8px;padding:8px 12px;background:#fff;border-top:1px solid #e6ebf0;z-index:40}
+.chat-bar input{flex:1;background:#f7f9fa;border:1.5px solid #dbe3e9;border-radius:22px;padding:11px 14px;font:inherit;font-size:15px;outline:none}
+.chat-send{background:#0c6b5e;color:#fff;border:0;border-radius:22px;padding:0 16px;font:inherit;font-weight:700}
