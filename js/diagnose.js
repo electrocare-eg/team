@@ -1,12 +1,12 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=198";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=198";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=199";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=199";
 
 let K = null;
 async function kb() {
   if (K) return K;
-  K = await fetch("./seed/diag/kb.json?v=198", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+  K = await fetch("./seed/diag/kb.json?v=199", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
   return K;
 }
 const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
@@ -301,6 +301,7 @@ export async function renderDiagCode(brand, code) {
     }
     out.replaceChildren(...hits.map((c) => el("div", { class: "ds-card", style: c.is_fault === false ? "background:#eef7f5" : "" },
       el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.code),
+      el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.device || "غير واضح")),
       el("div", { class: "t-title", style: "margin-top:8px" }, c.meaning_ar || "غير واضح"),
       c.is_fault === false ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
       c.how_to_exit ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + c.how_to_exit) : null,
