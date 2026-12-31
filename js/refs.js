@@ -1,11 +1,11 @@
 /* المراجع الفنية — ترموستات، حاسبة كابيلاري، أداة المكثف، أعطال التكييف، رموز الإلكترونيات، الومضات، والصفحات.
    كل الأرقام من الداتا المستخرجة؛ واللي مش في الداتا بيتقال إنه غير موثق. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=127";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=128";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/refs.json?v=127");
+  const r = await fetch("./seed/refs.json?v=128");
   DATA = await r.json();
   return DATA;
 }
@@ -123,8 +123,8 @@ export async function renderRefs(ME) {
             el("div", {}, el("div", { class: "tiny", style: "font-weight:700" }, "درجة التكثيف °C"), tco))),
         el("div", { class: "card", style: "border:2px solid #2ED9C3" },
           el("h3", {}, "الضغوط من منحنى الغاز"),
-          el("div", { class: "tiny", style: "margin-top:6px" }, "ضغط التبخير عند " + arNum(st.tevap) + "°C: **" + f1(pE) + "** (وحدة المنحنى زي ما هي في المصدر)"),
-          el("div", { class: "tiny" }, "ضغط التكثيف عند " + arNum(st.tcond) + "°C: **" + f1(pC) + "**"),
+          el("div", { class: "tiny", style: "margin-top:6px" }, "ضغط التبخير عند " + arNum(st.tevap) + "°C: " + f1(pE) + " (وحدة المنحنى زي ما هي في المصدر)"),
+          el("div", { class: "tiny" }, "ضغط التكثيف عند " + arNum(st.tcond) + "°C: " + f1(pC)),
           el("div", { class: "tiny" }, "فرق الضغط: " + f1(pE !== null && pC !== null ? pC - pE : null)),
           el("div", { class: "tiny", style: "margin-top:4px;color:#7e8ea1" }, "القراءة محسوبة بالاستقراء بين نقاط المنحنى المسجلة في الداتا.")),
         el("div", { class: "card" },
