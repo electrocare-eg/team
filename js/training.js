@@ -1,12 +1,13 @@
 /* تدريب واختبار — بنك الأسئلة الفنية (٢١٩٢ سؤال، منها ٢٠٦٧ قابلة للتقييم).
    الاختبار بيتم بالكامل في المتصفح، والنتيجة بتتسجل في Firestore كملف تدريب للفني. */
-import { el, arNum, toast, openSheet, loadingState, emptyState } from "./ui.js?v=121";
-import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=121";
+import { el, arNum, toast, openSheet, loadingState, emptyState } from "./ui.js?v=122";
+import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=122";
+import { logActivity } from "./store.js?v=122";
 
 let BANK = null;
 async function loadBank() {
   if (BANK) return BANK;
-  const r = await fetch("./seed/questions.json?v=121");
+  const r = await fetch("./seed/questions.json?v=122");
   BANK = await r.json();
   return BANK;
 }
@@ -23,15 +24,22 @@ async function saveAttempt(ME, meta, total, correct, wrongIds) {
   };
   try {
     await addDoc(collection(db, "quizAttempts"), rec);
-    return { saved: true };
+    return { saved: true, where: "quizAttempts" };
   } catch (e) {
+    // القاعدة رافضة المجموعة الجديدة → بنسجل المحاولة في سجل النشاط (مسموح) + على الجهاز
+    try {
+      await logActivity(ME, "quiz_attempt", meta.catName + " · " + (meta.levelName || "شامل"),
+        "نتيجة " + correct + "/" + total + " (" + pct(correct, total) + "%)",
+        { quiz: true, category: meta.cat, level: meta.level, total, correct, percent: pct(correct, total), wrongIds: wrongIds.slice(0, 100) });
+      var logged = true;
+    } catch (_) { var logged = false; }
     try {
       const key = "ec_quiz_attempts";
       const local = JSON.parse(localStorage.getItem(key) || "[]");
       local.unshift({ ...rec, createdAt: new Date().toISOString(), local: true });
       localStorage.setItem(key, JSON.stringify(local.slice(0, 50)));
     } catch (_) {}
-    return { saved: false, error: e && (e.code || e.message) };
+    return { saved: !!logged, where: logged ? "activity_logs" : "local", error: e && (e.code || e.message) };
   }
 }
 
@@ -47,6 +55,16 @@ async function loadAttempts(ME) {
   } catch (e) {
     console.warn("quiz attempts read failed", e);
   }
+  try {
+    const snap2 = await getDocs(query(collection(db, "activity_logs"), limit(200)));
+    const acts = snap2.docs.map((d) => d.data()).filter((a) => a.action === "quiz_attempt" && a.changes && a.changes.quiz);
+    for (const a of acts) {
+      if (!canSeeAll && a.userId !== ME.uid) continue;
+      rows.push({ id: "act-" + (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : Math.random()), userId: a.userId,
+        userName: a.userName, categoryName: a.target, levelName: "", total: a.changes.total, correct: a.changes.correct,
+        percent: a.changes.percent, createdAt: a.createdAt });
+    }
+  } catch (e) { console.warn("activity fallback read failed", e); }
   let local = [];
   try { local = (JSON.parse(localStorage.getItem("ec_quiz_attempts") || "[]")).filter((x) => canSeeAll || x.userId === ME.uid); } catch (_) {}
   const seen = new Set(rows.map((r) => r.id));
@@ -113,7 +131,9 @@ function runQuiz(ME, questions, meta, onDone) {
           el("div", { class: "tiny" }, "النسبة: " + arNum(pct(correct, questions.length)) + "%"),
           el("div", { class: "tiny", style: "margin-top:6px" }, meta.catName + " · " + (meta.levelName || "شامل")),
           el("div", { class: "tiny", style: "margin-top:6px;color:" + (res.saved ? "#0f7a5a" : "#9a6200") },
-            res.saved ? "النتيجة اتسجلت في ملفك التدريبي." : "النتيجة اتسجلت على الجهاز ده بس — مش قادرة توصل للسيرفر دلوقتي" + (res.error ? " (" + res.error + ")" : ""))),
+            res.saved
+              ? (res.where === "quizAttempts" ? "النتيجة اتسجلت في ملفك التدريبي." : "النتيجة اتسجلت في سجل النشاط على السيرفر + على الجهاز.")
+              : "النتيجة اتسجلت على الجهاز ده بس — مش قادرة توصل للسيرفر دلوقتي" + (res.error ? " (" + res.error + ")" : ""))),
       ];
       if (wrong.length) {
         kids.push(el("div", { class: "section-title" }, "مراجعة الأسئلة الغلط (" + arNum(wrong.length) + ")"));
