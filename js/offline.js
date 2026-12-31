@@ -1,5 +1,5 @@
 /* المكتبة أوفلاين: تنزيل صريح بحجم معروف، شريط تقدم، إكمال بعد القطع، وحالة جاهزية. */
-import { el, arNum, toast } from "./ui.js?v=175";
+import { el, arNum, toast } from "./ui.js?v=176";
 
 const CACHE = "ec-lib-v2";
 let MAN = null;
@@ -52,7 +52,7 @@ export async function renderOffline() {
 
   const bar = el("div", { style: "height:8px;border-radius:99px;background:#e9eef4;overflow:hidden;margin:12px 0 8px" },
     el("div", { style: `height:100%;width:${ready ? 100 : Math.round((have / Math.max(1, man.files.length)) * 100)}%;background:var(--acc);transition:width .2s` }));
-  const note = el("div", { class: "t-meta" }, ready ? "المكتبة جاهزة على الجهاز" : have ? `نزّلت ${arNum(have)} من ${arNum(man.files.length)} ملف` : "المكتبة مش متنزّلة");
+  const note = el("div", { class: "t-meta" }, ready ? "كل الملفات على الجهاز" : have ? `نزّلت ${arNum(have)} من ${arNum(man.files.length)} ملف` : "لسه ماتنزّلتش");
   const btn = el("button", { class: "btn primary block" }, ready ? "المكتبة جاهزة" : `نزّل المكتبة للاستخدام أوفلاين (${fmtMB(total)} ميجا)`);
 
   btn.addEventListener("click", async () => {
@@ -74,7 +74,7 @@ export async function renderOffline() {
     }
   });
 
-  page.append(
+  const parts = [
     el("div", { class: "t-section", style: "margin-top:8px" }, "المكتبة أوفلاين"),
     el("div", { class: "ds-card" },
       el("div", { class: "t-title" }, ready ? "جاهزة على الجهاز" : "مش متنزّلة"),
@@ -82,6 +82,8 @@ export async function renderOffline() {
       el("div", { class: "t-meta" }, `الحجم ${fmtMB(total)} ميجا — كل الأكواد والأعطال والمراجع وفهرس الموديلات وقارئ اللوحات.`),
       at ? el("div", { class: "t-meta" }, "آخر تنزيل: " + new Date(at).toLocaleDateString("ar-EG")) : null,
       el("div", { style: "margin-top:12px" }, btn)),
-    ready ? el("button", { class: "btn ghost block", onclick: async () => { await clearLibrary(); location.reload(); } }, "امسح المكتبة من الجهاز") : null);
+    ready ? el("button", { class: "btn ghost block", onclick: async () => { await clearLibrary(); location.reload(); } }, "امسح المكتبة من الجهاز") : null,
+  ];
+  page.append(...parts.filter(Boolean));
   return page;
 }
