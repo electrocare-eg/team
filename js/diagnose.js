@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=230";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=230";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=231";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=231";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=230", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=231", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=230", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=231", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=230", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=231", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=230", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=231", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -618,7 +618,17 @@ export async function renderDiagTable(id) {
   const cols = t.columns || [];
   const head = el("div", { class: "row", style: "gap:8px;padding:0 4px 8px;border-bottom:1px solid #e6ecea" },
     ...cols.map((c) => el("div", { class: "t-meta", style: "flex:1;min-width:0;color:var(--mut)" }, colLabel(c))));
-  const body = (t.rows || []).map((r, i) => el("div", { class: "row", style: "gap:8px;padding:9px 4px;" + (i % 2 ? "background:#f7faf9" : "") },
+  /* ترتيب العرض: لو فيه عمود حرارة رقمي، نرتّب تصاعديًا بالحرارة — القيم نفسها ما بتتغيّرش */
+  const num = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v)) ? null : Number(v));
+  let rowsView = (t.rows || []).slice();
+  const tempCol = cols.find((c) => /temp/i.test(c)) || (cols.length && rowsView.every((r) => num(r[cols[0]]) !== null) ? cols[0] : null);
+  if (tempCol) rowsView = rowsView.slice().sort((a, b) => {
+    const x = num(a[tempCol]), y = num(b[tempCol]);
+    if (x === null) return 1;
+    if (y === null) return -1;
+    return x - y;
+  });
+  const body = rowsView.map((r, i) => el("div", { class: "row", style: "gap:8px;padding:9px 4px;" + (i % 2 ? "background:#f7faf9" : "") },
     ...cols.map((c) => el("div", { class: "t-meta", dir: "ltr", style: "flex:1;min-width:0;text-align:right" }, r[c] == null || r[c] === "" ? "—" : String(r[c])))));
   page.replaceChildren(appbar("الجداول المرجعية", "#/diag/ref"),
     el("div", { class: "t-title", style: "margin:-2px 0 8px;line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, t.title_ar || "")),
