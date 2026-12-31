@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=241";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=241";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=242";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=242";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=241", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=242", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=241", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=242", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=241", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=242", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=241", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=242", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -812,7 +812,17 @@ export function buildCodeIndex(codes) {
 /* ---------- عندي كود ---------- */
 /* البحث بيتم على الفهرس الخفيف (بيوصل أول حاجة)، والتفاصيل الكاملة
    (الخروج من الوضع · ملاحظة · الأسباب المرتبطة) بتتحمّل في الخلفية وتظهر أول ما توصل. */
-export async function renderDiagCode(brand, code) {
+/* نفس الكود بيتكرر في أكواد أجهزة مختلفة بنفس الماركة — فالفني بيختار جهازه،
+   والقايمة بتتقسم بمجموعات باسم كل جهاز عشان أول كارت يبقى بتاع جهازه. */
+const DEVPREF = "ec_diag_dev";
+function readDevPref() {
+  try { const p = JSON.parse(localStorage.getItem(DEVPREF) || "{}"); return p && typeof p === "object" ? p : {}; } catch (_) { return {}; }
+}
+function writeDevPref(brand, dev) {
+  try { const p = readDevPref(); if (dev) p[brand] = dev; else delete p[brand]; localStorage.setItem(DEVPREF, JSON.stringify(p)); } catch (_) {}
+}
+
+export async function renderDiagCode(brand, code, dev) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const ki = await kbIndex();
   if (!ki) return el("div", { class: "page" }, appbar("عندي كود", "#/diag"), emptyState("فهرس الأكواد مش محمّل — نزّل المكتبة."));
@@ -821,11 +831,67 @@ export async function renderDiagCode(brand, code) {
   const codeIndex = buildCodeIndex(rows);
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort();
   const out = el("div", {});
-  let heavyIdx = null, causeName = null, extraCause = null, extraS = () => "";
+  let heavyIdx = null, causeName = null, extraCause = null;
   let MEAS = [], causePart = null;
   const brandSel = el("select", {}, el("option", { value: "" }, "اختار الماركة"), ...brands.map((b) => el("option", { value: b }, b)));
+  const devSel = el("select", {}, el("option", { value: "" }, "كل الأجهزة"));
   const codeInput = el("input", { dir: "ltr", placeholder: "اكتب الكود (مثال: E15)", value: code || "" });
   if (brand && brands.includes(brand)) brandSel.value = brand;
+  const wantDev = decodeURIComponent(String(dev || ""));
+
+  /* أجهزة الماركة اللي ليها أكواد في الفهرس — مفيش جهاز مخترع */
+  const fillDevices = (keep) => {
+    const list = [];
+    for (const r of rows) {
+      if (r.b !== brandSel.value) continue;
+      const n = String(r.d || "").trim();
+      if (n && !list.includes(n)) list.push(n);
+    }
+    devSel.replaceChildren(el("option", { value: "" }, "كل الأجهزة"), ...list.map((n) => el("option", { value: n }, n)));
+    const want = keep || wantDev || readDevPref()[brandSel.value] || "";
+    devSel.value = list.includes(want) ? want : "";
+  };
+
+  const card = (c, showDev) => {
+    const hv = heavyIdx ? (heavyIdx.get(brandSel.value + "|" + normCode(codeInput.value)) || []) : [];
+    const h = hv.find((x) => normCode(x.code) === normCode(c.c)) || null;
+    const ids = (c.cs && c.cs.length) ? c.cs : (h ? (h.causes || []) : []);
+    const names = ids.map((id) => (extraCause && extraCause[id]) || (causeName && causeName.get(id)) || "").filter(Boolean);
+    const fieldSrc = /مصدر ميداني/.test(String(c.nt || "") + " " + String((h && h.note) || ""));
+    return el("div", { class: "ds-card", style: fieldSrc ? "background:#fffdf6;border-right:4px solid #b98a00" : (c.f === 0 ? "background:#eef7f5" : "") },
+      el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
+      showDev ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.d || "غير واضح")) : null,
+      el("div", { class: "t-title", style: "margin-top:8px" }, el("bdi", { dir: "auto", class: "bidi" }, c.m || "غير واضح")),
+      c.f === 0 ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
+      (c.x || (h && h.how_to_exit)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + (c.x || h.how_to_exit)) : null,
+      (!fieldSrc && (c.nt || (h && h.note))) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, (c.nt || h.note)) : null,
+      fieldSrc ? el("div", { class: "t-meta", style: "margin-top:6px;color:#8a6200" }, "مصدر ميداني — راجع مع دليل الصانع قبل الحكم") : null,
+      (c.ma || (h && h.machine_action)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الجهاز بيعمل إيه: " + (c.ma || h.machine_action)) : null,
+      (c.rs || (h && h.reset)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "إعادة الضبط: " + (c.rs || h.reset)) : null,
+      names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null,
+      (() => {
+        if (!MEAS.length || !causePart || !ids.length) return null;
+        const devN = norm(c.d || "");
+        const found = [];
+        for (const id of ids) {
+          const part = causePart.get(id);
+          if (!part) continue;
+          const np = norm(part);
+          for (const m of MEAS) {
+            if (norm(m.brand) !== norm(c.b || "") && norm(m.brand) !== norm(brandSel.value)) continue;
+            const md = norm(m.device || "");
+            if (devN && md && !md.includes(devN) && !devN.includes(md)) continue;
+            const mi = norm(m.item || "");
+            if (!mi || !(mi.includes(np) || np.includes(mi))) continue;
+            if (!found.includes(m)) found.push(m);
+          }
+        }
+        if (!found.length) return null;
+        return el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" },
+          ...found.map((m) => el("div", { style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "قياس " + m.item + ": " + (m.procedure || "") + (m.expected ? " — المتوقع: " + m.expected : "")))));
+      })());
+  };
+
   const run = () => {
     const q = normCode(codeInput.value);
     if (!q || !brandSel.value) { out.replaceChildren(); return; }
@@ -836,50 +902,34 @@ export async function renderDiagCode(brand, code) {
         el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => { location.hash = "#/diag/s"; } }, "دوّر بالعَرَض")));
       return;
     }
-    const hv = heavyIdx ? (heavyIdx.get(brandSel.value + "|" + q) || []) : [];
-    out.replaceChildren(...hits.map((c) => {
-      const h = hv.find((x) => normCode(x.code) === normCode(c.c)) || null;
-      const ids = (c.cs && c.cs.length) ? c.cs : (h ? (h.causes || []) : []);
-      const names = ids.map((id) => (extraCause && extraCause[id]) || (causeName && causeName.get(id)) || "").filter(Boolean);
-      const fieldSrc = /مصدر ميداني/.test(String(c.nt || "") + " " + String((h && h.note) || ""));
-      return el("div", { class: "ds-card", style: fieldSrc ? "background:#fffdf6;border-right:4px solid #b98a00" : (c.f === 0 ? "background:#eef7f5" : "") },
-        el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
-        el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.d || "غير واضح")),
-        el("div", { class: "t-title", style: "margin-top:8px" }, c.m || "غير واضح"),
-        c.f === 0 ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
-        (c.x || (h && h.how_to_exit)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + (c.x || h.how_to_exit)) : null,
-        (!fieldSrc && (c.nt || (h && h.note))) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, (c.nt || h.note)) : null,
-        fieldSrc ? el("div", { class: "t-meta", style: "margin-top:6px;color:#8a6200" }, "مصدر ميداني — راجع مع دليل الصانع قبل الحكم") : null,
-        (c.ma || (h && h.machine_action)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الجهاز بيعمل إيه: " + (c.ma || h.machine_action)) : null,
-        (c.rs || (h && h.reset)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "إعادة الضبط: " + (c.rs || h.reset)) : null,
-        names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null,
-        (() => {
-          if (!MEAS.length || !causePart || !ids.length) return null;
-          const devN = norm(c.d || "");
-          const found = [];
-          for (const id of ids) {
-            const part = causePart.get(id);
-            if (!part) continue;
-            const np = norm(part);
-            for (const m of MEAS) {
-              if (norm(m.brand) !== norm(c.b || "") && norm(m.brand) !== norm(brandSel.value)) continue;
-              const md = norm(m.device || "");
-              if (devN && md && !md.includes(devN) && !devN.includes(md)) continue;
-              const mi = norm(m.item || "");
-              if (!mi || !(mi.includes(np) || np.includes(mi))) continue;
-              if (!found.includes(m)) found.push(m);
-            }
-          }
-          if (!found.length) return null;
-          return el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" },
-            ...found.map((m) => el("div", { style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "قياس " + m.item + ": " + (m.procedure || "") + (m.expected ? " — المتوقع: " + m.expected : "")))));
-        })());
-    }));
+    /* مجموعة لكل جهاز — ترتيب الصفوف جوه المجموعة زي ما الباندل مرتّبها */
+    const chosen = devSel.value;
+    const groups = [];
+    for (const c of hits) {
+      const name = String(c.d || "").trim();
+      let g = groups.find((x) => x.name === name);
+      if (!g) { g = { name, rows: [] }; groups.push(g); }
+      g.rows.push(c);
+    }
+    const gi = chosen ? groups.findIndex((g) => g.name === chosen) : -1;
+    if (gi > 0) groups.unshift(groups.splice(gi, 1)[0]);
+    const many = groups.length > 1;
+    out.replaceChildren(
+      many ? el("div", { class: "t-meta", style: "margin:2px 0 6px" }, "نفس الكود متسجل في " + arCount(groups.length, "dev") + " — شوف اسم الجهاز فوق كل مجموعة") : null,
+      ...groups.map((g) => el("div", {},
+        (many || chosen) ? el("div", { class: "t-section" },
+          el("bdi", { dir: "auto", class: "bidi" }, g.name || "غير واضح"),
+          (chosen && g.name === chosen) ? el("span", { style: "font-weight:700;color:#0c6b5e" }, " · جهازك") : null) : null,
+        ...g.rows.map((c) => card(c, !(many || chosen))))));
   };
   codeInput.addEventListener("input", run);
-  brandSel.addEventListener("change", run);
+  brandSel.addEventListener("change", () => { fillDevices(); run(); });
+  devSel.addEventListener("change", () => { writeDevPref(brandSel.value, devSel.value); run(); });
+  fillDevices();
   page.replaceChildren(appbar("عندي كود", "#/diag"),
-    el("div", { class: "field" }, el("label", {}, "الماركة"), brandSel),
+    el("div", { class: "grid2" },
+      el("div", { class: "field" }, el("label", {}, "الماركة"), brandSel),
+      el("div", { class: "field" }, el("label", {}, "الجهاز"), devSel)),
     el("div", { class: "field" }, el("label", {}, "الكود"), codeInput), out);
   if (code) run();
   kbExtra().then((e) => {
