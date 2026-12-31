@@ -1,0 +1,109 @@
+{
+"files": [
+{
+"path": "./seed/archive.json",
+"bytes": 1180072
+},
+{
+"path": "./seed/archive_full.json",
+"bytes": 2524446
+},
+{
+"path": "./seed/archive_ocr.json",
+"bytes": 427451
+},
+{
+"path": "./seed/bookings.json",
+"bytes": 3461
+},
+{
+"path": "./seed/brands.json",
+"bytes": 162229
+},
+{
+"path": "./seed/compressors.json",
+"bytes": 2230618
+},
+{
+"path": "./seed/control_boards_ref.json",
+"bytes": 7303
+},
+{
+"path": "./seed/diagnosis.json",
+"bytes": 4587728
+},
+{
+"path": "./seed/display_freezer.json",
+"bytes": 56820
+},
+{
+"path": "./seed/electrical_ref.json",
+"bytes": 34791
+},
+{
+"path": "./seed/extract.json",
+"bytes": 176372
+},
+{
+"path": "./seed/extract_verified.json",
+"bytes": 6103
+},
+{
+"path": "./seed/library_extra.json",
+"bytes": 269475
+},
+{
+"path": "./seed/model_index.json",
+"bytes": 1210356
+},
+{
+"path": "./seed/models.json",
+"bytes": 7056
+},
+{
+"path": "./seed/parts.json",
+"bytes": 712644
+},
+{
+"path": "./seed/questions.json",
+"bytes": 1644610
+},
+{
+"path": "./seed/refrigeration_ref.json",
+"bytes": 11168
+},
+{
+"path": "./seed/refs.json",
+"bytes": 91716
+},
+{
+"path": "./seed/system_taxonomy.json",
+"bytes": 211480
+},
+{
+"path": "./seed/taxonomy.json",
+"bytes": 225725
+},
+{
+"path": "./seed/testmode.json",
+"bytes": 361476
+},
+{
+"path": "./vendor/ocr/eng.traineddata.gz",
+"bytes": 10923060
+},
+{
+"path": "./vendor/ocr/tesseract-core-simd.wasm.js",
+"bytes": 4735152
+},
+{
+"path": "./vendor/ocr/tesseract.min.js",
+"bytes": 66695
+},
+{
+"path": "./vendor/ocr/worker.min.js",
+"bytes": 123724
+}
+],
+"total_bytes": 31991731
+}

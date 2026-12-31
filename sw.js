@@ -1,6 +1,6 @@
-const CACHE = "ec-team-v76";
+const CACHE = "ec-team-v77";
 const ASSETS = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/ui.js", "./js/fb.js", "./js/store.js",
-  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./js/offline.js", "./seed/lib_manifest.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 const IMG = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

@@ -1,7 +1,7 @@
 /* بحث بصورة لوحة الموديل + بحث بالكود المكتوب، على فهرس seed/model_index.json (تحميل lazy).
    مفيش تخمين: ثقة عالية تفتح الموديل، متوسطة «هل تقصد»، وفشل يطلب الكود بالإيد ويسجّل مرشّح. */
-import { el, arNum, appbar, emptyState, loadingState, toast, openSheet } from "./ui.js?v=174";
-import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=174";
+import { el, arNum, appbar, emptyState, loadingState, toast, openSheet } from "./ui.js?v=175";
+import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=175";
 
 const NORM = (s) => String(s || "").toUpperCase()
   .replace(/[OQ]/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2")
@@ -20,7 +20,7 @@ export const INDEX_DEVICE_MAP = {
 let IDX = null;
 export async function loadIndex() {
   if (IDX) return IDX;
-  const d = await fetch("./seed/model_index.json?v=174").then((r) => r.json()).catch(() => ({ devices: {} }));
+  const d = await fetch("./seed/model_index.json?v=175").then((r) => r.json()).catch(() => ({ devices: {} }));
   const rows = [];
   for (const [key, dev] of Object.entries(d.devices || {})) {
     for (const [brand, list] of Object.entries((dev && dev.brands) || {})) {
@@ -118,16 +118,69 @@ function modelSheet(row) {
       el("div", { class: "t-title" }, "المحتوى الفني للجهاز"), el("div", { class: "t-meta" }, row.deviceLabel)) : null));
 }
 
-async function ocrImage(blobOrCanvas) {
-  if (!window.Tesseract) {
-    await new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-      s.onload = res; s.onerror = rej; document.head.append(s);
-    });
+const OCR_BASE = "./vendor/ocr/";
+
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = OCR_BASE + "tesseract.min.js";
+    s.onload = () => res(window.Tesseract);
+    s.onerror = () => rej(new Error("قارئ اللوحات مش محمّل"));
+    document.head.append(s);
+  });
+}
+
+/* تحضير الصورة قبل القراءة: تكبير + تدرج رمادي + تباين */
+function prepCanvas(src, targetW = 1800) {
+  const sc = Math.max(1, targetW / Math.max(1, src.width));
+  const c = document.createElement("canvas");
+  c.width = Math.round(src.width * sc);
+  c.height = Math.round(src.height * sc);
+  const ctx = c.getContext("2d");
+  ctx.drawImage(src, 0, 0, c.width, c.height);
+  const img = ctx.getImageData(0, 0, c.width, c.height);
+  const d = img.data;
+  let min = 255, max = 0;
+  const gray = new Uint8ClampedArray(d.length / 4);
+  for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+    const g = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0;
+    gray[j] = g;
+    if (g < min) min = g;
+    if (g > max) max = g;
   }
-  const { data } = await window.Tesseract.recognize(blobOrCanvas, "eng");
-  return (data && data.text) || "";
+  const span = Math.max(1, max - min);
+  for (let i = 0, j = 0; i < d.length; i += 4, j++) {
+    const v = Math.min(255, Math.max(0, ((gray[j] - min) * 255) / span));
+    d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+
+async function ocrImage(blobOrCanvas) {
+  const T = await loadTesseract();
+  const src = blobOrCanvas instanceof HTMLCanvasElement ? blobOrCanvas : await downscale(blobOrCanvas);
+  const prep = prepCanvas(src);
+  const opts = {
+    workerPath: OCR_BASE + "worker.min.js",
+    corePath: OCR_BASE,
+    langPath: OCR_BASE,
+    gzip: true,
+    logger: () => {},
+  };
+  let best = { text: "", conf: -1 };
+  for (const psm of ["6", "11"]) {
+    const worker = await T.createWorker("eng", 1, opts);
+    try {
+      await worker.setParameters({ tessedit_pageseg_mode: psm, tessedit_char_whitelist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/." });
+      const { data } = await worker.recognize(prep);
+      const conf = (data && data.confidence) || 0;
+      if (conf > best.conf) best = { text: (data && data.text) || "", conf };
+    } catch (_) {}
+    try { await worker.terminate(); } catch (_) {}
+  }
+  return best.text;
 }
 
 function downscale(file, max = 1400) {
