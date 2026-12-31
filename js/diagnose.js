@@ -1,15 +1,15 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=253";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=253";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=253";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=254";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=254";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=254";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=253", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=254", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -22,7 +22,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=253", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=254", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -32,7 +32,7 @@ function kbCodes() {
 let KV = null, KV_PROMISE = null;
 function kbCurves() {
   if (KV) return Promise.resolve(KV);
-  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=253", { cache: "no-store" })
+  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=254", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KV = j; return j; })
     .catch(() => { KV_PROMISE = null; return null; });
   return KV_PROMISE;
@@ -42,7 +42,7 @@ function kbCurves() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=253", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=254", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -52,7 +52,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=253", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=254", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -81,7 +81,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=253", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=254", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -97,7 +97,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=253", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=254", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -510,11 +510,11 @@ function openCurve(cv) {
   const head = el("tr", {}, th("درجة (" + (cv.temp_unit || "") + ")"), th("مقاومة (" + (cv.value_unit || "") + ")"), hasV ? th("جهد (V)") : null);
   /* المنحنى ممكن يكون أكتر من سلسلة (كل واحدة في صفحة) — بنفصلهم بعنوان الصفحة عشان الدرجة متبانش راجعة لورا */
   const pages = [];
-  for (const p of cv.points) { const pg = p[3] || ""; if (!pages.length || pages[pages.length - 1] !== pg) pages.push(pg); }
+  for (const p of cv.points) { const pg = p[4] || ""; if (!pages.length || pages[pages.length - 1] !== pg) pages.push(pg); }
   const rows = [];
   let lastPage = null;
   for (const p of cv.points) {
-    const pg = p[3] || "";
+    const pg = p[4] || "";
     if (pages.length > 1 && pg !== lastPage) {
       rows.push(el("tr", {}, el("td", { colspan: hasV ? "3" : "2", style: "padding:10px 4px 4px;font-size:12px;font-weight:700;color:#5b6b7b;border-bottom:1px solid #e3e9ef" }, pg ? "ص " + pg : "")));
       lastPage = pg;
