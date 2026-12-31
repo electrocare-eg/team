@@ -1,15 +1,15 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=254";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=254";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=254";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=255";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=255";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=255";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=254", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=255", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -22,17 +22,27 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=254", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=255", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
+}
+
+/* عائلات الحساسات: A · B · C — ممنوع تدمج أو تتعرض كأنها «الحساس» العام */
+let KS = null, KS_PROMISE = null;
+function kbSensors() {
+  if (KS) return Promise.resolve(KS);
+  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=255", { cache: "no-store" })
+    .then((r) => r.json()).then((j) => { KS = j; return j; })
+    .catch(() => { KS_PROMISE = null; return null; });
+  return KS_PROMISE;
 }
 
 /* منحنيات الحرارة: درجة → مقاومة (وجهد لو موجود) */
 let KV = null, KV_PROMISE = null;
 function kbCurves() {
   if (KV) return Promise.resolve(KV);
-  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=254", { cache: "no-store" })
+  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=255", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KV = j; return j; })
     .catch(() => { KV_PROMISE = null; return null; });
   return KV_PROMISE;
@@ -42,7 +52,7 @@ function kbCurves() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=254", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=255", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -52,7 +62,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=254", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=255", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -81,7 +91,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=254", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=255", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -97,7 +107,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=254", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=255", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -504,33 +514,71 @@ function sameDev(a, b, c) {
 
 /* جدول المنحنى: درجة · مقاومة · جهد — أرقام زي ما الدليل كتبها، من غير تحويل */
 function openCurve(cv) {
+  const plat = cv.scope === "platform";
   const hasV = !!cv.has_voltage;
+  const hasAg = plat && !!cv.has_agreement;
   const th = (t) => el("th", { style: "padding:6px 4px;font-size:12px;color:#5b6b7b;font-weight:700;text-align:right;border-bottom:1px solid #e3e9ef" }, t);
   const td = (t, strong) => el("td", { style: "padding:6px 4px;font-size:13px;text-align:right;border-bottom:1px solid #f0f4f7" + (strong ? ";font-weight:700;color:#0c6b5e" : "") }, el("bdi", { dir: "auto", class: "bidi" }, t));
-  const head = el("tr", {}, th("درجة (" + (cv.temp_unit || "") + ")"), th("مقاومة (" + (cv.value_unit || "") + ")"), hasV ? th("جهد (V)") : null);
-  /* المنحنى ممكن يكون أكتر من سلسلة (كل واحدة في صفحة) — بنفصلهم بعنوان الصفحة عشان الدرجة متبانش راجعة لورا */
-  const pages = [];
-  for (const p of cv.points) { const pg = p[4] || ""; if (!pages.length || pages[pages.length - 1] !== pg) pages.push(pg); }
   const rows = [];
-  let lastPage = null;
-  for (const p of cv.points) {
-    const pg = p[4] || "";
-    if (pages.length > 1 && pg !== lastPage) {
-      rows.push(el("tr", {}, el("td", { colspan: hasV ? "3" : "2", style: "padding:10px 4px 4px;font-size:12px;font-weight:700;color:#5b6b7b;border-bottom:1px solid #e3e9ef" }, pg ? "ص " + pg : "")));
-      lastPage = pg;
+  if (plat) {
+    rows.push(el("tr", {}, th("درجة °F"), th("درجة °C"), th("مقاومة (" + (cv.value_unit || "") + ")"), hasV ? th("جهد (V)") : null, hasAg ? th("موديلات") : null));
+    for (const p of cv.points) {
+      const ag = p[4] || "";
+      const strong = Number(ag) > 1;
+      rows.push(el("tr", {},
+        td(p[0]), td(p[1]),
+        el("td", { style: "padding:6px 4px;font-size:13px;text-align:right;border-bottom:1px solid #f0f4f7" + (strong ? ";font-weight:700;color:#0c6b5e" : "") }, el("bdi", { dir: "auto", class: "bidi" }, p[2])),
+        hasV ? td(p[3]) : null,
+        hasAg ? el("td", { style: "padding:6px 4px;font-size:12px;text-align:right;border-bottom:1px solid #f0f4f7;color:" + (strong ? "#0c6b5e;font-weight:700" : "var(--mut)") }, strong ? arNum(ag) : "") : null));
     }
-    rows.push(el("tr", {}, td(p[0]), td(p[1], true), hasV ? td(p[2]) : null));
+  } else {
+    rows.push(el("tr", {}, th("درجة (" + (cv.temp_unit || "") + ")"), th("مقاومة (" + (cv.value_unit || "") + ")"), hasV ? th("جهد (V)") : null));
+    const pages = [];
+    for (const p of cv.points) { const pg = p[4] || ""; if (!pages.length || pages[pages.length - 1] !== pg) pages.push(pg); }
+    let lastPage = null;
+    for (const p of cv.points) {
+      const pg = p[4] || "";
+      if (pages.length > 1 && pg !== lastPage) {
+        rows.push(el("tr", {}, el("td", { colspan: hasV ? "3" : "2", style: "padding:10px 4px 4px;font-size:12px;font-weight:700;color:#5b6b7b;border-bottom:1px solid #e3e9ef" }, pg ? "ص " + pg : "")));
+        lastPage = pg;
+      }
+      rows.push(el("tr", {}, td(p[0]), td(p[1], true), hasV ? td(p[2]) : null));
+    }
   }
   openSheet("منحنى حرارة", [cv.brand, cv.model, cv.type, cv.page ? "ص " + cv.page : ""].filter(Boolean).join(" · "), () =>
-    el("div", { style: "overflow-x:auto" },
-      el("table", { style: "width:100%;border-collapse:collapse" }, el("thead", {}, head), el("tbody", {}, ...rows)),
-      cv.manual ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, "الدليل: " + cv.manual) : null));
+    el("div", {},
+      cv.confidence_note_ar ? el("div", { class: "t-meta", style: "margin-bottom:8px;color:#8a6200" }, el("bdi", { dir: "auto", class: "bidi" }, cv.confidence_note_ar)) : null,
+      el("div", { style: "overflow-x:auto" }, el("table", { style: "width:100%;border-collapse:collapse" }, el("tbody", {}, ...rows))),
+      cv.note_ar ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, cv.note_ar)) : null,
+      cv.manual ? el("div", { class: "t-meta", style: "margin-top:6px;color:var(--mut)" }, "الدليل: " + cv.manual) : null));
+}
+
+/* منحنيات المنصة: مش مربوطة بموديل، فبتتعرض في قسم عام */
+function openPlatformCurves(plats) {
+  openSheet("منحنيات المنصة", arNum(plats.length) + " منحنى", () => el("div", {},
+    ...plats.map((c) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:10px", onclick: () => openCurve(c) },
+      el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, c.type + (c.model ? " · " + c.model : ""))),
+      el("div", { class: "t-meta", style: "margin-top:4px" }, el("bdi", { dir: "auto", class: "bidi" },
+        [c.device, arNum(c.points.length) + " نقطة", c.page ? "ص " + c.page : ""].filter(Boolean).join(" · ")))))));
+}
+
+/* عائلات الحساسات: كل عائلة باسمها ورقمها — ممنوع دمج */
+function openFamilies(fams) {
+  openSheet("عائلات الحساسات", "كل عائلة ليها رقمها — متخلطش بينهم", () => el("div", {},
+    el("div", { class: "t-meta", style: "margin-bottom:10px;color:#8a6200" }, "لو نوع الجهاز مش معروف، التلاتة احتمالات — متستبعدش حساس سليم."),
+    ...fams.map((f) => el("div", { class: "ds-card", style: "padding:16px;margin-bottom:10px" },
+      el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, f.name_ar || f.family)),
+      f.device ? el("div", { class: "t-meta", style: "margin-top:4px" }, el("bdi", { dir: "auto", class: "bidi" }, f.device)) : null,
+      ...f.points.map((p) => el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" }, el("bdi", { dir: "auto", class: "bidi" }, p[0] + "°F · " + p[1] + " " + p[2])))))));
 }
 
 export async function renderDiagComponents(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const e = await kbExtra();
-  const CURVES = ((await kbCurves()) || {}).curves || [];
+  const kcv = (await kbCurves()) || {};
+  const CURVES = kcv.curves || [];
+  const PLATFORM_CURVES = kcv.platform_curves || [];
+  const FAMILIES = ((await kbSensors()) || {}).families || [];
   const S = e ? e.S : (() => "");
   const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
   const lib = (e && e.component_library && e.component_library.components) || [];
@@ -665,6 +713,16 @@ export async function renderDiagComponents(devKey) {
   const searchWrap = el("div", { class: "search" }, search);
   page.replaceChildren(appbar("المكوّنات", devKey ? "#/diag/s/" + devKey : "#/diag"),
     el("div", { class: "t-meta", style: "margin:-2px 0 10px" }, "اختار الموديل تشوف مكوّناته وقيم القياس"),
+    FAMILIES.length ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:10px", onclick: () => openFamilies(FAMILIES) },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title" }, "عائلات الحساسات"),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, arNum(FAMILIES.length) + " عائلة — كل واحدة برقمها")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })) : null,
+    PLATFORM_CURVES.length ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:10px", onclick: () => openPlatformCurves(PLATFORM_CURVES) },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title" }, "منحنيات المنصة"),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, arNum(PLATFORM_CURVES.length) + " منحنى مش مربوط بموديل")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })) : null,
     searchWrap, listBox, out);
   drawList("");
   return page;

@@ -272,3 +272,58 @@ json.dump({"schema": "ELECTROCARE_KB_INDEX", "version": 1, "built_at": k.get("bu
           open(os.path.join(ROOT, "seed/diag/kb_index.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
 print("kb_index.json: %d كود · %d ماركة" % (len(idx_rows), len({r[0] for r in idx_rows})))
+
+# منحنيات المنصة + عائلات الحساسات (v1.34): كل نقطة معاها اتفاق الموديلات
+pv = k.get("platform_values") or {}
+plat = []
+for c in (pv.get("curves") or []):
+    pts = []
+    has_v = False
+    has_agree = False
+    for p in (c.get("points") or []):
+        v = p.get("voltage")
+        if v not in (None, ""):
+            has_v = True
+        ag = p.get("cross_model_agreement")
+        ag = "" if ag is None else str(ag)
+        try:
+            if int(ag) > 1:
+                has_agree = True
+        except (TypeError, ValueError):
+            pass
+        pts.append([str(p.get("temp_F", "")), str(p.get("temp_C", "")), str(p.get("resistance", "")),
+                    "" if v is None else str(v), ag])
+    if not pts:
+        continue
+    plat.append({
+        "scope": "platform", "id": c.get("curve_id") or "", "brand": c.get("brand") or "",
+        "model": c.get("model_label") or c.get("model") or "", "device": c.get("device") or "",
+        "type": c.get("label_ar") or c.get("type_id") or "", "point": c.get("measure_point") or "",
+        "temp_unit": "°F", "value_unit": (c.get("unit") or ""), "has_voltage": has_v,
+        "has_agreement": has_agree, "page": str(c.get("page") or ""),
+        "manual": (c.get("source_file") or "").split("/")[-1],
+        "note_ar": c.get("note_ar") or "", "confidence_note_ar": c.get("confidence_note_ar") or "",
+        "points": pts,
+    })
+json.dump({"v": 2, "curves": CURVES, "platform_curves": plat},
+          open(os.path.join(ROOT, "seed/diag/kb_curves.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written.append(("seed/diag/kb_curves.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_curves.json"))))
+print("kb_curves.json: %d منحنى موديل + %d منحنى منصة (أكبر %d نقطة)"
+      % (len(CURVES), len(plat), max([len(c["points"]) for c in plat] or [0])))
+
+# عائلات الحساسات: تلات عائلات، ممنوع تدمج
+fams = []
+for f in (pv.get("sensor_families") or []):
+    fams.append({
+        "family": f.get("family") or "", "name_ar": f.get("family_name_ar") or "",
+        "ohm_at_77": f.get("signature_ohm_at_77F"),
+        "device": f.get("device") or "", "label_ar": f.get("sensor_label_ar") or "",
+        "points": [[str(p.get("temp_F", "")), str(p.get("resistance", "")), str(p.get("unit") or "")] for p in (f.get("points") or [])],
+        "docs": f.get("documents_count") or 0,
+        "merge_forbidden_ar": f.get("merge_forbidden_ar") or "",
+    })
+json.dump({"v": 1, "families": fams}, open(os.path.join(ROOT, "seed/diag/kb_sensors.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written.append(("seed/diag/kb_sensors.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_sensors.json"))))
+print("kb_sensors.json: %d عائلة" % len(fams))
