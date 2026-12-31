@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=226";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=226";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=227";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=227";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=226", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=227", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=226", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=227", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=226", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=227", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=226", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=227", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -129,6 +129,11 @@ export async function renderDiagnose() {
     el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;padding:20px;margin-top:12px", onclick: () => { location.hash = "#/diag/l"; } },
       el("div", { class: "t-title", style: "font-size:18px" }, "عندي لمبة بترمش"),
       el("div", { class: "t-meta" }, "جهاز من غير شاشة — اختار شكل اللمبات")),
+    el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/sch"; } },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title" }, "المدارس"),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, "إحنا واقفين فين مع كل ماركة")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })),
     el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/ref"; } },
       el("div", { class: "m-tx" },
         el("div", { class: "t-title" }, "الجداول المرجعية"),
@@ -451,6 +456,41 @@ export async function renderDiagComponents(devKey) {
     el("div", { class: "t-meta", style: "margin:-2px 0 10px" }, "اختار الموديل تشوف مكوّناته وقيم القياس" + (devName ? " — " + devName : "")),
     searchWrap, listBox, out);
   drawList("");
+  return page;
+}
+
+/* ---------- المدارس: إحنا واقفين فين مع كل ماركة ---------- */
+export async function renderDiagSchools() {
+  const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  const e = await kbExtra();
+  const bs = (e && e.brand_schools) || {};
+  const brands = bs.brands || [];
+  const testBrands = ((e && e.test_modes) || []).map((t) => norm(t.brand));
+  const rows = brands.map((b) => {
+    const comps = Number(b.our_component_models || 0);
+    const codes = Number(b.our_codes || 0);
+    const tests = testBrands.filter((t) => t && t === norm(b.brand)).length;
+    const missing = [];
+    if (!comps) missing.push("مكوّنات وقيم قياس");
+    if (!tests) missing.push("بروتوكول تست");
+    if (!codes) missing.push("أكواد أعطال");
+    return { b, comps, codes, tests, missing };
+  });
+  const card = (r) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:10px;padding:18px", onclick: () => openSheet(r.b.brand || "", r.b.school || "", () => el("div", {},
+    r.b.gateway ? el("div", { class: "t-meta", style: "margin-bottom:8px" }, el("bdi", { dir: "auto", class: "bidi" }, "البوابة: " + r.b.gateway)) : null,
+    r.b.access ? el("div", { class: "t-meta", style: "margin-bottom:8px" }, el("bdi", { dir: "auto", class: "bidi" }, "الوصول: " + r.b.access)) : null,
+    r.b.doc_quality_note ? el("div", { class: "t-meta", style: "margin-bottom:8px;color:#0c6b5e" }, el("bdi", { dir: "auto", class: "bidi" }, r.b.doc_quality_note)) : null,
+    el("div", { class: "t-meta", style: "margin-bottom:4px" }, "عندنا: " + arNum(r.comps) + " موديل بمكوّنات · " + arNum(r.codes) + " كود · " + arNum(r.tests) + " بروتوكول تست"),
+    el("div", { class: "t-meta", style: "margin-bottom:8px;color:" + (r.missing.length ? "#9a6200" : "#0c6b5e") }, r.missing.length ? "ناقص: " + r.missing.join(" · ") : "مكتمل على قالب الدليل الكامل"),
+    r.b.portal_url ? el("div", { class: "t-meta", dir: "ltr", style: "margin-top:8px;color:var(--mut);word-break:break-all" }, r.b.portal_url) : null)) },
+    el("div", { class: "t-title" }, r.b.brand || "—"),
+    el("div", { class: "t-meta", style: "margin-top:4px" }, el("bdi", { dir: "auto", class: "bidi" }, r.b.school || "")),
+    el("div", { class: "t-meta", style: "margin-top:6px" }, arNum(r.comps) + " موديل · " + arNum(r.codes) + " كود · " + arNum(r.tests) + " تست"),
+    el("div", { class: "t-meta", style: "margin-top:4px;color:" + (r.missing.length ? "#9a6200" : "#0c6b5e") }, r.missing.length ? "ناقص: " + r.missing.join(" · ") : "مكتمل"));
+  const ready = rows.filter((r) => !r.missing.length).length;
+  page.replaceChildren(appbar("المدارس", "#/diag"),
+    el("div", { class: "t-meta", style: "margin:-2px 0 12px" }, arNum(rows.length) + " ماركة · " + arNum(ready) + " مكتملة على قالب الدليل الكامل"),
+    ...rows.map(card));
   return page;
 }
 

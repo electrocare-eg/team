@@ -61,6 +61,7 @@ for p in k.get("indicator_patterns") or []:
 extra = {"v": 1, "s": pool, "devices": devices, "causes": causes, "patterns": patterns}
 
 extra["component_library"] = k.get("component_library") or {}
+extra["brand_schools"] = k.get("brand_schools") or {}
 extra["component_reference"] = k.get("component_reference") or []
 extra["reference_tables"] = k.get("reference_tables") or []
 extra["code_display_behavior"] = k.get("code_display_behavior") or []
