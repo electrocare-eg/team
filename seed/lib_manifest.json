@@ -30,7 +30,7 @@
 },
 {
 "path": "./seed/diag/kb.json",
-"bytes": 1450936
+"bytes": 1455194
 },
 {
 "path": "./seed/diagnosis.json",
@@ -121,5 +121,5 @@
 "bytes": 123724
 }
 ],
-"total_bytes": 41321374
+"total_bytes": 41325632
 }
