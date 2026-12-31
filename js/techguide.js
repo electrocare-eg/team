@@ -1,14 +1,14 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=173";
-import { fixText, splitTitle } from "./textfix.js?v=173";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=174";
+import { fixText, splitTitle } from "./textfix.js?v=174";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=173").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=173").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=174").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=174").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -28,8 +28,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=173").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=173").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=174").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=174").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -37,7 +37,7 @@ async function loadExtract() {
 let AHT = null;
 async function loadAht() {
   if (AHT) return AHT;
-  const d = await fetch("./seed/display_freezer.json?v=173").then((r) => r.json()).catch(() => ({ families: [] }));
+  const d = await fetch("./seed/display_freezer.json?v=174").then((r) => r.json()).catch(() => ({ families: [] }));
   const fams = (d.families || []).filter((f) => (f.models || []).length);
   AHT = { models: fams.reduce((n, f) => n + f.models.length, 0), families: fams.length };
   return AHT;
@@ -45,14 +45,14 @@ async function loadAht() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=173").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=174").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=173").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=174").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -156,16 +156,14 @@ export async function renderTechGuide(ME) {
       el("div", { class: "t-meta" }, [tt.sub, sub].filter(Boolean).join(" · ")));
   };
 
-  const devTile = (dv) => el("button", { class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; limit = 60; draw(); } },
-    el("span", { class: "dev-ic", html: ICON }),
-    el("div", {}, el("div", { class: "dev-name" }, dv.name)));
+  const devTile = (dv) => el("button", { class: "ds-card tap block dev-card", style: "width:100%", onclick: () => { dev = dv.name; type = null; limit = 60; draw(); } },
+    el("span", { class: "dev-name" }, dv.name));
 
   const draw = () => {
     const head = dev ? appbar(dev, "#/techguide") : appbar("دليلك الفني", null, { hideBack: true });
     if (!dev) {
       page.replaceChildren(head,
-        el("div", { class: "t-section" }, "الأجهزة"),
-        el("div", { class: "ds-grid" }, ...devices.map(devTile)),
+        el("div", { class: "ds-grid", style: "margin-top:4px" }, ...devices.map(devTile)),
         standalone.length ? el("div", { class: "t-section" }, "أقسام عامة") : null,
         standalone.length ? el("div", { class: "ds-grid" }, ...standalone.map(devTile)) : null);
       return;

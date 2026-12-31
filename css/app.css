@@ -208,3 +208,5 @@ a{color:inherit}
 .btn.primary{padding:15px 20px;font-size:16px}
 .actions .btn,.grid2 .btn{width:100%}
 .empty{padding:28px 12px}
+.dev-card{display:flex;align-items:center;justify-content:center;min-height:84px;padding:16px;text-align:center}
+.dev-card .dev-name{font-size:16px;font-weight:700;line-height:1.4}
