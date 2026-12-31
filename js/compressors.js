@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=154";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=155";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/compressors.json?v=154");
+  const r = await fetch("./seed/compressors.json?v=155");
   DATA = await r.json();
   return DATA;
 }
@@ -114,9 +114,8 @@ export async function renderCompressors(ME) {
     }, k || "كل التطبيقات"));
 
     page.replaceChildren(
-      el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
-      el("h2", { class: "title" }, "دليل الضواغط"),
-      el("div", { class: "subtitle" }, arNum(all.length) + " ضاغط · " + arNum(brands.length) + " ماركة · " + arNum(refs.length) + " فريون"),
+      appbar("دليل الضواغط", "#/more"),
+      el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arNum(all.length) + " ضاغط · " + arNum(brands.length) + " ماركة · " + arNum(refs.length) + " فريون"),
       el("div", { class: "search" }, el("input", {
         placeholder: "اكتب الموديل (مثال: B22H)", value: state.q,
         oninput: (e) => { state.q = e.target.value; draw(); },

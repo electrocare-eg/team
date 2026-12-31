@@ -1,13 +1,13 @@
 /* تدريب واختبار — بنك الأسئلة الفنية (٢١٩٢ سؤال، منها ٢٠٦٧ قابلة للتقييم).
    الاختبار بيتم بالكامل في المتصفح، والنتيجة بتتسجل في Firestore كملف تدريب للفني. */
-import { el, arNum, toast, openSheet, loadingState, emptyState } from "./ui.js?v=154";
-import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=154";
-import { logActivity } from "./store.js?v=154";
+import { el, arNum, toast, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=155";
+import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=155";
+import { logActivity } from "./store.js?v=155";
 
 let BANK = null;
 async function loadBank() {
   if (BANK) return BANK;
-  const r = await fetch("./seed/questions.json?v=154");
+  const r = await fetch("./seed/questions.json?v=155");
   BANK = await r.json();
   return BANK;
 }
@@ -202,9 +202,8 @@ export async function renderTraining(ME) {
     const noKey = all.length - usable.length;
 
     page.replaceChildren(
-      el("button", { class: "back", onclick: () => location.hash = "#/more" }, "→ رجوع"),
-      el("h2", { class: "title" }, "تدريب واختبار"),
-      el("div", { class: "subtitle" }, arNum(usable.length) + " سؤال جاهز للاختبار · " + arNum(cats.length) + " أقسام · محاولاتك: " + arNum(myRows.length) + " · أعلى نتيجة: " + arNum(best) + "%"),
+      appbar("تدريب واختبار", "#/more"),
+      el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arNum(usable.length) + " سؤال · " + arNum(cats.length) + " أقسام · محاولاتك " + arNum(myRows.length) + " · أعلى نتيجة " + arNum(best) + "%"),
       el("div", { class: "card" },
         el("div", { class: "tiny", style: "font-weight:700" }, "القسم"), catSel,
         el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "المستوى"), lvSel,

@@ -167,3 +167,10 @@ a{color:inherit}
 @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
 .search-bar{position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 0 8px;margin:-6px 0 0}
 .search-bar .search{margin-bottom:0}
+
+.mrow{display:flex;align-items:center;gap:var(--sp3);min-width:0}
+.m-ic{width:36px;height:36px;border-radius:11px;background:#eef3f7;display:grid;place-items:center;flex:none;color:#41556b}
+.m-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.m-tx{flex:1;min-width:0}
+.m-go{flex:none;color:#b7c3cf}
+.m-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
