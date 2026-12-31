@@ -1,12 +1,12 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=192";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=192";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=193";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=193";
 
 let K = null;
 async function kb() {
   if (K) return K;
-  K = await fetch("./seed/diag/kb.json?v=192", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+  K = await fetch("./seed/diag/kb.json?v=193", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
   return K;
 }
 const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
@@ -268,6 +268,17 @@ export async function renderDiagLights(devKey) {
   return page;
 }
 
+function causeNames(k, codeRow) {
+  const ids = codeRow.causes || [];
+  if (!ids.length) return [];
+  const byId = new Map();
+  for (const dev of Object.values(k.diagnosis || {})) {
+    for (const sym of (dev.symptoms || [])) for (const c of (sym.causes || [])) byId.set(c.id, c.cause);
+  }
+  for (const list of Object.values(k.general_causes || {})) for (const c of (list || [])) byId.set(c.id, c.cause);
+  return ids.map((id) => byId.get(id)).filter(Boolean);
+}
+
 /* ---------- عندي كود ---------- */
 export async function renderDiagCode(brand, code) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
@@ -294,7 +305,7 @@ export async function renderDiagCode(brand, code) {
       c.is_fault === false ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
       c.how_to_exit ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + c.how_to_exit) : null,
       c.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, c.note) : null,
-      (c.causes || []).length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + c.causes.join(" · ")) : null)));
+      causeNames(k, c).length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + causeNames(k, c).join(" · ")) : null)));
   };
   codeInput.addEventListener("input", run);
   brandSel.addEventListener("change", run);
