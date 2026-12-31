@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=224";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=224";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=224";
-import { getSettings } from "./settings.js?v=224";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=225";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=225";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=225";
+import { getSettings } from "./settings.js?v=225";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
