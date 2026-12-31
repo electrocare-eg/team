@@ -1,13 +1,14 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=243";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=243";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=244";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=244";
+import { buildMeasureIndex, measuresFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=244";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=243", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=244", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +20,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=243", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=244", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +49,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=243", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=244", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +65,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=243", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=244", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -263,25 +264,22 @@ async function hydrateDiagRun(page, devKey, symKey) {
     return (FREQ[a.frequency] ?? 3) - (FREQ[b.frequency] ?? 3);
   });
   const body = el("div", {});
-  /* سطر القياس: بيظهر تحت القطعة لو فيه قياس بنفس الجهاز واسم المكوّن */
-  const measFor = (part) => {
-    const list = (k && k.measurements) || [];
-    const np = norm(String(part || ""));
-    if (!np || !list.length) return [];
-    const dn = norm(dev.device || "");
-    return list.filter((m) => {
-      const mi = norm(m.item || "");
-      if (!mi || !(mi.includes(np) || np.includes(mi))) return false;
-      const md = norm(m.device || "");
-      return !md || !dn || md.includes(dn) || dn.includes(md) || md.includes(norm(devKey));
-    });
-  };
-  const measLine = (part) => {
-    const hits = measFor(part);
+  /* سطر القياس: نوع المكوّن + الجهاز + نقطة القياس — من غير أي مطابقة بالاسم المشابه.
+     مفيش تطابق = مفيش سطر، والسطر الغلط أسوأ من عدمه. */
+  const ex = await kbExtra();
+  const midx = buildMeasureIndex(ex && ex.component_library);
+  const devNames = (DEVICE_ALIAS[devKey] || [dev.device]).filter(Boolean);
+  const measLine = (c) => {
+    const hits = measuresFor(midx, devNames, causeTypes(c));
     if (!hits.length) return null;
-    return el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" },
-      ...hits.map((m) => el("div", { style: "margin-top:2px" },
-        el("bdi", { dir: "auto", class: "bidi" }, "قياس " + m.item + (m.brand ? " (" + m.brand + ")" : "") + ": " + (m.procedure || "") + (m.expected ? " — المتوقع: " + m.expected : "")))));
+    const many = hits.length > 1;
+    return el("div", { style: "margin-top:10px;padding-top:10px;border-top:1px dashed #e3e9ef" },
+      el("div", { class: "t-meta", style: "color:#0c6b5e;font-weight:700" }, many ? "قياسات محتملة" : "القياس"),
+      ...hits.slice(0, 6).map((h) => el("div", { style: "margin-top:6px" },
+        el("div", { class: "t-meta", style: "color:#0c6b5e;font-weight:700" }, el("bdi", { dir: "auto", class: "bidi" }, h.type + " · " + h.point)),
+        el("div", { class: "t-meta", style: "color:#0c6b5e" },
+          el("bdi", { dir: "auto", class: "bidi" }, h.value + (h.unit ? " " + h.unit : "") + (h.tolerance ? " — المتوقع: " + h.tolerance : ""))),
+        el("div", { class: "t-meta" }, el("bdi", { dir: "auto", class: "bidi" }, [h.method, h.brand + " " + h.model, h.page].filter(Boolean).join(" · "))))));
   };
 
   const finish = (c) => openSheet("تسجيل التشخيص", dev.device, (close) => {
@@ -317,7 +315,7 @@ async function hydrateDiagRun(page, devKey, symKey) {
         el("bdi", { dir: "auto", class: "t-title bidi", style: "display:block" }, c.cause),
         el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + (c.check || "—")),
         el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + (c.part || "—")),
-        measLine(c.part),
+        measLine(c),
         c.field_note ? el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" }, "من الشغل الحقيقي: " + c.field_note) : null,
         c.note ? el("div", { class: "t-meta", style: "margin-top:4px;color:#9a6200" }, c.note) : null,
         st.n ? el("div", { class: "t-meta", style: "margin-top:4px" }, "طلع عندنا في " + arNum(st.n) + " من " + arNum(st.total) + " حالة") : null,
@@ -334,7 +332,7 @@ async function hydrateDiagRun(page, devKey, symKey) {
         el("bdi", { dir: "auto", class: "t-title bidi", style: "font-size:19px;margin:6px 0 12px;line-height:1.55;display:block" }, top.cause),
         el("div", { class: "t-meta" }, "اتأكد: " + (top.check || "—")),
         el("div", { class: "t-meta", style: "margin-top:6px" }, "القطعة: " + (top.part || "—")),
-        measLine(top.part),
+        measLine(top),
         top.field_note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "من الشغل الحقيقي: " + top.field_note) : null,
         top.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, top.note) : null,
         el("div", { class: "row", style: "gap:8px;margin-top:14px" },
@@ -832,7 +830,6 @@ export async function renderDiagCode(brand, code, dev) {
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort();
   const out = el("div", {});
   let heavyIdx = null, causeName = null, extraCause = null;
-  let MEAS = [], causePart = null;
   const brandSel = el("select", {}, el("option", { value: "" }, "اختار الماركة"), ...brands.map((b) => el("option", { value: b }, b)));
   const devSel = el("select", {}, el("option", { value: "" }, "كل الأجهزة"));
   const codeInput = el("input", { dir: "ltr", placeholder: "اكتب الكود (مثال: E15)", value: code || "" });
@@ -868,28 +865,7 @@ export async function renderDiagCode(brand, code, dev) {
       fieldSrc ? el("div", { class: "t-meta", style: "margin-top:6px;color:#8a6200" }, "مصدر ميداني — راجع مع دليل الصانع قبل الحكم") : null,
       (c.ma || (h && h.machine_action)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الجهاز بيعمل إيه: " + (c.ma || h.machine_action)) : null,
       (c.rs || (h && h.reset)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "إعادة الضبط: " + (c.rs || h.reset)) : null,
-      names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null,
-      (() => {
-        if (!MEAS.length || !causePart || !ids.length) return null;
-        const devN = norm(c.d || "");
-        const found = [];
-        for (const id of ids) {
-          const part = causePart.get(id);
-          if (!part) continue;
-          const np = norm(part);
-          for (const m of MEAS) {
-            if (norm(m.brand) !== norm(c.b || "") && norm(m.brand) !== norm(brandSel.value)) continue;
-            const md = norm(m.device || "");
-            if (devN && md && !md.includes(devN) && !devN.includes(md)) continue;
-            const mi = norm(m.item || "");
-            if (!mi || !(mi.includes(np) || np.includes(mi))) continue;
-            if (!found.includes(m)) found.push(m);
-          }
-        }
-        if (!found.length) return null;
-        return el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" },
-          ...found.map((m) => el("div", { style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "قياس " + m.item + ": " + (m.procedure || "") + (m.expected ? " — المتوقع: " + m.expected : "")))));
-      })());
+      names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null);
   };
 
   const run = () => {
@@ -934,7 +910,6 @@ export async function renderDiagCode(brand, code, dev) {
   if (code) run();
   kbExtra().then((e) => {
     if (!e) return;
-    MEAS = e.measurements || [];
     extraCause = {};
     const ids = Object.keys(e.causes || {});
     for (let i = 0; i < ids.length; i++) {
@@ -948,8 +923,6 @@ export async function renderDiagCode(brand, code, dev) {
     if (!k) return;
     heavyIdx = buildCodeIndex(k.error_codes || []);
     causeName = buildCauseMap(k);
-    causePart = new Map();
-    for (const dev of Object.values(k.diagnosis || {})) for (const sy of (dev.symptoms || [])) for (const c of (sy.causes || [])) if (c.part) causePart.set(c.id, c.part);
     if (brandSel.value && codeInput.value.trim()) run();
   });
   return page;
