@@ -1,11 +1,11 @@
 /* المراجع الفنية — أعطال التكييف، رموز الإلكترونيات، ومضات الكروت، جدول المكثف، والصفحات المرجعية.
    كل حاجة معروضة زي ما هي من الداتا المستخرجة، والناقص بيتقال إنه ناقص مش بيتخمّن. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=125";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=126";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/refs.json?v=125");
+  const r = await fetch("./seed/refs.json?v=126");
   DATA = await r.json();
   return DATA;
 }
@@ -93,7 +93,7 @@ export async function renderRefs(ME) {
     page.replaceChildren(
       el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
       el("h2", { class: "title" }, "المراجع الفنية"),
-      el("div", { class: "subtitle" }, arNum((d.errors || []).length) + " عطل تكييف · " + arNum((d.electronics || []).length) + " رمز إلكتروني · " + arNum(Object.keys(d.blink || {}).length) + " جدول ومضات · " + arNum((d.prose || [] && Object.keys(d.prose || {}).length)) + " صفحة مرجعية"),
+      el("div", { class: "subtitle" }, arNum((d.errors || []).length) + " عطل تكييف · " + arNum((d.electronics || []).length) + " رمز إلكتروني · " + arNum(Object.keys(d.blink || {}).length) + " جدول ومضات · " + arNum(Object.keys(d.prose || {}).length) + " صفحة مرجعية"),
       el("div", { class: "card", style: "background:#FDE8E8" },
         el("div", { class: "tiny", style: "font-weight:700" }, "⚠️ أقسام ناقصة في الملف"),
         el("div", { class: "tiny", style: "margin-top:4px" }, "الترموستات (٨٠) وقاعدة الغازات/مقاسات الكابيلاري **فاضيين** في الملف اللي وصلني — مش موجودين خالص، فمفيش أداة ليهم. محتاجين الملف الكامل أو الصور.")),
