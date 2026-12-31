@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=211";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=211";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=212";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=212";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=211", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=212", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,10 +19,21 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=211", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=212", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
-      const rows = (j.codes || []).map((r) => ({ b: r[0] || "", c: r[1] || "", m: r[2] || "", d: r[3] || "", sk: r[4] || "", f: r[5] }));
+      /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
+      const cols = {};
+      (j.fields || ["brand", "code", "meaning_ar", "device", "symptom_key", "is_fault"]).forEach((f, i) => { cols[f] = i; });
+      const col = (r, name, fallback) => {
+        const i = cols[name] != null ? cols[name] : fallback;
+        return i != null && r[i] != null ? r[i] : "";
+      };
+      const rows = (j.codes || []).map((r) => ({
+        b: col(r, "brand", 0), c: col(r, "code", 1), m: col(r, "meaning_ar", 2),
+        d: col(r, "device", 3), sk: col(r, "symptom_key", 4), f: col(r, "is_fault", 5),
+        x: col(r, "how_to_exit", null), nt: col(r, "note", null),
+      }));
       KI = { rows };
       return KI;
     })
@@ -35,7 +46,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=211", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=212", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -378,8 +389,8 @@ export async function renderDiagCode(brand, code) {
         el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.d || "غير واضح")),
         el("div", { class: "t-title", style: "margin-top:8px" }, c.m || "غير واضح"),
         c.f === 0 ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
-        h && h.how_to_exit ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + h.how_to_exit) : null,
-        h && h.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, h.note) : null,
+        (c.x || (h && h.how_to_exit)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + (c.x || h.how_to_exit)) : null,
+        (c.nt || (h && h.note)) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, (c.nt || h.note)) : null,
         names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null);
     }));
   };
