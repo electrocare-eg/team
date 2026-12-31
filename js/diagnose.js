@@ -1,15 +1,15 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=248";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=248";
-import { buildMeasureIndex, measuresFor, modelsFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=248";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=249";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=249";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=249";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=248", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=249", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -22,7 +22,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=248", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=249", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -32,7 +32,7 @@ function kbCodes() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=248", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=249", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -42,7 +42,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=248", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=249", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -71,7 +71,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=248", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=249", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -87,7 +87,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=248", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=249", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -312,14 +312,11 @@ async function hydrateDiagRun(page, devKey, symKey) {
   };
   const measLine = (c) => {
     const hits = measuresFor(midx, devNames, causeTypes(c), mySel);
-    if (!hits.length) return null;
-    const mine = hits.filter((h) => h.level === "model");
-    const fam = hits.filter((h) => h.level === "family");
-    const doc = hits.filter((h) => h.level === "document");
+    if (!hits.model.length && !hits.family.length && !hits.document.length) return null;
     return el("div", {},
-      section("قياس الموديل", mine, null, false),
-      section("قيمة عيلة — مش من دليل الموديل ده", fam, "قيمة من دليل بيغطي عيلة موديلات، مش قياس للموديل اللي قدامك.", true),
-      section("قيمة دليل عام — مش قياس موديل", doc, "قيمة من دليل عام، مش قياس موديل.", true));
+      section("قياس الموديل", hits.model, null, false),
+      section("قيمة عيلة — نفس الجهاز", hits.family, "قيمة من دليل بيغطي عيلة موديلات لنفس الجهاز، مش قياس للموديل اللي قدامك.", true),
+      section("قيمة دليل عام — نفس الجهاز", hits.document, "قيمة من دليل عام لنفس الجهاز، مش قياس موديل.", true));
   };
 
   const finish = (c) => openSheet("تسجيل التشخيص", dev.device, (close) => {
@@ -400,9 +397,20 @@ async function hydrateDiagRun(page, devKey, symKey) {
       render();
     } }, el("option", { value: "" }, "اختار الموديل — تظهر القياسات"),
       ...models.map((m) => el("option", { value: m.brand + "|" + m.model }, m.brand + " " + m.model)))) : null;
+  /* قيم من غير جهاز محدد: بتتعرض في قسم لوحده تحت الأسباب — مش جوه السبب */
+  const looseBox = el("div", {});
+  const drawLoose = () => {
+    const loose = midx ? unassignedFor(midx, devNames, (sym.causes || []).map((c) => causeTypes(c))) : [];
+    looseBox.replaceChildren(loose.length ? section(
+      "قيم من غير جهاز محدد — راجع إنها لنفس نوع جهازك",
+      loose,
+      "قيم من أدلة عامة أو أدلة عيلة مش مربوطة بجهاز، فمش بنحطها تحت سبب بعينه.",
+      true) : null);
+  };
+  drawLoose();
   page.replaceChildren(appbar("التشخيص", "#/diag/s/" + devKey),
     el("div", { class: "t-title", style: "margin:-2px 0 14px;line-height:1.5" }, sym.symptom_colloquial || sym.symptom),
-    picker, body);
+    picker, body, looseBox);
   render();
   return page;
 }

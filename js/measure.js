@@ -76,13 +76,16 @@ export function causeTypes(c) {
   return v ? [v] : [];
 }
 
-/* sel = {brand, model}. قياس الموديل مبيظهرش غير لما الموديل يكون مختار.
-   قيم العيلة والدليل مالهاش موديل، فبتتطابق بالنوع بس وبتتعرض في قسمها. */
+/* sel = {brand, model}.
+   قياس الموديل مبيظهرش غير لما الموديل يكون مختار.
+   قيم العيلة والدليل بتظهر تحت السبب بس لو ليها جهاز مطابق لجهاز السبب.
+   اللي مالوش جهاز محدد بيرجع في unassigned — بيتعرض في قسم منفصل مش جوه السبب. */
 export function measuresFor(idx, deviceNames, componentTypes, sel) {
-  const out = [];
+  const res = { model: [], family: [], document: [], unassigned: [] };
   const types = (componentTypes || []).map(nrm).filter(Boolean);
-  if (!idx || !types.length) return out;
-  const push = (r) => { if (r && types.includes(nrm(r.type)) && !out.includes(r)) out.push(r); };
+  if (!idx || !types.length) return res;
+  const devKeys = (deviceNames || []).map(nrm).filter(Boolean);
+  const isMine = (r) => devKeys.length > 0 && devKeys.includes(nrm(r.device));
 
   if (sel && sel.model) {
     const wantBrand = nrm(sel.brand), wantModel = nrm(sel.model);
@@ -90,13 +93,31 @@ export function measuresFor(idx, deviceNames, componentTypes, sel) {
       for (const r of (idx.get(nrm(dn)) || [])) {
         if (r.level !== "model" || nrm(r.model) !== wantModel) continue;
         if (wantBrand && nrm(r.brand) !== wantBrand) continue;
-        push(r);
+        if (types.includes(nrm(r.type)) && !res.model.includes(r)) res.model.push(r);
       }
     }
   }
   for (const r of (idx.get("") || [])) {
-    if (r.level === "family" && sel && sel.brand && nrm(r.brand) !== nrm(sel.brand)) continue;
-    push(r);
+    if (!types.includes(nrm(r.type))) continue;
+    if (r.level !== "family" && r.level !== "document") continue;
+    if (!r.device) { if (!res.unassigned.includes(r)) res.unassigned.push(r); continue; }
+    if (!isMine(r)) continue;
+    if (sel && sel.brand && r.brand && nrm(r.brand) !== nrm(sel.brand)) continue;
+    if (!res[r.level].includes(r)) res[r.level].push(r);
+  }
+  return res;
+}
+
+/* القيم اللي مالهاش جهاز — بتتجمّع مرة واحدة لكل أسباب العَرَض */
+export function unassignedFor(idx, deviceNames, listOfTypes) {
+  const seen = new Set();
+  const out = [];
+  for (const types of listOfTypes) {
+    for (const r of measuresFor(idx, deviceNames, types, null).unassigned) {
+      if (seen.has(r)) continue;
+      seen.add(r);
+      out.push(r);
+    }
   }
   return out;
 }

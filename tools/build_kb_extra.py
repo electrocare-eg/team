@@ -143,7 +143,7 @@ for r in (fam.get("values") or []):
     _t = _type_ar(r.get("component_type"))
     if not _t:
         continue
-    mrows.append(["family", "", (r.get("brand") or "").strip(), (r.get("model_label") or "").strip(),
+    mrows.append(["family", (r.get("device") or "").strip(), (r.get("brand") or "").strip(), (r.get("model_label") or "").strip(),
                   _t, "", "" if r.get("value") is None else str(r.get("value")),
                   r.get("unit") or "", "", r.get("measure_method") or "", str(r.get("page") or ""),
                   (r.get("source_file") or "").split("/")[-1], r.get("why_family_ar") or ""])
@@ -153,7 +153,7 @@ for r in (doc.get("values") or []):
     _t = _type_ar(r.get("type_id"), r.get("label_ar"))
     if not _t:
         continue
-    mrows.append(["document", "", "", (r.get("source_title") or "").strip(),
+    mrows.append(["document", (r.get("device") or "").strip(), "", (r.get("source_title") or "").strip(),
                   _t, "",
                   "" if r.get("value") is None else str(r.get("value")),
                   r.get("unit") or "", "", r.get("measure_method") or "", str(r.get("page") or ""),
