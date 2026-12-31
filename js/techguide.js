@@ -1,14 +1,14 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=169";
-import { fixText, splitTitle } from "./textfix.js?v=169";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=170";
+import { fixText, splitTitle } from "./textfix.js?v=170";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=169").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=169").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=170").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=170").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -28,8 +28,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=169").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=169").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=170").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=170").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -37,7 +37,7 @@ async function loadExtract() {
 let AHT = null;
 async function loadAht() {
   if (AHT) return AHT;
-  const d = await fetch("./seed/display_freezer.json?v=169").then((r) => r.json()).catch(() => ({ families: [] }));
+  const d = await fetch("./seed/display_freezer.json?v=170").then((r) => r.json()).catch(() => ({ families: [] }));
   const fams = (d.families || []).filter((f) => (f.models || []).length);
   AHT = { models: fams.reduce((n, f) => n + f.models.length, 0), families: fams.length };
   return AHT;
@@ -45,14 +45,14 @@ async function loadAht() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=169").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=170").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=169").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=170").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -201,7 +201,7 @@ export async function renderTechGuide(ME) {
           el("div", { class: "dh-name", style: "font-size:15px;font-weight:700;color:#41556b" }, "دليلك الفني"),
           el("div", { class: "dh-meta" }, arCount(imgsOf(all), "img")))),
       el("div", { class: "chips type-tabs" },
-        chip("الكل", all.length + exOfAll(dev, null).filter((i) => i.kind).length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
+        chip("الكل", all.length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
         ...names.filter((n) => tabCount(n) > 0).map((n) => chip(tabLabel(n), tabCount(n), type === n, () => { type = n; limit = 60; brand = ""; draw(); }))),
       dev === "فريزر عرض" ? el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:8px", onclick: () => { location.hash = "#/aht"; } },
         el("div", { class: "t-title" }, "موديلات فريزر العرض"),
@@ -220,7 +220,7 @@ export async function renderTechGuide(ME) {
       codeItems.length > codesShown.length ? el("button", { class: "ds-card tap block", style: "width:100%;margin:6px 0;text-align:center", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(codeItems.length - codesShown.length) + " فاضل)") : null,
       brandRow,
       ...(shown.length ? shownAll.map((p) => artCard(p, [
-        type ? "" : (devAssign(dev).find((a) => a.url === p.url) || {}).types?.join(" · ") || "",
+        type ? "" : ((devAssign(dev).find((a) => a.url === p.url) || {}).types || []).map((x) => (x === "غير مصنّف" ? "متنوع" : x)).join(" · "),
         (p.brands || []).slice(0, 2).join(" · "),
         (p.images || []).length ? arCount((p.images || []).length, "img") : "",
       ].filter(Boolean).join(" · "))) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
