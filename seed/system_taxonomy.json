@@ -1,0 +1,7718 @@
+{
+ "total": 718,
+ "posts": [
+  {
+   "url": "https://www.ctechnician.com/2026/08/blog-post_19.html",
+   "title": "أطراف توصيلات وترتيب أسلاك ثلاجة وديب فريزر كريازي",
+   "device": "ديب فريزر",
+   "type": "أطراف التوصيل",
+   "images": 13,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2026/01/1-3.html",
+   "title": "التدريب على دوائر الكهرباء والتحكم لوحدات التكييف 1 فاز و3 فاز",
+   "device": "تكييف",
+   "type": null,
+   "images": 7,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2026/01/w1209.html",
+   "title": "موديول W1209 للتحكم في درجة الحرارة",
+   "device": null,
+   "type": "الكروت واللوحات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/12/bldc-brushless-dc-motor.html",
+   "title": "طريقة توصيل واختبار موتور BLDC (Brushless DC Motor)",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/11/blog-post_20.html",
+   "title": "موصفات الثلاجة توشييا موديلات",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 44,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/10/danfoss.html",
+   "title": "طريقة فك رموز الترموستات Danfoss",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/10/defrost-heater-3-4-6.html",
+   "title": "",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/10/thermostat.html",
+   "title": "تعريف الثرموستات (Thermostat)",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/09/blog-post_152.html",
+   "title": "دليل تركيب أجهزة التكييف",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 0,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/09/blog-post_16.html",
+   "title": "مخطط أبعاد التركيب لوحدات التكييف (الداخلية والخارجية)",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/08/blog-post.html",
+   "title": "احتراق الضواغط في أنظمة التبريد والتكييف",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/08/split-unit.html",
+   "title": "الدليل الفني الكامل لتركيب أجهزة التكييف (Split Unit)",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 0,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/06/pressure-unit-conversion.html",
+   "title": "دليل شامل لتحويل وحدات الضغط (Pressure Unit Conversion)",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/06/blog-post_11.html",
+   "title": "ما وظيفة المادة الصفراء داخل خزان الملح في غسالات الأطباق؟",
+   "device": "غسالة أطباق",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/06/wiring-diagram.html",
+   "title": "مخططًا كهربائيًا (Wiring Diagram)",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/06/blog-post.html",
+   "title": "خطوات تركيب مكيف الهواء السبليت بالتفصيل",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/05/blog-post_09.html",
+   "title": "توصيلات كنترول المكيف السبلت",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/05/blog-post_08.html",
+   "title": "اختيار الثرموستات المناسب للثلاجة والديب فريزر والمبرد",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/05/blog-post_07.html",
+   "title": "كل ما تحتاج معرفته عن الثرموستات واختيار النوع المناسب للثلاجات والديب فريزر وبرادات المياه",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/05/thermostats.html",
+   "title": "تحليل بيانات منظمات الحرارة (Thermostats)",
+   "device": null,
+   "type": "بيانات ومواصفات",
+   "images": 0,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/05/blog-post.html",
+   "title": "طريقة تحديد تطبيق أي ثرموستات بناءً على درجات الفصل والتشغيل",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/05/pressostat.html",
+   "title": "شرح المفتاح الضغطي (Pressostat) وضبطه",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/04/thermal-expansion-valve-tev.html",
+   "title": "صمام التمدد الحراري (Thermal Expansion Valve - TEV)",
+   "device": "ثلاجة",
+   "type": "قطع الغيار",
+   "images": 2,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/04/blog-post_213.html",
+   "title": "تنقسم المكثفات إلى:",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/03/defrost-timer.html",
+   "title": "طريقة فحص مؤقت إذابة الجليد (Defrost Timer) المستخدم في أنظمة التبريد",
+   "device": "ثلاجة",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/blog-post_31.html",
+   "title": "كيفية تركيب مكيف سبليت",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 24,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/elaraby-training-guide-hp.html",
+   "title": "",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/blog-post_1607.html",
+   "title": "الريلاي في الثلاجة أو الفريزر الفرق وكيفية التبديل عند التلف",
+   "device": "ديب فريزر",
+   "type": "أكواد أعطال",
+   "images": 8,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/blog-post_19.html",
+   "title": "مكونات الدائرة الكهربائية للثلاجة النوفروست (التي تعمل بالتايمر)",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 1,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/blog-post_06.html",
+   "title": "محول الكهرباء في الميكروويف: الوظيفة وطريقة القياس باستخدام الملتيميتر",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/r410.html",
+   "title": "جدول أقطار تكيف الكابلري لغاز الفريون R410",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/liquid-receiver.html",
+   "title": "لاختيار حجم المستقبل السائل (liquid receiver) في نظام التبريد",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2025/01/blog-post_1.html",
+   "title": "تحويلات مهمة",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/12/star-connection-delta-connection.html",
+   "title": "مقارنة بين نظامي التوصيل \"ستار\" (Star Connection) و\"دلتا\" (Delta Connection) في الدوائر الكهربائية ثلاثية الطور",
+   "device": null,
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/12/blog-post_13.html",
+   "title": "كيف تقوم بحبس غاز الفريون في المكيف أثناء نقله أو تنظيفه؟",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/12/inverter-microwave.html",
+   "title": "الميكروويف العاكس (Inverter Microwave)",
+   "device": "ميكروويف",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/12/magnetron.html",
+   "title": "المغنطرون (Magnetron)",
+   "device": "ميكروويف",
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/12/blog-post_94.html",
+   "title": "قطر الكابلارى المناسب لكل ضاغط ( كباس ) فى التجميد",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/12/blog-post_6.html",
+   "title": "بيانات ثلاجة وفريزر الاسكا",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 22,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/12/2.html",
+   "title": "بيانات كولدير 2 حنفية",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/11/blog-post_29.html",
+   "title": "خطوات تركيب مكيف الهواء السبليت: دليل شامل",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/11/blog-post_22.html",
+   "title": "دليل شامل للعناية بغسالة الأطباق: نصائح وأخطاء يجب تجنبها",
+   "device": "غسالة أطباق",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/11/blog-post_49.html",
+   "title": "دليل شامل لتركيب جهاز السبلت للمبتدئين",
+   "device": null,
+   "type": null,
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/11/blog-post_9.html",
+   "title": "خطوات تركيب المكيف (مكيف هواء سبليت)",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/11/chopper-transformer.html",
+   "title": "محول الشوبر Chopper Transformer",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/11/blog-post_59.html",
+   "title": "أسس كهربية ومبادئ الإلكترونيات: المكثف واستخداماته وأنواعه",
+   "device": "غسالة ملابس",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/11/blog-post_7.html",
+   "title": "أسس كهربية ومبادئ الإلكترونيات: الفيوز والأوفرلود وقنطرة التوحيد",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/10/how-to-test-microwave-magnetron.html",
+   "title": "كيفية فحص الماجنترون في الميكروويف - How to Test a Microwave Magnetron",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/10/blog-post_10.html",
+   "title": "أعطال شائعة في الميكروويف وكيفية إصلاحها",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/10/blog-post_30.html",
+   "title": "دليل صيانة وإصلاح ميكروويف المنزل: خطوات فحص وإصلاح الدوائر الكهربائية",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/10/blog-post_27.html",
+   "title": "مكونات الميكرويف الأساسية",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/10/blog-post_91.html",
+   "title": "محرك التاكو جينيتور في الغسالة وكيفية التحقق منه",
+   "device": "غسالة ملابس",
+   "type": "قطع الغيار",
+   "images": 2,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/09/zmc.html",
+   "title": "الدائرة الكهربية لروزتة تجميع الثلاجة الخاصة بماتور (كباس) zmc",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/09/lg.html",
+   "title": "جدول رموز أعطال غسالة الأطباق من LG",
+   "device": "غسالة أطباق",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/08/blog-post.html",
+   "title": "طريقة توصيل اطراف ثلاجة كريازى وتحويلها من كارتة الى تايمر",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/08/134a-r22.html",
+   "title": "كل اللي محتاج تعرفه عن الكابلري والإعاقة في تبريد فريون 134a وR22 – من قلب الورشة",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 0,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/09/blog-post_18.html",
+   "title": "الكابلرى واهميه واقطاره",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/09/blog-post_25.html",
+   "title": "تركيب جهاز سبلت",
+   "device": null,
+   "type": "أطراف التوصيل",
+   "images": 1,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/05/blog-post.html",
+   "title": "مش اى ثرموستات يركب على اى ثلاجة",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 10,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/blog-post_24.html",
+   "title": "عمل الفيز فلر وكيفية ربطه",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/03/blog-post.html",
+   "title": "تعديل الثلاجة كريازي من كارت او ثرموستات كنترول إلى تايمر عادي",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 20,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/09/blog-post_85.html",
+   "title": "الدائرة الكهربية للثلاجة وفكرة عملها",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 8,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/09/blog-post_14.html",
+   "title": "تعريف أجزاء الثلاجة واختبارها: ثرموستات، تايمر، وسخان",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 32,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/09/blog-post_89.html",
+   "title": "صيانة واصلاح فرن المايكرويف",
+   "device": "بوتاجاز وفرن",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/02/blog-post.html",
+   "title": "الكابلرى واهميه واقطاره",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 1,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/11/blog-post_13.html",
+   "title": "للارشيف ثلاجة سامسونج",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/10/blog-post_41.html",
+   "title": "الدائرة الكهربية و فكرة عملها للثلاجة والديب فريزر نو فروست",
+   "device": "ديب فريزر",
+   "type": "دوائر ومخططات",
+   "images": 8,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/07/blog-post.html",
+   "title": "طريقة تحديد تطبيق اى ثرموستات (ترموستات) بى درجات الفصل والتشغيل بكل سهولة",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 32,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/dfn-5630-dfn-5630-s-dsfn-6833x-dsfn.html",
+   "title": "اعطال وتيست مود غسالة اطباق بيكو موديل DFN 5630 – DFN 5630 S – DSFN 6833X – DSFN 6830X – DSFN 6830",
+   "device": "غسالة أطباق",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/dfn1001s.html",
+   "title": "اعطال وتيست مود غسالة اطباق بيكو موديل DFN1001S",
+   "device": "غسالة أطباق",
+   "type": "تيست مود",
+   "images": 10,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/dfn-05210-w.html",
+   "title": "اعطال وتيست مود غسالة اطباق بيكو موديل DFN 05210 W",
+   "device": "غسالة أطباق",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/dfn28320x-dfn-38320-x.html",
+   "title": "اعطال وتيست مود غسالة اطباق بيكو موديل DFN28320X - DFN 38320 X",
+   "device": "غسالة أطباق",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/den-48520-gb.html",
+   "title": "اختبار غساله الاطباق موديل DEN 48520 GB",
+   "device": "غسالة أطباق",
+   "type": "بيانات ومواصفات",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/blog-post.html",
+   "title": "كتاب شامل لاعطال و تست مود منتجات شركة بيكو",
+   "device": null,
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/01/2312023.html",
+   "title": "تحديث ملف الإكسيل الخاص بقدرة الكباسات بتاريخ 23.1.2023",
+   "device": "تكييف",
+   "type": "بيانات ومواصفات",
+   "images": 2,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/01/blog-post_17.html",
+   "title": "طريقه اختيار الكباس وبديله في موديلات كريازي",
+   "device": null,
+   "type": "بيانات ومواصفات",
+   "images": 2,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/01/blog-post_8.html",
+   "title": "مبرد ميه ١٠ لتر",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/01/blog-post.html",
+   "title": "الماسوره الشعريه.الكابيلير",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/blog-post_40.html",
+   "title": "ثلاجة كريازي بريمير",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/rsg5kurs.html",
+   "title": "بيانات واعطال الثلاجة السامسونج RSG5KURS",
+   "device": "ثلاجة",
+   "type": "أكواد أعطال",
+   "images": 8,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/18112022.html",
+   "title": "معرفة قدرات الكباسات تحديث جديد تاريخ 8/12/2022",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/blog-post_12.html",
+   "title": "كارته ديب فريزر كريازي شاشة كبير موديل حديث",
+   "device": "ديب فريزر",
+   "type": "الكروت واللوحات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/ideal-2000-nf.html",
+   "title": "للأرشيف ثلاجة ايديال IDEAL 2000 NF",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/blog-post_9.html",
+   "title": "للأرشيف ديب فريزر ايبرنا ديفروست",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/blog-post_5.html",
+   "title": "موديلات كارتة كريازى والتعديل لتيمر",
+   "device": "ديب فريزر",
+   "type": "الكروت واللوحات",
+   "images": 102,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/16.html",
+   "title": "ثلاجة كريازي 16 قدم الكارتة السودا",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/blog-post.html",
+   "title": "توصيلات جاكات بعض كروت الغسالات",
+   "device": "غسالة ملابس",
+   "type": "الكروت واللوحات",
+   "images": 82,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/blog-post_1.html",
+   "title": "مفهوم دائرة الفيدباك الخاصة بى لوك الغسالة الاتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 0,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/blog-post_27.html",
+   "title": "ثلاجة كريازى  للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/4.html",
+   "title": "ديب فريزر كريازي 4 درج راسي  نوفروست نظام كارته",
+   "device": "ديب فريزر",
+   "type": "الكروت واللوحات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/e550n-535.html",
+   "title": "للارشيف ثلاجه كريازي E550N 535 لتر",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/03/blog-post_4.html",
+   "title": "كريازي بدائرة اذابة تتشابه مع النظام الياباني",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/blog-post.html",
+   "title": "ديب فريزر السكا ٧درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/blog-post_5.html",
+   "title": "ثلاجة كريازي ديفروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/blog-post_89.html",
+   "title": "اقطار الكابرلي وطول الكابرلي وقدرة الكباس في بعض موديلات ثلاجه كريازي",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 2,
+   "labels": [
+    "الكابلارى",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/10/blog-post_22.html",
+   "title": "تلاجه دايو",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/10/blog-post.html",
+   "title": "اسرار واكواد الثلاجة الهايسنس",
+   "device": "ثلاجة",
+   "type": "أكواد أعطال",
+   "images": 26,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/10/blog-post_9.html",
+   "title": "بعض قياسات الازاحه من تصميمات للشركات",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الاعاقة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/lg-rotary.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة LG Rotary",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 12,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/highly-hitachi-rotary.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة HIGHLY-HITACHI Rotary",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 18,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/gree-rotary.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة GREE Rotary",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 6,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/kulthern.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة KULTHERN",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 20,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/gmcc-rotary.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة GMCC Rotary",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 12,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/donper.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة DONPER",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 14,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/konor.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة KONOR",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/bristol.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة Bristol",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 6,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/zmc_8.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة ZMC",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/uf230-uf205.html",
+   "title": "بينات وضبط الديب فريزر يونون اير UF230 - UF205",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 34,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/zmc.html",
+   "title": "الامبير المسحوب لضواغط (كباس) ZMC",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/7-6_6.html",
+   "title": "طريقة تغير كارته التشغيل ديب فريزر راسي زانوسى 7 6 درج",
+   "device": "ديب فريزر",
+   "type": "الكروت واللوحات",
+   "images": 4,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/7-6.html",
+   "title": "طريقة تغير اتجاة الباب ديب فريزر راسى زانوسى 7 6 درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/07/2022.html",
+   "title": "ملف اكسل لمعظم قدرات ضواغط الثلاجة والتكييف محدث 2023",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/07/blog-post_31.html",
+   "title": "اكواد وقدرات كباسات امبراكو",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/07/blog-post_07.html",
+   "title": "اقطار الكابلرى لتكييفات شارب وتورنيدو",
+   "device": "تكييف",
+   "type": "بيانات ومواصفات",
+   "images": 22,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/07/blog-post_04.html",
+   "title": "خطوات تركيب المكيف",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 50,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/06/blog-post_28.html",
+   "title": "قطر السلك وقيمة الأمبير ومفتاح التشغيل للتكييف",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 8,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/06/blog-post.html",
+   "title": "تحويلات هامة عن التكييف",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post_86.html",
+   "title": "للارشيف  ثلاجه شارب انفرتر",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post_96.html",
+   "title": "سنسورات تكييف ينون اير موفر للطاقة",
+   "device": "تكييف",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post_23.html",
+   "title": "كارتة يونيون اير الموفر للطاقة كارتة تكييف يونيون اير انفرتر",
+   "device": "تكييف",
+   "type": "الكروت واللوحات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post_11.html",
+   "title": "رش المايكروييف",
+   "device": null,
+   "type": null,
+   "images": 12,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post_10.html",
+   "title": "سنسورات جهاز تكييف موفر للطاقة انفيرتر",
+   "device": "تكييف",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/sensors.html",
+   "title": "السنسورات الخاصة بتكييف ينون اير sensors",
+   "device": "تكييف",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post_05.html",
+   "title": "تطور الفلتر الهوائي (الفلتر الايوني)",
+   "device": null,
+   "type": "الكروت واللوحات",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post_03.html",
+   "title": "أقصى طول مواسير التكييف",
+   "device": "تكييف",
+   "type": "قطع الغيار",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/blog-post.html",
+   "title": "تركيب أجهزة التكييف",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 16,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/04/lg.html",
+   "title": "اعطال الثلاجة LG",
+   "device": "ثلاجة",
+   "type": "أكواد أعطال",
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/lg_01337374257.html",
+   "title": "دوره غسالات LG",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 18,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_31.html",
+   "title": "عزم ربط صواميل التكييف",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_29.html",
+   "title": "الدائرة الكهربية لمجفف الملابس",
+   "device": "مجفف",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/lg.html",
+   "title": "قياس الأجزاء والحساسات ثلاجة LG",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_24.html",
+   "title": "الدائرة الكهربية غسالة الاطباق",
+   "device": "غسالة أطباق",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "دوائر كهربائية",
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_23.html",
+   "title": "مكونات غسالة الاطباق الديجتال وكيفية اختبارها",
+   "device": "غسالة أطباق",
+   "type": "الكروت واللوحات",
+   "images": 34,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_22.html",
+   "title": "أكواد اعطال غسالات أطباق هوفر",
+   "device": "غسالة أطباق",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/mode-test-egy-hdpn4s603px-egy.html",
+   "title": "إختبار الوظائف Mode Test موديل EGY-HDPN4S603PX و EGY-HDPN4S603PB",
+   "device": null,
+   "type": "بيانات ومواصفات",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/egy-hdpn1l360pa.html",
+   "title": "تست مود غسالة أطباق هوفر EGY-HDPN1L360PA",
+   "device": "غسالة أطباق",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_18.html",
+   "title": "أكود أعطال غسالات أطباق شارب و تورنيدو",
+   "device": "غسالة أطباق",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_17.html",
+   "title": "قياسات كهربية غسالات أطباق شارب",
+   "device": "غسالة أطباق",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/ss2-v1014m-qw-ss-v1015m-qw.html",
+   "title": "تيست موود غسالة أطباق شارب SS2-V1014M-QW و SS-V1015M-QW :",
+   "device": "غسالة أطباق",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/ss2-v815-qw.html",
+   "title": "تيست موود غسالة أطباق شارب موديل SS2-V815-QW",
+   "device": "غسالة أطباق",
+   "type": "بيانات ومواصفات",
+   "images": 3,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_13.html",
+   "title": "قياسات كهربية غساالت أطباق تورنيدو",
+   "device": "غسالة أطباق",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/s-a12cdt-dws.html",
+   "title": "تست مود غسالة أطباق تورنيدو S-A12CDT-DWS",
+   "device": "غسالة أطباق",
+   "type": "تيست مود",
+   "images": 1,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/s-b10dtt-dws-s-a12ctt-dws.html",
+   "title": "تيست موود غسالة أطباق تورنيدو موديل S-B10DTT-DWS و S-A12CTT-DWS",
+   "device": "غسالة أطباق",
+   "type": "بيانات ومواصفات",
+   "images": 1,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_10.html",
+   "title": "تركيب غسالة الاطباق",
+   "device": "غسالة أطباق",
+   "type": "أطراف التوصيل",
+   "images": 15,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/dwsa12ctt-s-dws-b10dtt-s.html",
+   "title": "موديل تورنيدو أطباق غسالة  DWS–A12CTT-S و DWS-B10DTT-S",
+   "device": "غسالة أطباق",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/blog-post_03.html",
+   "title": "الدائرة الكهربية  لغسالات تورنيدو",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات",
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/es-s-fp912ax3.html",
+   "title": "شرح لوحة تحكم شارب -ES-S-FP912AX3",
+   "device": null,
+   "type": null,
+   "images": 8,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/tlntwt.html",
+   "title": "موديلات تورنيدو فوق أوتوماتيك شرح موديلات تورنيدو TLN–TWT",
+   "device": "غسالة ملابس",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_20.html",
+   "title": "الدائرة الكهربية للغسالات الفوق أتوماتيك  توشيبا العربي",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 10,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_101.html",
+   "title": "عيوب وأعطال الميكانيكال الجيربوكس وطريقة الإصلاح",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 4,
+   "labels": [
+    "الجيربوكس"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_19.html",
+   "title": "الفك والتركيب والأجزاء الداخلية لغسلات توشيبا",
+   "device": "غسالة ملابس",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الجيربوكس"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/2_18.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة تيكومسيه2",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 12,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_94.html",
+   "title": "مقاس كابلري لكباسات دانفوس سكوب",
+   "device": null,
+   "type": null,
+   "images": 18,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_17.html",
+   "title": "مقاس كابلري لكباسات امبراكو",
+   "device": null,
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_14.html",
+   "title": "مكونات الغسالة النصف اتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 18,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_319.html",
+   "title": "لوحة تحكم غسالة تورنيدو نصف اوتوماتيك و الدائرة الكهربية للغسالة تورنيدو نصف اتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 7,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_13.html",
+   "title": "لوحة تحكم غسالات توشيبا نصف أوتوماتيك والدائرة الكهربية",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_945.html",
+   "title": "تركيب غسالة الأطباق",
+   "device": "غسالة أطباق",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/3.html",
+   "title": "أسس كهربية ومبادء الالكترونيات",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 1,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/2.html",
+   "title": "أسس كهربية ومبادئ الالكترونيات2",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post.html",
+   "title": "أسس كهربية ومبادئ الالكترونيات3",
+   "device": null,
+   "type": null,
+   "images": 4,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/huajun.html",
+   "title": "اكواد وقدرات كباسات  ضواغط Huajun",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_5.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة كويبجيل",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 14,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_65.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة كومباتيك",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 16,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/zel.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة ZEL",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 12,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/sikelan-sup-cool.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة SIKELAN-SUP COOL",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/jiaxipera.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة JIAXIPERA",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 8,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/huaguang.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة HUAGUANG",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/gmcc.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة GMCC",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 12,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/refrigerator-service-manual-no-frost.html",
+   "title": "Refrigerator Service manual  NO FROST MODEL: RD-44WC*（BCD-322WYA）",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 26,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/zem.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة ZEM",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/tee.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة TEE",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/toeflex.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة TOEFLEX",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_15.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة سامسونج روتاري",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/01/lg.html",
+   "title": "للارشيف ثلاجة lg",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_10.html",
+   "title": "للارشيف ثلاجة ينون اير",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_99.html",
+   "title": "ديب فريزر فريش ٦ درج للأرشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_3.html",
+   "title": "ثلاجه دايو للأرشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_22.html",
+   "title": "للأرشيف ثلاجة دايو",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_34.html",
+   "title": "للأرشيف ثلاجة وايت ويل",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_29.html",
+   "title": "للأرشيف ثلاجة فريش ٢٠٧ لتر ديفروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_55.html",
+   "title": "للأرشيف ثلاجة سامسونج",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/emerson-copeland.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة EMERSON-COPELAND",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_80.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة ميتسوبيشي",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_11.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة إلكترولكس",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_38.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة اسبيرا",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_45.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة ماتسوشيتا",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_20.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة نيشي",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/toshiba-gmcc.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة TOSHIBA-GMCC",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_32.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة هيتاشي ترددي",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/asbeila_8.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة  Asbeila",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_35.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة سامسونج",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 12,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/l-g.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة L G",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 24,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/huajun_8.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة Huajun",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_70.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة امبراكو",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 24,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_8.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة دانفوس - سيكوب",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_52.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة باناسونيك",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_49.html",
+   "title": "اكواد وقدرات ضواغط وكباسات ومواتر ومحركات التبريد والتكييف ماركة باناسونيك روتاري",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/asbeila.html",
+   "title": "اكواد وقدرات كباسات Asbeila",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_1.html",
+   "title": "اكواد وقدرات كباسات  ضواغط سامسونج",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/lg.html",
+   "title": "اكواد وقدرات كباسات  ضواغط LG",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/12/blog-post_25.html",
+   "title": "كيف يعمل الثيرموديسك",
+   "device": "سخان",
+   "type": "دوائر ومخططات",
+   "images": 6,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/12/blog-post_9.html",
+   "title": "غسالات كاندي فول أوتوماتيك لوحة تحكم غسالة كاندي",
+   "device": "غسالة ملابس",
+   "type": null,
+   "images": 3,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/12/blog-post_8.html",
+   "title": "مخطط ميكرويف دايو",
+   "device": "ميكروويف",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/11/blog-post_9.html",
+   "title": "الاعاقة وماهى اهميتها فى التبريد والتكييف",
+   "device": "تكييف",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "الاعاقة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/11/blog-post_1.html",
+   "title": "ازاي تكشف على أجزاء الدائرة النوفرست الأمريكي",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 0,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/10/blog-post_18.html",
+   "title": "بيانات ميكروويف وتحويل التاتش الى بريست",
+   "device": "ميكروويف",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/10/blog-post_25.html",
+   "title": "حجم المكثف مع حجم الثلاجة لكل قدرة ضاغط",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/10/blog-post_6.html",
+   "title": "ارقام الترموستات والتطبيقات وبعض أنواع الترموستات المستخدمه",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "بينات",
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/10/blog-post_3.html",
+   "title": "بيانات ميكروويف وتحويل التاتش الى بريست",
+   "device": "ميكروويف",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/09/blog-post_15.html",
+   "title": "بعض تجارب الفنيين مع الاعاقة",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الاعاقة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/09/blog-post_17.html",
+   "title": "احجام المكثف الجبرى وعدد الاكواع",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/09/400.html",
+   "title": "ثلاجه كونكورد 400لتر الدائره الكهربائيه والكباس  وكميه الفريون",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 7,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/08/blog-post_17.html",
+   "title": "تركيب كارت التكييف \"الجوكر\"",
+   "device": "تكييف",
+   "type": "الكروت واللوحات",
+   "images": 6,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/08/550.html",
+   "title": "ثلاجه كونكورد 550لتر الدائره الكهربائيه والكباس  وكميه الفريون",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 5,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/08/blog-post_8.html",
+   "title": "كولدير ماء بقاروره",
+   "device": "ثلاجة",
+   "type": "قطع الغيار",
+   "images": 6,
+   "labels": [
+    "الكابلارى",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/07/227.html",
+   "title": "ثلاجة جولدي 227لتر متركب لها قميص ومرايا",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الكابلارى",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/07/blog-post_18.html",
+   "title": "جميع مقاسات رمان بلى غسالات ينفرسال",
+   "device": "غسالة ملابس",
+   "type": "قطع الغيار",
+   "images": 2,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/07/blog-post_17.html",
+   "title": "قميص ومراية لتلاجة ايديال ١٢ قدم",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 0,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/07/blog-post_7.html",
+   "title": "الطن التبريدى يساوى كام وحدة حرارية بريطانية",
+   "device": "تكييف",
+   "type": "بيانات ومواصفات",
+   "images": 0,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/07/eliwell-961.html",
+   "title": "معلومه في صوره ثرموستات eliwell 961",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/06/blog-post.html",
+   "title": "أختبار ترموستات الدامبر",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/blog-post_23.html",
+   "title": "طريقة توصيل مكثف تقويم ومكثف تشغيل علي ريلاي إلكتروني عادي",
+   "device": null,
+   "type": "أطراف التوصيل",
+   "images": 8,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/215-5.html",
+   "title": "للأرشيف ديب فريزر إلكتروستار رأسي ديفروست 215 لتر 5 درج",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 14,
+   "labels": [
+    "الاعاقة",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/blog-post_91.html",
+   "title": "ازاي تكشف على أجزاء الدائرة النوفرست الأمريكي",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 0,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/no-frost.html",
+   "title": "كيفية اذابة الثلج فى الثلاجات من أهم مميزات ثلاجة No Frost",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_25.html",
+   "title": "للأرشيف تلاجة سامسونج إنفرتر",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 20,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_24.html",
+   "title": "بيانات ديب فريزر كريازى",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_22.html",
+   "title": "طريقة تعديل ثلاجة كريازي ثرمو ديجيتال من كارتة لتايمر بكل سهولة",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_14.html",
+   "title": "المكثفات",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_21.html",
+   "title": "",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 0,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/samsung.html",
+   "title": "للارشيف  ثلاجه Samsung",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_45.html",
+   "title": "دليل تركيب التكييف",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 52,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_11.html",
+   "title": "ثلاجه بيبسي للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 20,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/novox.html",
+   "title": "للارشيف ثلاجة novox",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post_8.html",
+   "title": "ثلاجه وايت ويل للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/es-335-df.html",
+   "title": "ثلاجه الكتروستار للارشيف es 335 df",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/blog-post.html",
+   "title": "للأرشيف  تلاجة هيتاشي",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/559.html",
+   "title": "تلاجة بوش 559 لتر نوفروست",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/arrow.html",
+   "title": "للارشيف ثلاجه اروو arrow",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/hisense-rq689n4bd1.html",
+   "title": "الارشيف ثلاجة هايسنس hisense rq689n4bd1",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/13.html",
+   "title": "سلسلة الاعطال الخبيثه 13",
+   "device": "غسالة أطباق",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "غسالة اطباق"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/gr-m60at.html",
+   "title": "ثلاجه توشيبا .. للأرشيف gr-m60at",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/gr-a575abez.html",
+   "title": "للارشيف ثلاجة توشيبا انفيرتر  gr-a575abez",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 20,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/hm600srf-m17.html",
+   "title": "ثلاجه هام   للأرشيف hm600srf-m17",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/kelinator-kl4af12b.html",
+   "title": "فريزر كيلفينيتور رأسى نوفروست kelinator kl4af12b",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/haam.html",
+   "title": "للارشيف ثلاجه هام صناعه لبنانى haam",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/5.html",
+   "title": "للارشيف ديب فريزر فريش 5 درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/blog-post_96.html",
+   "title": "للارشيف ثلاجه بيسك المملكه العربيه السعوديه",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/blog-post_14.html",
+   "title": "للارشيف ثلاجه تبريد باب واحد المملكه العربيه السعوديه",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/dfd400n1.html",
+   "title": "ثلاجه دانسات dfd400n1",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/rf267ae-rf26xae.html",
+   "title": "طريقة فك واصلاح ومعرفة مكونات الثلاجة سامسونج  RF267AE  /RF26XAE",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 76,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/blog-post_10.html",
+   "title": "للارشيف ثلاجة يونين اير",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/gr-y70ad.html",
+   "title": "للارشيف ثلاجة توشيبا موديل GR Y70AD",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/280-white-whale-wcf-2280c.html",
+   "title": "ديب فريرز 280 لتر white whale wcf-2280c",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "الكابلارى",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_28.html",
+   "title": "كرت ثلاجة بوش تم الاصلاح",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_79.html",
+   "title": "تلاجه ويرابول للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_27.html",
+   "title": "مخطط كارته اندست",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_91.html",
+   "title": "ثلاجه وايت وول نوفروست علي كارته للارشيف",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_26.html",
+   "title": "للارشيف ثلاجه سامسونج المملكه العربيه السعوديه",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_24.html",
+   "title": "وير بول للارشيف",
+   "device": null,
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_30.html",
+   "title": "ديب فريزرألكتروستار خمسة درج  للأرشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_23.html",
+   "title": "للارشيف ميكروويف تم التعديل على لوحة الكنترول",
+   "device": "ميكروويف",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/14.html",
+   "title": "للارشيف ثلاجه يوجين 14 قدم",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_12.html",
+   "title": "ثلاجه نيكاي للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/rfne260k13b.html",
+   "title": "للارشيف ديب فريزر بيكو rfne260k13b",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_19.html",
+   "title": "الثرموستات الثلاثه طرف",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 1,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_37.html",
+   "title": "الفولتج ريلاي او ريلاي الفولت",
+   "device": null,
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_21.html",
+   "title": "فريزر افترون  للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/lg.html",
+   "title": "الارشيف LG",
+   "device": null,
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_89.html",
+   "title": "طريقة توصيل الثرموستات الإلكتروني للتلاجه كريازي",
+   "device": "ثلاجة",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "ثرموستات",
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_17.html",
+   "title": "دوائر الميكروويف وصيانتها(اصلاح الميكروويف)",
+   "device": "ميكروويف",
+   "type": "دوائر ومخططات",
+   "images": 12,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_63.html",
+   "title": "تقويم وتشغيل",
+   "device": null,
+   "type": null,
+   "images": 0,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/60160-dora-dfa600m.html",
+   "title": "للارشيف فريزر دورا 60×160افقى dora dfa600m",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_95.html",
+   "title": "الأرشيف ثلاجة إليكتروستار",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post.html",
+   "title": "للأرشيف ثلاجة سامسونج انفيرتر",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 24,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_8.html",
+   "title": "ثلاجه باناسونيك للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/ag-18nf368.html",
+   "title": "للارشيف ثلاجة ag-18nf368",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_7.html",
+   "title": "للارشيف تلاجه سامسونج",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/nikai.html",
+   "title": "للارشيف ثلاجة nikai",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_16.html",
+   "title": "ويربول للارشيف",
+   "device": null,
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_3.html",
+   "title": "للارشيف ثلاجة بيبسى",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_2.html",
+   "title": "للارشيف ثلاجه وايت بوينت",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 26,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/2.html",
+   "title": "ثلاجه عرض 2باب سوبر جينرال للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_31.html",
+   "title": "طول وقطر الكابللري المناسب للتطبيق",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الاعاقة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/450.html",
+   "title": "ثلاجة 450 لتر وايت ويل بها تسريب داخلي",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 28,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/blog-post_22.html",
+   "title": "للأرشيف  يونيون اير",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_19.html",
+   "title": "ثلاجه الكتا للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_12.html",
+   "title": "للأرشيف ثلاجة چينرال",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_6.html",
+   "title": "للأرشيف ..  تلاجة بوش",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/r600.html",
+   "title": "للارشيف ثلاجة وايت وايل انفيرتر ديجيتال R600",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/r-v625ps3k.html",
+   "title": "للارشيف ثلاجة هيتاشى r-v625ps3k",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_79.html",
+   "title": "الأرشيف تلاجه سامسونج",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_10.html",
+   "title": "للارشيف ثلاجة وايت بوينت",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_30.html",
+   "title": "فريزر فريش صندوق للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_25.html",
+   "title": "جينرال انفيرتر للأرشيف",
+   "device": null,
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/10.html",
+   "title": "تلاجة يونيون إير 10 قدم",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/westpoint.html",
+   "title": "للارشيف ثلاجة westpoint",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/16.html",
+   "title": "للارشيف ثلاجه جولدي 16قدم نو فروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/tn1900.html",
+   "title": "للارشيف ثلاجه بيسك tn1900",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_21.html",
+   "title": "بيانات محولات أفران الميكروويف",
+   "device": "ميكروويف",
+   "type": "بيانات ومواصفات",
+   "images": 24,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/339-r600.html",
+   "title": "للأرشيف تلاجة إلكتروستار ديفروست 339 لتر فريون R600",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_16.html",
+   "title": "فريزر افقي",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_59.html",
+   "title": "الفرق بين مخطط الامريكى واليبانى لى دائرة النوفروست",
+   "device": "سخان",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_83.html",
+   "title": "تلاجه سامسونج للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_14.html",
+   "title": "الأرشيف ثلاجة الاسكا دي فروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/02/blog-post_14.html",
+   "title": "للارشيف كريازي الكارته الحديثة بزر",
+   "device": null,
+   "type": "الكروت واللوحات",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/r410a.html",
+   "title": "الدليل المرجعي السريع لفريون R410A",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 2,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_70.html",
+   "title": "الطريقة الصحيحة لتركيب تكييف اسبلت",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 36,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_9.html",
+   "title": "طريقة توصيل موتور مروحة وحدة داخلية على لوحة جوكر (كارتة صينى)",
+   "device": null,
+   "type": "الكروت واللوحات",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_8.html",
+   "title": "أرشيف ثلاجة تورنيدو",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_7.html",
+   "title": "للأرشيف ثلاجة فريش",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 20,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_42.html",
+   "title": "للأرشيف ثلاجة هيتاشى",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/3.html",
+   "title": "الدائرة الكهربية للثلاجة البابين في حالة وجود سخانات الثلاجة الديفروست والترموستات 3 طرف",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "ثرموستات",
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_4.html",
+   "title": "طرق البحث عن قدرة الكباسات المحكمة الغلق وكيفية قراءة الكتالوج",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 8,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post.html",
+   "title": "طريقة تحديد اى كابلارى بلعاقة",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "الاعاقة",
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_2.html",
+   "title": "معلومات مفيدة",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 0,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_49.html",
+   "title": "للارشيف تلاجه ايديال",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/blog-post_1.html",
+   "title": "الارشيف ثلاجة شوكولاته",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_72.html",
+   "title": "للأرشيف ثلاجة سامسونج",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_27.html",
+   "title": "ثلاجه هيتاشي",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_6.html",
+   "title": "الموضوع عن كارتة الغسالة الاوتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "الكروت واللوحات",
+   "images": 10,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_41.html",
+   "title": "وير بول للارشيف",
+   "device": null,
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_24.html",
+   "title": "اختبار أجزاء الثلاجة توشيبا المحلى",
+   "device": "ثلاجة",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_46.html",
+   "title": "ثلاجه شارب للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_92.html",
+   "title": "للارشيف ثلاجه توشيبا",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_81.html",
+   "title": "ايس ميكر  للارشيف",
+   "device": null,
+   "type": null,
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_86.html",
+   "title": "للأرشيف  ثلاجة هيتاشي  تايمر وليست كارته",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_29.html",
+   "title": "ثلاجه سوبر جينرال ديفروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_58.html",
+   "title": "ويست بوينت للارشيف نوفروست",
+   "device": null,
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_18.html",
+   "title": "للارشيف نيكاي",
+   "device": null,
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/lg.html",
+   "title": "للأرشيف  ثلاجة LG",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/kaesar.html",
+   "title": "للارشيف ثلاجه KAESAR",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/k50-k54-k59.html",
+   "title": "K50, k54, k59  رموز الثرموستات",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_17.html",
+   "title": "للأرشيف  تلاجه كريازي",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_14.html",
+   "title": "النبضة الراجعة.",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 4,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_16.html",
+   "title": "ديب فريزر توشيبا للأرشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_13.html",
+   "title": "ثلاجة  عرض الحلويات",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_70.html",
+   "title": "للأرشيف ديب فريزر باساب",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_51.html",
+   "title": "كيفيه تغيير كابلري التكييف",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 6,
+   "labels": [
+    "الاعاقة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_15.html",
+   "title": "ديب فريزر الكتروستار خمسة درج  للأرشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_75.html",
+   "title": "الارشيف ثلاجه ويرلبول امريكى",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/e550n.html",
+   "title": "للارشيف ثلاجة كريازى e550n",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_59.html",
+   "title": "للأرشيف ديب فريزر بيكو ٧ درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_10.html",
+   "title": "للارشيف  ثلاجه حلويات",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_9.html",
+   "title": "للارشيف ثلاجة يونيون اير باب واحد",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/11/blog-post_7.html",
+   "title": "للأرشيف  ديب فريزر باساب",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 20,
+   "labels": [
+    "الاعاقة",
+    "الداتا",
+    "الكابلارى",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/227.html",
+   "title": "بينات وتعديل على  ثلاجة جولدي 227 لتر",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الداتا",
+    "الكابلارى",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/300.html",
+   "title": "للأرشيف   زانوسي أوشن ديب فريزر أفقي   300 لتر",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/300-r600.html",
+   "title": "عمل قميص لديب فريزر باساب 300 لتر فريون r600",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 16,
+   "labels": [
+    "الاعاقة",
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_19.html",
+   "title": "للأرشيف تلاجة جولدي",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/plc.html",
+   "title": "للأرشيف .. تكييف بتاع لوحة كهرباء ( بانل PLC )",
+   "device": "تكييف",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_41.html",
+   "title": "عطل كرت غساله يورو لوكس",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 20,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_12.html",
+   "title": "للارشيف ديب فريزر ألاسكا ٧ درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/de.html",
+   "title": "كرت غساله سامسونج جنرال ماتيك  ..العطل ظهور رمز  DE",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 16,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_10.html",
+   "title": "هنتكلم عن الميكروويف",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_6.html",
+   "title": "للارشيف ثلاجة عرض شوكلاتة",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_21.html",
+   "title": "للارشيف ديب فريزر نو فروست الكتروستار ٦ درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/5.html",
+   "title": "فريزر 5 درج الاسكا ديفروست للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_65.html",
+   "title": "ارشيف ثلاجه كريازي ديفروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_28.html",
+   "title": "الكابلري والإعاقة",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 8,
+   "labels": [
+    "الاعاقة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/2.html",
+   "title": "فريزر  راسى 2 باب",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الاعاقة",
+    "الداتا",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/155.html",
+   "title": "ديب فريزر افقى بيكو 155سم",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/16-r600.html",
+   "title": "تحوير قميص فريز لمجمدة 16 قدم  تعمل  بغاز r600",
+   "device": null,
+   "type": "أطراف التوصيل",
+   "images": 10,
+   "labels": [
+    "الاعاقة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_64.html",
+   "title": "طريقة حساب الاعاقة وتوصيل العداد",
+   "device": "ثلاجة",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/404.html",
+   "title": "قياس الاعاقه لفريون 404",
+   "device": "ديب فريزر",
+   "type": "أطراف التوصيل",
+   "images": 2,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_24.html",
+   "title": "دوائر الاذابة النوفروست",
+   "device": "سخان",
+   "type": "دوائر ومخططات",
+   "images": 16,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/140.html",
+   "title": "تركيب قميص  فريزر آلاسكا 140 لتر",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 12,
+   "labels": [
+    "الاعاقة",
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_21.html",
+   "title": "للأرشيف تلاجة فريجيدير أمريكي",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/5.html",
+   "title": "فريزر متسوبيشي 5درج للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_14.html",
+   "title": "اصعب الاعطال التي تأتينا هي نقاط اللحام الجافه",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 6,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_13.html",
+   "title": "للأرشيف ... ثلاجة هيتاشي نوفروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_9.html",
+   "title": "للارشيف ديب فريزر نوفروست ماركه كيلفينيتور",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_83.html",
+   "title": "إذا تم تغيير الكابلرى بدون مراعاة مقاسات الكابلرى القديم حيحصل إيه",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 0,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_88.html",
+   "title": "الفرق بين النظام الامريكي و النظام الياباني في دوائر النوفروست",
+   "device": null,
+   "type": null,
+   "images": 2,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_7.html",
+   "title": "ثلاجه دايوا للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_6.html",
+   "title": "للأرشيف ثلاجة وايت ويل انفيرتر",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/10.html",
+   "title": "للأرشيف  تلاجة إيديال 10 قدم",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/blog-post_5.html",
+   "title": "للأرشيف  ديب فريزر آلاسكا رأسي",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/09/6.html",
+   "title": "للارشيف ديب فريزر السكا 6درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/08/blog-post_24.html",
+   "title": "للارشيف ثلاجة دولاب جنيرال",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/08/blog-post_10.html",
+   "title": "ثلاجة فريش نوفروست للأرشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/08/16.html",
+   "title": "للأرشيف ثلاجة توشيبا 16 ق .. ثلاثة أبواب",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/08/6.html",
+   "title": "للأرشيف ديب فريزر إلكتروستار 6 أدراج نوفروست",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/08/134-100.html",
+   "title": "ديب فريزر الاسكا 134 لتر 100وات",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "الاعاقة",
+    "الداتا",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/08/blog-post_72.html",
+   "title": "الأرشيف تلاجه شارب اربع أبواب",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_21.html",
+   "title": "ديب فريزر وايت ويل ديجيتال  للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/08/blog-post_2.html",
+   "title": "ارشيف ثلاجه توشيبا نوفروست",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/07/blog-post_81.html",
+   "title": "ارقام وكود ثرموستات قسيس برازر",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 6,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/07/blog-post_13.html",
+   "title": "للأرشيف ... تلاجه إيديال بريما",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/07/blog-post_6.html",
+   "title": "للأرشيف ديب فريزر وايت ويل رأسي",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/07/blog-post_5.html",
+   "title": "للارشيف فريزر افقي بساب",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/07/7.html",
+   "title": "للارشيف فريزر كريازي 7 درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/07/blog-post_4.html",
+   "title": "ديب فريزر كريازي للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/06/blog-post_8.html",
+   "title": "ثلاجه الكتروستار.  كباس ماليزي",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 8,
+   "labels": [
+    "الاعاقة",
+    "الداتا",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/06/340.html",
+   "title": "بيانات تلاجه إيديال 340 نوفروست",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/06/blog-post_59.html",
+   "title": "ديب فريزر الكتروستار طول وقطر الكابلرى",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 0,
+   "labels": [
+    "الاعاقة",
+    "الداتا",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/05/339.html",
+   "title": "للأرشيف تلاجة إلكتروستار ديفروست 339 لتر",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/05/blog-post_16.html",
+   "title": "الاعاقة تلاجه إيديال جراند",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "الاعاقة",
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/05/blog-post.html",
+   "title": "ثلاجة عرض صنع تركي ماركة أوغور",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 10,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/05/es241.html",
+   "title": "للأرشيف  ديب فريزرes241",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/05/r600.html",
+   "title": "فريزر جاك نو فروست R600",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/05/blog-post_5.html",
+   "title": "للارشيف فريزر سوناكس",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/08/blog-post_28.html",
+   "title": "طريقة توصيل لوحه  مفاتيح الديب فريزر",
+   "device": "ديب فريزر",
+   "type": "أطراف التوصيل",
+   "images": 16,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/05/blog-post_93.html",
+   "title": "ارشيف ثلاجة ايديال باب واحد",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_43.html",
+   "title": "الكتروستار للارشيف كباس بمكثف تشغيل ٥",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 20,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_24.html",
+   "title": "فريزر٦ درج كريازي",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_87.html",
+   "title": "للارشيف ثلاجه هيتاشى انفرتر",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_23.html",
+   "title": "فريزر الكتروستار للارشيف",
+   "device": "ديب فريزر",
+   "type": "دوائر ومخططات",
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_52.html",
+   "title": "للارشيف ديب فريزر ايديال زانوسي ٦ درج",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_21.html",
+   "title": "ثلاجه شارب للارشيف",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_15.html",
+   "title": "للأرشيف تلاجه إيديال إليجانس",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_6.html",
+   "title": "طريقة توصيل مكثف تقويم علي ريلاي إلكتروني معدل من الداخل",
+   "device": null,
+   "type": "أطراف التوصيل",
+   "images": 10,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/klwo.html",
+   "title": "فريزر klwo للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_5.html",
+   "title": "كريازي للارشيف",
+   "device": null,
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_2.html",
+   "title": "ثلاجه كريازي للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_50.html",
+   "title": "ثلاجه سيتال للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/aht.html",
+   "title": "فريزر AHT للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_68.html",
+   "title": "ثلاجه الكتروستار للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_80.html",
+   "title": "فريزر الكتروستار خمس درج للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_15.html",
+   "title": "فريزر الاسكا للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/3.html",
+   "title": "مبرد مياه 3 حنفيه",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 8,
+   "labels": [
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_88.html",
+   "title": "إرشادات التركيب والمسافات المكيف الاسبلت",
+   "device": "تكييف",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_67.html",
+   "title": "المواصفات الفنية لتكييفات شارب تورنادو",
+   "device": "تكييف",
+   "type": "بيانات ومواصفات",
+   "images": 42,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_65.html",
+   "title": "تحويل الكارتة الى تايمر للثلاجة",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 10,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_4.html",
+   "title": "للأرشيف تلاجه آلاسكا",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/03/blog-post_28.html",
+   "title": "ديب فريزر كريازي للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 23,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/blog-post_14.html",
+   "title": "نبذة عن لوحة تحكم المكيف",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 8,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/zanussi-waching-machine-repair.html",
+   "title": "تعلم صيانة غسالات زانوسى الحديثة Zanussi waching machine repair",
+   "device": "غسالة ملابس",
+   "type": "دوائر ومخططات",
+   "images": 0,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/service-manual-ewm-1000-aeg.html",
+   "title": "دليل الخدمة الصيانة غسالة زانوسى SERVICE MANUAL  EWM 1000 AEG",
+   "device": "غسالة ملابس",
+   "type": null,
+   "images": 52,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/diagnostics-fault-finding.html",
+   "title": "التشخيص والتشويه الخاطئ لغسالة زانوسى DIAGNOSTICS & FAULT FINDING",
+   "device": "غسالة ملابس",
+   "type": null,
+   "images": 108,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/quick-guide-and-appliances-list.html",
+   "title": "دليل سريع وقائمة الأجهزة غسالة زانوسى quick guide and appliances list",
+   "device": "غسالة ملابس",
+   "type": null,
+   "images": 96,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/service-manual.html",
+   "title": "دليل الخدمة الصيانة غسالة زانوسى   SERVICE MANUAL",
+   "device": "غسالة ملابس",
+   "type": null,
+   "images": 78,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/blog-post_20.html",
+   "title": "المواصفات العامة  غسالة زانوسى",
+   "device": "غسالة ملابس",
+   "type": "بيانات ومواصفات",
+   "images": 210,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/blog-post_22.html",
+   "title": "للارشيف ثلاجه ايديال اليجانس",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 20,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/gree.html",
+   "title": "طريقة فك رموز مكيفات Gree",
+   "device": "تكييف",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/blog-post_94.html",
+   "title": "مكونات الدائرة الكهربية للثلاجة النوفروست في الثلاجات التي تعتمد في نظام تشغيلها على (التايمر)",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/blog-post_3.html",
+   "title": "جدول بأقطار وطول الأنابيب و الأمبير ومقطع الأسلاك الكهربائية على حسب الاستطاعة لعدة أنواع من المكيفات",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 10,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/01/embraco-tecumseh.html",
+   "title": "جدول للقياس الكابليري لضواغط امبراكو و تيكومسيه Embraco Tecumseh",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 12,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/01/dansat.html",
+   "title": "للارشيف ثلاجه DANSAT",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/01/blog-post_11.html",
+   "title": "غسالة هير العطل لايوجد شيء على الشاشة ولا يوجد أي ضوء ليد يدل على وجود تغذية",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 16,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/01/blog-post_53.html",
+   "title": "غسالة بيكو   العطل  بعد التشغيل تدور المضخة وتبقى في حالة الدوران ولا يعمل أي شيء آخر في الغسالة",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/01/blog-post_51.html",
+   "title": "للارشيف ثلاجه DANSAT",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/01/blog-post_27.html",
+   "title": "للارشيف ثلاجه إمجوى",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/icplus-902.html",
+   "title": "كتالوج برمجة ترموستات  ICPlus 902",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 48,
+   "labels": [
+    "الداتا",
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_19.html",
+   "title": "للارشيف مكيف شباك هاس",
+   "device": "تكييف",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/dixell-xr10cx.html",
+   "title": "ترجمة الديكسل DIXELL موديل XR10CX",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 0,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_43.html",
+   "title": "للارشيف ثلاجه دايو",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_60.html",
+   "title": "للارشيف ثلاجه يونكس",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_13.html",
+   "title": "للارشيف ثلاجه هاس",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_5.html",
+   "title": "للارشيف ثلاجه تاتنج فيتنامى",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_15.html",
+   "title": "بورد غسالة يورولوكس العطل : لا عمل ولا يوجد إضاءة اي  ليد ولا يوجد زمور",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 10,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_83.html",
+   "title": "",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/led.html",
+   "title": "الغسالة بمحرك انفرتر مدمج مع بورد انفرتر مركب على المحرك العطل : لا يعمل شيء ولا حتى إضاءة اي ليد LED",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 10,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_62.html",
+   "title": "نحو صيانة افضل",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 10,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_90.html",
+   "title": "للارشيف براده مياه الريف",
+   "device": null,
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_2.html",
+   "title": "جل من لايخطأ",
+   "device": "سخان",
+   "type": "الكروت واللوحات",
+   "images": 8,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_1.html",
+   "title": "ثلاجة كوكولا وطول الكابلرى وحجم الضاغط",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/eliwell-947.html",
+   "title": "شرح الثرموستات الديجيتال eliwell 947 م / محسن يوسف",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 9,
+   "labels": [
+    "الداتا",
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/samsung.html",
+   "title": "بورد مكيف SAMSUNG العطل : لا يعمل شيئا سوى",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 10,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/509072.html",
+   "title": "للارشيف ديب فريزر افقى الاسكا 50*90*72",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_26.html",
+   "title": "للارشيف ثلاجه جيبسون امريكى",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/aeg-led.html",
+   "title": "بورد غسالة AEG او وتار او زنوسي او عدة ماركات أخرى العطل : لا تعمل لا يوجد إضاءة اي LED",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 16,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/err3.html",
+   "title": "لا يتم القفل وبعد عدة ثوان تعطي Err3",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 18,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_7.html",
+   "title": "قصرت القفل او يقول لغيت القفل ولم تعمل الغسالة",
+   "device": "غسالة ملابس",
+   "type": "الكروت واللوحات",
+   "images": 4,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_11.html",
+   "title": "برادات انفرتر وميزاتها",
+   "device": null,
+   "type": "دوائر ومخططات",
+   "images": 12,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_24.html",
+   "title": "طريقة عمل غسالة الصحون (الجلاية).",
+   "device": "غسالة ملابس",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/lg.html",
+   "title": "تعديل دارة التغذية لغسالاات LG",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 26,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_5.html",
+   "title": "العطل محصور في دارة القفل وجرت عدة محاولات للإصلاح وتبديل ترياك",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 20,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_97.html",
+   "title": "للارشيف تلاجه يونيون اير",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/10/blog-post_29.html",
+   "title": "كيفية تحديد قدرات ضواغط التبريد",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/10/blog-post_13.html",
+   "title": "للارشيف ثلاجه يوجين",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/10/blog-post.html",
+   "title": "ديب فريزر نوفروست الكتروستار للارشيف",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_21.html",
+   "title": "الثرموستات بانواعه وكل مايشملها",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/10/hisense.html",
+   "title": "للارشيف ثلاجه Hisense ١٨ قدم",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/09/50-50.html",
+   "title": "ده ديب فريزر وايت بوينت 50 ف 50",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "بينات",
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/08/blog-post_42.html",
+   "title": "كيفية تحويل الكيلو واط إلى حصان",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/08/blog-post_43.html",
+   "title": "ثلاجه كريازي للارشيف",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 18,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/06/blog-post_55.html",
+   "title": "عمليات حسابية سهلة",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/blog-post_30.html",
+   "title": "دوره في التكييف شارب العربى دورة عن التركيب والصيانة كاملة للمهندس رافت ابراهيم",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 116,
+   "labels": [
+    "تركيب المكيف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/blog-post_29.html",
+   "title": "بورد براد تبريد عادي اظن انه من نوع فيستل",
+   "device": "غسالة ملابس",
+   "type": "الكروت واللوحات",
+   "images": 22,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/flow-control.html",
+   "title": "فلو كنترول  Flow Control",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/blog-post_20.html",
+   "title": "بيانات ثلاجه هيتاشى",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 22,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/blog-post_16.html",
+   "title": "بورد غسالة زيروات",
+   "device": "غسالة ملابس",
+   "type": "الكروت واللوحات",
+   "images": 8,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/lg-gr-b602q.html",
+   "title": "بيانات ثلاجه LG كورى GR-B602Q",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/ideal-zanussi-df-40-elgance.html",
+   "title": "IDEAL ZANUSSI DF 40 Elgance",
+   "device": null,
+   "type": null,
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/blog-post_14.html",
+   "title": "قد يتسبب ارتفاع جهد التغذية في المنازل عند كوارث تبدأ باحتراق جهاز ما او تنتهي بحريق في المنزل غسالة زيروات",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 14,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/electrolux.html",
+   "title": "بيانات ثلاجة إليكترولكس Electrolux",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/04/arcelik.html",
+   "title": "بيانات ثلاجة أرسيليك التركية  arcelik",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/3-es-170st.html",
+   "title": "بيانات  فريزر الكتروستار 3درج ES 170ST",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_29.html",
+   "title": "بورد غسالة بيكو او ارجرليك",
+   "device": "غسالة ملابس",
+   "type": "الكروت واللوحات",
+   "images": 14,
+   "labels": [
+    "اصلاح كروت"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/16.html",
+   "title": "بيانات ثلاجه مصانع حربيه 16قدم",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/kiriazi-e230.html",
+   "title": "بيانات  ديب فريزر كريازى نوفرست كارته Kiriazi  E230 5/3",
+   "device": "ديب فريزر",
+   "type": "الكروت واللوحات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_45.html",
+   "title": "بيانات ثلاجه سامسونج تايمر",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/550.html",
+   "title": "بينات ثلاجه بيبسي كوكاكولا 550لتر",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_20.html",
+   "title": "مواصفات وحدة التبريد للثلاجة عرض",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 3,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/hisense-rd65wrss.html",
+   "title": "بيانات ثلاجة هايسنس  Hisense rd65wrss",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/lg-600-gr-g602jlq.html",
+   "title": "بيانات ثلاجه LG كوري 600 لتر  GR-G602JLQ",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/6-es-260nf.html",
+   "title": "بيانات ديب فريزر الكتروستار نوفروست 6 درج   ES 260NF",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/kiriazi-l305.html",
+   "title": "بيانات ثلاجة كريازى  KIRIAZI  L305",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/refrigerateur-iris.html",
+   "title": "بينات تلاجه ايرس réfrigérateur  IRIS",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_13.html",
+   "title": "توصيلات ثلاجه كريازي نظام تايمر",
+   "device": "ثلاجة",
+   "type": "أطراف التوصيل",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/hisense-rd-578wr4ha.html",
+   "title": "بيانات ثلاجة هايسنس Hisense RD-578WR4HA",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/14-kiriazi-k350.html",
+   "title": "ثلاجه 14 كريازى ديفروست Kiriazi K350",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 18,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_12.html",
+   "title": "توصيلات ثلاجه كريازي بنظام الثرموديجيتال",
+   "device": "ثلاجة",
+   "type": "أطراف التوصيل",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/refrigerator-contessa-rd295s.html",
+   "title": "بينات ثلاجة refrigerator  contessa rd295s",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/14-gr-ef40.html",
+   "title": "بيانات ثلاجة توشيبا 14 قدم GR-EF40",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 14,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_9.html",
+   "title": "توصيلات ديب فريزر كريازي نظام كارتة",
+   "device": "ديب فريزر",
+   "type": "الكروت واللوحات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/135-walaska-ch140.html",
+   "title": "ديب فريزر أفقي 135 لتر من دابليو الاسكا  w.alaska CH140",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/lg-gr-8402rlcl.html",
+   "title": "تلاجة إل جي أنفرتر LG GR-b402RLCL",
+   "device": "ثلاجة",
+   "type": "أكواد أعطال",
+   "images": 18,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_40.html",
+   "title": "توصيلات ثلاجه كريازي نظام كارتة",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 2,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/gr-efv35.html",
+   "title": "بيانات ثلاجه توشيبا ٣باب نوفروست ١٦ قدم  GR-EFV35",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/es-210-st.html",
+   "title": "بيانات ديب فريزر الكتروستار ES 210 ST",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 5,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/14.html",
+   "title": "ثلاجة زانوسى 14",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/panasonic-qb77c16gpx5.html",
+   "title": "ارقام الريلاى والاوفرلود ضاغط panasonic  QB77C16GPX5",
+   "device": null,
+   "type": "الكروت واللوحات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/arston-de-330.html",
+   "title": "بيانات فريزر اريستون ARSTON DE-330",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/ugur-ugur-ucf-400.html",
+   "title": "ديب فريزر UGUR التركية ugur ucf 400",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/14-e335.html",
+   "title": "تلاجه 14 كريازى على كارته E335",
+   "device": "ثلاجة",
+   "type": "الكروت واللوحات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/ideal-340.html",
+   "title": "بيانات ثلاجه ١٢ قدم اديال IDEAL-340",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/elctrostar-es335-st.html",
+   "title": "بينات ثلاجه الكتروستار  elctrostar ES335 ST",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/blog-post_21.html",
+   "title": "بينات تلاجه عرض",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/no-frost-kiriazi-e335.html",
+   "title": "كريازي No Frost KIRIAZI E335",
+   "device": null,
+   "type": null,
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/e-250.html",
+   "title": "ديب فريزر كريازي نوفروست ٦ درج ديجيتال E250",
+   "device": "ديب فريزر",
+   "type": null,
+   "images": 18,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/alaska-ksd29.html",
+   "title": "بيانات ثلاجة الاسكا alaska ksd29",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/kiriazi-kh-335.html",
+   "title": "كريازى KIRIAZI  KH 335",
+   "device": null,
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/blog-post_16.html",
+   "title": "جدول لنموذج قوالب الثلج على حسب الاستطاعة",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/toshiba-gr-ef37.html",
+   "title": "ثلاجه توشيبا نوفروست ٣٥٧ لتر TOSHIBA GR-EF37",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/unionaire-rn-380.html",
+   "title": "ثلاجه يونيون اير  unionaire rn-380",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/concord.html",
+   "title": "بيانات ثلاجة كونكورد CONCORD",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/215-es-215-nf.html",
+   "title": "بيانات فريزر الكتروستار215لتر نوفروست ES 215 NF",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/ideal-zanussi.html",
+   "title": "ثلاجة ايديال زانوسى كومفورت IDEAL ZANUSSI",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/blog-post_11.html",
+   "title": "جدول بأنواع الزيوت المناسبة لوسائط وضواغط التبريد و اللذوجة المناسبة لكل نوع من الضواغط",
+   "device": "أجهزة صغيرة",
+   "type": "جداول وقياسات",
+   "images": 1,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/refrigerator-windsor.html",
+   "title": "بينات ثلاجة refrigerator windsor",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/whirlpool-cf62t-cf52t.html",
+   "title": "ثلاجة ويرلبول WHIRLPOOL CF62T-CF52T",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/3-16-gr-efv45.html",
+   "title": "ثلاجة توشيبا 3 باب 16 قدم GR-EFV45",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/white-whale.html",
+   "title": "ثلاجه وايت ويل نوفروست ١٨قدم white whale",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/nti800.html",
+   "title": "تلاجه جولدي والليبول وقدره ضاغط الشركه NTI800",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/blog-post_3.html",
+   "title": "تحويلات فنيه",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/kiriazi-e-230nd-43.html",
+   "title": "بيانات  ديب فريزر كريازى نوفرست كارته  Kiriazi   E 230ND 4/3",
+   "device": "ديب فريزر",
+   "type": "الكروت واللوحات",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/134a.html",
+   "title": "جدول لثلاجة كولا فريون 134a",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/concord-tn1700.html",
+   "title": "ثلاجه كونكورد CONCORD TN1700",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/kiriazi-e220.html",
+   "title": "بيانات  ديب فريزر كريازى Kiriazi  E220",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/241.html",
+   "title": "ديب فريزرماركة بساب 241 لتر",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 16,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/blog-post_15.html",
+   "title": "جدول باحجام مختلفة للثلاجات مقابل الاستطاعة بالحصان",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 1,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/kiriazi-e280.html",
+   "title": "كريازى KIRIAZI  E280",
+   "device": null,
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/electrostar-es320st.html",
+   "title": "بيانات ثلاجة الكتروستار ELectrostar es320st",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/270.html",
+   "title": "بيانات ديب فريزر الاسكا 270 لتر ch270",
+   "device": "ديب فريزر",
+   "type": "بيانات ومواصفات",
+   "images": 18,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/blog-post_9.html",
+   "title": "طريقه فك رموز الترموستات دانفوس",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "بينات",
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/304-gr-ef33.html",
+   "title": "توشيبا 304لتر نوفروست GR-EF33",
+   "device": null,
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/bosch.html",
+   "title": "بيانات ثلاجة Bosch",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/e-230v53.html",
+   "title": "كريازى E 230V5/3",
+   "device": null,
+   "type": null,
+   "images": 2,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/blog-post_42.html",
+   "title": "تحويلات مهمة لفني التبريد",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 1,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/daikin-vrv-iv_26.html",
+   "title": "البيانات الفنية مكيف دايكن( Daikin ) مكيف هواء بنظام vrv iv",
+   "device": "تكييف",
+   "type": "بيانات ومواصفات",
+   "images": 19,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/blog-post_24.html",
+   "title": "اهم الأمور التي يجب مرعتها في مبرد مياه",
+   "device": "ثلاجة",
+   "type": "دوائر ومخططات",
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/blog-post_2.html",
+   "title": "برمجه ثرموستات ديكسيل",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/hitachi-r-w660euk9.html",
+   "title": "براد هيتاشي ٤ ابواب hitachi r-w660euk9",
+   "device": null,
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/txrd-x482wa.html",
+   "title": "بيانات ثلاجه txrd-x482wa",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/2-384-sharp-sj-48c.html",
+   "title": "ثلاجة شارب 2 باب سيلفر بسعة 384 لتر sharp sj-48c",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/k330.html",
+   "title": "ثلاجة كريازى k330",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 20,
+   "labels": [
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/12-electrostar-es-339nf.html",
+   "title": "بيانات ثلاجه الكتروستار 12 قدم نوفروست  Electrostar es 339NF",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 30,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/blog-post.html",
+   "title": "شرح وحدة التحكم اللاسلكية (ريموت ) جهاز تكييف ميديا انفرتر",
+   "device": "تكييف",
+   "type": null,
+   "images": 1,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/11/media.html",
+   "title": "اعطال جهاز تكييف الهواء المنفصلة الحائطية  الانفرتر Media",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 4,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/10/404a-507.html",
+   "title": "جداول مقاسات غرف تجميد وتجميد للفريون 404a-507",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 8,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/10/blog-post_1.html",
+   "title": "جداول ضباط الحماية للضغط العالي و المنخفض",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 10,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/10/blog-post_24.html",
+   "title": "جدول بأهم التحويلات",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/10/e-180.html",
+   "title": "بينات ديب فريزر افقى كريازى E 180",
+   "device": "ديب فريزر",
+   "type": "أطراف التوصيل",
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/10/blog-post_12.html",
+   "title": "جدول مقاسات الكابلرى باحجام مختلفة",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 14,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/10/blog-post_42.html",
+   "title": "شرح انواع الثرموستات",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 34,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/09/blog-post_23.html",
+   "title": "جدول استطاعة تكييف لغرف حسب المساحة",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 3,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/09/blog-post_11.html",
+   "title": "جدول تحديد سعة مكثف  للثلاجة المنزلية refrigerator wire tube condenser",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 5,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/08/nt19l8.html",
+   "title": "بينات ثلاجة موديل nt19l8",
+   "device": "ثلاجة",
+   "type": "بيانات ومواصفات",
+   "images": 10,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/08/hvac.html",
+   "title": "المصطلحات في مجالنا تبريد وتكييف الهواء HVAC",
+   "device": "تكييف",
+   "type": null,
+   "images": 0,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/08/blog-post_4.html",
+   "title": "جدول الكابلري",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 14,
+   "labels": [
+    "الاعاقة",
+    "الكابلارى"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/06/blog-post_59.html",
+   "title": "جداول وارقام مهمة للتبريد",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/06/blog-post_26.html",
+   "title": "جدول أرقام الضواغط وانواعها",
+   "device": "بوتاجاز وفرن",
+   "type": "جداول وقياسات",
+   "images": 33,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/06/blog-post_41.html",
+   "title": "طريقه فك رموز الترموستات دانفوس",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 4,
+   "labels": [
+    "بينات",
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/05/hd.html",
+   "title": "موضوع الديب فريزر الجزيره البومبيه hd",
+   "device": "ديب فريزر",
+   "type": "دوائر ومخططات",
+   "images": 12,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/02/974.html",
+   "title": "برمجه الثرموستات الديجيتال 974 العادى",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/microwave-repair.html",
+   "title": "صيانة الميكروويف microwave repair",
+   "device": "ميكروويف",
+   "type": "دوائر ومخططات",
+   "images": 21,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/how-to-test-microwave-magnetron.html",
+   "title": "كيفية فحص الماجنترون في الميكروويف How to test a microwave magnetron",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/how-to-test-microwave-oven-transformer.html",
+   "title": "كيفية فحص محول الفولت العالي في الميكروويف How to Test Microwave Oven Transformer",
+   "device": "ميكروويف",
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_26.html",
+   "title": "كيفية فحص مكثف الميكروويف و فحص الدايود في الميكروويف",
+   "device": "ميكروويف",
+   "type": "جداول وقياسات",
+   "images": 11,
+   "labels": [
+    "ميكروويف"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_64.html",
+   "title": "المساحات المناسبه للقدرات المختلفه للتكييف و الأمبير المسحوب من الأجهزه",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 6,
+   "labels": [
+    "الداتا",
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_9.html",
+   "title": "دليل التركيبات والصيانة لأجهزة تكييف الهواء كارير وشارب",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_4.html",
+   "title": "الدائرة الكهربيه لجهاز شارب",
+   "device": "تكييف",
+   "type": "دوائر ومخططات",
+   "images": 30,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/11/blog-post_94.html",
+   "title": "جميع موديلات واكواد المواتير للكريازي",
+   "device": null,
+   "type": "أكواد أعطال",
+   "images": 2,
+   "labels": [
+    "الداتا",
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/10/blog-post_48.html",
+   "title": "الثرموستات",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/08/eliwell.html",
+   "title": "معاني الرموز الموجوده في  ثرموستات eliwell",
+   "device": "سخان",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/08/blog-post_13.html",
+   "title": "شرح الثرموديسك",
+   "device": "سخان",
+   "type": null,
+   "images": 4,
+   "labels": [
+    "دوائر كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/53qflt_25.html",
+   "title": "كارير برستيج 53QFLT",
+   "device": null,
+   "type": null,
+   "images": 8,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/blog-post_95.html",
+   "title": "الكابلرى لى اجهزه يونيون​ اير",
+   "device": "تكييف",
+   "type": "بيانات ومواصفات",
+   "images": 64,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/blog-post_16.html",
+   "title": "قدرة الضاغط بلنسبة لحجم الثلاجة او الديب فريزر",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 10,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/blog-post_28.html",
+   "title": "التشخيص الذاتى لاكتشاف أعطال كارير +شارب",
+   "device": "تكييف",
+   "type": "أكواد أعطال",
+   "images": 28,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/blog-post_63.html",
+   "title": "التوصيلات الكهربائية لاجهزة تكييف الهواء كارير+ شارب",
+   "device": "تكييف",
+   "type": "أطراف التوصيل",
+   "images": 32,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/blog-post_41.html",
+   "title": "أقطار وأطوال وصلات مواسير الفريون كارير + شارب",
+   "device": null,
+   "type": "قطع الغيار",
+   "images": 8,
+   "labels": [
+    "الداتا",
+    "بينات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/blog-post_55.html",
+   "title": "تحويلات مهمه فى وحدات القياس",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 1,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/blog-post_13.html",
+   "title": "تحويلات مهمة",
+   "device": "ثلاجة",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/eliwell.html",
+   "title": "شرح ثرموستات eliwell",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 89,
+   "labels": [
+    "الداتا",
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/04/eliwell_8.html",
+   "title": "معاني الرموز الموجوده في  ثرموستات eliwell",
+   "device": "سخان",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "الداتا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/02/blog-post_12.html",
+   "title": "تعريف الثرموستات",
+   "device": "تكييف",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "ثرموستات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/01/blog-post_1.html",
+   "title": "تحويلات هامة",
+   "device": null,
+   "type": "جداول وقياسات",
+   "images": 0,
+   "labels": [
+    "جداول وتحولات"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/10/test-mode-sj-gv58g-sj-gv58a.html",
+   "title": "test mode SJ-GV58G - SJ-GV58A",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "الثلاجات الديجتال",
+    "توشيبا",
+    "تيست مود ثلاجة",
+    "شارب"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2026/01/blog-post_20.html",
+   "title": "أسرار ثلاجة توشيبا من ميديا | التيست مود، الأعطال الشائعة، وديجرام كارتة التحكم",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 85,
+   "labels": [
+    "اعطال ثلاجة",
+    "توشيبا",
+    "تيست مود ثلاجة",
+    "ميديا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2026/01/haier-refrigerator.html",
+   "title": "أعطال ثلاجات هاير Haier Refrigerator",
+   "device": "ثلاجة",
+   "type": "أكواد أعطال",
+   "images": 19,
+   "labels": [
+    "اعطال ثلاجة",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة",
+    "هاير"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/03/troubleshooting.html",
+   "title": "استكشاف الأخطاء وإصلاحها ثلاجة سامسونج TROUBLESHOOTING",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "samsung",
+    "Test Mode",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/01/blog-post_13.html",
+   "title": "اسرار من داخل السوفت وير لثلاجه يونيون اير",
+   "device": "ثلاجة",
+   "type": null,
+   "images": 0,
+   "labels": [
+    "اعطال",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_79.html",
+   "title": "اعطال التلاجة اليونيون اير الديجيتال وتيست مود",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/blog-post_4.html",
+   "title": "اعطال الثلاجة اليونيون اير الديجيتال",
+   "device": "ثلاجة",
+   "type": "أكواد أعطال",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة",
+    "يونيون اير"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/04/e3.html",
+   "title": "اعطال ثلاجة هاى سينس والتيست مود",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/blog-post_68.html",
+   "title": "اعطال ثلاجه فريش",
+   "device": "ثلاجة",
+   "type": "أكواد أعطال",
+   "images": 8,
+   "labels": [
+    "اعطال",
+    "اعطال ثلاجة",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_23.html",
+   "title": "التست مود للثلاجة الهايسنس اللي بشاشه",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "اعطال",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_7.html",
+   "title": "التيست مود بالثلاجه الكريازي والديب فريزر رأسي كريازي",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/blog-post_21.html",
+   "title": "الثلاجة والديب فريزر الديجيتال",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "Inverter",
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة",
+    "شرح التبريد"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/10/gr-ef46z-gr-ef51z.html",
+   "title": "تجربة التسخين الاجبارى   ثلاجات توشيبا التي تعمل بتكنولوجيا الانفرتر GR-EF46Z - GR-EF51Z",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "توشيبا",
+    "تيست مود ثلاجة",
+    "شارب"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/11/blog-post_6.html",
+   "title": "تست مود اعطال الديب فريزر التاتش فريش",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/11/5.html",
+   "title": "تست مود اعطال ديب فريزر فريش 5 درج",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/02/blog-post_76.html",
+   "title": "تست مود الخاص بالديب فريزر الفريش",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/12/blog-post_8.html",
+   "title": "تست مود ثلاجات شارب واكواد الأعطال",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "اعطال",
+    "اعطال ثلاجة",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/05/7.html",
+   "title": "تست مود ديب فريزر وايت ويل 7 درج",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/8_3.html",
+   "title": "تست مود غسالة 8 ك توب لود ينونو اير",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "تيست مود ثلاجة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية",
+    "يونيون اير"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/03/blog-post_0.html",
+   "title": "تست مود و اعطال الخاصه للثلاجه والغساله التوشيبا",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود ثلاجة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_18.html",
+   "title": "تسيت مود للفريزر الزانوسي",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/01/blog-post_41.html",
+   "title": "تيست مود الوايت بوينت كارت صغير",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "Test Mode",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/12/blog-post_30.html",
+   "title": "تيست مود ثلاجة فريش",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "Test Mode",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/blog-post_24.html",
+   "title": "تيست مود ديب فريزر بيكو",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/rfne-312-e13s-rfne-280e13s-rfne260e13s.html",
+   "title": "تيست مود ديب فريزر بيكو  RFNE 312 E13S – RFNE 280E13S – RFNE260E13S",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/blog-post_10.html",
+   "title": "تيست مود فريزر ايبرنا",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/uf230-uf205_6.html",
+   "title": "تيست مود وإعادة ضبط  الديب فريزر يونون اير UF230 - UF205",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 12,
+   "labels": [
+    "Test Mode",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2024/05/blog-post.html",
+   "title": "تيست مود واعادة ضبط مصنع ثلاجه يونيون اير",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/blog-post_27.html",
+   "title": "تيست مود واعطال ثلاجة  بيكو",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/gn162420x.html",
+   "title": "تيست مود واعطال ثلاجة  بيكو GN162420X",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/gne-134590x-gnes59200x.html",
+   "title": "تيست مود واعطال ثلاجة  بيكو GNE 134590X - GNES59200X",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/rdne500e12ds-rcne520e20z-rdne505e10gb.html",
+   "title": "تيست مود واعطال ثلاجة  بيكو RDNE500E12DS – RCNE520E20Z – RDNE505E10GB - RCN520E22DX",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/11/blog-post_5.html",
+   "title": "تيست مود واعطال ثلاجة فريش",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/08/blog-post.html",
+   "title": "تيست مود واعطال ديب فريزر زانوسى التركي",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 20,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/10/fj-ec27_20.html",
+   "title": "تيست مود واعطال ديب فريزر شارب FJ-EC27",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/11/blog-post.html",
+   "title": "تيست مود واعطال ديب فريزر فريش شاشة بانل",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/04/blog-post_13.html",
+   "title": "طريقة التست مود فريزر فريش",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة",
+    "فريش"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/06/blog-post_21.html",
+   "title": "طريقة التست مود والاختبارات للتلاجة اليونيون اير",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/blog-post_3.html",
+   "title": "طريقة ريستارت ديب فريزر يونيون اير",
+   "device": "ديب فريزر",
+   "type": "جداول وقياسات",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/blog-post_68.html",
+   "title": "طريقة عمل تيست مود ريستارت لثلاجة يونيون اير",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة",
+    "يونيون اير"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/10/sj-pc48a-sj-pc58a.html",
+   "title": "طريقة عمل تيست مود لثلاجة شارب sj-pc48a sj-pc58a",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "توشيبا",
+    "تيست مود ثلاجة",
+    "شارب"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_33.html",
+   "title": "طريقه عمل تست مود لاختبار جميع أجزاء الفريزر التركي زانوسي وفريش و وايت بوينت",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/11/blog-post_12.html",
+   "title": "طريقه عمل تست مود لاختبار جميع أجزاء الفريزر التركي زانوسي وفريش ووايت بوينت",
+   "device": "ديب فريزر",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/4.html",
+   "title": "عمل تيست مود لتلاجة شارب 4 باب",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "الثلاجات الديجتال",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_11.html",
+   "title": "وضع الاختبار واعطال الثلاجة شارب",
+   "device": "ثلاجة",
+   "type": "تيست مود",
+   "images": 3,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود ثلاجة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2026/01/haier-washing-machine.html",
+   "title": "أعطال غسالات هاير Haier Washing Machine",
+   "device": "غسالة ملابس",
+   "type": "أكواد أعطال",
+   "images": 21,
+   "labels": [
+    "اعطال غسالة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية",
+    "هاير"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/test-mode-cxe-es-fp.html",
+   "title": "اختبار  Test Modeغسالات شارب  موديلات  تيست مود  CXE ES-FP",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 3,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/test-mode-es-fp-ax3-bx3-cx3.html",
+   "title": "اختبار  Test Modeغسالات شارب  موديلات  تيست مود ES-FP (AX3, BX3, CX3)",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 3,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/test-mode-es-v-70fx3-80gx3.html",
+   "title": "اختبار  Test Modeغسالات شارب  موديلات  تيست مود ES-V (70FX3, 80GX3)",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 3,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/test-mode.html",
+   "title": "اختبار Test Mode  غسالات تورنيدو",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/test-mode_0839945187.html",
+   "title": "اختبار الوظائف  Test Mode غسالة هوفر بدون بكرة برامج",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/test-mode_0901352007.html",
+   "title": "اختبار الوظائف  Test Mode غسالة هوفر تاتش",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/test-mode_0900626650.html",
+   "title": "اختبار الوظائف  Test Mode غسالة هوفر و كاندي ببكرة برامج",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/mode-test.html",
+   "title": "اختبار الوظائف Mode Test  مجفف الملابس",
+   "device": "مجفف",
+   "type": "أكواد أعطال",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/blog-post_1.html",
+   "title": "اطراف توصيل الكارتات واطراف لوك وليفل",
+   "device": null,
+   "type": "الكروت واللوحات",
+   "images": 184,
+   "labels": [
+    "Test Mode",
+    "بلى الغسالة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/02/blog-post_5.html",
+   "title": "اعادة برمجة غسالة ال جي",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/12/candy.html",
+   "title": "اعطال و تست مود غساله candy",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/blog-post_25.html",
+   "title": "اعطال وتست مود  الغساله الهوفر العربي",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/wda96143-wmb-9126l.html",
+   "title": "اعطال وتيست مود غسالة الملابس بيكو موديل WDA96143 - WMB 9126L",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/wmb-91263l.html",
+   "title": "اعطال وتيست مود غسالة الملابس بيكو موديل WMB 91263L",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/wmy-81230-slb1.html",
+   "title": "اعطال وتيست مود غسالة الملابس بيكو موديل WMY 81230 SLB1",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/wtv-7512xsc.html",
+   "title": "اعطال وتيست مود غسالة الملابس بيكو موديل WTV 7512XSC",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/02/top-loading.html",
+   "title": "اعطال وتيست مود غسالة الملابس بيكو موديل top loading",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/error-whirlpool-test-mode.html",
+   "title": "اعطال وضع الاختبار غسالة ويرلبول (error whirlpool test mode)",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 16,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال ثلاجة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/03/blog-post_2.html",
+   "title": "التست مود غسالة زانوسى فوق اتوماتيك الهيدروسونيك التوب اوتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/07/test-mode.html",
+   "title": "تست مود اغلب انواع الغسالات Test mode",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 41,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/11/blog-post_8.html",
+   "title": "تست مود جميع انواع الغسالات الاتوماتيك والفوق اتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 72,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/06/blog-post.html",
+   "title": "تست مود جميع انواع الغسالات تقريبا فوق اتوماتيك واتوماتك",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/lg_11.html",
+   "title": "تست مود غسالة LG فوق اتوماتك + الاعطال",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/blog-post_11.html",
+   "title": "تست مود غسالة زانوسى اكواتك",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/03/blog-post_66.html",
+   "title": "تست مود غسالة سامسونج",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/03/blog-post_52.html",
+   "title": "تست مود غسالة سامسونج",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/06/aw-dc130015001700-wbupe.html",
+   "title": "تست مود غسالة فوق اتوماتك توشيبا موديل AW DC1300,1500,1700 WBUPE",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/01/blog-post_57.html",
+   "title": "تست مود غسالة كاندى",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/wpw7810.html",
+   "title": "تست مود غسالة وايت بوينت موديل wpw7810",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/02/blog-post_1.html",
+   "title": "تست مود لغساله شارب اوتوماتيك +الاعطال",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "Test Mode",
+    "اعطال",
+    "اعطال غسالة",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/12/wpw8781-wpw8782.html",
+   "title": "تست مود وايت بوينت العبد موديل wpw8781 / wpw8782",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/03/blog-post.html",
+   "title": "تست مود يونيفرسال فوق اتوماتيك",
+   "device": null,
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_24.html",
+   "title": "تيست مود غسالات تورنيدو",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2023/09/zanussi.html",
+   "title": "تيست مود وإعادة برمجة غسلات زانوسى Zanussi",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/dp102-q102.html",
+   "title": "تيست موود غسالة شارب DP102 و Q102",
+   "device": "غسالة ملابس",
+   "type": "جداول وقياسات",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/tn09gdspes.html",
+   "title": "تيست موود غسالة شارب TN09GDSP–ES",
+   "device": "غسالة ملابس",
+   "type": "الكروت واللوحات",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/02/blog-post_18.html",
+   "title": "تيست موود و أزرار خاصة فى غسالات الفوق أوتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 16,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/08/siemens.html",
+   "title": "شرح التست مود غسالة سيمنس siemens",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/10/blog-post_11.html",
+   "title": "طريقة عمل فورمات لغسالة توشيبا",
+   "device": "غسالة ملابس",
+   "type": null,
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2026/01/blog-post_77.html",
+   "title": "غسالة الأطباق ميديا – دليل الاستخدام والأعطال الشائعة في مصر",
+   "device": "غسالة أطباق",
+   "type": "أكواد أعطال",
+   "images": 49,
+   "labels": [
+    "اعطال غسالة",
+    "توشيبا",
+    "تيست مود غسالة",
+    "ميديا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2026/01/blog-post_25.html",
+   "title": "غسالة ميديا توشيبا تحميل أمامي أوتوماتيك – شرح فني شامل",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 48,
+   "labels": [
+    "اعطال غسالة",
+    "توشيبا",
+    "تيست مود غسالة",
+    "ميديا"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2022/03/lg_26.html",
+   "title": "كيفية تختبر أجزاء الغسالة LG بدون حمل",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 4,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/03/blog-post_47.html",
+   "title": "وايت ويل تست مود",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/05/blog-post_2.html",
+   "title": "وضع اختبار غسالة الكترولوكس",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/12/ariston-aqsd-aqxd-aqxxd.html",
+   "title": "وضع الاختبار على الغسالات ARISTON AQSD AQXD AQXXD",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 6,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/10/ariston-avsf-avf-bsf-avf.html",
+   "title": "وضع الاختبار على الغسالات ARISTON AVSF. A.V.F. ، BSF ، A.V.F",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2021/12/lg.html",
+   "title": "وضع الاختبار على غسالة ماركة LG",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/11/blog-post_6.html",
+   "title": "وضع الاختبار غسالة سامسونج اتوماتيك",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/02/lg.html",
+   "title": "وضع الاختبار لغسالة  LG",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/10/lg_83.html",
+   "title": "وضع الاختبار لغسالة  LG توب لود",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/10/blog-post_61.html",
+   "title": "وضع الاختبار لغسالة  بوش وطريقة فك القفل البلوك نفس الطريقه",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/09/blog-post_12.html",
+   "title": "وضع الاختبار لغسالة  بيكو بدون شاشه",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/12/blog-post_0.html",
+   "title": "وضع الاختبار لغسالة  بيكو شاشه جانبيه",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/11/blog-post_21.html",
+   "title": "وضع الاختبار لغسالة  بيكو وأرشلك  وطريقة الغاء البرنامج",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2019/01/iz7ms_7.html",
+   "title": "وضع الاختبار لغسالة  زانوسي Iz7ms",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 8,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/12/beko.html",
+   "title": "وضع الاختبار لغسالة Beko",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/02/lg_8.html",
+   "title": "وضع الاختبار لغسالة LG",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/10/lg_16.html",
+   "title": "وضع الاختبار لغسالة LG",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/12/blog-post_82.html",
+   "title": "وضع الاختبار لغسالة توشيبا توب لود",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/11/blog-post_26.html",
+   "title": "وضع الاختبار لغسالة دايو",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/12/blog-post_39.html",
+   "title": "وضع الاختبار لغسالة دايو تحميل علوى",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/02/zanussi.html",
+   "title": "وضع الاختبار لغسالة زانوسى zanussi",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/12/blog-post_30.html",
+   "title": "وضع الاختبار لغسالة سامسونج تحميل علوى موديل قديم",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/10/blog-post_18.html",
+   "title": "وضع الاختبار لغسالة فيستل",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/10/lg_17.html",
+   "title": "وضع الاختبار لغسالة مجفف LG",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2017/10/blog-post_47.html",
+   "title": "وضع الاختبار لغسالةسامسونج  موديل حديث",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 0,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2020/12/test-mode.html",
+   "title": "وضع الاختبار لمعظم الغسلات ( تست مود ) Test mode",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 3,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_48.html",
+   "title": "وضع الاختبار واعطال  الغسالة التوشيبا",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_50.html",
+   "title": "وضع الاختبار واعطال الغسالة التورنادو",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 1,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_35.html",
+   "title": "وضع الاختبار واعطال الغسالة الهوفر",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  },
+  {
+   "url": "https://www.ctechnician.com/2018/01/blog-post_73.html",
+   "title": "وضع الاختبار واعطال الغسالة شارب",
+   "device": "غسالة ملابس",
+   "type": "تيست مود",
+   "images": 2,
+   "labels": [
+    "Test Mode",
+    "تيست مود غسالة",
+    "غسالات واجهزة كهربائية"
+   ]
+  }
+ ]
+}
