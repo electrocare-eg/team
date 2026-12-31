@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=232";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=232";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=233";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=233";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=232", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=233", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=232", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=233", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=232", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=233", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=232", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=233", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -449,11 +449,18 @@ export async function renderDiagComponents(devKey) {
     const compCards = list.length
       ? list.map((c) => {
         const undoc = c.status === "not_documented_for_model";
+        const conflicted = !!c.conflict;
+        const title = (c.component_type || "—") + (c.variant_label ? " — " + c.variant_label : "");
         return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px" },
-          el("div", { class: "t-title" }, c.component_type || "—"),
+          el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, title)),
           undoc
             ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, "مش موثقة للموديل ده")
-            : el("div", {}, ...(c.specs || []).map(specLine)),
+            : conflicted
+              ? el("div", {},
+                  el("div", { class: "t-meta", style: "margin-top:8px;color:#8a6200;background:#fff7e6;padding:10px;border-radius:10px" },
+                    el("bdi", { dir: "auto", class: "bidi" }, c.display_value || c.conflict_note || "قيمتان في الدليل — راجع قبل الحكم")),
+                  ...(c.specs || []).map(specLine))
+              : el("div", {}, ...(c.specs || []).map(specLine)),
           c.note ? el("div", { class: "t-meta", style: "margin-top:8px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, c.note)) : null);
       })
       : [el("div", { class: "ds-card" }, el("div", { class: "t-title" }, "قايمة المكوّنات مش متوفرة للموديل ده"))];
