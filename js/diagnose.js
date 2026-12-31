@@ -1,7 +1,7 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=190";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=190";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=191";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=191";
 
 let K = null;
 async function kb() {
@@ -101,7 +101,7 @@ function showGeneral(k, devKey) {
   const gens = (k.general_causes || {})[devKey] || [];
   openSheet("أسباب عامة", (k.diagnosis[devKey] || {}).device || "", () => el("div", {},
     ...gens.map((c) => el("div", { class: "ds-card" },
-      el("div", { class: "t-title" }, c.cause),
+      el("bdi", { dir: "auto", class: "t-title", style: "display:block" }, c.cause),
       el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + (c.check || "—")),
       el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + (c.part || "—"))))));
 }
@@ -167,7 +167,7 @@ export async function renderDiagRun(devKey, symKey) {
     restBox.replaceChildren(...rest.map((c) => {
       const st = stats(c.id);
       return el("div", { class: "ds-card" },
-        el("div", { class: "t-title" }, c.cause),
+        el("bdi", { dir: "auto", class: "t-title", style: "display:block" }, c.cause),
         el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + (c.check || "—")),
         el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + (c.part || "—")),
         c.field_note ? el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" }, "من الشغل الحقيقي: " + c.field_note) : null,
@@ -183,7 +183,7 @@ export async function renderDiagRun(devKey, symKey) {
         el("div", { class: "t-meta", style: "margin-top:6px;color:#8f2222" }, sym.safety_alert)) : null,
       top ? el("div", { class: "ds-card", style: "padding:20px" },
         el("div", { class: "t-meta" }, "أرجح حاجة"),
-        el("div", { class: "t-title", style: "font-size:19px;margin:6px 0 12px;line-height:1.55" }, top.cause),
+        el("bdi", { dir: "auto", class: "t-title", style: "font-size:19px;margin:6px 0 12px;line-height:1.55;display:block" }, top.cause),
         el("div", { class: "t-meta" }, "اتأكد: " + (top.check || "—")),
         el("div", { class: "t-meta", style: "margin-top:6px" }, "القطعة: " + (top.part || "—")),
         top.field_note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "من الشغل الحقيقي: " + top.field_note) : null,
@@ -194,7 +194,7 @@ export async function renderDiagRun(devKey, symKey) {
         el("button", { class: "btn block", style: "background:transparent;color:var(--mut);margin-top:6px", onclick: () => { removed.add(top.id); render(); } }, "مش عارف — وريني اللي بعده")) : emptyState("كل الأسباب اتفحصت وطلعت سليمة — راجع الجهاز من الأول."),
       rest.length ? el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { removed.add(top.id); render(); } },
         el("div", { class: "t-meta" }, "أرجح حاجة تانية"),
-        el("div", { class: "t-title", style: "margin-top:4px" }, rest[0].cause),
+        el("bdi", { dir: "auto", class: "t-title", style: "margin-top:4px;display:block" }, rest[0].cause),
         el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + (rest[0].part || "—"))) : null,
       rest.length ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:14px", onclick: () => { restBox.hidden = !restBox.hidden; } },
         el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "باقي الأسباب الممكنة (" + arNum(rest.length) + ")")),
