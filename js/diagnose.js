@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=235";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=235";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=236";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=236";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=235", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=236", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=235", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=236", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=235", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=236", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=235", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=236", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -796,6 +796,7 @@ export async function renderDiagCode(brand, code) {
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort();
   const out = el("div", {});
   let heavyIdx = null, causeName = null, extraCause = null, extraS = () => "";
+  let MEAS = [], causePart = null;
   const brandSel = el("select", {}, el("option", { value: "" }, "اختار الماركة"), ...brands.map((b) => el("option", { value: b }, b)));
   const codeInput = el("input", { dir: "ltr", placeholder: "اكتب الكود (مثال: E15)", value: code || "" });
   if (brand && brands.includes(brand)) brandSel.value = brand;
@@ -823,7 +824,28 @@ export async function renderDiagCode(brand, code) {
         (c.nt || (h && h.note)) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, (c.nt || h.note)) : null,
         (c.ma || (h && h.machine_action)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الجهاز بيعمل إيه: " + (c.ma || h.machine_action)) : null,
         (c.rs || (h && h.reset)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "إعادة الضبط: " + (c.rs || h.reset)) : null,
-        names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null);
+        names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null,
+        (() => {
+          if (!MEAS.length || !causePart || !ids.length) return null;
+          const devN = norm(c.d || "");
+          const found = [];
+          for (const id of ids) {
+            const part = causePart.get(id);
+            if (!part) continue;
+            const np = norm(part);
+            for (const m of MEAS) {
+              if (norm(m.brand) !== norm(c.b || "") && norm(m.brand) !== norm(brandSel.value)) continue;
+              const md = norm(m.device || "");
+              if (devN && md && !md.includes(devN) && !devN.includes(md)) continue;
+              const mi = norm(m.item || "");
+              if (!mi || !(mi.includes(np) || np.includes(mi))) continue;
+              if (!found.includes(m)) found.push(m);
+            }
+          }
+          if (!found.length) return null;
+          return el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" },
+            ...found.map((m) => el("div", { style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "قياس " + m.item + ": " + (m.procedure || "") + (m.expected ? " — المتوقع: " + m.expected : "")))));
+        })());
     }));
   };
   codeInput.addEventListener("input", run);
@@ -834,6 +856,7 @@ export async function renderDiagCode(brand, code) {
   if (code) run();
   kbExtra().then((e) => {
     if (!e) return;
+    MEAS = e.measurements || [];
     extraCause = {};
     const ids = Object.keys(e.causes || {});
     for (let i = 0; i < ids.length; i++) {
@@ -847,6 +870,8 @@ export async function renderDiagCode(brand, code) {
     if (!k) return;
     heavyIdx = buildCodeIndex(k.error_codes || []);
     causeName = buildCauseMap(k);
+    causePart = new Map();
+    for (const dev of Object.values(k.diagnosis || {})) for (const sy of (dev.symptoms || [])) for (const c of (sy.causes || [])) if (c.part) causePart.set(c.id, c.part);
     if (brandSel.value && codeInput.value.trim()) run();
   });
   return page;
