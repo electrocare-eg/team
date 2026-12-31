@@ -1,6 +1,6 @@
 /* فريزر عرض AHT — بيانات المصنع + الوحدة المصوّرة + الضاغطات + الكنترولر + الأعطال.
    null يعني غير مؤكد/غير موجود في مصدر موثوق — بيتعرض «—»، مفيش تخمين. */
-import { el, arNum, loadingState, emptyState } from "./ui.js?v=139";
+import { el, arNum, loadingState, emptyState } from "./ui.js?v=140";
 
 let DATA = null;
 const nz = (v) => (v === null || v === undefined || v === "" ? "—" : v);
@@ -22,7 +22,7 @@ const label = (k) => LBL[k] || k;
 
 async function load() {
   if (DATA) return DATA;
-  DATA = await fetch("./seed/display_freezer.json?v=139").then((r) => r.json()).catch(() => null);
+  DATA = await fetch("./seed/display_freezer.json?v=140").then((r) => r.json()).catch(() => null);
   return DATA;
 }
 
@@ -40,13 +40,14 @@ export async function renderAHT() {
   const v = d.verified_field_unit || {};
   const plate = v.plate || {};
   let fam = 0;
+  const fams = (d.families || []).filter((f) => (f.models || []).length);
 
   const draw = () => {
-    const family = (d.families || [])[fam] || {};
+    const family = fams[fam] || {};
     page.replaceChildren(
       el("button", { class: "back", onclick: () => location.hash = "#/techguide" }, "→ رجوع لدليلك الفني"),
       el("h2", { class: "title" }, "فريزر عرض — AHT"),
-      el("div", { class: "subtitle" }, (d.brand || "") + " · " + arNum((d.families || []).reduce((n, f) => n + (f.models || []).length, 0)) + " موديل في " + arNum((d.families || []).length) + " عائلات"),
+      el("div", { class: "subtitle" }, (d.brand || "") + " · " + arNum(fams.reduce((n, f) => n + (f.models || []).length, 0)) + " موديل في " + arNum(fams.length) + " عائلات"),
       el("div", { class: "card", style: "background:#FFF6E5" },
         el("div", { class: "tiny", style: "font-weight:700" }, "الوحدة المصوّرة: " + nz(v.model)),
         el("div", { class: "tiny", style: "margin-top:4px" }, v.identification_ar || ""),
@@ -54,7 +55,7 @@ export async function renderAHT() {
       el("div", { class: "section-title" }, "بيانات الوحدة من الصورة"),
       el("div", { class: "card" }, specGrid(plate, ["voltage", "power_w", "current_a", "energy_kwh_24h", "fuse_a", "climate_class", "refrigerant", "charge_g", "net_content_dm3", "light_w", "light_a", "protection_class", "made_in"])),
       el("div", { class: "section-title" }, "العائلات والموديلات"),
-      el("div", { class: "chips" }, ...(d.families || []).map((f, i) => el("button", { class: "chip" + (i === fam ? " on" : ""), onclick: () => { fam = i; draw(); } }, (f.name || "") + " (" + arNum((f.models || []).length) + ")"))),
+      el("div", { class: "chips" }, ...fams.map((f, i) => el("button", { class: "chip" + (i === fam ? " on" : ""), onclick: () => { fam = i; draw(); } }, (f.name || "") + " (" + arNum((f.models || []).length) + ")"))),
       el("div", { class: "tiny", style: "margin:6px 0" }, (family.name_ar || family.name || "") + " — " + (family.type || "")),
       ...(family.models || []).map((m) => el("div", { class: "card" },
         el("div", { class: "row between" }, el("h3", {}, nz(m.model)), el("span", { class: "pill" }, nz(m.refrigerant))),
