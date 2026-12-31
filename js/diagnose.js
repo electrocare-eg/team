@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=239";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=239";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=240";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=240";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=239", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=240", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=239", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=240", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=239", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=240", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=239", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=240", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -841,7 +841,7 @@ export async function renderDiagCode(brand, code) {
       const h = hv.find((x) => normCode(x.code) === normCode(c.c)) || null;
       const ids = (c.cs && c.cs.length) ? c.cs : (h ? (h.causes || []) : []);
       const names = ids.map((id) => (extraCause && extraCause[id]) || (causeName && causeName.get(id)) || "").filter(Boolean);
-      const fieldSrc = /مصدر ميداني/.test(String(c.nt || ""));
+      const fieldSrc = /مصدر ميداني/.test(String(c.nt || "") + " " + String((h && h.note) || ""));
       return el("div", { class: "ds-card", style: fieldSrc ? "background:#fffdf6;border-right:4px solid #b98a00" : (c.f === 0 ? "background:#eef7f5" : "") },
         el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
         el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.d || "غير واضح")),
