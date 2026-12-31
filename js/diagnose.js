@@ -1,7 +1,7 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=188";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=188";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=189";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=189";
 
 let K = null;
 async function kb() {
@@ -211,49 +211,60 @@ export async function renderDiagRun(devKey, symKey) {
 }
 
 /* ---------- عندي لمبة بترمش ---------- */
-function bulbIcon(blinks, color) {
+function bulbIcon(pattern, color) {
   const c = color === "red" ? "#d64545" : color === "green" ? "#1FA97A" : "#E08A00";
-  const dots = blinks > 0 ? Array.from({ length: Math.min(blinks, 5) }).map((_, i) =>
-    `<circle cx="${18 + i * 13}" cy="46" r="3.4" fill="${c}" opacity=".9"/>`).join("") : `<rect x="16" y="43" width="40" height="6" rx="3" fill="${c}" opacity=".25"/>`;
+  const n = Number((String(pattern || "").match(/[0-9]+/) || [0])[0]) || 0;
+  const dots = n > 0
+    ? Array.from({ length: Math.min(n, 5) }).map((_, i) => `<circle cx="${18 + i * 13}" cy="46" r="3.4" fill="${c}" opacity=".9"/>`).join("")
+    : `<rect x="16" y="43" width="40" height="6" rx="3" fill="${c}" opacity=".3"/>`;
   return `<svg viewBox="0 0 80 56" width="80" height="56"><circle cx="40" cy="24" r="15" fill="${c}" opacity=".18"/><circle cx="40" cy="24" r="10" fill="${c}"/>${dots}</svg>`;
 }
 
 export async function renderDiagLights(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const k = await kb();
-  const pats = (k && k.indicator_patterns) || {};
-  const keys = Object.keys(pats);
+  const all = Array.isArray(k && k.indicator_patterns) ? k.indicator_patterns : [];
+  const byDev = new Map();
+  for (const p of all) {
+    const key = p.device_key || "other";
+    if (!byDev.has(key)) byDev.set(key, []);
+    byDev.get(key).push(p);
+  }
   const devName = (k && k.diagnosis[devKey] && k.diagnosis[devKey].device) || devKey || "";
-  const openPattern = (p) => {
-    openSheet(p.label || "نمط اللمبات", devName, () => {
-      const box = el("div", {});
-      box.append(el("div", { class: "t-title" }, p.meaning || p.label || "—"));
-      for (const c of (p.causes || [])) {
-        box.append(el("div", { class: "ds-card" },
-          el("div", { class: "t-title" }, c.cause || String(c)),
-          c.check ? el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + c.check) : null,
-          c.part ? el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + c.part) : null));
-      }
-      return box;
-    });
-  };
-  if (!devKey || !pats[devKey]) {
-    const rows = keys.map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/l/" + key; } },
-      el("div", { class: "t-title" }, ((k.diagnosis || {})[key] || {}).device || key)));
+
+  if (!devKey) {
+    const rows = [...byDev.entries()].map(([key, list]) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/l/" + key; } },
+      el("div", { class: "t-title" }, ((k.diagnosis || {})[key] || {}).device || key),
+      el("div", { class: "t-meta" }, arNum(list.length) + " نمط")));
     page.replaceChildren(appbar("عندي لمبة بترمش", "#/diag"),
       el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, "اختار الجهاز"),
       ...rows,
-      el("div", { class: "ds-card", style: "margin-top:12px" },
+      all.length ? null : el("div", { class: "ds-card", style: "margin-top:12px" },
         el("div", { class: "t-title" }, "أنماط اللمبات لسه بتتجهز"),
         el("div", { class: "t-meta", style: "margin-top:6px" }, "الشاشة جاهزة وهتتربط بالبيانات أول ما توصل.")));
     return page;
   }
-  const tiles = (pats[devKey] || []).map((p) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:center;padding:16px", onclick: () => openPattern(p) },
-    el("div", { html: bulbIcon(p.blink_count || 0, p.color) }),
-    el("div", { class: "t-meta", style: "margin-top:8px" }, p.label || "")));
+  const list = byDev.get(devKey) || [];
+  if (!list.length) {
+    page.replaceChildren(appbar("عندي لمبة بترمش", "#/diag/l"),
+      el("div", { class: "t-title", style: "margin:-2px 0 14px" }, devName),
+      el("div", { class: "ds-card" },
+        el("div", { class: "t-title" }, "الجهاز ده مالوش أنماط لمبات مسجلة"),
+        el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => { location.hash = "#/diag/s/" + devKey; } }, "دوّر بالعَرَض")));
+    return page;
+  }
+  const openPattern = (p) => openSheet(p.indicator || "نمط اللمبات", devName, () => el("div", {},
+    el("div", { class: "t-title" }, p.meaning_ar || "—"),
+    p.brand ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الماركة: " + p.brand) : null,
+    p.check ? el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + p.check) : null,
+    p.how_to_exit ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + p.how_to_exit) : null,
+    p.related_symptom_key ? el("button", { class: "btn primary block", style: "margin-top:14px", onclick: () => { location.hash = "#/diag/r/" + devKey + "/" + p.related_symptom_key; } }, "افتح الأسباب الممكنة") : null));
   page.replaceChildren(appbar("عندي لمبة بترمش", "#/diag/l"),
-    el("div", { class: "t-title", style: "margin:-2px 0 14px" }, devName),
-    el("div", { class: "ds-grid" }, ...tiles));
+    el("div", { class: "t-title", style: "margin:-2px 0 6px" }, devName),
+    el("div", { class: "t-meta", style: "margin-bottom:14px" }, "اختار الشكل اللي شبه اللي قدامك"),
+    el("div", { class: "ds-grid" }, ...list.map((p) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:center;padding:16px", onclick: () => openPattern(p) },
+      el("div", { html: bulbIcon(p.pattern, p.color) }),
+      el("div", { class: "t-meta", style: "margin-top:8px" }, p.meaning_ar ? String(p.meaning_ar).slice(0, 60) : (p.indicator || ""))))));
   return page;
 }
 
