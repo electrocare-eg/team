@@ -408,6 +408,19 @@ export async function renderDiagComponents(devKey) {
       byModel.get(key).push(c);
     }
   }
+  const platforms = ((e && e.platform_reference && e.platform_reference.platforms) || []);
+  const warnAr = (e && e.platform_reference && e.platform_reference.warning_ar) || "قيمة منصة — مش من دليل الموديل ده";
+  for (const pl of platforms) for (const m of (pl.models || [])) {
+    const key = String(m || "").trim();
+    if (key && !byModel.has(key)) { byModel.set(key, []); models.push(key); }
+  }
+  const aliases = ((e && e.model_alias && e.model_alias.models) || []);
+  for (const al of aliases) {
+    const key = String(al.egypt_code || "").trim();
+    if (key && !byModel.has(key)) { byModel.set(key, []); models.push(key); }
+  }
+  const aliasFor = (model) => aliases.find((al) => String(al.egypt_code || "").trim() === String(model || "").trim()) || null;
+  const platformsFor = (model) => platforms.filter((pl) => (pl.models || []).some((m) => String(m || "").trim() === String(model || "").trim()));
   models.sort((a, b) => a.localeCompare(b, "ar"));
 
   const specLine = (sp) => el("div", { style: "margin-top:10px" },
@@ -421,22 +434,47 @@ export async function renderDiagComponents(devKey) {
   const out = el("div", {});
   const showModel = (model) => {
     const list = byModel.get(model) || [];
+    const pls = platformsFor(model);
+    const al = aliasFor(model);
     searchWrap.hidden = true;
+    const compCards = list.length
+      ? list.map((c) => {
+        const undoc = c.status === "not_documented_for_model";
+        return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px" },
+          el("div", { class: "t-title" }, c.component_type || "—"),
+          undoc
+            ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, "مش موثقة للموديل ده")
+            : el("div", {}, ...(c.specs || []).map(specLine)),
+          c.note ? el("div", { class: "t-meta", style: "margin-top:8px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, c.note)) : null);
+      })
+      : [el("div", { class: "ds-card" }, el("div", { class: "t-title" }, "قايمة المكوّنات مش متوفرة للموديل ده"))];
+    const platCards = pls.map((pl) => {
+      const valLines = [];
+      for (const c of (pl.components || [])) {
+        valLines.push(el("div", { class: "t-title", style: "font-size:15px;margin-top:12px" }, c.component_type || "—"));
+        for (const v of (c.values || [])) {
+          const txt = [v.value, v.unit].filter((x) => x !== "" && x != null).join(" ") + (v.tolerance ? " · " + v.tolerance : "") + (v.measure_point ? " · " + v.measure_point : "");
+          valLines.push(el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" }, el("bdi", { dir: "auto", class: "bidi" }, txt)));
+        }
+      }
+      const head = el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, (pl.brand ? pl.brand + " — " : "") + (pl.name || pl.platform_id || "")));
+      const warn = el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, warnAr));
+      const basis = pl.evidence ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "الأساس: " + pl.evidence)) : null;
+      return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px;border-right:4px solid #b98a00;background:#fffdf6" }, head, warn, ...valLines, basis);
+    });
     out.replaceChildren(
       el("div", { class: "row", style: "gap:8px;align-items:center;margin:14px 0 10px" },
         el("button", { class: "btn sm ghost", onclick: () => { out.replaceChildren(); searchWrap.hidden = false; drawList(""); } }, "رجوع"),
         el("div", { class: "t-title", style: "flex:1;line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, model))),
-      !list.length
-        ? el("div", { class: "ds-card" }, el("div", { class: "t-title" }, "قايمة المكوّنات مش متوفرة للموديل ده"))
-        : el("div", {}, ...list.map((c) => {
-          const undoc = c.status === "not_documented_for_model";
-          return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px" },
-            el("div", { class: "t-title" }, c.component_type || "—"),
-            undoc
-              ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, "مش موثقة للموديل ده")
-              : el("div", {}, ...(c.specs || []).map(specLine)),
-            c.note ? el("div", { class: "t-meta", style: "margin-top:8px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, c.note)) : null);
-        })));
+      al ? el("div", { class: "ds-card", style: "padding:16px;margin-bottom:12px" },
+        el("div", { class: "t-meta" }, el("bdi", { dir: "auto", class: "bidi" }, "موديل سوق مصري · " + (al.brand || "") + " · " + (al.type || ""))),
+        al.owner_manual ? el("div", { class: "t-meta", style: "margin-top:6px" }, "دليل المالك: ", el("a", { href: al.owner_manual, target: "_blank", rel: "noopener", style: "color:#0c6b5e" }, "افتح الدليل")) : el("div", { class: "t-meta", style: "margin-top:6px" }, "دليل المالك: مش متاح"),
+        el("div", { class: "t-meta", style: "margin-top:4px;color:#9a6200" }, al.service_manual_status === "not_public" ? "دليل الخدمة: مش منشور" : "دليل الخدمة: " + (al.service_manual_status || "—")),
+        al.service_manual_note ? el("div", { class: "t-meta", style: "margin-top:4px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, al.service_manual_note)) : null) : null,
+      el("div", { class: "t-section", style: "margin:6px 0 10px" }, "قايمة المكوّنات — من دليل الموديل"),
+      ...compCards,
+      pls.length ? el("div", { class: "t-section", style: "margin:22px 0 10px" }, "قيم المنصة اللي الموديل ده بيستخدمها") : null,
+      ...platCards);
   };
   const listBox = el("div", {});
   const drawList = (q) => {

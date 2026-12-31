@@ -62,6 +62,9 @@ extra = {"v": 1, "s": pool, "devices": devices, "causes": causes, "patterns": pa
 
 extra["component_library"] = k.get("component_library") or {}
 extra["brand_schools"] = k.get("brand_schools") or {}
+extra["platform_reference"] = k.get("platform_reference") or {}
+extra["model_alias"] = k.get("model_alias") or {}
+extra["cooling_faults"] = k.get("cooling_faults") or []
 extra["component_reference"] = k.get("component_reference") or []
 extra["reference_tables"] = k.get("reference_tables") or []
 extra["code_display_behavior"] = k.get("code_display_behavior") or []
