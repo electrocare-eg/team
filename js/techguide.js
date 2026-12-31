@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=155";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=156";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=155").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=155").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=156").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=156").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -27,8 +27,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=155").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=155").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=156").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=156").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -36,14 +36,14 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=155").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=156").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=155").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=156").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -157,7 +157,7 @@ export async function renderTechGuide(ME) {
     const brands = [...new Set(list.flatMap((p) => p.brands || []))].sort();
     const shown = brand ? list.filter((p) => (p.brands || []).includes(brand)) : list;
     const shownAll = shown.slice(0, limit);
-    const exItems = exOfAll(dev, type);
+    const exItems = type ? exOf(dev, type) : exOfAll(dev, null).filter((i) => i.kind);
     const exCards = exItems.filter((i) => i.kind);
     const codeItems = exItems.filter((i) => !i.kind && i.code);
     const codesShown = codeItems.slice(0, limit);
@@ -180,7 +180,7 @@ export async function renderTechGuide(ME) {
           el("div", { class: "dh-name" }, arNum(all.length) + " مقال"),
           el("div", { class: "dh-meta" }, arNum(imgsOf(all)) + " صورة · " + arNum(names.length) + " أنواع"))),
       el("div", { class: "chips type-tabs" },
-        chip("الكل", all.length + exOfAll(dev, null).length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
+        chip("الكل", all.length + exOfAll(dev, null).filter((i) => i.kind).length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
         ...names.map((n) => chip(n, tabCount(n), type === n, () => { type = n; limit = 60; brand = ""; draw(); }))),
       exCards.length ? el("div", { class: "ds-grid", style: "margin-bottom:6px" }, ...exCards.map((i) => el("button", {
         class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { if (i.route) location.hash = i.route; },
