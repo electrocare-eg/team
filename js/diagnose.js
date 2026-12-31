@@ -1,12 +1,12 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=206";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=206";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=207";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=207";
 
 let K = null;
 async function kb() {
   if (K) return K;
-  K = await fetch("./seed/diag/kb.json?v=206", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+  K = await fetch("./seed/diag/kb.json?v=207", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
   return K;
 }
 const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
@@ -268,15 +268,36 @@ export async function renderDiagLights(devKey) {
   return page;
 }
 
+/* خريطة الأسباب بتتبني مرة واحدة لكل نسخة من الـkb — مش مع كل صف */
+let CAUSE_MAP = null, CAUSE_MAP_FOR = null;
+export function buildCauseMap(k) {
+  const byId = new Map();
+  for (const dev of Object.values((k && k.diagnosis) || {})) {
+    for (const sym of (dev.symptoms || [])) for (const c of (sym.causes || [])) byId.set(c.id, c.cause);
+  }
+  for (const list of Object.values((k && k.general_causes) || {})) for (const c of (list || [])) byId.set(c.id, c.cause);
+  return byId;
+}
+function causeMapFor(k) {
+  if (CAUSE_MAP_FOR !== k) { CAUSE_MAP = buildCauseMap(k); CAUSE_MAP_FOR = k; }
+  return CAUSE_MAP;
+}
 function causeNames(k, codeRow) {
   const ids = codeRow.causes || [];
   if (!ids.length) return [];
-  const byId = new Map();
-  for (const dev of Object.values(k.diagnosis || {})) {
-    for (const sym of (dev.symptoms || [])) for (const c of (sym.causes || [])) byId.set(c.id, c.cause);
-  }
-  for (const list of Object.values(k.general_causes || {})) for (const c of (list || [])) byId.set(c.id, c.cause);
+  const byId = causeMapFor(k);
   return ids.map((id) => byId.get(id)).filter(Boolean);
+}
+
+/* فهرس الأكواد: ماركة+كود → صفوف، بيتبني مرة واحدة فالكتابة بتبقى بحث مباشر */
+export function buildCodeIndex(codes) {
+  const m = new Map();
+  for (const c of codes || []) {
+    const key = (c.brand || "") + "|" + normCode(c.code);
+    const hit = m.get(key);
+    if (hit) hit.push(c); else m.set(key, [c]);
+  }
+  return m;
 }
 
 /* ---------- عندي كود ---------- */
@@ -284,6 +305,7 @@ export async function renderDiagCode(brand, code) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const k = await kb();
   const codes = (k && k.error_codes) || [];
+  const codeIndex = buildCodeIndex(codes);
   const brands = [...new Set(codes.map((c) => c.brand).filter(Boolean))].sort();
   const out = el("div", {});
   const brandSel = el("select", {}, el("option", { value: "" }, "اختار الماركة"), ...brands.map((b) => el("option", { value: b }, b)));
@@ -292,7 +314,7 @@ export async function renderDiagCode(brand, code) {
   const run = () => {
     const q = normCode(codeInput.value);
     if (!q || !brandSel.value) { out.replaceChildren(); return; }
-    const hits = codes.filter((c) => c.brand === brandSel.value && normCode(c.code) === q);
+    const hits = codeIndex.get(brandSel.value + "|" + q) || [];
     if (!hits.length) {
       out.replaceChildren(el("div", { class: "ds-card" },
         el("div", { class: "t-title" }, "الكود ده مش متسجل لـ" + brandSel.value),
