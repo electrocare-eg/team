@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=204";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=205";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/compressors.json?v=204");
+  const r = await fetch("./seed/compressors.json?v=205");
   DATA = await r.json();
   return DATA;
 }
@@ -148,8 +148,8 @@ export async function renderCompressors(ME) {
         placeholder: "اكتب الموديل (مثال: B22H)", value: state.q,
         oninput: (e) => { state.q = e.target.value; draw(); },
       })),
-      el("div", { class: "row between", style: "margin:8px 0" },
-        el("div", { class: "chips", style: "margin:0" }, ...chips),
+      el("div", { class: "chips", style: "margin:8px 0 6px;flex-wrap:nowrap;overflow-x:auto" }, ...chips),
+      el("div", { class: "row", style: "margin-bottom:6px" },
         el("button", { class: "btn ghost sm", onclick: openFilters }, activeFilters() ? "تصفية (" + arNum(activeFilters()) + ")" : "تصفية")),
       el("div", { class: "tiny", style: "margin:6px 0" }, arNum(rows.length) + " نتيجة" + (rows.length > 60 ? " — بيظهر أول ٦٠" : "")),
       el("div", {}, ...(rows.length ? rows.slice(0, 60).map((c) => el("button", { class: "card tap block", style: "width:100%;text-align:right", onclick: () => openCompressor(c, all) },
