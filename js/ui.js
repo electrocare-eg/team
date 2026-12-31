@@ -97,6 +97,10 @@ export function statusPill(status) {
 
 export function emptyState(text) { return el("div", { class: "empty" }, text); }
 export function loadingState(text = "جاري التحميل…") { return el("div", { class: "loading" }, text); }
+export function skeletonList(n = 5) {
+  return el("div", {}, ...Array.from({ length: n }, () => el("div", { class: "sk" },
+    el("div", { class: "sk-line w70" }), el("div", { class: "sk-line w40" }))));
+}
 
 export function openSheet(title, subtitle, bodyBuilder) {
   const close = () => bg.remove();
@@ -120,7 +124,7 @@ export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "")
 let BRAND_INDEX = {};
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=153");
+    const r = await fetch("./seed/brands.json?v=154");
     BRAND_INDEX = (await r.json()).devices || {};
   } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
   return BRAND_INDEX;

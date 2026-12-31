@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=153";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=154";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=153").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=153").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=154").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=154").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -27,8 +27,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=153").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=153").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=154").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=154").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -36,14 +36,14 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=153").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=154").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=153").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=154").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -66,194 +66,142 @@ function renderText(text) {
 
 function photo(im, i) {
   const box = el("div", { class: "card" });
-  box.append(el("div", { class: "t-small", style: "font-weight:700;margin-bottom:6px" }, "صورة " + arNum(i + 1)));
-  const holder = el("div", { style: "width:100%;min-height:120px;border-radius:10px;background:#eef2f6;display:flex;align-items:center;justify-content:center" },
-    el("span", { class: "t-small", style: "color:#7e8ea1" }, "جاري تحميل الصورة…"));
-  const img = el("img", { src: imgSrc(im), alt: "صورة " + (i + 1), loading: im.u ? "lazy" : "eager",
-    style: "width:100%;border-radius:10px;background:#eef2f6" });
+  const holder = el("div", { style: "width:100%;min-height:120px;border-radius:12px;background:#eef2f6;display:flex;align-items:center;justify-content:center" },
+    el("span", { class: "t-small", style: "color:#7e8ea1" }, "…"));
+  const img = el("img", { src: imgSrc(im), alt: "", loading: im.u ? "lazy" : "eager",
+    style: "width:100%;border-radius:12px;background:#eef2f6" });
   img.addEventListener("load", () => { holder.style.display = "none"; });
-  img.addEventListener("error", () => { holder.replaceChildren(el("span", { class: "t-small", style: "color:#b13232;padding:8px" }, "الصورة مش راضية تتحمل — افتح المقال الأصلي")); });
+  img.addEventListener("error", () => { holder.replaceChildren(el("span", { class: "t-small", style: "color:#b13232;padding:8px" }, "الصورة مش راضية تتحمل")); });
   box.append(holder, img);
   const ex = (EXTRACT && EXTRACT.images) || {};
   const key = im.u || (im.f ? String(im.f).split("/").pop().replace(/\.[a-z]+$/i, "") : "");
   const e = ex[key];
   if (e && e.verified && (e.rows || e.fields || e.steps)) {
-    box.append(el("div", { style: "margin-top:8px" },
-      el("div", { class: "t-small", style: "font-weight:700;color:#0f7a5a" }, e.type === "fault_table" ? "جدول أكواد مستخرج" : e.type === "data_plate" ? "بيانات مستخرجة" : "محتوى مستخرج"),
-      ...(e.rows || []).slice(0, 40).map((r) => el("div", { class: "row between", style: "padding:3px 0;border-bottom:1px solid #eef2f6" },
-        el("bdi", { dir: "ltr", class: "t-small", style: "font-weight:700" }, r.code || "غير مقروء"),
-        el("span", { class: "t-small", style: "text-align:left" }, r.fault_ar || "—"))),
-      ...(e.rows || []).slice(0, 40).filter((r) => r.check_points_ar).map((r) => el("div", { class: "t-small", dir: "auto", style: "color:#5c6b7a;padding:0 0 6px" },
-        el("bdi", { dir: "ltr", style: "font-weight:700" }, r.code || ""), " — " + r.check_points_ar)),
-      ...(e.steps || []).map((st, si) => el("div", { class: "t-small", style: "margin-top:3px" }, arNum(si + 1) + ". " + st)),
-      ...(e.fields ? [el("div", { class: "t-small" }, Object.entries(e.fields).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(" · "))] : []),
-      null));
+    const head = e.type === "fault_table" ? "أكواد الأعطال" : e.type === "data_plate" ? "بيانات اللوحة" : "خطوات الاختبار";
+    box.append(el("div", { style: "margin-top:10px" },
+      el("div", { class: "t-section", style: "margin:0 0 6px" }, head),
+      ...(e.rows || []).slice(0, 40).map((r) => el("div", { style: "padding:6px 0;border-bottom:1px solid #eef2f6" },
+        el("div", { class: "ds-row" },
+          el("bdi", { dir: "ltr", class: "t-title", style: "font-weight:800" }, r.code || "غير واضح"),
+          el("span", { class: "t-meta", dir: "auto" }, r.fault_ar || "غير واضح")),
+        r.check_points_ar ? el("div", { class: "t-meta", dir: "auto", style: "margin-top:3px" }, r.check_points_ar) : null)),
+      ...(e.steps || []).map((st, si) => el("div", { class: "t-meta", style: "margin-top:4px;line-height:1.6" }, arNum(si + 1) + ". " + st)),
+      ...(e.fields ? [el("div", { class: "t-meta", dir: "auto" }, Object.entries(e.fields).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(" · "))] : [])));
   }
   if (im.d) {
-    box.append(el("div", { style: "margin-top:8px" },
-      el("div", { class: "row between" },
-        el("div", { class: "t-small", style: "font-weight:700;color:#0f7a5a" }, "وصف القطعة"),
-        im.d.section ? el("span", { class: "pill" }, im.d.section) : null),
-      el("div", { class: "t-small", style: "font-weight:700;margin-top:6px" }, im.d.title || ""),
+    box.append(el("div", { style: "margin-top:10px" },
+      el("div", { class: "t-section", style: "margin:0 0 4px" }, im.d.title || "وصف القطعة"),
       ...[["النوع", im.d.type], ["عدد الأطراف", im.d.pins], ["ألوان الأسلاك", im.d.colors],
           ["ترتيب الأطراف", im.d.order], ["الكتابة الظاهرة", im.d.text], ["ملاحظة فنية", im.d.note]]
-        .filter(([, v]) => v).map(([k, v]) => el("div", { style: "margin-top:4px" },
-          el("div", { class: "t-small", style: "color:#5c6b7a;font-weight:700" }, k),
-          el("div", { class: "t-small", style: "line-height:1.6" }, v)))));
-  } else if (im.ocr) {
-    box.append(el("div", { style: "margin-top:8px" },
-      el("div", { class: "t-small", style: "font-weight:700;color:#0f7a5a" }, "نص الصورة"),
-      el("div", { class: "t-small", style: "white-space:pre-wrap;line-height:1.6;margin-top:4px" }, im.ocr)));
+        .filter(([, v]) => v).map(([k, v]) => el("div", { class: "t-meta", dir: "auto", style: "margin-top:4px;line-height:1.6" },
+          el("b", {}, k + ": "), v))));
   }
   return box;
 }
 
-function openPost(p) {
-  openSheet(p.title || "مقال", [KIND[p.kind] || "", (p.labels || []).join(" · "), (p.brands || []).join(" · ")].filter(Boolean).join(" · "), () => el("div", {},
-    el("div", { class: "ds-card" },
-      el("div", { class: "t-small", style: "font-weight:700" }, p.title || ""),
-      el("div", { class: "t-small", style: "margin-top:4px" }, [KIND[p.kind], p.published, p.universal ? "عام لكل الماركات" : ""].filter(Boolean).join(" · ")),
-      (p.labels || []).length ? el("div", { class: "t-small" }, "الأقسام: " + p.labels.join(" · ")) : null,
-      (p.brands || []).length ? el("div", { class: "t-small" }, "الماركات: " + p.brands.join(" · ")) : null,
-      p.url ? el("div", { class: "t-small" }, el("a", { href: p.url, target: "_blank", rel: "noopener" }, "المقال الأصلي")) : null),
-    el("div", { class: "ds-card" }, renderText(p.text)),
-
-    el("div", { class: "t-section" }, "صور المقال (" + arNum((p.images || []).length) + ")"),
-    ...(p.images || []).map((im, i) => photo(im, i))
-  ));
+export function openPost(p) {
+  openSheet(p.title || "مقال", [KIND[p.kind] || "", (p.brands || []).slice(0, 3).join(" · "), (p.images || []).length ? arNum((p.images || []).length) + " صورة" : ""].filter(Boolean).join(" · "),
+    () => el("div", {},
+      (p.images || []).length ? el("div", {}, ...p.images.map((im, i) => photo(im, i))) : null,
+      p.text ? el("div", { class: "ds-card", style: "margin-top:10px" }, renderText(p.text)) : null));
 }
 
 export async function renderTechGuide(ME) {
-  const page = el("div", { class: "page" }, loadingState());
+  const page = el("div", { class: "page" }, skeletonList(6));
   const [d, tax, extra] = await Promise.all([load(), loadTax(), loadExtra(), loadExtract()]);
   const exOf = (dv, tp) => ((extra.devices || {})[dv] || {})[tp] || ((extra.standalone || {})[dv] || {})[tp] || [];
-  const exCount = (dv, tp) => exOf(dv, tp).reduce((n, i) => n + (Number(i.count) || 1), 0);
   const posts = d.posts || [];
   const byUrl = new Map(posts.map((p) => [p.url, p]));
-  const assign = new Map((tax.assign || []).map((a) => [a.url, a]));
   const devices = tax.devices || [];
   const standalone = tax.standalone || [];
-  const unclassified = tax.unclassified || [];
-  const totals = tax.totals || {};
-  let dev = null, type = null, q = "", brand = "", limit = 60;
+  let dev = null, type = null, brand = "", limit = 60;
 
-  const devPosts = (name) => (tax.assign || []).filter((a) => a.device === name);
-  const unclsPosts = () => (tax.assign || []).filter((a) => a.section === "unclassified");
+  const devAssign = (name) => (tax.assign || []).filter((a) => a.device === name);
+  const typeNames = (name) => {
+    const dv = [...devices, ...standalone].find((x) => x.name === name);
+    const set = new Set(((dv && dv.types) || []).map((t) => t.name));
+    for (const a of devAssign(name)) for (const t of (a.types || [])) set.add(t);
+    for (const t of Object.keys((extra.devices || {})[name] || (extra.standalone || {})[name] || {})) set.add(t);
+    return [...set];
+  };
+  const postsOf = (name, tp) => devAssign(name).filter((a) => !tp || (a.types || []).includes(tp)).map((a) => byUrl.get(a.url)).filter(Boolean);
+  const imgsOf = (list) => list.reduce((n, p) => n + (p.images || []).length, 0);
+  const exOfAll = (name, tp) => (tp ? exOf(name, tp) : typeNames(name).flatMap((t) => exOf(name, t)));
+  const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>';
 
-  const card = (p, extra) => {
-    const a = assign.get(p.url);
-    return el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => openPost(p) },
-      el("div", { class: "row between" },
-        el("div", {}, el("h3", {}, p.title || "—"),
-          el("div", { class: "t-small" }, [
-            extra || (a ? a.device : ""),
-            a ? (a.types || []).join(" · ") : "",
-            (p.brands || []).slice(0, 2).join(" · "),
-            arNum((p.images || []).length) + " صورة",
-          ].filter(Boolean).join(" · "))),
-        el("span", { class: "pill" }, (a && a.types && a.types[0]) || KIND[p.kind] || "مقال")));
+  const artCard = (p, sub) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => openPost(p) },
+    el("div", { class: "t-title" }, p.title || "—"),
+    el("div", { class: "t-meta" }, sub));
+
+  const devTile = (dv) => {
+    const list = postsOf(dv.name);
+    return el("button", { class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; limit = 60; draw(); } },
+      el("span", { class: "dev-ic", html: ICON }),
+      el("div", {}, el("div", { class: "dev-name" }, dv.name),
+        el("div", { class: "dev-meta" }, arNum(list.length) + " مقال · " + arNum(imgsOf(list)) + " صورة · " + arNum(typeNames(dv.name).length) + " أنواع")));
   };
 
   const draw = () => {
-    const crumbs = [el("button", { class: "chip" + (dev ? "" : " on"), onclick: () => { dev = null; type = null; q = ""; draw(); } }, "كل الأجهزة")];
-    if (dev) crumbs.push(el("span", { class: "t-small" }, "‹"), el("button", { class: "chip" + (type ? "" : " on"), onclick: () => { type = null; draw(); } }, dev));
-    if (type) crumbs.push(el("span", { class: "t-small" }, "‹"), el("button", { class: "chip on" }, type));
-
-    const search = el("div", { class: "search" }, el("input", {
-      placeholder: "بحث في كل المحتوى (نص، وصف صورة، نص مستخرج من الصور)", value: q,
-      oninput: (e) => { q = e.target.value; draw(); },
-    }));
-
-    let body = [];
-    const nq = nAr(q);
-
-    if (nq) {
-      const list = posts.filter((p) => nAr(p.title).includes(nq) || nAr(p.text).includes(nq) ||
-        (p.images || []).some((im) => nAr(im.ocr).includes(nq) || (im.d && nAr(Object.values(im.d).join(" ")).includes(nq))));
-      body = [
-        el("div", { class: "t-small" }, arNum(list.length) + " نتيجة" + (list.length > 60 ? " — بيظهر أول ٦٠" : "")),
-        ...(list.length ? list.slice(0, 60).map((p) => card(p)) : [emptyState("مفيش نتيجة بالبحث ده.")]),
-      ];
-    } else if (!dev) {
-      body = [
+    const head = appbar(dev || "دليلك الفني", dev ? "#/techguide" : "#/more");
+    if (!dev) {
+      page.replaceChildren(head,
         el("div", { class: "t-section" }, "الأجهزة"),
-        el("div", { class: "ds-grid" }, ...devices.map((dv) => el("button", {
-          class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; draw(); },
-        }, el("span", { class: "dev-ic", html: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>' }),
-          el("div", {}, el("div", { class: "dev-name" }, dv.name),
-            el("div", { class: "dev-meta" }, arNum(dv.posts) + " مقال · " + arNum(dv.images) + " صورة · " + arNum((dv.types || []).length) + " أنواع"))))),
-        el("div", { class: "t-section" }, "أقسام مستقلة (بتخدم كل الأجهزة)"),
-        el("div", { class: "ds-grid" }, ...standalone.map((dv) => el("button", {
-          class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; draw(); },
-        }, el("div", { class: "row between" }, el("h3", {}, dv.name),
-          el("span", { class: "pill" }, arNum(dv.posts) + " مقال")),
-          el("div", { class: "t-small" }, arNum(dv.images) + " صورة")))),
-        unclassified.length ? el("button", {
-          class: "ds-card tap block", style: "width:100%;text-align:right;background:#FFF6E5", onclick: () => { dev = "__uncls"; type = null; draw(); },
-        }, el("div", { class: "row between" }, el("h3", {}, "غير مصنّف"),
-          el("span", { class: "pill warn" }, arNum(unclassified.length) + " مقال")),
-          el("div", { class: "t-small" }, arNum(unclassified.reduce((n, u) => n + (u.images || 0), 0)) + " صورة")) : null,
-      ];
-    } else if (dev === "__uncls") {
-      body = [el("div", { class: "t-small" }, arNum(unclassified.length) + " مقال من غير جهاز"),
-        ...unclassified.map((u) => card(byUrl.get(u.url) || { url: u.url, title: u.title, images: [] }, "غير مصنّف"))];
-    } else if (!type) {
-      const dv = [...devices, ...standalone].find((x) => x.name === dev) || { types: [] };
-      const exTypes = Object.keys((extra.devices || {})[dev] || (extra.standalone || {})[dev] || {});
-      const typeList = [...(dv.types || [])];
-      for (const t of exTypes) if (!typeList.some((x) => x.name === t)) typeList.push({ name: t, posts: 0, images: 0 });
-      body = [
-        el("div", { class: "t-section" }, "أنواع المحتوى في «" + dev + "»"),
-        el("div", { class: "ds-grid" }, ...typeList.map((tp) => el("button", {
-          class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { type = tp.name; limit = 60; draw(); },
-        }, el("div", { class: "row between" }, el("h3", {}, tp.name), el("span", { class: "pill" }, arNum(tp.posts) + " مقال")),
-          el("div", { class: "t-small" }, arNum(tp.images) + " صورة" + (exCount(dev, tp.name) ? " · +" + arNum(exCount(dev, tp.name)) : ""))))),
-      ];
-    } else {
-      const list = devPosts(dev).filter((a) => (a.types || []).includes(type)).map((a) => byUrl.get(a.url)).filter(Boolean);
-      const brands = [...new Set(list.flatMap((p) => p.brands || []))].sort();
-      let shown = brand ? list.filter((p) => (p.brands || []).includes(brand)) : list;
-      const shownAll = shown.slice(0, limit);
-      const brandSel = el("select", {});
+        el("div", { class: "ds-grid" }, ...devices.map(devTile)),
+        standalone.length ? el("div", { class: "t-section" }, "أقسام عامة") : null,
+        standalone.length ? el("div", { class: "ds-grid" }, ...standalone.map(devTile)) : null);
+      return;
+    }
+    const names = typeNames(dev);
+    const all = postsOf(dev);
+    const list = postsOf(dev, type);
+    const brands = [...new Set(list.flatMap((p) => p.brands || []))].sort();
+    const shown = brand ? list.filter((p) => (p.brands || []).includes(brand)) : list;
+    const shownAll = shown.slice(0, limit);
+    const exItems = exOfAll(dev, type);
+    const exCards = exItems.filter((i) => i.kind);
+    const codeItems = exItems.filter((i) => !i.kind && i.code);
+    const codesShown = codeItems.slice(0, 40);
+    const tabCount = (t) => postsOf(dev, t).length + exOf(dev, t).length;
+    const chip = (label, n, on, fn) => el("button", { class: "chip" + (on ? " on" : ""), onclick: fn }, label, el("span", { class: "c" }, arNum(n)));
+
+    let brandSel = null;
+    if (brands.length) {
+      brandSel = el("select", {});
       brandSel.append(el("option", { value: "" }, "كل الماركات"));
       for (const b of brands) brandSel.append(el("option", { value: b }, b + " (" + arNum(list.filter((p) => (p.brands || []).includes(b)).length) + ")"));
       brandSel.value = brand;
       brandSel.addEventListener("change", (e) => { brand = e.target.value; draw(); });
-      const exItems = exOf(dev, type);
-      const exCards = exItems.filter((i) => i.kind).map((i) => el("button", {
-        class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { if (i.route) location.hash = i.route; },
-      }, el("div", { class: "row between" }, el("h3", {}, i.title || i.kind),
-        el("span", { class: "pill" }, arNum(i.count || 1))),
-        el("div", { class: "t-small" }, i.kind === "tree" ? "مسار تشخيص تفاعلي" : i.kind === "quiz" ? "بنك أسئلة" : i.kind === "guide" ? "دليل كامل" : "مرجع فني")));
-      const codeItems = exItems.filter((i) => !i.kind && i.code);
-      const codesShown = codeItems.slice(0, 40);
-      body = [
-        exCards.length ? el("div", { class: "t-section" }, "من قواعد البيانات") : null,
-        ...exCards,
-        codeItems.length ? el("div", { class: "t-section" }, "أكواد الأعطال (" + arNum(codeItems.length) + ")") : null,
-        ...codesShown.map((c) => el("div", { class: "ds-card" },
-          el("div", { class: "row between" },
-            el("h3", {}, c.code || "—"),
-            el("span", { class: "pill" }, c.brand || "—")),
-          el("div", { class: "t-small", dir: "auto" }, c.desc || "غير واضح"),
-          c.action ? el("div", { class: "t-small", dir: "auto", style: "margin-top:4px;color:#5c6b7a" }, String(c.action).slice(0, 220) + (String(c.action).length > 220 ? "…" : "")) : null)),
-        codeItems.length > codesShown.length ? el("div", { class: "t-small" }, "بيظهر " + arNum(codesShown.length) + " من " + arNum(codeItems.length) + " — استخدم البحث فوق") : null,
-        brands.length ? el("div", { style: "margin:8px 0" }, brandSel) : null,
-        el("div", { class: "t-small" }, arNum(shownAll.length) + " من " + arNum(shown.length) + " مقال"),
-        ...(shown.length ? shownAll.map((p) => card(p, dev)) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
-        shown.length > shownAll.length ? el("button", { class: "ds-card tap block", style: "width:100%;margin-top:8px", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(shown.length - shownAll.length) + " فاضل)") : null,
-      ];
     }
 
-    page.replaceChildren(
-      appbar(type || dev || "دليلك الفني", type ? "#/techguide" : dev ? "#/techguide" : "#/more"),
-      dev && !type ? el("div", { class: "t-small", style: "margin-bottom:8px" },
-        arNum(([...devices, ...standalone].find((x) => x.name === dev)?.posts) || 0) + " مقال · " +
-        arNum(([...devices, ...standalone].find((x) => x.name === dev)?.images) || 0) + " صورة · " +
-        arNum(([...devices, ...standalone].find((x) => x.name === dev)?.types || []).length) + " أنواع") : null,
-      !dev ? el("div", { class: "t-section" }, "الأجهزة") : null,
-      ...body,
-    );
+    page.replaceChildren(head,
+      el("div", { class: "dev-head" },
+        el("span", { class: "dev-ic big", html: ICON }),
+        el("div", { class: "dev-hd-txt" },
+          el("div", { class: "dh-name" }, dev),
+          el("div", { class: "dh-meta" }, arNum(all.length) + " مقال · " + arNum(imgsOf(all)) + " صورة · " + arNum(names.length) + " أنواع"))),
+      el("div", { class: "chips type-tabs" },
+        chip("الكل", all.length + exOfAll(dev, null).length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
+        ...names.map((n) => chip(n, tabCount(n), type === n, () => { type = n; limit = 60; brand = ""; draw(); }))),
+      exCards.length ? el("div", { class: "ds-grid", style: "margin-bottom:6px" }, ...exCards.map((i) => el("button", {
+        class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { if (i.route) location.hash = i.route; },
+      }, el("div", { class: "t-title" }, i.title || i.kind),
+        el("div", { class: "t-meta" }, i.kind === "tree" ? "مسار تشخيص" : i.kind === "quiz" ? "بنك أسئلة" : i.kind === "guide" ? "دليل كامل" : "مرجع فني")))) : null,
+      codeItems.length ? el("div", { class: "t-section" }, "أكواد الأعطال") : null,
+      ...codesShown.map((c) => el("div", { class: "ds-card" },
+        el("div", { class: "ds-row" },
+          el("bdi", { dir: "ltr", class: "t-title", style: "font-weight:800" }, c.code || "—"),
+          c.brand ? el("span", { class: "pill" }, c.brand) : null),
+        el("div", { class: "t-meta", dir: "auto", style: "margin-top:3px" }, c.desc || "غير واضح"),
+        c.action ? el("div", { class: "t-meta", dir: "auto", style: "margin-top:4px" }, String(c.action).slice(0, 220) + (String(c.action).length > 220 ? "…" : "")) : null)),
+      codeItems.length > codesShown.length ? el("div", { class: "t-small" }, "بيظهر " + arNum(codesShown.length) + " من " + arNum(codeItems.length) + " — استخدم البحث") : null,
+      brandSel ? el("div", { style: "margin:10px 0 6px" }, brandSel) : null,
+      shown.length ? el("div", { class: "t-section" }, arNum(shown.length) + " مقال") : null,
+      ...(shown.length ? shownAll.map((p) => artCard(p, [
+        type ? "" : (devAssign(dev).find((a) => a.url === p.url) || {}).types?.join(" · ") || "",
+        (p.brands || []).slice(0, 2).join(" · "),
+        (p.images || []).length ? arNum((p.images || []).length) + " صورة" : "",
+      ].filter(Boolean).join(" · "))) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
+      shown.length > shownAll.length ? el("button", { class: "ds-card tap block", style: "width:100%;margin-top:8px;text-align:center", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(shown.length - shownAll.length) + " فاضل)") : null);
   };
   draw();
   return page;

@@ -148,3 +148,22 @@ a{color:inherit}
 
 .dev-card .dev-name,.dev-card .dev-meta{white-space:normal;overflow-wrap:anywhere}
 .pill{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* ================= mobile app pass: device header, type tabs, skeleton ================= */
+.dev-head{display:flex;align-items:center;gap:var(--sp3);margin:0 0 var(--sp3)}
+.dev-head .dev-ic{width:52px;height:52px;border-radius:16px;background:#eef7f5;display:grid;place-items:center;flex:none;color:#0f7a5a}
+.dev-head .dev-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dev-hd-txt{min-width:0}
+.dh-name{font-size:22px;font-weight:800;line-height:1.25}
+.dh-meta{font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.type-tabs{margin:0 0 var(--sp2)}
+.chip .c{opacity:.6;margin-inline-start:5px;font-weight:700}
+.t-title{font-size:15px;font-weight:700;line-height:1.35}
+.t-meta{font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:14px;margin-bottom:8px}
+.sk-line{height:12px;border-radius:6px;background:linear-gradient(90deg,#eef2f6 25%,#f6f9fb 37%,#eef2f6 63%);background-size:400% 100%;animation:sk 1.3s ease infinite;margin-bottom:8px}
+.sk-line:last-child{margin-bottom:0}
+.sk-line.w70{width:70%}.sk-line.w40{width:40%}
+@keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
+.search-bar{position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 0 8px;margin:-6px 0 0}
+.search-bar .search{margin-bottom:0}

@@ -2,10 +2,11 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=153";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=153";
-import { logActivity } from "./store.js?v=153";
-import { nameplateBlock } from "./nameplates.js?v=153";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=154";
+import { openPost } from "./techguide.js?v=154";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=154";
+import { logActivity } from "./store.js?v=154";
+import { nameplateBlock } from "./nameplates.js?v=154";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -39,14 +40,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=153");
+  const r = await fetch("./seed/models.json?v=154");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=153");
+  const r = await fetch("./seed/diagnosis.json?v=154");
   DB2 = await r.json();
   return DB2;
 }
@@ -274,42 +275,87 @@ export async function renderModelRef(modelId, ME) {
 }
 
 /* ---------- بحث شامل ---------- */
+let LIB = null;
+async function loadLib() {
+  if (LIB) return LIB;
+  const [tm, ar] = await Promise.all([
+    fetch("./seed/testmode.json?v=154").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=154").then((r) => r.json()).catch(() => ({ posts: [] })),
+  ]);
+  const m = new Map();
+  for (const p of (ar.posts || [])) m.set(p.url, p);
+  for (const p of (tm.posts || [])) m.set(p.url, Object.assign({}, m.get(p.url) || {}, p));
+  LIB = [...m.values()];
+  return LIB;
+}
+const nArS = (v) => String(v || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
+
 export async function renderSearch() {
-  const page = el("div", { class: "page" }, loadingState());
-  const d = await loadDb2();
-  await loadModels();
-  let q = "";
+  const page = el("div", { class: "page" }, skeletonList(5));
+  let d = {};
+  let posts = [];
+  try { d = (await loadDb2()) || {}; } catch (e) { d = {}; }
+  try { await loadModels(); } catch (e) {}
+  try { posts = await loadLib(); } catch (e) { posts = []; }
+
+  let q = "", kind = "all";
   const box = el("div", {});
+  const chips = el("div", { class: "chips" });
+  const field = el("input", { type: "search", placeholder: "كود عطل، مكوّن، موديل، أو كلمة في مقال", oninput: (e) => { q = e.target.value; draw(); } });
+  const KIND_ORDER = [["all", "الكل"], ["art", "مقالات"], ["code", "أكواد"], ["comp", "مكونات"], ["model", "موديلات"], ["val", "قياسات"], ["flow", "مسارات"]];
+
+  const card = (title, meta, onclick) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick },
+    el("div", { class: "t-title" }, title),
+    meta ? el("div", { class: "t-meta" }, meta) : null);
+
   const draw = () => {
-    const s = q.trim().toLowerCase();
-    if (!s) { box.replaceChildren(el("div", { class: "muted" }, "اكتب جزء من اسم مكوّن، كود قطعة (SP-)، كود عطل، قيمة قياس، وصف عطل، أو رقم موديل.")); return; }
-    const hit = (v) => String(v || "").toLowerCase().includes(s);
-    const comps = (d.components || []).filter((c) => hit(c.Component_Name_AR) || hit(c.Technical_Alias) || hit(c.SparePart_Ref) || hit(c.Component_ID) || hit(c.Component_Group)).slice(0, 20);
-    const models = MODELS.filter((m) => hit(m.model_number) || hit(m.model_id) || hit(m.product_code)).slice(0, 20);
-    const codes = [...(d.faultCodes || []), ...(d.modelFaultCodeDetails || [])].filter((c) => hit(c.Fault_Code) || hit(c.Displayed_Text) || hit(c.Manufacturer_Description)).slice(0, 20);
-    const vals = [...(d.modelReferenceValues || []), ...(d.modelMeasurements || [])].filter((r) => hit(r.Parameter) || hit(r.Value_Nominal) || hit(r.Value_Min) || hit(r.Test_Name)).slice(0, 20);
-    const flows = (d.flows || []).filter((f) => hit(f.Customer_Symptom) || hit(f.Potential_Causes)).slice(0, 20);
-    const sec = (title, items, render) => items.length ? el("div", {}, el("div", { class: "section-title" }, title + " (" + arNum(items.length) + ")"),
-      el("div", {}, ...items.map(render))) : null;
-    box.replaceChildren(
-      sec("مكوّنات", comps, (c) => el("div", { class: "card tap", onclick: () => location.hash = "#/dx/" + encodeURIComponent(c.Appliance_Name_AR) },
-        el("div", {}, el("h3", {}, c.Component_Name_AR),
-          el("div", { class: "tiny" }, [c.Component_ID, c.SparePart_Ref, c.Appliance_Name_AR].filter(Boolean).join(" · "))))),
-      sec("موديلات", models, (m) => el("div", { class: "card tap", onclick: () => location.hash = "#/md/" + m.id },
-        el("div", {}, el("h3", {}, m.model_number), el("div", { class: "tiny" }, [m.brand_name, m.appliance_name].filter(Boolean).join(" · "))))),
-      sec("أكواد أعطال", codes, (c) => el("div", { class: "card" }, el("div", {}, el("b", {}, c.Fault_Code || "—") + " · " + (c.Displayed_Text || "")),
-        el("div", { class: "tiny" }, c.Manufacturer_Description || c.Manufacturer_Meaning || ""))),
-      sec("قيم قياس", vals, (r) => el("div", { class: "card" }, el("div", {}, (r.Parameter || r.Test_Name || "—") + " · " + (r.Value_Nominal || "—") + " " + (r.Unit || "")),
-        el("div", { class: "tiny" }, [r.Component_ID, r.Model_ID].filter(Boolean).join(" · ")))),
-      sec("مسارات تشخيص", flows, (f) => el("div", { class: "card" }, el("div", {}, f.Customer_Symptom), el("div", { class: "tiny" }, f.Flow_ID + " · " + (f.Appliance_Name_AR || "")))),
-      el("div", { class: "tiny", style: "margin-top:10px" }, "النتايج من الجداول المحمّلة بس — مفيش أي قيمة مخترعة.")
-    );
+    const s = nArS(q.trim());
+    if (!s) {
+      chips.replaceChildren();
+      box.replaceChildren(el("div", { class: "empty" }, "دوّر على كود عطل، اسم مكوّن، رقم موديل، أو أي كلمة في المقالات."));
+      return;
+    }
+    const hit = (v) => nArS(v).includes(s);
+    const arts = posts.filter((p) => hit(p.title) || hit(p.text) || (p.brands || []).some(hit)).slice(0, 20);
+    const codes = [...((d.faultCodes) || []), ...((d.modelFaultCodeDetails) || [])]
+      .filter((c) => hit(c.Fault_Code) || hit(c.Displayed_Text) || hit(c.Manufacturer_Description) || hit(c.Manufacturer_Meaning)).slice(0, 20);
+    const comps = ((d.components) || []).filter((c) => hit(c.Component_Name_AR) || hit(c.Technical_Alias) || hit(c.SparePart_Ref) || hit(c.Component_ID) || hit(c.Component_Group)).slice(0, 20);
+    const models = (typeof MODELS !== "undefined" ? MODELS : []).filter((m) => hit(m.model_number) || hit(m.model_id) || hit(m.product_code)).slice(0, 20);
+    const vals = [...((d.modelReferenceValues) || []), ...((d.modelMeasurements) || [])].filter((r) => hit(r.Parameter) || hit(r.Value_Nominal) || hit(r.Value_Min) || hit(r.Test_Name)).slice(0, 20);
+    const flows = ((d.flows) || []).filter((f) => hit(f.Customer_Symptom) || hit(f.Potential_Causes)).slice(0, 20);
+
+    const groups = {
+      art: [arts.length, "مقالات", () => arts.map((p) => card(p.title || "—", [(p.brands || []).slice(0, 2).join(" · "), (p.images || []).length ? arNum((p.images || []).length) + " صورة" : ""].filter(Boolean).join(" · "), () => openPost(p)))],
+      code: [codes.length, "أكواد", () => codes.map((c) => el("div", { class: "ds-card" },
+        el("div", { class: "ds-row" }, el("bdi", { dir: "ltr", class: "t-title", style: "font-weight:800" }, c.Fault_Code || "—"), c.Displayed_Text ? el("span", { class: "pill" }, c.Displayed_Text) : null),
+        el("div", { class: "t-meta", dir: "auto", style: "margin-top:3px" }, c.Manufacturer_Description || c.Manufacturer_Meaning || "غير واضح")))],
+      comp: [comps.length, "مكونات", () => comps.map((c) => card(c.Component_Name_AR || "—", [c.Component_ID, c.SparePart_Ref, c.Appliance_Name_AR].filter(Boolean).join(" · "), () => { location.hash = "#/dx/" + encodeURIComponent(c.Appliance_Name_AR || ""); }))],
+      model: [models.length, "موديلات", () => models.map((m) => card(m.model_number || "—", [m.brand_name, m.appliance_name].filter(Boolean).join(" · "), () => { location.hash = "#/md/" + m.id; }))],
+      val: [vals.length, "قياسات", () => vals.map((r) => el("div", { class: "ds-card" },
+        el("div", { class: "t-title", dir: "auto" }, (r.Parameter || r.Test_Name || "—") + " · " + (r.Value_Nominal || r.Value_Min || "—") + " " + (r.Unit || "")),
+        el("div", { class: "t-meta" }, [r.Component_ID, r.Model_ID].filter(Boolean).join(" · "))))],
+      flow: [flows.length, "مسارات", () => flows.map((f) => el("div", { class: "ds-card" },
+        el("div", { class: "t-title" }, f.Customer_Symptom || "—"),
+        el("div", { class: "t-meta" }, f.Flow_ID || "")))],
+    };
+    const total = Object.values(groups).reduce((n, g) => n + g[0], 0);
+    if (kind !== "all" && groups[kind] && groups[kind][0] === 0) kind = "all";
+    chips.replaceChildren(...KIND_ORDER.map(([k, label]) => {
+      const n = k === "all" ? total : (groups[k] ? groups[k][0] : 0);
+      if (k !== "all" && !n) return null;
+      return el("button", { class: "chip" + (kind === k ? " on" : ""), onclick: () => { kind = k; draw(); } }, label, el("span", { class: "c" }, arNum(n)));
+    }).filter(Boolean));
+    const out = [];
+    const emit = (k) => { const g = groups[k]; if (!g || !g[0]) return; out.push(el("div", { class: "t-section" }, g[1] + " · " + arNum(g[0])), ...g[2]()); };
+    if (kind === "all") { for (const [k] of KIND_ORDER) if (k !== "all") emit(k); }
+    else emit(kind);
+    box.replaceChildren(...(out.length ? out : [el("div", { class: "empty" }, "مفيش نتيجة بالكلمة دي.")]));
   };
   draw();
   page.replaceChildren(
-    el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
-    el("h2", { class: "title" }, "بحث فني"),
-    el("div", { class: "search" }, el("input", { placeholder: "مكوّن / كود قطعة / كود عطل / قيمة / رقم موديل", oninput: (e) => { q = e.target.value; draw(); } })),
+    el("h2", { class: "title", style: "margin-bottom:8px" }, "البحث"),
+    el("div", { class: "search-bar" }, el("div", { class: "search" }, field)),
+    chips,
     box
   );
   return page;
