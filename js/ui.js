@@ -124,7 +124,7 @@ export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "")
 let BRAND_INDEX = {};
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=157");
+    const r = await fetch("./seed/brands.json?v=158");
     BRAND_INDEX = (await r.json()).devices || {};
   } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
   return BRAND_INDEX;

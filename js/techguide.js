@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=157";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList } from "./ui.js?v=158";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=157").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=157").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=158").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=158").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -27,8 +27,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=157").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=157").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=158").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=158").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -36,19 +36,20 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=157").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=158").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=157").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=158").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
 
 const KIND = { washing: "غسالة", fridge: "ثلاجة / فريزر" };
+const imgWord = (n) => (n === 1 ? "صورة واحدة" : n === 2 ? "صورتان" : n <= 10 ? arNum(n) + " صور" : arNum(n) + " صورة");
 const nAr = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const imgSrc = (im) => (im.f ? "./" + im.f : im.u);
 
@@ -100,7 +101,7 @@ function photo(im, i) {
 }
 
 export function openPost(p) {
-  openSheet(p.title || "مقال", [KIND[p.kind] || "", (p.brands || []).slice(0, 3).join(" · "), (p.images || []).length ? arNum((p.images || []).length) + " صورة" : ""].filter(Boolean).join(" · "),
+  openSheet(p.title || "مقال", [KIND[p.kind] || "", (p.brands || []).slice(0, 3).join(" · "), (p.images || []).length ? imgWord((p.images || []).length) : ""].filter(Boolean).join(" · "),
     () => el("div", {},
       (p.images || []).length ? el("div", {}, ...p.images.map((im, i) => photo(im, i))) : null,
       p.text ? el("div", { class: "ds-card", style: "margin-top:10px" }, renderText(p.text)) : null));
@@ -127,7 +128,6 @@ export async function renderTechGuide(ME) {
   const postsOf = (name, tp) => devAssign(name).filter((a) => !tp || (a.types || []).includes(tp)).map((a) => byUrl.get(a.url)).filter(Boolean);
   const imgsOf = (list) => list.reduce((n, p) => n + (p.images || []).length, 0);
   const exOfAll = (name, tp) => (tp ? exOf(name, tp) : typeNames(name).flatMap((t) => exOf(name, t)));
-  const imgWord = (n) => (n === 1 ? "صورة واحدة" : n === 2 ? "صورتان" : n <= 10 ? arNum(n) + " صور" : arNum(n) + " صورة");
   const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>';
 
   const artCard = (p, sub) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => openPost(p) },

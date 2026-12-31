@@ -1,13 +1,13 @@
 /* تدريب واختبار — بنك الأسئلة الفنية (٢١٩٢ سؤال، منها ٢٠٦٧ قابلة للتقييم).
    الاختبار بيتم بالكامل في المتصفح، والنتيجة بتتسجل في Firestore كملف تدريب للفني. */
-import { el, arNum, toast, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=157";
-import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=157";
-import { logActivity } from "./store.js?v=157";
+import { el, arNum, toast, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=158";
+import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=158";
+import { logActivity } from "./store.js?v=158";
 
 let BANK = null;
 async function loadBank() {
   if (BANK) return BANK;
-  const r = await fetch("./seed/questions.json?v=157");
+  const r = await fetch("./seed/questions.json?v=158");
   BANK = await r.json();
   return BANK;
 }
@@ -220,7 +220,7 @@ export async function renderTraining(ME) {
           el("div", {},
             el("h3", {}, (r.userName || "—") + " · " + arNum(r.correct) + "/" + arNum(r.total)),
             el("div", { class: "tiny" }, (r.categoryName || r.category || "") + " · " + (r.levelName || r.level || "شامل")),
-            el("div", { class: "tiny" }, r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleString("ar-EG") : String(r.createdAt || "").slice(0, 16))),
+            el("div", { class: "t-meta" }, r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleString("ar-EG") : (r.createdAt ? new Date(r.createdAt).toLocaleString("ar-EG") : ""))),
           el("span", { class: "pill " + (Number(r.percent) >= 70 ? "done" : "warn") }, arNum(r.percent) + "%"))))) :
         emptyState("مفيش محاولات لسه — ابدأ أول اختبار."),
       el("div", { class: "tiny", style: "margin-top:12px" }, "المصدر: " + (bank.source || "بنك الأسئلة الفنية") + " — كل محاولة بتتسجل باسم الفني ووقتها ونتيجتها.")
