@@ -1,12 +1,12 @@
 /* شجرة الأعراض — كلها من ملف الباندل المحلي (seed/diag/symptoms.json). مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=411";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=412";
 
 let TR = null, TRP = null, EX = null, EXP = null;
 
 function kbTree() {
   if (TR) return Promise.resolve(TR);
   if (!TRP) {
-    TRP = fetch("./seed/diag/symptoms.json?v=411")
+    TRP = fetch("./seed/diag/symptoms.json?v=412")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { TR = j; return j; })
       .catch(() => { TRP = null; return null; });
@@ -17,7 +17,7 @@ function kbTree() {
 function kbNames() {
   if (EX) return Promise.resolve(EX);
   if (!EXP) {
-    EXP = fetch("./seed/diag/kb_extra.json?v=411")
+    EXP = fetch("./seed/diag/kb_extra.json?v=412")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -121,7 +121,10 @@ function renderList(t, label) {
   const chips = el("div", { class: "tree-chips" });
   let machine = "", q = "";
 
-  const machines = [...new Set((t.symptoms || []).flatMap((s) => s.machines || []))];
+  /* كل أنواع الأجهزة بتظهر كفلتر — عشان اللي مفيهوش شجرة يتقال عليه بالنص، مش يختفي */
+  const machines = names
+    ? Object.keys(names.devices)
+    : [...new Set((t.symptoms || []).flatMap((s) => s.machines || []))];
 
   const draw = () => {
     const qn = q.trim().toLowerCase();
@@ -131,10 +134,11 @@ function renderList(t, label) {
       const hay = [s.title, s.subtitle, ...(s.keywords || [])].join(" ").toLowerCase();
       return hay.includes(qn);
     });
+    const none = machine && !qn ? "الجهاز ده لسه مفيهوش شجرة أعراض في البانل الحالي." : "مفيش عَرَض بالاسم ده.";
     list.replaceChildren(
       rows.length
         ? el("div", { class: "tree-count" }, arNum(rows.length) + " عَرَض")
-        : emptyState("مفيش عَرَض بالاسم ده."),
+        : emptyState(none),
       ...rows.map((s) => el("button", {
         class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:10px",
         onclick: () => { location.hash = "#/diag/tree/" + encodeURIComponent(s.id); },
