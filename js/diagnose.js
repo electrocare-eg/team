@@ -1,7 +1,7 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=186";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=186";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=187";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=187";
 
 let K = null;
 async function kb() {
@@ -193,7 +193,8 @@ export async function renderDiagRun(devKey, symKey) {
       restBox,
       el("button", { class: "btn block", style: "background:transparent;color:var(--mut);margin-top:16px", onclick: () => showGeneral(k, devKey) }, "أسباب عامة للجهاز"));
   };
-  page.replaceChildren(appbar(sym.symptom_colloquial || sym.symptom, "#/diag/s/" + devKey), body);
+  page.replaceChildren(appbar("التشخيص", "#/diag/s/" + devKey),
+    el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, sym.symptom_colloquial || sym.symptom), body);
   render();
   return page;
 }
