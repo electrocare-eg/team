@@ -2,12 +2,12 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=170";
-import { openPost } from "./techguide.js?v=170";
-import { splitTitle } from "./textfix.js?v=170";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=170";
-import { logActivity } from "./store.js?v=170";
-import { nameplateBlock } from "./nameplates.js?v=170";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=171";
+import { openPost } from "./techguide.js?v=171";
+import { splitTitle } from "./textfix.js?v=171";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=171";
+import { logActivity } from "./store.js?v=171";
+import { nameplateBlock } from "./nameplates.js?v=171";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -41,14 +41,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=170");
+  const r = await fetch("./seed/models.json?v=171");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=170");
+  const r = await fetch("./seed/diagnosis.json?v=171");
   DB2 = await r.json();
   return DB2;
 }
@@ -280,8 +280,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=170").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=170").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=171").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=171").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
@@ -376,6 +376,9 @@ export async function renderSearch() {
   page.replaceChildren(
     el("h2", { class: "title", style: "margin-bottom:8px" }, "البحث"),
     el("div", { class: "search-bar" }, el("div", { class: "search" }, field)),
+    el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px", onclick: () => { location.hash = "#/plate"; } },
+      el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "بحث بصورة لوحة الموديل"), el("div", { class: "t-meta" }, "صوّر اللوحة أو اكتب الكود")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })),
     chips,
     box
   );

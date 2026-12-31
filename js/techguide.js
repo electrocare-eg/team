@@ -1,14 +1,14 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=170";
-import { fixText, splitTitle } from "./textfix.js?v=170";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=171";
+import { fixText, splitTitle } from "./textfix.js?v=171";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=170").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=170").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=171").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=171").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -28,8 +28,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=170").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=170").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=171").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=171").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -37,7 +37,7 @@ async function loadExtract() {
 let AHT = null;
 async function loadAht() {
   if (AHT) return AHT;
-  const d = await fetch("./seed/display_freezer.json?v=170").then((r) => r.json()).catch(() => ({ families: [] }));
+  const d = await fetch("./seed/display_freezer.json?v=171").then((r) => r.json()).catch(() => ({ families: [] }));
   const fams = (d.families || []).filter((f) => (f.models || []).length);
   AHT = { models: fams.reduce((n, f) => n + f.models.length, 0), families: fams.length };
   return AHT;
@@ -45,14 +45,14 @@ async function loadAht() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=170").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=171").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=170").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=171").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -129,11 +129,13 @@ export async function renderTechGuide(ME) {
   const exOf = (dv, tp) => ((extra.devices || {})[dv] || {})[tp] || ((extra.standalone || {})[dv] || {})[tp] || [];
   const posts = d.posts || [];
   const byUrl = new Map(posts.map((p) => [p.url, p]));
-  const devices = tax.devices || [];
+  const HIDDEN_DEV = ["تكييف"];
+  const devices = (tax.devices || []).filter((d) => !HIDDEN_DEV.includes(d.name));
   const standalone = tax.standalone || [];
   let dev = null, type = null, brand = "", limit = 60;
 
   const devAssign = (name) => (tax.assign || []).filter((a) => a.device === name);
+  const visibleAssign = () => (tax.assign || []).filter((a) => !HIDDEN_DEV.includes(a.device));
   const typeNames = (name) => {
     const dv = [...devices, ...standalone].find((x) => x.name === name);
     const set = new Set(((dv && dv.types) || []).map((t) => t.name));
@@ -163,7 +165,7 @@ export async function renderTechGuide(ME) {
   };
 
   const draw = () => {
-    const head = appbar(dev || "دليلك الفني", dev ? "#/techguide" : "#/more");
+    const head = dev ? appbar(dev, "#/techguide") : appbar("دليلك الفني", null, { hideBack: true });
     if (!dev) {
       page.replaceChildren(head,
         el("div", { class: "t-section" }, "الأجهزة"),
@@ -198,13 +200,16 @@ export async function renderTechGuide(ME) {
       el("div", { class: "dev-head" },
         el("span", { class: "dev-ic big", html: ICON }),
         el("div", { class: "dev-hd-txt" },
-          el("div", { class: "dh-name", style: "font-size:15px;font-weight:700;color:#41556b" }, "دليلك الفني"),
+          el("div", { class: "dh-name" }, arCount(all.length, "art")),
           el("div", { class: "dh-meta" }, arCount(imgsOf(all), "img")))),
       el("div", { class: "chips type-tabs" },
         chip("الكل", all.length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
         ...names.filter((n) => tabCount(n) > 0).map((n) => chip(tabLabel(n), tabCount(n), type === n, () => { type = n; limit = 60; brand = ""; draw(); }))),
+      el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:8px", onclick: () => { location.hash = "#/models/" + encodeURIComponent(dev); } },
+        el("div", { class: "t-title" }, "موديلات " + dev),
+        el("div", { class: "t-meta" }, "الكود والماركة والسعة — من فهرس الموديلات")),
       dev === "فريزر عرض" ? el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:8px", onclick: () => { location.hash = "#/aht"; } },
-        el("div", { class: "t-title" }, "موديلات فريزر العرض"),
+        el("div", { class: "t-title" }, "بيانات فريزر العرض AHT"),
         el("div", { class: "t-meta" }, arCount(aht.models, "dev") + " في " + arNum(aht.families) + " عائلات · الكومبريسورات وأعطال الكنترولر")) : null,
       exCards.length ? el("div", { class: "ds-grid", style: "margin-bottom:6px" }, ...exCards.map((i) => el("button", {
         class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { if (i.route) location.hash = i.route; },
