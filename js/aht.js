@@ -1,6 +1,6 @@
 /* فريزر عرض AHT — بيانات المصنع + الوحدة المصوّرة + الضاغطات + الكنترولر + الأعطال.
    null يعني غير مؤكد/غير موجود في مصدر موثوق — بيتعرض «—»، مفيش تخمين. */
-import { el, arNum, loadingState, emptyState } from "./ui.js?v=140";
+import { el, arNum, loadingState, emptyState } from "./ui.js?v=141";
 
 let DATA = null;
 const nz = (v) => (v === null || v === undefined || v === "" ? "—" : v);
@@ -19,18 +19,28 @@ const LBL = {
   meaning_ar: "المعنى", check_ar: "الفحص", title_ar: "العطل", symptoms_ar: "الأعراض", causes_ordered_ar: "الأسباب بالترتيب",
 };
 const label = (k) => LBL[k] || k;
+const tidy = (k, v) => {
+  if (v === null || v === undefined || v === "") return "—";
+  if (k === "climate_class") {
+    const m = String(v).match(/(\d+)\s*\(([^)]*)\)/);
+    if (m) return "class " + m[1] + " — " + m[2].replace(/\s*°\s*/g, "°").replace(/\s*\/\s*/g, " / ").replace(/\s*%\s*/g, "%").trim();
+  }
+  if (k === "energy_kwh_24h") return String(v) + " kWh/24h";
+  if (k === "light_w") return String(v) + " W";
+  return String(v);
+};
 
 async function load() {
   if (DATA) return DATA;
-  DATA = await fetch("./seed/display_freezer.json?v=140").then((r) => r.json()).catch(() => null);
+  DATA = await fetch("./seed/display_freezer.json?v=141").then((r) => r.json()).catch(() => null);
   return DATA;
 }
 
 function specGrid(obj, keys) {
   return el("div", {}, ...keys.filter((k) => obj[k] !== undefined).map((k) => el("div", { class: "row between", style: "padding:3px 0;border-bottom:1px solid #eef2f6" },
     el("span", { class: "tiny", style: "color:#5c6b7a" }, label(k)),
-    el("span", { class: "tiny", style: "font-weight:700" }, typeof obj[k] === "object" && obj[k] !== null
-      ? Object.entries(obj[k]).map(([a, b]) => a + ": " + nz(b)).join(" · ") : String(nz(obj[k]))))));
+    el("bdi", { class: "tiny", dir: "ltr", style: "font-weight:700" }, typeof obj[k] === "object" && obj[k] !== null
+      ? Object.entries(obj[k]).map(([a, b]) => a + ": " + nz(b)).join(" · ") : tidy(k, obj[k])))));
 }
 
 export async function renderAHT() {
