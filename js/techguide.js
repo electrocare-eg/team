@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=147";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=148";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=147").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=147").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=148").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=148").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -27,8 +27,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=147").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=147").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=148").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=148").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -36,14 +36,14 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=147").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=148").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=147").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=148").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -83,7 +83,7 @@ function photo(im, i) {
       ...(e.rows || []).slice(0, 40).map((r) => el("div", { class: "row between", style: "padding:3px 0;border-bottom:1px solid #eef2f6" },
         el("bdi", { dir: "ltr", class: "t-small", style: "font-weight:700" }, r.code || "غير مقروء"),
         el("span", { class: "t-small", style: "text-align:left" }, r.fault_ar || "—"))),
-      ...(e.rows || []).slice(0, 40).filter((r) => r.check_points_ar).map((r) => el("div", { class: "t-small", style: "color:#5c6b7a;padding:0 0 6px" },
+      ...(e.rows || []).slice(0, 40).filter((r) => r.check_points_ar).map((r) => el("div", { class: "t-small", dir: "auto", style: "color:#5c6b7a;padding:0 0 6px" },
         el("bdi", { dir: "ltr", style: "font-weight:700" }, r.code || ""), " — " + r.check_points_ar)),
       ...(e.steps || []).map((st, si) => el("div", { class: "t-small", style: "margin-top:3px" }, arNum(si + 1) + ". " + st)),
       ...(e.fields ? [el("div", { class: "t-small" }, Object.entries(e.fields).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(" · "))] : []),
@@ -236,8 +236,8 @@ export async function renderTechGuide(ME) {
           el("div", { class: "row between" },
             el("h3", {}, c.code || "—"),
             el("span", { class: "pill" }, c.brand || "—")),
-          el("div", { class: "t-small" }, c.desc || "غير واضح"),
-          c.action ? el("div", { class: "t-small", style: "margin-top:4px;color:#5c6b7a" }, String(c.action).slice(0, 220) + (String(c.action).length > 220 ? "…" : "")) : null)),
+          el("div", { class: "t-small", dir: "auto" }, c.desc || "غير واضح"),
+          c.action ? el("div", { class: "t-small", dir: "auto", style: "margin-top:4px;color:#5c6b7a" }, String(c.action).slice(0, 220) + (String(c.action).length > 220 ? "…" : "")) : null)),
         codeItems.length > codesShown.length ? el("div", { class: "t-small" }, "بيظهر " + arNum(codesShown.length) + " من " + arNum(codeItems.length) + " — استخدم البحث فوق") : null,
         brands.length ? el("div", { style: "margin:8px 0" }, brandSel) : null,
         el("div", { class: "t-small" }, arNum(shownAll.length) + " من " + arNum(shown.length) + " مقال"),
