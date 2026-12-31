@@ -1,16 +1,16 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=424";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=424";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=424";
-import { buildIndex, matchComplaint, parseRange, judge, matchDevice, matchOption, splitBubbles } from "./chat.js?v=424";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=425";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=425";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=425";
+import { buildIndex, matchComplaint, parseRange, judge, matchDevice, matchOption, splitBubbles } from "./chat.js?v=425";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=424", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=425", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -23,17 +23,27 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=424", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=425", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
 }
 
 /* عائلات الحساسات: A · B · C — ممنوع تدمج أو تتعرض كأنها «الحساس» العام */
+let TIERS = null, TIERS_PROMISE = null;
+function kbTiers() {
+  if (TIERS) return Promise.resolve(TIERS);
+  if (!TIERS_PROMISE) TIERS_PROMISE = fetch("./seed/diag/kb_tiers.json?v=425")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { TIERS = j; return j; })
+    .catch(() => { TIERS_PROMISE = null; return null; });
+  return TIERS_PROMISE;
+}
+
 let KS = null, KS_PROMISE = null;
 function kbSensors() {
   if (KS) return Promise.resolve(KS);
-  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=424", { cache: "no-store" })
+  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=425", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KS = j; return j; })
     .catch(() => { KS_PROMISE = null; return null; });
   return KS_PROMISE;
@@ -43,7 +53,7 @@ function kbSensors() {
 let KV = null, KV_PROMISE = null;
 function kbCurves() {
   if (KV) return Promise.resolve(KV);
-  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=424", { cache: "no-store" })
+  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=425", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KV = j; return j; })
     .catch(() => { KV_PROMISE = null; return null; });
   return KV_PROMISE;
@@ -53,7 +63,7 @@ function kbCurves() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=424", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=425", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -63,7 +73,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=424", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=425", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -92,7 +102,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=424", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=425", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -108,7 +118,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=424", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=425", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -444,6 +454,7 @@ export async function renderDiagTestMode(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const e = await kbExtra();
   const S = e ? e.S : (() => "");
+  const T = (await kbTiers()) || { components: {}, model_voltage: {} };
   const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
   const list = testRowsFor(await kbTestModes(), devKey, devName);
   if (!list.length) {
@@ -584,6 +595,7 @@ export async function renderDiagComponents(devKey) {
   const PLATFORM_CURVES = kcv.platform_curves || [];
   const FAMILIES = ((await kbSensors()) || {}).families || [];
   const S = e ? e.S : (() => "");
+  const T = (await kbTiers()) || { components: {}, model_voltage: {} };
   const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
   const lib = (e && e.component_library && e.component_library.components) || [];
   BRANDS_FOR_SRC = (((e && e.brand_schools && e.brand_schools.brands) || []).map((b) => b.brand).filter(Boolean));
@@ -623,6 +635,15 @@ export async function renderDiagComponents(devKey) {
   }
   models.sort((a, b) => a.localeCompare(b, "ar"));
 
+  /* التير بيوصل من المكوّن نفسه؛ وممنوع قيمة من غير تير */
+  const tierOf = (c) => (c && T.components[c.component_id]) || { vclass: "unknown", own: "model", note: "", evidence: "" };
+  const tierHead = (c) => {
+    const t = tierOf(c);
+    if (!c || !(c.specs || []).length) return { text: "مفيش قيمة معتمدة للموديل ده.", cls: "cc-warn" };
+    if (t.vclass === "us") return { text: "قيمة من دليل موديل أمريكي (110–120 فولت) — مش قراءة متوقعة لموديل مصري.", cls: "cc-warn" };
+    if (t.own === "model") return { text: "قيمة الموديل ده من دليل خدمته.", cls: "" };
+    return { text: "مرجع — مش مواصفة موديلك.", cls: "cc-warn" };
+  };
   const specLine = (sp) => el("div", { style: "margin-top:10px" },
     sp.measure_method ? el("div", { class: "t-meta", style: "color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, sp.measure_method)) : null,
     (sp.value !== "" && sp.value != null) || sp.unit
@@ -635,6 +656,7 @@ export async function renderDiagComponents(devKey) {
   const out = el("div", {});
   const showModel = (model) => {
     const list = byModel.get(model) || [];
+    const mv = (T.model_voltage || {})[String(model || "").trim()] || null;
     const pls = platformsFor(model);
     const al = aliasFor(model);
     searchWrap.hidden = true;
@@ -643,8 +665,10 @@ export async function renderDiagComponents(devKey) {
         const undoc = c.status === "not_documented_for_model";
         const conflicted = !!c.conflict;
         const title = (c.component_type || "—") + (c.variant_label ? " — " + c.variant_label : "");
+        const th = tierHead(c);
         return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px" },
           el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, title)),
+          el("div", { class: "t-meta " + th.cls, style: "margin-top:6px;font-weight:700" }, el("bdi", { dir: "auto", class: "bidi" }, th.text)),
           undoc
             ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, "مش موثقة للموديل ده")
             : conflicted
@@ -695,6 +719,8 @@ export async function renderDiagComponents(devKey) {
         al.owner_manual ? el("div", { class: "t-meta", style: "margin-top:6px" }, "دليل المالك: ", el("a", { href: al.owner_manual, target: "_blank", rel: "noopener", style: "color:#0c6b5e" }, "افتح الدليل")) : el("div", { class: "t-meta", style: "margin-top:6px" }, "دليل المالك: مش متاح"),
         el("div", { class: "t-meta", style: "margin-top:4px;color:#9a6200" }, al.service_manual_status === "not_public" ? "دليل الخدمة: مش منشور" : "دليل الخدمة: " + (al.service_manual_status || "—")),
         al.service_manual_note ? el("div", { class: "t-meta", style: "margin-top:4px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, al.service_manual_note)) : null) : null,
+      mv && mv.basis ? el("div", { class: "t-meta", style: "margin:0 0 10px;color:#0c5a4f;background:#eef7f4;border-radius:10px;padding:9px 11px" },
+        el("bdi", { dir: "auto", class: "bidi" }, "المستند اللي أثبت فولت الموديل ده: " + mv.basis + (mv.class === "us" ? " — موديل سوق أمريكي" : mv.class === "eu" ? " — موديل سوق 220–240 فولت" : ""))) : null,
       el("div", { class: "t-section", style: "margin:6px 0 10px" }, "قايمة المكوّنات — من دليل الموديل"),
       ...compCards,
       ...curveCards,
@@ -1179,17 +1205,42 @@ export async function renderDiagChat(devKey) {
     return (hits.model[0] || hits.family[0] || hits.document[0] || null);
   };
 
+  /* بلوك القيمة: التير الأول — ممنوع قيمة من غير تير */
+  const valueBlock = (m) => {
+    if (!m) return el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "مفيش قيمة معتمدة للموديل ده."));
+    const v = m.value + (m.unit && m.unit !== "—" ? " " + m.unit : "");
+    const tier = m.tier || (m.level === "model" ? "model" : "reference");
+    const vc = m.vclass || "unknown";
+    let head, cls = "cc-l", note = null;
+    if (tier === "model" && vc === "us") {
+      head = "قيمة من دليل موديل أمريكي (110–120 فولت) — مش قراءة متوقعة لموديل مصري: " + v;
+      cls = "cc-l cc-warn";
+    } else if (tier === "model") {
+      head = "قيمة الموديل ده من دليل خدمته: " + v;
+    } else if (m.level === "document") {
+      head = "مرجع يدوي من الدليل (مش مواصفة موديل): " + v;
+      cls = "cc-l cc-warn";
+    } else {
+      head = "مرجع من نفس العائلة (مش موديلك): " + v;
+      cls = "cc-l cc-warn";
+    }
+    if (tier === "model" && m.vbasis) note = "المستند اللي أثبت الفولت: " + m.vbasis;
+    else if (tier === "model" && vc === "unknown") note = m.vnote || "جهد دليل المصدر مش مثبت — مقفول.";
+    else if (tier !== "model") note = m.why || "قارنها بقياسك قبل ما تحكم — مش مواصفة موديلك.";
+    return el("div", { class: cls },
+      el("div", null, el("bdi", { dir: "auto", class: "bidi" }, head)),
+      note ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, note)) : null);
+  };
+
   /* كارت مقروء: عنوان + سطر اختبار واحد + زرار «تفاصيل» — التفاصيل مش مفرودة */
   const card = (h, i) => {
     const m = h.measure;
     let one = String(h.cause.check || "").split(/[.؟]/)[0].trim();
     if (one.length > 58) { const cut = one.lastIndexOf(" ", 58); one = one.slice(0, cut > 34 ? cut : 58).trim() + "…"; }
     const more = el("div", { class: "cc-more", hidden: true },
-      m ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" },
-        (m.level === "document" ? "مرجع يدوي من الدليل (مش مواصفة موديل): " : m.level === "family" ? "قيمة عائلية (مش موديل محدّد): " : "القيمة المتوقعة: ") +
-        m.value + (m.unit && m.unit !== "—" ? " " + m.unit : ""))) : null,
+      valueBlock(m),
       m && m.point ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "نقطة القياس: " + m.point)) : null,
-      m && m.tolerance ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, (m.level === "model" ? "المدى: " : "المدى في المرجع: ") + m.tolerance)) : null,
+      m && m.tolerance ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, ((m.tier === "model" && m.vclass !== "us") ? "المدى: " : "المدى في المرجع: ") + m.tolerance)) : null,
       m ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, [m.type, m.brand, m.model, m.page].filter(Boolean).join(" · "))) : null,
       h.cause.check ? el("div", { class: "cc-c" }, el("bdi", { dir: "auto", class: "bidi" }, h.cause.check)) : null);
     const btn = el("button", { class: "cc-btn", onclick: () => { more.hidden = !more.hidden; btn.textContent = more.hidden ? "تفاصيل" : "إخفاء"; } }, "تفاصيل");
@@ -1207,7 +1258,8 @@ export async function renderDiagChat(devKey) {
     list.forEach((h, i) => {
       const m = measureFor(h.cause);
       h.measure = m;
-      h.range = m ? parseRange(m.tolerance, m.value) : null;
+      const judgeable = m && m.tier === "model" && m.vclass !== "us";
+      h.range = judgeable ? parseRange(m.tolerance, m.value) : null;
       feed.append(el("div", { class: "chat-b bot", style: "padding:0;background:transparent;box-shadow:none" }, card(h, i)));
       scroll();
     });
@@ -1298,6 +1350,10 @@ export async function renderDiagChat(devKey) {
       open.done = true; st.confirmed = open.cause;
       say("تمام — القياس تالف، ده العطل. القطعة: " + (open.cause.part || "—"));
       st.stage = "done";
+      return;
+    }
+    if (!open.range) {
+      say("مفيش قيمة معتمدة لموديلك في الحالة دي — مش هقارن قرايتك بقيمة موديل تاني.");
       return;
     }
     const j = judge(text, open.range);

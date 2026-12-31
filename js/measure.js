@@ -19,7 +19,8 @@ export const DEVICE_ALIAS = {
   mw: ["ميكروويف"],
 };
 
-const COLS = ["level", "device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page", "source", "why"];
+const COLS = ["level", "device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page", "source", "why",
+  "tier", "vclass", "vbasis", "vnote"];
 
 export function buildMeasureIndex(file) {
   const idx = new Map();
@@ -43,6 +44,10 @@ export function buildMeasureIndex(file) {
       page: at(r, "page").trim(),
       source: at(r, "source").trim(),
       why: at(r, "why").trim(),
+      tier: at(r, "tier").trim() || (at(r, "level") === "model" ? "model" : "reference"),
+      vclass: at(r, "vclass").trim() || "unknown",
+      vbasis: at(r, "vbasis").trim(),
+      vnote: at(r, "vnote").trim(),
     };
     if (!row.type) continue;
     if (row.level === "model" && (!row.device || !row.point)) continue; /* قياس موديل لازم نقطة قياس */

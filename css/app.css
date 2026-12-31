@@ -265,3 +265,4 @@ a{color:inherit}
 .code-card .cc-parts{color:#8a6a2f;background:#fff8ec;border-radius:8px;padding:5px 8px;margin-top:6px}
 .cc-likely{margin-top:9px;border-top:1px dashed #e3e9ef;padding-top:8px}
 .cc-likely .cc-h{font-size:11.5px;font-weight:700;color:#8a6a2f;background:#fff8ec;border-radius:8px;padding:6px 8px;margin-bottom:6px;line-height:1.5}
+.cc-warn{background:#fff8ec;border-radius:8px;padding:6px 8px;color:#7a5a1e}

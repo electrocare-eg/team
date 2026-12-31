@@ -101,7 +101,11 @@ written.append(("seed/diag/kb_causes.json", os.path.getsize(os.path.join(ROOT, "
 
 # فهرس القياسات: level = model (قياس موديل بنقطة قياس) · family (قيمة عيلة) · document (قيمة دليل عام)
 # التلاتة في ملف واحد، وكل واحد ليه قسمه في الشاشة — ممنوع تتحول قيمة عيلة لقياس موديل.
-MFIELDS = ["level", "device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page", "source", "why"]
+MFIELDS = ["level", "device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page", "source", "why",
+           "tier", "vclass", "vbasis", "vnote"]
+_vt = k.get("value_tiers") or {}
+_vtiers = {c.get("component_id"): c for c in (_vt.get("components") or [])}
+_mvolt = _vt.get("model_voltage") or {}
 cl = k.get("component_library") or {}
 comps = {c.get("component_id"): c for c in (cl.get("components") or [])}
 mrows = []
@@ -120,10 +124,16 @@ for dc in (cl.get("device_components") or []):
             point = str(sp.get("measure_point") or "").strip()
             if not point:
                 continue
+            _t = _vtiers.get(cid) or {}
+            _mv = _mvolt.get((dc.get("model") or "").strip()) or {}
             mrows.append(["model", dname, dc.get("brand") or "", dc.get("model") or "", ctype, point,
                           "" if sp.get("value") is None else str(sp.get("value")),
                           sp.get("unit") or "", sp.get("tolerance") or "",
-                          sp.get("measure_method") or "", sp.get("source_page") or "", "", ""])
+                          sp.get("measure_method") or "", sp.get("source_page") or "", "", "",
+                          _t.get("tier_for_own_model") or "model",
+                          _t.get("voltage_class") or "unknown",
+                          _mv.get("basis") or "",
+                          _t.get("tier_note_ar") or ""])
 
 labels = (cl.get("type_labels") or {})
 _skipped_types = {}
@@ -146,7 +156,8 @@ for r in (fam.get("values") or []):
     mrows.append(["family", (r.get("device") or "").strip(), (r.get("brand") or "").strip(), (r.get("model_label") or "").strip(),
                   _t, "", "" if r.get("value") is None else str(r.get("value")),
                   r.get("unit") or "", "", r.get("measure_method") or "", str(r.get("page") or ""),
-                  (r.get("source_file") or "").split("/")[-1], r.get("why_family_ar") or ""])
+                  (r.get("source_file") or "").split("/")[-1], r.get("why_family_ar") or "",
+                  "reference", "unknown", "", ""])
 
 doc = k.get("document_level_values") or {}
 for r in (doc.get("values") or []):
@@ -157,7 +168,8 @@ for r in (doc.get("values") or []):
                   _t, "",
                   "" if r.get("value") is None else str(r.get("value")),
                   r.get("unit") or "", "", r.get("measure_method") or "", str(r.get("page") or ""),
-                  (r.get("source_file") or "").split("/")[-1], r.get("why_document_level_ar") or ""])
+                  (r.get("source_file") or "").split("/")[-1], r.get("why_document_level_ar") or "",
+                  "reference", "unknown", "", ""])
 
 json.dump({"v": 2, "fields": MFIELDS, "rows": mrows},
           open(os.path.join(ROOT, "seed/diag/kb_measure.json"), "w", encoding="utf-8"),
@@ -169,6 +181,22 @@ print("kb_diag: %d ملف جهاز · kb_measure %d صف (موديل %d · عي�
       % (len(written) - 2, len(mrows), len(mrows) - len(fam.get("values") or []) - len(doc.get("values") or []),
          len(fam.get("values") or []), len(doc.get("values") or [])))
 
+
+# تير القيم وجهدها: مين قيمته من دليل موديله، ومين من موديل أمريكي، ومين مفيش له قيمة
+tiers_out = {"v": 1, "model_voltage": {}, "components": {}}
+for _m, _v in (_mvolt or {}).items():
+    tiers_out["model_voltage"][_m] = {"class": _v.get("class") or "unknown", "basis": _v.get("basis") or ""}
+for _cid, _t in (_vtiers or {}).items():
+    tiers_out["components"][_cid] = {
+        "vclass": _t.get("voltage_class") or "unknown",
+        "own": _t.get("tier_for_own_model") or "model",
+        "other": _t.get("tier_for_other_models") or "none",
+        "note": _t.get("tier_note_ar") or "",
+        "evidence": _t.get("voltage_evidence") or "",
+    }
+json.dump(tiers_out, open(os.path.join(ROOT, "seed/diag/kb_tiers.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written.append(("seed/diag/kb_tiers.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_tiers.json"))))
 
 # قايمة المكتبة أوفلاين: نضيف/نحدّث ملفات التشخيص
 MAN = os.path.join(ROOT, "seed/lib_manifest.json")
