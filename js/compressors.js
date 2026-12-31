@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=123";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=124";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/compressors.json?v=123");
+  const r = await fetch("./seed/compressors.json?v=124");
   DATA = await r.json();
   return DATA;
 }
@@ -130,7 +130,7 @@ export async function renderCompressors(ME) {
           el("input", { placeholder: "إلى", inputmode: "numeric", value: state.max, oninput: (e) => { state.max = e.target.value; draw(); } }))),
       el("div", { class: "chips" }, ...chips),
       el("div", { class: "tiny", style: "margin:6px 0" }, arNum(rows.length) + " نتيجة" + (rows.length > 60 ? " — بيظهر أول ٦٠" : "")),
-      el("div", {}, ...(rows.length ? rows.slice(0, 60).map((c) => el("div", { class: "card tap", onclick: () => openCompressor(c, all) },
+      el("div", {}, ...(rows.length ? rows.slice(0, 60).map((c) => el("button", { class: "card tap block", style: "width:100%;text-align:right", onclick: () => openCompressor(c, all) },
         el("div", { class: "row between" },
           el("div", {},
             el("h3", {}, c.m || "—"),
