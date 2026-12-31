@@ -1,0 +1,3667 @@
+{
+ "meta": {
+  "name": "ElectroCare Technical Diagnosis Database — fridges",
+  "name_ar": "قاعدة المعرفة التشخيصية — التلاجات",
+  "version": "v0.3",
+  "built_at": "2026-12-31T08:08:52+02:00",
+  "scope": "غسالة أوتوماتيك أمامية · أوتوماتيك علوية · نصف أوتوماتيك (حوضين)",
+  "rule_sources": "كل سبب له رابط مصدر واحد على الأقل ذكره صراحة؛ لا سبب من غير مصدر.",
+  "rule_frequency": "شائع = ذكره 3 نطاقات مصادر مختلفة أو أكثر · متكرر = نطاقان · نادر = نطاق واحد. العد على مستوى النطاق (domain) لا الرابط، حتى لا تُحسب نسختان من نفس الموقع كتأكيدين.",
+  "rule_check": "خطوة الفحص مكتوبة لتُنفَّذ بأفوميتر/ميجر عادي. أي قيمة رقمية تُذكر فقط إذا ذكرها المصدر؛ وإلا فالمطلوب مقارنتها بداتا شيت الموديل.",
+  "categories": [
+   "كهربائي",
+   "ميكانيكي",
+   "هيدروليكي",
+   "إلكتروني",
+   "تشغيل/استخدام"
+  ],
+  "symptom_count": 9,
+  "cause_definitions": 74,
+  "cause_entries": 148,
+  "source_count": 8
+ },
+ "devices": [
+  {
+   "device_key": "home",
+   "device": "تلاجة منزلية (باب علوي/سفلي/جنب لجنب)",
+   "symptom_count": 9,
+   "general_cause_count": 9,
+   "general_causes": [
+    {
+     "id": "gen-fridge-01",
+     "cause": "التغذية الكهربائية: فيشة أو مقبس أو قاطع أو حامي جهد",
+     "category": "كهربائي",
+     "location": "back",
+     "check": "قِس الجهد في المقبس، وجرّب مقبسًا آخر، وافحص القاطع وحامي الجهد (بعض الحوامي تنتظر دقائق بعد عودة الكهرباء).",
+     "part": "التغذية الكهربائية",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+     ]
+    },
+    {
+     "id": "gen-fridge-02",
+     "cause": "البورد/الحساسات: لا تصدر أوامر التشغيل أو تعطي قراءات خاطئة",
+     "category": "إلكتروني",
+     "location": "any",
+     "check": "قِس جهد الدخل للبورد، ثم خرجها للكومبريسور والمراوح، وقِس الثرمستور ومقارنته بالجدول/الداتا شيت.",
+     "part": "البورد/الحساسات",
+     "frequency": "نادر",
+     "source_count": 1,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+     ]
+    },
+    {
+     "id": "gen-fridge-03",
+     "cause": "الكومبريسور ومنظومة بدئه: ريليه، أوفرلود، ملفات، كفاءة ضخ",
+     "category": "كهربائي",
+     "location": "back",
+     "check": "قِس جهد التغذية للكومبريسور عند محاولة البدء، وافحص الريليه والأوفرلود، وقِس الملفات بالأوم ومقارنتها بالداتا شيت.",
+     "part": "الكومبريسور/الريليه/الأوفرلود",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+     ]
+    },
+    {
+     "id": "gen-fridge-04",
+     "cause": "المراوح: مروحة المبخر ومروحة المكثف (توقف أو احتكاك)",
+     "category": "كهربائي",
+     "location": "any",
+     "check": "أدر كل ريشة بيدك (لا تدور بحرية = تغيير)، ثم قِس استمرارية ملف كل مروحة بالأوم.",
+     "part": "المراوح",
+     "frequency": "نادر",
+     "source_count": 1,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+     ]
+    },
+    {
+     "id": "gen-fridge-05",
+     "cause": "منظومة الديفروست: هيتر، ثرموستات، تايمر، مجرى التصريف",
+     "category": "كهربائي",
+     "location": "any",
+     "check": "افحص الثلج على المبخر: تغطية كاملة = عطل ديفروست. قِس استمرارية الهيتر والثرموستات، وأدر التايمر لوضع الديفروست وراقب.",
+     "part": "منظومة الديفروست",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+     ]
+    },
+    {
+     "id": "gen-fridge-06",
+     "cause": "دورة التبريد: نقص غاز أو تسريب أو انسداد في الدورة",
+     "category": "هيدروليكي",
+     "location": "back",
+     "check": "ثلج على جزء من المبخر وبقية الملف عارية = مشكلة دورة تبريد. فحص الضغوط والتلحيم يحتاج فنيًا، والغازات بعضها قابل للاشتعال.",
+     "part": "دورة التبريد",
+     "frequency": "شائع",
+     "source_count": 3,
+     "sources": [
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://ide-expert.com/guides/fridge-not-cooling/"
+     ]
+    },
+    {
+     "id": "gen-fridge-07",
+     "cause": "الباب والجلدة: تهريب برودة أو عدم إغلاق كامل",
+     "category": "ميكانيكي",
+     "location": "door",
+     "check": "اختبار الورقة حول الباب في عدة مواضع، وافحص الجلدة للتشققات والالتواء وأي عائق يمنع الإغلاق.",
+     "part": "الباب/الجلدة",
+     "frequency": "نادر",
+     "source_count": 1,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+     ]
+    },
+    {
+     "id": "gen-fridge-08",
+     "cause": "شبك المكثف والتهوية المحيطة بالجهاز",
+     "category": "ميكانيكي",
+     "location": "back",
+     "check": "افحص الشبك: تراب/وبر = تنظيف (المصدر يوصي كل 6 إلى 12 شهرًا)، وتأكد من مسافات التهوية حول الجهاز.",
+     "part": "شبك المكثف/التهوية",
+     "frequency": "شائع",
+     "source_count": 3,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+      "https://khadooom.com/blog/fridge-not-cooling/"
+     ]
+    },
+    {
+     "id": "gen-fridge-09",
+     "cause": "التركيب والاستواء ونمط الاستخدام (أكل ساخن، فتح متكرر، تحميل زائد)",
+     "category": "تشغيل/استخدام",
+     "location": "any",
+     "check": "ميزان ماء واضبط الأرجل، وراجع نمط التحميل والفتح، وبرّد الأكل قبل التخزين.",
+     "part": "التركيب/الاستخدام",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+     ]
+    }
+   ],
+   "causes": [
+    {
+     "symptom_key": "rf_no_cool",
+     "symptom": "الثلاجة لا تبرّد أو التبريد ضعيف في الكابينة أو الفريزر",
+     "symptom_colloquial": "مش بتبرد / التبريد ضعيف",
+     "aliases": [
+      "مش بتبرد",
+      "التبريد ضعيف",
+      "التلاجة مش ساقعة",
+      "الأكل بيبوظ",
+      "الفريزر مش بيجمد",
+      "بتشتغل بس مش بتبرد"
+     ],
+     "cause_count": 15,
+     "questions": [
+      {
+       "id": "rf-q1",
+       "question": "الفريزر بيبرد والكابينة دافية، ولا الاتنين مش بيبردوا؟",
+       "options": [
+        {
+         "option": "الفريزر بارد والكابينة دافية",
+         "eliminates": [
+          "rf_no_cool-07",
+          "rf_no_cool-09",
+          "rf_no_cool-08"
+         ],
+         "favors": [
+          "rf_no_cool-05",
+          "rf_no_cool-04",
+          "rf_no_cool-11"
+         ]
+        },
+        {
+         "option": "الاتنين مش بيبردوا خالص",
+         "eliminates": [
+          "rf_no_cool-11",
+          "rf_no_cool-06"
+         ],
+         "favors": [
+          "rf_no_cool-01",
+          "rf_no_cool-07",
+          "rf_no_cool-08",
+          "rf_no_cool-13"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rf-q2",
+       "question": "بتسمع صوت الكومبريسور شغال؟",
+       "options": [
+        {
+         "option": "أيوه شغال (فيه اهتزاز/صوت)",
+         "eliminates": [
+          "rf_no_cool-13",
+          "rf_no_cool-12"
+         ],
+         "favors": [
+          "rf_no_cool-01",
+          "rf_no_cool-08",
+          "rf_no_cool-09"
+         ]
+        },
+        {
+         "option": "مفيش صوت خالص",
+         "eliminates": [
+          "rf_no_cool-01",
+          "rf_no_cool-08"
+         ],
+         "favors": [
+          "rf_no_cool-07",
+          "rf_no_cool-12",
+          "rf_no_cool-13"
+         ]
+        },
+        {
+         "option": "بيطقطق ويفصل",
+         "eliminates": [
+          "rf_no_cool-01"
+         ],
+         "favors": [
+          "rf_no_cool-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_no_cool-01",
+       "cause": "شبك المكثف (الكوندنسر) متراكم عليه تراب ووبر فيقلل كفاءة الطرد ويسخّن الكومبريسور",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افصل الكهرباء، اسحب الثلاجة، وافحص الشبك الأسود (خلفًا أو أسفل جنب الكومبريسور): طبقة تراب/وبر ظاهرة = تنظيف بفرشاة ناعمة أو شفاط. المصدر يوصي بتنظيفه كل 6 إلى 12 شهرًا.",
+       "part": "شبك المكثف",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-02",
+       "cause": "ضبط الحرارة على درجة عالية (منظم الحرارة على وضع ضعيف)",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "اضبط الفريزر على 0 إلى 5 فهرنهايت (-18 إلى -15 مئوية) والكابينة على 34 إلى 40 فهرنهايت (1 إلى 5 مئوية)، وانتظر 24 ساعة بعد الضبط قبل الحكم على النتيجة.",
+       "part": "منظم الحرارة/الضبط",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-03",
+       "cause": "مروحة المكثف واقفة أو محبوسة فلا تُمرّر الهواء على الشبك",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "أدر ريشة المروحة بيدك: لا تدور بحرية = عائق أو مروحة تالفة. لو تدور بحرية ولا تعمل، قِس استمرارية ملف الموتور بالأوم؛ انقطاع = تغيير المروحة.",
+       "part": "مروحة المكثف",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_no_cool-04",
+       "cause": "مروحة المبخر (مروحة الهواء البارد) واقفة فلا يصل الهواء البارد للكابينة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المبخر بيدك: لا تدور بحرية = تغيير. لو لا تعمل، قِس استمرارية ملفها بالأوم، وافحص مفتاح باب الفريزر إن وُجد.",
+       "part": "مروحة المبخر",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-05",
+       "cause": "ثلج متراكم على المبخر بسبب عطل منظومة الديفروست (هيتر/ثرموستات الديفروست/تايمر) فيسدّ مجرى الهواء",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افتح لوحة الفريزر الخلفية: تغطية كاملة بالثلج = عطل ديفروست. قِس استمرارية هيتر الديفروست بالأوم، وأدر تايمر الديفروست يدويًا لوضع الديفروست وراقب عمل الهيتر. المصدر يذكر وجود فيوز داخل خط الهيتر في بعض الموديلات الحديثة يجب فحصه.",
+       "part": "منظومة الديفروست (هيتر/ثرموستات/تايمر)",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-06",
+       "cause": "جلدة الباب مش محكمة أو مشقوقة فتسرّب برودة وتدخل هواء دافئ",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة: أغلق الباب على ورقة واسحبها في عدة مواضع حول الباب. خروجها بسهولة بدون مقاومة = تهريب برودة في هذا الموضع. افحص الجلدة للتشققات ونظّفها بماء دافئ وصابون خفيف.",
+       "part": "جلدة الباب (gasket)",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-07",
+       "cause": "الكومبريسور لا يعمل أو يطقطق كل فترة ويفصل (ريليه بدء أو أوفرلود أو الكومبريسور نفسه)",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "استمع للكومبريسور: طقطقة متكررة ثم صمت = ريليه/أوفرلود. قِس جهد التغذية الواصل للكومبريسور، وافحص الريليه والأوفرلود (استمرارية/قيم حسب الداتا شيت)، وقِس ملفات الكومبريسور بالأوم ومقارنتها بالداتا شيت. المصدر يحذّر من فك غطاء الكومبريسور أو التعامل مع دائرة الغاز.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_no_cool-08",
+       "cause": "نقص غاز التبريد بسبب تسريب في المواسير (وغالبًا يظهر معه ثلج جزئي على المبخر فقط)",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "افحص المبخر: تغطية ثلج كاملة = ديفروست، وثلج على جزء فقط مع بقية الملف عارية = مشكلة في دورة التبريد/تسريب. المصدر يوجّه للفني لأن فتح المواسير والغاز يحتاج تخصصًا وغازات بعضها قابل للاشتعال.",
+       "part": "دورة التبريد / غاز الفريون",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-09",
+       "cause": "كفاءة الكومبريسور ضعيفة (يعمل لكن لا يضخ بكفاءة كاملة)",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "الكومبريسور يعمل باستمرار بدون توقف والتبريد ضعيف مع شبك نظيف ومروحة تعمل: يرجّح ضعف ضخ الكومبريسور أو نقص غاز. يحتاج قياس ضغوط من فني.",
+       "part": "الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-10",
+       "cause": "سدّ فتحات مرور الهواء البارد بالأكل أو ترتيب رفوف يمنع الدورة",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "افرغ الرفوف أمام فتحات الهواء (غالبًا في الجدار الخلفي أو بين الفريزر والكابينة) وأعد ترتيب الأكل ثم راقب الحرارة بعد ساعات.",
+       "part": "فتحات الهواء / ترتيب الأكل",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_no_cool-11",
+       "cause": "دامبر الهواء (بوابة تمرير الهواء بين الفريزر والكابينة) عالق مقفول",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "شغّل الجهاز وراقب فتحة الدامبر بين القسمين: لا تفتح مع أن الفريزر بارد = دامبر معلق أو موتور الدامبر تالف (شائع في جنب-لجنب).",
+       "part": "دامبر الهواء",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_no_cool-12",
+       "cause": "منظم الحرارة/الثرموستات تالف فلا يوصّل الكهرباء للكومبريسور والمراوح",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر منظم الحرارة من أقل درجة لأعلى درجة واستمع لكليك. وجود كليك = غالبًا سليم. بدون كليك: قِس الاستمرارية على طرفيه في كل الأوضاع؛ لا استمرارية = تغيير.",
+       "part": "منظم الحرارة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_no_cool-13",
+       "cause": "مشكلة تغذية كهربائية: فيشة غير مثبتة أو مقبس بلا كهرباء أو قاطع مفصول",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "تأكد من تثبيت الفيشة، وجرّب المقبس بجهاز آخر، وافحص القاطع. لو الثلاجة على حامي جهد، انتبه أن بعض الأنواع تنتظر دقائق قبل إعادة التشغيل.",
+       "part": "التغذية الكهربائية",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-14",
+       "cause": "تحميل أكل ساخن أو كمية كبيرة دفعة واحدة تُربك التبريد مؤقتًا",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "الثلاجة الجديدة أو التي أُعيد تشغيلها بعد انقطاع تحتاج ساعات لتصل لبرودتها، خصوصًا لو مُلئت بأكل دافئ مرة واحدة. انتظر ثم قِس الحرارة.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-15",
+       "cause": "الباب لا يُغلق بالكامل بسبب رف/برطمان بارز أو تحميل زائد على الأبواب",
+       "location": "door",
+       "category": "تشغيل/استخدام",
+       "check": "أغلق الباب وراقب وجود فرجة أو عائق. أعد ترتيب رفوف الباب والأكل بحيث لا يمنع الإغلاق الكامل.",
+       "part": "الباب / رفوف الباب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_fridge_warm",
+     "symptom": "الفريزر يبرّد جيدًا بينما قسم الكابينة (الثلاجة) يبقى دافئًا",
+     "symptom_colloquial": "الفريزر بارد والتلاجة دافية",
+     "aliases": [
+      "الفريزر شغال والتلاجة مش ساقعة",
+      "تحت بارد وفوق دافي",
+      "الفريزر بيجمد والكابينة لأ",
+      "الرفوف دافية والفريزر تلج"
+     ],
+     "cause_count": 8,
+     "questions": [
+      {
+       "id": "rfw-q1",
+       "question": "فيه ثلج ظاهر على الجدار الخلفي داخل الفريزر؟",
+       "options": [
+        {
+         "option": "أيوه ثلج كتير",
+         "eliminates": [
+          "rf_fridge_warm-06",
+          "rf_fridge_warm-08"
+         ],
+         "favors": [
+          "rf_fridge_warm-01"
+         ]
+        },
+        {
+         "option": "مفيش ثلج",
+         "eliminates": [
+          "rf_fridge_warm-01"
+         ],
+         "favors": [
+          "rf_fridge_warm-02",
+          "rf_fridge_warm-03",
+          "rf_fridge_warm-05"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfw-q2",
+       "question": "بتسمع مروحة شغالة جوه الفريزر لما تفتح الباب؟",
+       "options": [
+        {
+         "option": "أيوه فيه صوت مروحة",
+         "eliminates": [
+          "rf_fridge_warm-02"
+         ],
+         "favors": [
+          "rf_fridge_warm-03",
+          "rf_fridge_warm-07"
+         ]
+        },
+        {
+         "option": "مفيش صوت مروحة",
+         "eliminates": [
+          "rf_fridge_warm-03"
+         ],
+         "favors": [
+          "rf_fridge_warm-02"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_fridge_warm-01",
+       "cause": "ثلج متراكم على المبخر بسبب عطل الديفروست فيسدّ مجرى الهواء للكابينة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افتح اللوحة الخلفية داخل الفريزر: ثلج يغطي المبخر = عطل ديفروست. قِس استمرارية هيتر الديفروست بالأوم وافحص ثرموستات الديفروست (يُفحص بتجاوزه للتأكد من عمل الهيتر كما يشرح المصدر).",
+       "part": "منظومة الديفروست",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-02",
+       "cause": "مروحة المبخر واقفة أو ماسكة فلا تُدفع البرودة للكابينة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة المروحة بيدك: لا تدور بحرية = تغيير. لا تعمل: قِس استمرارية ملفها بالأوم وافحص مفتاح باب الفريزر. المصدر يذكر أن الصوت يزيد عند فتح الباب لو المروحة تالفة.",
+       "part": "مروحة المبخر",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-03",
+       "cause": "دامبر الهواء لا يفتح فلا يمر هواء بارد للكابينة",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "راقب الدامبر بين القسمين أثناء التشغيل: عالق مقفول = تغيير/إصلاح. في الموديلات الحديثة يُدار بموتور أو ثرمستور أو بورد.",
+       "part": "دامبر الهواء",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-04",
+       "cause": "الباب لا يُغلق بالكامل بسبب رفوف/برطمانات أو تحميل زائد",
+       "location": "door",
+       "category": "تشغيل/استخدام",
+       "check": "أغلق الباب وراقب: عائق ظاهر أو فرجة. أعد ترتيب الرفوف والبرطمانات وتأكد من الإغلاق الكامل.",
+       "part": "الباب / الرفوف",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-05",
+       "cause": "جلدة باب الكابينة مش محكمة فتسرّب البرودة",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة في عدة مواضع حول باب الكابينة: خروج سهل = تهريب. افحص التشققات والالتواء.",
+       "part": "جلدة باب الكابينة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-06",
+       "cause": "منظم حرارة الكابينة تالف فلا يطلب تبريدًا",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر المنظم من أقل لأعلى درجة واستمع لكليك؛ بدون كليك قِس الاستمرارية في كل الأوضاع. لا استمرارية = تغيير.",
+       "part": "منظم حرارة الكابينة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-07",
+       "cause": "سدّ فتحات الهواء الداخلية بالأكل فيتوزع البرد على رف واحد فقط",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "قارن حرارة رف قريب من فتحة الهواء برف بعيد. فرق كبير = توزيع هواء. أفرغ الفتحات وأعد الترتيب ثم راقب.",
+       "part": "فتحات الهواء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-08",
+       "cause": "نقص غاز/تسريب جزئي يجعل التبريد كافيًا للفريزر وغير كافٍ للكابينة",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "مع شبك نظيف ومروحة تعمل وديفروست سليم: فحص ضغوط الدورة يحتاج فني. وجود ثلج جزئي على المبخر مع بقية الملف عارية يرجّح التسريب.",
+       "part": "دورة التبريد",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_frost",
+     "symptom": "تراكم ثلج أو جليد زائد في الفريزر أو على الجدار الخلفي (في ثلاجة نوفروست)",
+     "symptom_colloquial": "تلج/تلجمة زيادة في الفريزر",
+     "aliases": [
+      "تلج كتير",
+      "تلجمة",
+      "ثلج على ظهر الفريزر",
+      "الفريزر بيتلج",
+      "جليد في التلاجة"
+     ],
+     "cause_count": 8,
+     "questions": [
+      {
+       "id": "rfr-q1",
+       "question": "الثلج بيغطي المبخر كله ولا جزء منه؟",
+       "options": [
+        {
+         "option": "يغطي المبخر بالكامل",
+         "eliminates": [
+          "rf_frost-07",
+          "rf_frost-08"
+         ],
+         "favors": [
+          "rf_frost-01",
+          "rf_frost-02",
+          "rf_frost-03"
+         ]
+        },
+        {
+         "option": "جزء فقط مع بقاء أجزاء عارية",
+         "eliminates": [
+          "rf_frost-01",
+          "rf_frost-02"
+         ],
+         "favors": [
+          "rf_frost-07",
+          "rf_frost-08"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfr-q2",
+       "question": "فيه مية بتتجمع أو بتنزل من المجرى؟",
+       "options": [
+        {
+         "option": "أيوه فيه مية/تنقيط",
+         "eliminates": [
+          "rf_frost-08"
+         ],
+         "favors": [
+          "rf_frost-05",
+          "rf_frost-06"
+         ]
+        },
+        {
+         "option": "لأ الثلج جاف",
+         "eliminates": [
+          "rf_frost-05",
+          "rf_frost-06"
+         ],
+         "favors": [
+          "rf_frost-01",
+          "rf_frost-03",
+          "rf_frost-04"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_frost-01",
+       "cause": "هيتر الديفروست تالف أو فيوزه مفتوح فلا يذيب الثلج",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افصل الكهرباء، قِس استمرارية هيتر الديفروست بالأوم (مفتوح = تالف). المصدر يذكر وجود فيوز داخل خط الهيتر في بعض الموديلات الحديثة؛ انفتاحه يعني تغيير الهيتر كوحدة كاملة.",
+       "part": "هيتر الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frost-02",
+       "cause": "ثرموستات الديفروست تالف فلا يبدأ الديفروست",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "قِس استمرارية ثرموستات الديفروست عند درجة حرارة منخفضة (متوقع استمرارية حسب الداتا شيت). المصدر يشرح تجاوز الثرموستات لتحديد ما إذا كان هو السبب.",
+       "part": "ثرموستات الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frost-03",
+       "cause": "تايمر الديفروست تالف أو لا يدخل في دورة الديفروست",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر تايمر الديفروست يدويًا حتى وضع الديفروست وراقب: لو عمل الهيتر فالعطل في التايمر. المصدر يذكر أن تايمر ساخن جدًا أو يُصدر صوت طقطقة/صرير يحتاج تغييرًا.",
+       "part": "تايمر الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frost-04",
+       "cause": "مروحة المبخر لا تعمل فتهاجر البرودة إلى مجرى الديفروست وتتجمد",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المبخر بيدك وقِس استمرارية ملفها. مروحة واقفة = تغيير، مع تنظيف مجرى الديفروست.",
+       "part": "مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_frost-05",
+       "cause": "مجرى الديفروست مسدود أو متجمد",
+       "location": "under",
+       "category": "هيدروليكي",
+       "check": "افحص مجرى التصريف أسفل المبخر: ثلج أو بقايا أكل. استخدم ماء دافئ (المصدر يذكر استخدام ماء دافئ/أداة شفط) لفتح المجرى، وتأكد من نظافة سيفون الخرطوم عند صينية التجميع.",
+       "part": "مجرى الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_frost-06",
+       "cause": "شريط الديفروست (drain strap) المفقود أو التالف فلا تصل حرارة الهيتر للمجرى",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "افحص وجود شريط معدني يوصل حرارة الهيتر بمجرى التصريف. مفقود أو مكسور = يزيد احتمال تجمد المجرى.",
+       "part": "شريط الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_frost-07",
+       "cause": "الباب مش محكم فيدخل هواء رطب ويتكثف ويتجمد",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة حول الباب، وافحص الجلدة للتشققات والالتواء. تهريب الهواء يزيد الثلج والجليد.",
+       "part": "جلدة الباب",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frost-08",
+       "cause": "فتح الباب المتكرر أو إدخال أكل ساخن يزيد الرطوبة داخل الفريزر",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "راقب نمط الاستخدام: فتح متكرر أو أكل دافئ. قلّل الفتح وبرّد الأكل قبل التخزين وراقب التراكم.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_water_leak",
+     "symptom": "تسريب ماء من الثلاجة (داخل الكابينة أو أسفلها أو من الباب)",
+     "symptom_colloquial": "بتسرب مية / تنقيط من تحت",
+     "aliases": [
+      "بتنقط مية",
+      "مية تحت التلاجة",
+      "مياه في الأدراج",
+      "تنقيط من الفريزر",
+      "بركة مية تحت الثلاجة"
+     ],
+     "cause_count": 10,
+     "questions": [
+      {
+       "id": "rfwl-q1",
+       "question": "المية بتظهر فين؟",
+       "options": [
+        {
+         "option": "داخل الكابينة أو تحت الأدراج",
+         "eliminates": [
+          "rf_water_leak-04",
+          "rf_water_leak-10"
+         ],
+         "favors": [
+          "rf_water_leak-01",
+          "rf_water_leak-08"
+         ]
+        },
+        {
+         "option": "تحت الثلاجة على الأرض",
+         "eliminates": [
+          "rf_water_leak-08"
+         ],
+         "favors": [
+          "rf_water_leak-01",
+          "rf_water_leak-07",
+          "rf_water_leak-06"
+         ]
+        },
+        {
+         "option": "من الخلف عند الخراطيم",
+         "eliminates": [
+          "rf_water_leak-01",
+          "rf_water_leak-08"
+         ],
+         "favors": [
+          "rf_water_leak-04",
+          "rf_water_leak-05",
+          "rf_water_leak-10"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfwl-q2",
+       "question": "الجهاز موصول بخط ماء (فلتر/صانع ثلج)؟",
+       "options": [
+        {
+         "option": "أيوه موصول",
+         "eliminates": [],
+         "favors": [
+          "rf_water_leak-04",
+          "rf_water_leak-05",
+          "rf_water_leak-10"
+         ]
+        },
+        {
+         "option": "لأ مش موصول",
+         "eliminates": [
+          "rf_water_leak-04",
+          "rf_water_leak-05",
+          "rf_water_leak-10"
+         ],
+         "favors": [
+          "rf_water_leak-01",
+          "rf_water_leak-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_water_leak-01",
+       "cause": "مجرى الديفروست مسدود أو متجمد فيفيض الماء داخل الكابينة أو أسفلها",
+       "location": "under",
+       "category": "هيدروليكي",
+       "check": "افحص مجرى التصريف أسفل المبخر: ثلج أو بقايا أكل. افتحه بماء دافئ وتأكد من نظافة سيفون الخرطوم عند صينية التجميع.",
+       "part": "مجرى الديفروست",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water",
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-02",
+       "cause": "مروحة المبخر واقفة فتهاجر البرودة لمجرى الديفروست ويتجمد",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المبخر بيدك وقِس استمرارية ملفها. مروحة واقفة = تغيير مع تنظيف المجرى.",
+       "part": "مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_water_leak-03",
+       "cause": "شريط الديفروست (drain strap) مفقود أو مكسور",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "افحص الشريط المعدني الذي يوصل حرارة الهيتر بالمجرى. مفقود = يزيد تجمد المجرى وتسريبه.",
+       "part": "شريط الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_water_leak-04",
+       "cause": "خط/خرطوم تغذية الماء (في الموديلات الموصولة) مفكوك أو مشقوق أو غير محكم",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "جفف الوصلات ثم راقب نقطة الماء عند خط التغذية والصمام. افحص الخرطوم للتشققات وأحكم الوصلات.",
+       "part": "خط تغذية الماء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-05",
+       "cause": "فلتر الماء غير محكم أو قديم فيتسرب",
+       "location": "any",
+       "category": "هيدروليكي",
+       "check": "افحص مكان الفلتر: أثر ماء أو قطرات. أعد إحكامه أو استبدله حسب الدليل.",
+       "part": "فلتر الماء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-06",
+       "cause": "الثلاجة غير مستوية فيتسرب الماء من الصينية أو الأدراج",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "ميزان ماء على السطح العلوي واضبط الأرجل حتى تستوي، ثم أعد الاختبار.",
+       "part": "استواء الجهاز",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-07",
+       "cause": "صينية تجميع الماء (drain pan) مشقوقة أو خارج مكانها",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "افحص الصينية أسفل الجهاز: شرخ أو انحراف. لو مشقوقة تُغيَّر، ولو منحرفة تُعاد لمكانها.",
+       "part": "صينية التجميع",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_water_leak-08",
+       "cause": "استخدام غير مناسب: أكل سائل مكشوف أو برطمانات غير محكمة تسيل داخل الكابينة",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "افحص مصدر الماء داخل الكابينة: سائل من برطمان/علبة. أغلق الأواني وأعد الاختبار.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-09",
+       "cause": "تركيب غير صحيح للجهاز (ميل أو مسافة أو توصيلات) يسبب تجمع الماء",
+       "location": "back",
+       "category": "تشغيل/استخدام",
+       "check": "راجع دليل التركيب: الاستواء، والمسافات، وتوصيل الخراطيم. صحّح التركيب وأعد الاختبار.",
+       "part": "التركيب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-10",
+       "cause": "صمام دخول الماء أو صنبور التغذية يسرب",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "جفف الصمام والصنبور وراقب القطرات أثناء سحب الماء. تسريب من الصمام = إحكام أو تغيير.",
+       "part": "صمام دخول الماء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_noise",
+     "symptom": "الثلاجة تصدر صوتًا غير طبيعي (زنة، طقطقة، صرير، خبط)",
+     "symptom_colloquial": "صوت عالي / زنة / طقطقة",
+     "aliases": [
+      "بتعمل صوت",
+      "زنة عالية",
+      "طقطقة",
+      "صرير",
+      "صوت المروحة",
+      "بتزقزق"
+     ],
+     "cause_count": 8,
+     "questions": [
+      {
+       "id": "rfn-q1",
+       "question": "الصوت نوعه إيه؟",
+       "options": [
+        {
+         "option": "زنة/صفير",
+         "eliminates": [
+          "rf_noise-01",
+          "rf_noise-02"
+         ],
+         "favors": [
+          "rf_noise-05",
+          "rf_noise-08"
+         ]
+        },
+        {
+         "option": "احتكاك/طحن",
+         "eliminates": [
+          "rf_noise-05"
+         ],
+         "favors": [
+          "rf_noise-01",
+          "rf_noise-02",
+          "rf_noise-03"
+         ]
+        },
+        {
+         "option": "طقطقة متكررة",
+         "eliminates": [
+          "rf_noise-01",
+          "rf_noise-02"
+         ],
+         "favors": [
+          "rf_noise-04",
+          "rf_noise-08"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfn-q2",
+       "question": "الصوت بيزيد لما تفتح الباب؟",
+       "options": [
+        {
+         "option": "أيوه بيزيد",
+         "eliminates": [
+          "rf_noise-02",
+          "rf_noise-05"
+         ],
+         "favors": [
+          "rf_noise-03"
+         ]
+        },
+        {
+         "option": "لأ ثابت",
+         "eliminates": [
+          "rf_noise-03"
+         ],
+         "favors": [
+          "rf_noise-06",
+          "rf_noise-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_noise-01",
+       "cause": "ريشة مروحة المبخر تحك في شيء أو متكسرة أو بها عائق",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "افصل الكهرباء وأدر الريشة بيدك: لا تدور بحرية أو تحك = عائق أو ريشة تالفة. أزل العائق أو غيّر الريشة.",
+       "part": "ريشة مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-02",
+       "cause": "ريشة مروحة المكثف تحك أو بها عائق",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افحص مروحة المكثف أسفل/خلف الجهاز: عائق أو ريشة محنية. نظّف واستقم أو غيّر الريشة.",
+       "part": "ريشة مروحة المكثف",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-03",
+       "cause": "موتور مروحة المبخر تالف (صوت عالٍ يزيد عند فتح الباب)",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "لاحظ هل الصوت يزيد عند فتح الباب. قِس استمرارية ملف المروحة بالأوم؛ انقطاع أو صوت طحن = تغيير المروحة.",
+       "part": "موتور مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-04",
+       "cause": "دامبر الهواء (فتح/غلق بوابة الهواء) يصدر صوتًا مع التقدم في العمر",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "استمع عند فتحة الدامبر بين القسمين وقت تغيّر التبريد. صوت متكرر مع حركة البوابة = دامبر مشبوه.",
+       "part": "دامبر الهواء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-05",
+       "cause": "ضغط ماء منخفض يجعل صمام دخول الماء يصدر صفيرًا أو اهتزازًا",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "قارن تدفق الماء في صنبور المطبخ. صفير/اهتزاز عند سحب الماء مع ضغط ضعيف = السبب في الضغط.",
+       "part": "صمام دخول الماء / ضغط الشبكة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-06",
+       "cause": "الجهاز غير مستوٍ أو يلامس شيئًا فيصدر رنين/اهتزاز",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "ميزان ماء واضبط الأرجل، وابعد الجهاز عن الحائط والأثاث، ثم أعد الاستماع.",
+       "part": "استواء الجهاز",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-07",
+       "cause": "موتور أو وحدة صانع الثلج تصدر صوتًا أثناء دورة التصنيع",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "حدد هل الصوت قادم من منطقة صانع الثلج أثناء دورة. صوت متكرر مرتبط بدورة التصنيع = فحص موتور/وحدة الصانع.",
+       "part": "صانع الثلج",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-08",
+       "cause": "الكومبريسور أو الريليه: طقطقة عند محاولة البدء",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "استمع للكومبريسور: طقطقة ثم توقف متكرر = ريليه/أوفرلود. قِس جهد التغذية للكومبريسور وافحص الريليه والأوفرلود.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_dead",
+     "symptom": "الثلاجة لا تعمل نهائيًا (لا إضاءة ولا صوت كومبريسور)",
+     "symptom_colloquial": "مش بتشتغل خالص / مفيش نور ولا صوت",
+     "aliases": [
+      "مش بتشتغل",
+      "مفيش كهرباء",
+      "النور مش شغال",
+      "الكومبريسور مش بيدور",
+      "الثلاجة ميتة"
+     ],
+     "cause_count": 7,
+     "questions": [
+      {
+       "id": "rfd-q1",
+       "question": "فيه نور جوه الثلاجة لما تفتح الباب؟",
+       "options": [
+        {
+         "option": "مفيش نور خالص",
+         "eliminates": [
+          "rf_dead-04",
+          "rf_dead-05"
+         ],
+         "favors": [
+          "rf_dead-01",
+          "rf_dead-02",
+          "rf_dead-03"
+         ]
+        },
+        {
+         "option": "النور شغال بس مفيش تبريد",
+         "eliminates": [
+          "rf_dead-01",
+          "rf_dead-02"
+         ],
+         "favors": [
+          "rf_dead-04",
+          "rf_dead-05",
+          "rf_dead-06"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfd-q2",
+       "question": "بتسمع صوت/اهتزاز من الكومبريسور؟",
+       "options": [
+        {
+         "option": "فيه صوت واهتزاز",
+         "eliminates": [
+          "rf_dead-05"
+         ],
+         "favors": [
+          "rf_dead-06",
+          "rf_dead-07"
+         ]
+        },
+        {
+         "option": "مفيش أي صوت",
+         "eliminates": [
+          "rf_dead-07"
+         ],
+         "favors": [
+          "rf_dead-05"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_dead-01",
+       "cause": "الفيشة غير مثبتة أو المقبس بلا كهرباء",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "أعد تثبيت الفيشة بقوة وجرّب المقبس بجهاز آخر أو قِس الجهد فيه.",
+       "part": "الفيشة/المقبس",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+       ]
+      },
+      {
+       "id": "rf_dead-02",
+       "cause": "القاطع مفصول أو خط التغذية لا يصل إليه جهد",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "افحص القاطع في لوحة التوزيع وأعده، وقِس الجهد في المقبس. لو القاطع يفصل مع تشغيل الثلاجة فراجع مسار التسريب/القصر مع كهربائي.",
+       "part": "القاطع/خط التغذية",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_dead-03",
+       "cause": "حامي الجهد (stabilizer) في وضع انتظار أو تالف",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "وصل الثلاجة مباشرة بمقبس سليم للاختبار. بعض أنواع الحامي تنتظر دقائق بعد عودة الكهرباء قبل التشغيل، وتلفه يقطع التغذية.",
+       "part": "حامي الجهد",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_dead-04",
+       "cause": "منظم الحرارة على وضع إيقاف أو تالف فلا يوصّل الكهرباء",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر المنظم من أقل لأعلى درجة واستمع لكليك، وقِس الاستمرارية على طرفيه في كل الأوضاع. لا استمرارية = تغيير.",
+       "part": "منظم الحرارة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_dead-05",
+       "cause": "الريليه أو الأوفرلود أو الكومبريسور تالف",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "قِس جهد التغذية الواصل للكومبريسور عند محاولة البدء، وافحص الريليه والأوفرلود، وقِس ملفات الكومبريسور بالأوم ومقارنتها بالداتا شيت. المصدر يحذّر من فك غطاء الكومبريسور أو التعامل مع دائرة الغاز.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_dead-06",
+       "cause": "بورد التحكم أو حساس (ثرمستور) تالف فلا تصدر أوامر التشغيل",
+       "location": "any",
+       "category": "إلكتروني",
+       "check": "قِس جهد الدخل للبورد، ثم خرجها للكومبريسور والمراوح بعد مراجعة الرسم البياني. دخل موجود وخرج غائب = البورد مشبوهة.",
+       "part": "البورد/الحساسات",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+       ]
+      },
+      {
+       "id": "rf_dead-07",
+       "cause": "توصيلات/ضفيرة داخلية مفكوكة أو محروقة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افحص الجكات والأطراف على مسار التغذية (من الفيشة إلى البورد إلى الكومبريسور): اسحب كل طرف، وقِس الاستمرارية طرفًا بطرف.",
+       "part": "الضفيرة/الجكات",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_freezer_not_freezing",
+     "symptom": "الفريزر لا يجمّد الطعام (لا يتكوّن ثلج أو لا يصل لدرجة التجمد)",
+     "symptom_colloquial": "الفريزر مش بيجمد / مش بيعمل تلج",
+     "aliases": [
+      "مش بيجمد",
+      "مش بيعمل تلج",
+      "الفريزر دافي",
+      "الأكل مش بيتجمد",
+      "التلج بيسيح"
+     ],
+     "cause_count": 9,
+     "questions": [
+      {
+       "id": "rff-q1",
+       "question": "الكابينة (الثلاجة تحت) بتبرد عادي؟",
+       "options": [
+        {
+         "option": "أيوه الكابينة بتبرد",
+         "eliminates": [
+          "rf_frzn-05",
+          "rf_frzn-06",
+          "rf_frzn-09"
+         ],
+         "favors": [
+          "rf_frzn-03",
+          "rf_frzn-04"
+         ]
+        },
+        {
+         "option": "لأ الاتنين دافيين",
+         "eliminates": [
+          "rf_frzn-03"
+         ],
+         "favors": [
+          "rf_frzn-05",
+          "rf_frzn-06",
+          "rf_frzn-09",
+          "rf_frzn-01"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rff-q2",
+       "question": "فيه ثلج متراكم على جدار الفريزر؟",
+       "options": [
+        {
+         "option": "أيوه ثلج كتير",
+         "eliminates": [
+          "rf_frzn-06",
+          "rf_frzn-08"
+         ],
+         "favors": [
+          "rf_frzn-04"
+         ]
+        },
+        {
+         "option": "مفيش ثلج",
+         "eliminates": [
+          "rf_frzn-04"
+         ],
+         "favors": [
+          "rf_frzn-05",
+          "rf_frzn-06",
+          "rf_frzn-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_frzn-01",
+       "cause": "شبك المكثف متراكم بالتراب فيقلل الطرد ويضعف التجميد",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افصل الكهرباء وافحص الشبك (خلفًا أو أسفل): طبقة تراب/وبر = تنظيف بفرشاة أو شفاط.",
+       "part": "شبك المكثف",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-02",
+       "cause": "ضبط درجة الفريزر غير كافٍ أو منظم الحرارة على وضع ضعيف",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "اضبط الفريزر على 0 إلى 5 فهرنهايت (-18 إلى -15 مئوية) وانتظر 24 ساعة قبل الحكم.",
+       "part": "منظم الحرارة/الضبط",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+       ]
+      },
+      {
+       "id": "rf_frzn-03",
+       "cause": "مروحة المبخر واقفة فلا تتوزع البرودة داخل الفريزر",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة المروحة بيدك: لا تدور بحرية = تغيير. لا تعمل: قِس استمرارية ملفها بالأوم.",
+       "part": "مروحة المبخر",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frzn-04",
+       "cause": "ثلج يغطي المبخر بسبب عطل الديفروست فيمنع التجميد الفعلي",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افحص المبخر: تغطية كاملة بالثلج = عطل ديفروست. قِس هيتر الديفروست بالأوم وافحص ثرموستات الديفروست والتايمر.",
+       "part": "منظومة الديفروست",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-05",
+       "cause": "الكومبريسور لا يعمل أو يطقطق ويفصل (ريليه/أوفرلود/كومبريسور)",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "استمع للطقطقة المتكررة، وقِس جهد التغذية للكومبريسور، وافحص الريليه والأوفرلود وملفات الكومبريسور بالأوم مقابل الداتا شيت.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frzn-06",
+       "cause": "نقص غاز أو تسريب في دورة التبريد",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "ثلج على جزء من المبخر وبقية الملف عارية = مشكلة دورة تبريد تحتاج فنيًا لقياس الضغوط. المصدر يحذّر من التعامل مع دائرة الغاز.",
+       "part": "دورة التبريد",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-07",
+       "cause": "الباب مش محكم أو الجلدة تالفة فيتسرب البرد",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة حول باب الفريزر، وافحص الجلدة للتشققات والالتواء.",
+       "part": "جلدة باب الفريزر",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-08",
+       "cause": "فتح الباب المتكرر أو تحميل أكل ساخن يرفع الحرارة داخل الفريزر",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "راجع نمط الاستخدام: فتح متكرر أو أكل دافئ. برّد الأكل قبل التخزين وقلّل الفتح وراقب بعد ساعات.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-09",
+       "cause": "منظم الحرارة/الثرموستات تالف فلا يطلب تبريدًا للفريزر",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر المنظم واستمع لكليك، وقِس الاستمرارية على طرفيه في كل الأوضاع. لا استمرارية = تغيير.",
+       "part": "منظم الحرارة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_warm_sides",
+     "symptom": "سخونة غير عادية في جوانب أو ظهر الثلاجة",
+     "symptom_colloquial": "جوانب الثلاجة سخنة",
+     "aliases": [
+      "الجوانب سخنة",
+      "بتسخن من برا",
+      "ظهر الثلاجة سخن",
+      "حرارة من جنب التلاجة"
+     ],
+     "cause_count": 5,
+     "questions": [
+      {
+       "id": "rfws-q1",
+       "question": "السخونة مستمرة ولا متقطعة؟",
+       "options": [
+        {
+         "option": "متقطعة (تزيد بعد دورة تبريد)",
+         "eliminates": [
+          "rf_warm-05"
+         ],
+         "favors": [
+          "rf_warm-01"
+         ]
+        },
+        {
+         "option": "مستمرة وسخنة جدًا",
+         "eliminates": [
+          "rf_warm-01"
+         ],
+         "favors": [
+          "rf_warm-02",
+          "rf_warm-03",
+          "rf_warm-05"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfws-q2",
+       "question": "الشبك الخلفي/السفلي متراكم عليه تراب؟",
+       "options": [
+        {
+         "option": "أيوه متراكم",
+         "eliminates": [
+          "rf_warm-01"
+         ],
+         "favors": [
+          "rf_warm-02"
+         ]
+        },
+        {
+         "option": "نظيف",
+         "eliminates": [
+          "rf_warm-02"
+         ],
+         "favors": [
+          "rf_warm-03",
+          "rf_warm-04"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_warm-01",
+       "cause": "سخونة الجوانب قد تكون طبيعية: الجهاز يطرد حرارة الأكل عن طريق شبك المكثف",
+       "location": "back",
+       "category": "تشغيل/استخدام",
+       "check": "قارن الحرارة على مدار اليوم: سخونة متقطعة تزيد بعد دورة تبريد وبعد تنظيف شامل تنخفض = سلوك طرد حرارة طبيعي. المصدر يشرح أن الشبك هو مسار طرد الحرارة.",
+       "part": "شبك المكثف",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_warm-02",
+       "cause": "شبك المكثف متراكم بالتراب فيسخن أكثر من اللازم",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افحص الشبك: تراب/وبر ظاهر = تنظيف. المصدر يوصي كل 6 إلى 12 شهرًا.",
+       "part": "شبك المكثف",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_warm-03",
+       "cause": "مروحة المكثف واقفة فلا تُبدد حرارة الشبك",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المكثف بيدك، وقِس استمرارية ملفها بالأوم. توقفتها = سخونة زائدة.",
+       "part": "مروحة المكثف",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_warm-04",
+       "cause": "تهوية المكان سيئة أو مسافات غير كافية حول الجهاز",
+       "location": "back",
+       "category": "تشغيل/استخدام",
+       "check": "تأكد من وجود مسافة تهوية حول الجهاز حسب دليل التركيب، وأن المكان غير محكم أو حار.",
+       "part": "التهوية/التركيب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_warm-05",
+       "cause": "الكومبريسور يعمل بلا توقف بسبب حمل حراري أو نقص تبريد فيسخن",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "راقب: الكومبريسور يعمل باستمرار والتبريد ضعيف مع شبك نظيف = حمل زائد أو مشكلة دورة تبريد. راجع مسار «مش بتبرد».",
+       "part": "الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_door_wont_close",
+     "symptom": "باب الثلاجة لا يُغلق بإحكام أو يبقى مفتوحًا قليلًا",
+     "symptom_colloquial": "الباب مش بيقفل / مش محكم",
+     "aliases": [
+      "الباب مش بيقفل",
+      "الباب مش محكم",
+      "الباب سايب",
+      "برودة بتتسرب",
+      "الباب مش بيلزق"
+     ],
+     "cause_count": 4,
+     "questions": [
+      {
+       "id": "rfd2-q1",
+       "question": "فيه عائق ظاهر في الباب (رف/برطمان/درج)؟",
+       "options": [
+        {
+         "option": "أيوه فيه عائق",
+         "eliminates": [
+          "rf_door-02",
+          "rf_door-03"
+         ],
+         "favors": [
+          "rf_door-01",
+          "rf_door-04"
+         ]
+        },
+        {
+         "option": "مفيش عائق",
+         "eliminates": [
+          "rf_door-01",
+          "rf_door-04"
+         ],
+         "favors": [
+          "rf_door-02",
+          "rf_door-03"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfd2-q2",
+       "question": "الجلدة سليمة ولا فيها تشقق/التواء؟",
+       "options": [
+        {
+         "option": "فيها تشقق أو التواء",
+         "eliminates": [
+          "rf_door-03"
+         ],
+         "favors": [
+          "rf_door-02"
+         ]
+        },
+        {
+         "option": "سليمة",
+         "eliminates": [
+          "rf_door-02"
+         ],
+         "favors": [
+          "rf_door-03"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_door-01",
+       "cause": "رف أو برطمان بارز أو تحميل زائد على الباب يمنع الإغلاق الكامل",
+       "location": "door",
+       "category": "تشغيل/استخدام",
+       "check": "أغلق الباب وراقب موضع العائق. أعد ترتيب رفوف الباب والأكل.",
+       "part": "رفوف الباب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_door-02",
+       "cause": "جلدة الباب مشقوقة أو ملتوية أو متسخة فلا تُحكم الإغلاق",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة في عدة مواضع حول الباب: خروج سهل = تهريب. نظّف الجلدة بماء دافئ وصابون خفيف وافحص التشققات.",
+       "part": "جلدة الباب",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_door-03",
+       "cause": "الجهاز غير مستوٍ أو الباب منحرف فلا يصطف مع الإطار",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "ميزان ماء واضبط الأرجل، وراقب ميل الباب بالنسبة للإطار.",
+       "part": "استواء الجهاز/الباب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_door-04",
+       "cause": "عائق داخلي (درج أو سلة) مش في مكانه",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "افحص الأدراج والسلات: خروجها عن مسارها يمنع الإغلاق. أعدها لمكانها الصحيح.",
+       "part": "الأدراج/السلات",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "device_key": "display",
+   "device": "تلاجة عرض (سوبر ماركت/بقالة)",
+   "symptom_count": 9,
+   "general_cause_count": 9,
+   "general_causes": [
+    {
+     "id": "gen-fridge-01",
+     "cause": "التغذية الكهربائية: فيشة أو مقبس أو قاطع أو حامي جهد",
+     "category": "كهربائي",
+     "location": "back",
+     "check": "قِس الجهد في المقبس، وجرّب مقبسًا آخر، وافحص القاطع وحامي الجهد (بعض الحوامي تنتظر دقائق بعد عودة الكهرباء).",
+     "part": "التغذية الكهربائية",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+     ]
+    },
+    {
+     "id": "gen-fridge-02",
+     "cause": "البورد/الحساسات: لا تصدر أوامر التشغيل أو تعطي قراءات خاطئة",
+     "category": "إلكتروني",
+     "location": "any",
+     "check": "قِس جهد الدخل للبورد، ثم خرجها للكومبريسور والمراوح، وقِس الثرمستور ومقارنته بالجدول/الداتا شيت.",
+     "part": "البورد/الحساسات",
+     "frequency": "نادر",
+     "source_count": 1,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+     ]
+    },
+    {
+     "id": "gen-fridge-03",
+     "cause": "الكومبريسور ومنظومة بدئه: ريليه، أوفرلود، ملفات، كفاءة ضخ",
+     "category": "كهربائي",
+     "location": "back",
+     "check": "قِس جهد التغذية للكومبريسور عند محاولة البدء، وافحص الريليه والأوفرلود، وقِس الملفات بالأوم ومقارنتها بالداتا شيت.",
+     "part": "الكومبريسور/الريليه/الأوفرلود",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+     ]
+    },
+    {
+     "id": "gen-fridge-04",
+     "cause": "المراوح: مروحة المبخر ومروحة المكثف (توقف أو احتكاك)",
+     "category": "كهربائي",
+     "location": "any",
+     "check": "أدر كل ريشة بيدك (لا تدور بحرية = تغيير)، ثم قِس استمرارية ملف كل مروحة بالأوم.",
+     "part": "المراوح",
+     "frequency": "نادر",
+     "source_count": 1,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+     ]
+    },
+    {
+     "id": "gen-fridge-05",
+     "cause": "منظومة الديفروست: هيتر، ثرموستات، تايمر، مجرى التصريف",
+     "category": "كهربائي",
+     "location": "any",
+     "check": "افحص الثلج على المبخر: تغطية كاملة = عطل ديفروست. قِس استمرارية الهيتر والثرموستات، وأدر التايمر لوضع الديفروست وراقب.",
+     "part": "منظومة الديفروست",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+     ]
+    },
+    {
+     "id": "gen-fridge-06",
+     "cause": "دورة التبريد: نقص غاز أو تسريب أو انسداد في الدورة",
+     "category": "هيدروليكي",
+     "location": "back",
+     "check": "ثلج على جزء من المبخر وبقية الملف عارية = مشكلة دورة تبريد. فحص الضغوط والتلحيم يحتاج فنيًا، والغازات بعضها قابل للاشتعال.",
+     "part": "دورة التبريد",
+     "frequency": "شائع",
+     "source_count": 3,
+     "sources": [
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://ide-expert.com/guides/fridge-not-cooling/"
+     ]
+    },
+    {
+     "id": "gen-fridge-07",
+     "cause": "الباب والجلدة: تهريب برودة أو عدم إغلاق كامل",
+     "category": "ميكانيكي",
+     "location": "door",
+     "check": "اختبار الورقة حول الباب في عدة مواضع، وافحص الجلدة للتشققات والالتواء وأي عائق يمنع الإغلاق.",
+     "part": "الباب/الجلدة",
+     "frequency": "نادر",
+     "source_count": 1,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+     ]
+    },
+    {
+     "id": "gen-fridge-08",
+     "cause": "شبك المكثف والتهوية المحيطة بالجهاز",
+     "category": "ميكانيكي",
+     "location": "back",
+     "check": "افحص الشبك: تراب/وبر = تنظيف (المصدر يوصي كل 6 إلى 12 شهرًا)، وتأكد من مسافات التهوية حول الجهاز.",
+     "part": "شبك المكثف/التهوية",
+     "frequency": "شائع",
+     "source_count": 3,
+     "sources": [
+      "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+      "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+      "https://khadooom.com/blog/fridge-not-cooling/"
+     ]
+    },
+    {
+     "id": "gen-fridge-09",
+     "cause": "التركيب والاستواء ونمط الاستخدام (أكل ساخن، فتح متكرر، تحميل زائد)",
+     "category": "تشغيل/استخدام",
+     "location": "any",
+     "check": "ميزان ماء واضبط الأرجل، وراجع نمط التحميل والفتح، وبرّد الأكل قبل التخزين.",
+     "part": "التركيب/الاستخدام",
+     "frequency": "متكرر",
+     "source_count": 2,
+     "sources": [
+      "https://khadooom.com/blog/fridge-not-cooling/",
+      "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+     ]
+    }
+   ],
+   "causes": [
+    {
+     "symptom_key": "rf_no_cool",
+     "symptom": "الثلاجة لا تبرّد أو التبريد ضعيف في الكابينة أو الفريزر",
+     "symptom_colloquial": "مش بتبرد / التبريد ضعيف",
+     "aliases": [
+      "مش بتبرد",
+      "التبريد ضعيف",
+      "التلاجة مش ساقعة",
+      "الأكل بيبوظ",
+      "الفريزر مش بيجمد",
+      "بتشتغل بس مش بتبرد"
+     ],
+     "cause_count": 15,
+     "questions": [
+      {
+       "id": "rf-q1",
+       "question": "الفريزر بيبرد والكابينة دافية، ولا الاتنين مش بيبردوا؟",
+       "options": [
+        {
+         "option": "الفريزر بارد والكابينة دافية",
+         "eliminates": [
+          "rf_no_cool-07",
+          "rf_no_cool-09",
+          "rf_no_cool-08"
+         ],
+         "favors": [
+          "rf_no_cool-05",
+          "rf_no_cool-04",
+          "rf_no_cool-11"
+         ]
+        },
+        {
+         "option": "الاتنين مش بيبردوا خالص",
+         "eliminates": [
+          "rf_no_cool-11",
+          "rf_no_cool-06"
+         ],
+         "favors": [
+          "rf_no_cool-01",
+          "rf_no_cool-07",
+          "rf_no_cool-08",
+          "rf_no_cool-13"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rf-q2",
+       "question": "بتسمع صوت الكومبريسور شغال؟",
+       "options": [
+        {
+         "option": "أيوه شغال (فيه اهتزاز/صوت)",
+         "eliminates": [
+          "rf_no_cool-13",
+          "rf_no_cool-12"
+         ],
+         "favors": [
+          "rf_no_cool-01",
+          "rf_no_cool-08",
+          "rf_no_cool-09"
+         ]
+        },
+        {
+         "option": "مفيش صوت خالص",
+         "eliminates": [
+          "rf_no_cool-01",
+          "rf_no_cool-08"
+         ],
+         "favors": [
+          "rf_no_cool-07",
+          "rf_no_cool-12",
+          "rf_no_cool-13"
+         ]
+        },
+        {
+         "option": "بيطقطق ويفصل",
+         "eliminates": [
+          "rf_no_cool-01"
+         ],
+         "favors": [
+          "rf_no_cool-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_no_cool-01",
+       "cause": "شبك المكثف (الكوندنسر) متراكم عليه تراب ووبر فيقلل كفاءة الطرد ويسخّن الكومبريسور",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افصل الكهرباء، اسحب الثلاجة، وافحص الشبك الأسود (خلفًا أو أسفل جنب الكومبريسور): طبقة تراب/وبر ظاهرة = تنظيف بفرشاة ناعمة أو شفاط. المصدر يوصي بتنظيفه كل 6 إلى 12 شهرًا.",
+       "part": "شبك المكثف",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-02",
+       "cause": "ضبط الحرارة على درجة عالية (منظم الحرارة على وضع ضعيف)",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "اضبط الفريزر على 0 إلى 5 فهرنهايت (-18 إلى -15 مئوية) والكابينة على 34 إلى 40 فهرنهايت (1 إلى 5 مئوية)، وانتظر 24 ساعة بعد الضبط قبل الحكم على النتيجة.",
+       "part": "منظم الحرارة/الضبط",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-03",
+       "cause": "مروحة المكثف واقفة أو محبوسة فلا تُمرّر الهواء على الشبك",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "أدر ريشة المروحة بيدك: لا تدور بحرية = عائق أو مروحة تالفة. لو تدور بحرية ولا تعمل، قِس استمرارية ملف الموتور بالأوم؛ انقطاع = تغيير المروحة.",
+       "part": "مروحة المكثف",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_no_cool-04",
+       "cause": "مروحة المبخر (مروحة الهواء البارد) واقفة فلا يصل الهواء البارد للكابينة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المبخر بيدك: لا تدور بحرية = تغيير. لو لا تعمل، قِس استمرارية ملفها بالأوم، وافحص مفتاح باب الفريزر إن وُجد.",
+       "part": "مروحة المبخر",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-05",
+       "cause": "ثلج متراكم على المبخر بسبب عطل منظومة الديفروست (هيتر/ثرموستات الديفروست/تايمر) فيسدّ مجرى الهواء",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افتح لوحة الفريزر الخلفية: تغطية كاملة بالثلج = عطل ديفروست. قِس استمرارية هيتر الديفروست بالأوم، وأدر تايمر الديفروست يدويًا لوضع الديفروست وراقب عمل الهيتر. المصدر يذكر وجود فيوز داخل خط الهيتر في بعض الموديلات الحديثة يجب فحصه.",
+       "part": "منظومة الديفروست (هيتر/ثرموستات/تايمر)",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-06",
+       "cause": "جلدة الباب مش محكمة أو مشقوقة فتسرّب برودة وتدخل هواء دافئ",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة: أغلق الباب على ورقة واسحبها في عدة مواضع حول الباب. خروجها بسهولة بدون مقاومة = تهريب برودة في هذا الموضع. افحص الجلدة للتشققات ونظّفها بماء دافئ وصابون خفيف.",
+       "part": "جلدة الباب (gasket)",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-07",
+       "cause": "الكومبريسور لا يعمل أو يطقطق كل فترة ويفصل (ريليه بدء أو أوفرلود أو الكومبريسور نفسه)",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "استمع للكومبريسور: طقطقة متكررة ثم صمت = ريليه/أوفرلود. قِس جهد التغذية الواصل للكومبريسور، وافحص الريليه والأوفرلود (استمرارية/قيم حسب الداتا شيت)، وقِس ملفات الكومبريسور بالأوم ومقارنتها بالداتا شيت. المصدر يحذّر من فك غطاء الكومبريسور أو التعامل مع دائرة الغاز.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_no_cool-08",
+       "cause": "نقص غاز التبريد بسبب تسريب في المواسير (وغالبًا يظهر معه ثلج جزئي على المبخر فقط)",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "افحص المبخر: تغطية ثلج كاملة = ديفروست، وثلج على جزء فقط مع بقية الملف عارية = مشكلة في دورة التبريد/تسريب. المصدر يوجّه للفني لأن فتح المواسير والغاز يحتاج تخصصًا وغازات بعضها قابل للاشتعال.",
+       "part": "دورة التبريد / غاز الفريون",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-09",
+       "cause": "كفاءة الكومبريسور ضعيفة (يعمل لكن لا يضخ بكفاءة كاملة)",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "الكومبريسور يعمل باستمرار بدون توقف والتبريد ضعيف مع شبك نظيف ومروحة تعمل: يرجّح ضعف ضخ الكومبريسور أو نقص غاز. يحتاج قياس ضغوط من فني.",
+       "part": "الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-10",
+       "cause": "سدّ فتحات مرور الهواء البارد بالأكل أو ترتيب رفوف يمنع الدورة",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "افرغ الرفوف أمام فتحات الهواء (غالبًا في الجدار الخلفي أو بين الفريزر والكابينة) وأعد ترتيب الأكل ثم راقب الحرارة بعد ساعات.",
+       "part": "فتحات الهواء / ترتيب الأكل",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_no_cool-11",
+       "cause": "دامبر الهواء (بوابة تمرير الهواء بين الفريزر والكابينة) عالق مقفول",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "شغّل الجهاز وراقب فتحة الدامبر بين القسمين: لا تفتح مع أن الفريزر بارد = دامبر معلق أو موتور الدامبر تالف (شائع في جنب-لجنب).",
+       "part": "دامبر الهواء",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_no_cool-12",
+       "cause": "منظم الحرارة/الثرموستات تالف فلا يوصّل الكهرباء للكومبريسور والمراوح",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر منظم الحرارة من أقل درجة لأعلى درجة واستمع لكليك. وجود كليك = غالبًا سليم. بدون كليك: قِس الاستمرارية على طرفيه في كل الأوضاع؛ لا استمرارية = تغيير.",
+       "part": "منظم الحرارة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_no_cool-13",
+       "cause": "مشكلة تغذية كهربائية: فيشة غير مثبتة أو مقبس بلا كهرباء أو قاطع مفصول",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "تأكد من تثبيت الفيشة، وجرّب المقبس بجهاز آخر، وافحص القاطع. لو الثلاجة على حامي جهد، انتبه أن بعض الأنواع تنتظر دقائق قبل إعادة التشغيل.",
+       "part": "التغذية الكهربائية",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-14",
+       "cause": "تحميل أكل ساخن أو كمية كبيرة دفعة واحدة تُربك التبريد مؤقتًا",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "الثلاجة الجديدة أو التي أُعيد تشغيلها بعد انقطاع تحتاج ساعات لتصل لبرودتها، خصوصًا لو مُلئت بأكل دافئ مرة واحدة. انتظر ثم قِس الحرارة.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_no_cool-15",
+       "cause": "الباب لا يُغلق بالكامل بسبب رف/برطمان بارز أو تحميل زائد على الأبواب",
+       "location": "door",
+       "category": "تشغيل/استخدام",
+       "check": "أغلق الباب وراقب وجود فرجة أو عائق. أعد ترتيب رفوف الباب والأكل بحيث لا يمنع الإغلاق الكامل.",
+       "part": "الباب / رفوف الباب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_fridge_warm",
+     "symptom": "الفريزر يبرّد جيدًا بينما قسم الكابينة (الثلاجة) يبقى دافئًا",
+     "symptom_colloquial": "الفريزر بارد والتلاجة دافية",
+     "aliases": [
+      "الفريزر شغال والتلاجة مش ساقعة",
+      "تحت بارد وفوق دافي",
+      "الفريزر بيجمد والكابينة لأ",
+      "الرفوف دافية والفريزر تلج"
+     ],
+     "cause_count": 8,
+     "questions": [
+      {
+       "id": "rfw-q1",
+       "question": "فيه ثلج ظاهر على الجدار الخلفي داخل الفريزر؟",
+       "options": [
+        {
+         "option": "أيوه ثلج كتير",
+         "eliminates": [
+          "rf_fridge_warm-06",
+          "rf_fridge_warm-08"
+         ],
+         "favors": [
+          "rf_fridge_warm-01"
+         ]
+        },
+        {
+         "option": "مفيش ثلج",
+         "eliminates": [
+          "rf_fridge_warm-01"
+         ],
+         "favors": [
+          "rf_fridge_warm-02",
+          "rf_fridge_warm-03",
+          "rf_fridge_warm-05"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfw-q2",
+       "question": "بتسمع مروحة شغالة جوه الفريزر لما تفتح الباب؟",
+       "options": [
+        {
+         "option": "أيوه فيه صوت مروحة",
+         "eliminates": [
+          "rf_fridge_warm-02"
+         ],
+         "favors": [
+          "rf_fridge_warm-03",
+          "rf_fridge_warm-07"
+         ]
+        },
+        {
+         "option": "مفيش صوت مروحة",
+         "eliminates": [
+          "rf_fridge_warm-03"
+         ],
+         "favors": [
+          "rf_fridge_warm-02"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_fridge_warm-01",
+       "cause": "ثلج متراكم على المبخر بسبب عطل الديفروست فيسدّ مجرى الهواء للكابينة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افتح اللوحة الخلفية داخل الفريزر: ثلج يغطي المبخر = عطل ديفروست. قِس استمرارية هيتر الديفروست بالأوم وافحص ثرموستات الديفروست (يُفحص بتجاوزه للتأكد من عمل الهيتر كما يشرح المصدر).",
+       "part": "منظومة الديفروست",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-02",
+       "cause": "مروحة المبخر واقفة أو ماسكة فلا تُدفع البرودة للكابينة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة المروحة بيدك: لا تدور بحرية = تغيير. لا تعمل: قِس استمرارية ملفها بالأوم وافحص مفتاح باب الفريزر. المصدر يذكر أن الصوت يزيد عند فتح الباب لو المروحة تالفة.",
+       "part": "مروحة المبخر",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-03",
+       "cause": "دامبر الهواء لا يفتح فلا يمر هواء بارد للكابينة",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "راقب الدامبر بين القسمين أثناء التشغيل: عالق مقفول = تغيير/إصلاح. في الموديلات الحديثة يُدار بموتور أو ثرمستور أو بورد.",
+       "part": "دامبر الهواء",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-04",
+       "cause": "الباب لا يُغلق بالكامل بسبب رفوف/برطمانات أو تحميل زائد",
+       "location": "door",
+       "category": "تشغيل/استخدام",
+       "check": "أغلق الباب وراقب: عائق ظاهر أو فرجة. أعد ترتيب الرفوف والبرطمانات وتأكد من الإغلاق الكامل.",
+       "part": "الباب / الرفوف",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-05",
+       "cause": "جلدة باب الكابينة مش محكمة فتسرّب البرودة",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة في عدة مواضع حول باب الكابينة: خروج سهل = تهريب. افحص التشققات والالتواء.",
+       "part": "جلدة باب الكابينة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-06",
+       "cause": "منظم حرارة الكابينة تالف فلا يطلب تبريدًا",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر المنظم من أقل لأعلى درجة واستمع لكليك؛ بدون كليك قِس الاستمرارية في كل الأوضاع. لا استمرارية = تغيير.",
+       "part": "منظم حرارة الكابينة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-07",
+       "cause": "سدّ فتحات الهواء الداخلية بالأكل فيتوزع البرد على رف واحد فقط",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "قارن حرارة رف قريب من فتحة الهواء برف بعيد. فرق كبير = توزيع هواء. أفرغ الفتحات وأعد الترتيب ثم راقب.",
+       "part": "فتحات الهواء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_fridge_warm-08",
+       "cause": "نقص غاز/تسريب جزئي يجعل التبريد كافيًا للفريزر وغير كافٍ للكابينة",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "مع شبك نظيف ومروحة تعمل وديفروست سليم: فحص ضغوط الدورة يحتاج فني. وجود ثلج جزئي على المبخر مع بقية الملف عارية يرجّح التسريب.",
+       "part": "دورة التبريد",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_frost",
+     "symptom": "تراكم ثلج أو جليد زائد في الفريزر أو على الجدار الخلفي (في ثلاجة نوفروست)",
+     "symptom_colloquial": "تلج/تلجمة زيادة في الفريزر",
+     "aliases": [
+      "تلج كتير",
+      "تلجمة",
+      "ثلج على ظهر الفريزر",
+      "الفريزر بيتلج",
+      "جليد في التلاجة"
+     ],
+     "cause_count": 8,
+     "questions": [
+      {
+       "id": "rfr-q1",
+       "question": "الثلج بيغطي المبخر كله ولا جزء منه؟",
+       "options": [
+        {
+         "option": "يغطي المبخر بالكامل",
+         "eliminates": [
+          "rf_frost-07",
+          "rf_frost-08"
+         ],
+         "favors": [
+          "rf_frost-01",
+          "rf_frost-02",
+          "rf_frost-03"
+         ]
+        },
+        {
+         "option": "جزء فقط مع بقاء أجزاء عارية",
+         "eliminates": [
+          "rf_frost-01",
+          "rf_frost-02"
+         ],
+         "favors": [
+          "rf_frost-07",
+          "rf_frost-08"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfr-q2",
+       "question": "فيه مية بتتجمع أو بتنزل من المجرى؟",
+       "options": [
+        {
+         "option": "أيوه فيه مية/تنقيط",
+         "eliminates": [
+          "rf_frost-08"
+         ],
+         "favors": [
+          "rf_frost-05",
+          "rf_frost-06"
+         ]
+        },
+        {
+         "option": "لأ الثلج جاف",
+         "eliminates": [
+          "rf_frost-05",
+          "rf_frost-06"
+         ],
+         "favors": [
+          "rf_frost-01",
+          "rf_frost-03",
+          "rf_frost-04"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_frost-01",
+       "cause": "هيتر الديفروست تالف أو فيوزه مفتوح فلا يذيب الثلج",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افصل الكهرباء، قِس استمرارية هيتر الديفروست بالأوم (مفتوح = تالف). المصدر يذكر وجود فيوز داخل خط الهيتر في بعض الموديلات الحديثة؛ انفتاحه يعني تغيير الهيتر كوحدة كاملة.",
+       "part": "هيتر الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frost-02",
+       "cause": "ثرموستات الديفروست تالف فلا يبدأ الديفروست",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "قِس استمرارية ثرموستات الديفروست عند درجة حرارة منخفضة (متوقع استمرارية حسب الداتا شيت). المصدر يشرح تجاوز الثرموستات لتحديد ما إذا كان هو السبب.",
+       "part": "ثرموستات الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frost-03",
+       "cause": "تايمر الديفروست تالف أو لا يدخل في دورة الديفروست",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر تايمر الديفروست يدويًا حتى وضع الديفروست وراقب: لو عمل الهيتر فالعطل في التايمر. المصدر يذكر أن تايمر ساخن جدًا أو يُصدر صوت طقطقة/صرير يحتاج تغييرًا.",
+       "part": "تايمر الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frost-04",
+       "cause": "مروحة المبخر لا تعمل فتهاجر البرودة إلى مجرى الديفروست وتتجمد",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المبخر بيدك وقِس استمرارية ملفها. مروحة واقفة = تغيير، مع تنظيف مجرى الديفروست.",
+       "part": "مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_frost-05",
+       "cause": "مجرى الديفروست مسدود أو متجمد",
+       "location": "under",
+       "category": "هيدروليكي",
+       "check": "افحص مجرى التصريف أسفل المبخر: ثلج أو بقايا أكل. استخدم ماء دافئ (المصدر يذكر استخدام ماء دافئ/أداة شفط) لفتح المجرى، وتأكد من نظافة سيفون الخرطوم عند صينية التجميع.",
+       "part": "مجرى الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_frost-06",
+       "cause": "شريط الديفروست (drain strap) المفقود أو التالف فلا تصل حرارة الهيتر للمجرى",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "افحص وجود شريط معدني يوصل حرارة الهيتر بمجرى التصريف. مفقود أو مكسور = يزيد احتمال تجمد المجرى.",
+       "part": "شريط الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_frost-07",
+       "cause": "الباب مش محكم فيدخل هواء رطب ويتكثف ويتجمد",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة حول الباب، وافحص الجلدة للتشققات والالتواء. تهريب الهواء يزيد الثلج والجليد.",
+       "part": "جلدة الباب",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frost-08",
+       "cause": "فتح الباب المتكرر أو إدخال أكل ساخن يزيد الرطوبة داخل الفريزر",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "راقب نمط الاستخدام: فتح متكرر أو أكل دافئ. قلّل الفتح وبرّد الأكل قبل التخزين وراقب التراكم.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_water_leak",
+     "symptom": "تسريب ماء من الثلاجة (داخل الكابينة أو أسفلها أو من الباب)",
+     "symptom_colloquial": "بتسرب مية / تنقيط من تحت",
+     "aliases": [
+      "بتنقط مية",
+      "مية تحت التلاجة",
+      "مياه في الأدراج",
+      "تنقيط من الفريزر",
+      "بركة مية تحت الثلاجة"
+     ],
+     "cause_count": 10,
+     "questions": [
+      {
+       "id": "rfwl-q1",
+       "question": "المية بتظهر فين؟",
+       "options": [
+        {
+         "option": "داخل الكابينة أو تحت الأدراج",
+         "eliminates": [
+          "rf_water_leak-04",
+          "rf_water_leak-10"
+         ],
+         "favors": [
+          "rf_water_leak-01",
+          "rf_water_leak-08"
+         ]
+        },
+        {
+         "option": "تحت الثلاجة على الأرض",
+         "eliminates": [
+          "rf_water_leak-08"
+         ],
+         "favors": [
+          "rf_water_leak-01",
+          "rf_water_leak-07",
+          "rf_water_leak-06"
+         ]
+        },
+        {
+         "option": "من الخلف عند الخراطيم",
+         "eliminates": [
+          "rf_water_leak-01",
+          "rf_water_leak-08"
+         ],
+         "favors": [
+          "rf_water_leak-04",
+          "rf_water_leak-05",
+          "rf_water_leak-10"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfwl-q2",
+       "question": "الجهاز موصول بخط ماء (فلتر/صانع ثلج)؟",
+       "options": [
+        {
+         "option": "أيوه موصول",
+         "eliminates": [],
+         "favors": [
+          "rf_water_leak-04",
+          "rf_water_leak-05",
+          "rf_water_leak-10"
+         ]
+        },
+        {
+         "option": "لأ مش موصول",
+         "eliminates": [
+          "rf_water_leak-04",
+          "rf_water_leak-05",
+          "rf_water_leak-10"
+         ],
+         "favors": [
+          "rf_water_leak-01",
+          "rf_water_leak-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_water_leak-01",
+       "cause": "مجرى الديفروست مسدود أو متجمد فيفيض الماء داخل الكابينة أو أسفلها",
+       "location": "under",
+       "category": "هيدروليكي",
+       "check": "افحص مجرى التصريف أسفل المبخر: ثلج أو بقايا أكل. افتحه بماء دافئ وتأكد من نظافة سيفون الخرطوم عند صينية التجميع.",
+       "part": "مجرى الديفروست",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water",
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-02",
+       "cause": "مروحة المبخر واقفة فتهاجر البرودة لمجرى الديفروست ويتجمد",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المبخر بيدك وقِس استمرارية ملفها. مروحة واقفة = تغيير مع تنظيف المجرى.",
+       "part": "مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_water_leak-03",
+       "cause": "شريط الديفروست (drain strap) مفقود أو مكسور",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "افحص الشريط المعدني الذي يوصل حرارة الهيتر بالمجرى. مفقود = يزيد تجمد المجرى وتسريبه.",
+       "part": "شريط الديفروست",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_water_leak-04",
+       "cause": "خط/خرطوم تغذية الماء (في الموديلات الموصولة) مفكوك أو مشقوق أو غير محكم",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "جفف الوصلات ثم راقب نقطة الماء عند خط التغذية والصمام. افحص الخرطوم للتشققات وأحكم الوصلات.",
+       "part": "خط تغذية الماء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-05",
+       "cause": "فلتر الماء غير محكم أو قديم فيتسرب",
+       "location": "any",
+       "category": "هيدروليكي",
+       "check": "افحص مكان الفلتر: أثر ماء أو قطرات. أعد إحكامه أو استبدله حسب الدليل.",
+       "part": "فلتر الماء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-06",
+       "cause": "الثلاجة غير مستوية فيتسرب الماء من الصينية أو الأدراج",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "ميزان ماء على السطح العلوي واضبط الأرجل حتى تستوي، ثم أعد الاختبار.",
+       "part": "استواء الجهاز",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-07",
+       "cause": "صينية تجميع الماء (drain pan) مشقوقة أو خارج مكانها",
+       "location": "under",
+       "category": "ميكانيكي",
+       "check": "افحص الصينية أسفل الجهاز: شرخ أو انحراف. لو مشقوقة تُغيَّر، ولو منحرفة تُعاد لمكانها.",
+       "part": "صينية التجميع",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/57---/Refrigerator-Leaking-Water"
+       ]
+      },
+      {
+       "id": "rf_water_leak-08",
+       "cause": "استخدام غير مناسب: أكل سائل مكشوف أو برطمانات غير محكمة تسيل داخل الكابينة",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "افحص مصدر الماء داخل الكابينة: سائل من برطمان/علبة. أغلق الأواني وأعد الاختبار.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-09",
+       "cause": "تركيب غير صحيح للجهاز (ميل أو مسافة أو توصيلات) يسبب تجمع الماء",
+       "location": "back",
+       "category": "تشغيل/استخدام",
+       "check": "راجع دليل التركيب: الاستواء، والمسافات، وتوصيل الخراطيم. صحّح التركيب وأعد الاختبار.",
+       "part": "التركيب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      },
+      {
+       "id": "rf_water_leak-10",
+       "cause": "صمام دخول الماء أو صنبور التغذية يسرب",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "جفف الصمام والصنبور وراقب القطرات أثناء سحب الماء. تسريب من الصمام = إحكام أو تغيير.",
+       "part": "صمام دخول الماء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.whirlpool.com/blog/kitchen/refrigerator-leaking-water.html"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_noise",
+     "symptom": "الثلاجة تصدر صوتًا غير طبيعي (زنة، طقطقة، صرير، خبط)",
+     "symptom_colloquial": "صوت عالي / زنة / طقطقة",
+     "aliases": [
+      "بتعمل صوت",
+      "زنة عالية",
+      "طقطقة",
+      "صرير",
+      "صوت المروحة",
+      "بتزقزق"
+     ],
+     "cause_count": 8,
+     "questions": [
+      {
+       "id": "rfn-q1",
+       "question": "الصوت نوعه إيه؟",
+       "options": [
+        {
+         "option": "زنة/صفير",
+         "eliminates": [
+          "rf_noise-01",
+          "rf_noise-02"
+         ],
+         "favors": [
+          "rf_noise-05",
+          "rf_noise-08"
+         ]
+        },
+        {
+         "option": "احتكاك/طحن",
+         "eliminates": [
+          "rf_noise-05"
+         ],
+         "favors": [
+          "rf_noise-01",
+          "rf_noise-02",
+          "rf_noise-03"
+         ]
+        },
+        {
+         "option": "طقطقة متكررة",
+         "eliminates": [
+          "rf_noise-01",
+          "rf_noise-02"
+         ],
+         "favors": [
+          "rf_noise-04",
+          "rf_noise-08"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfn-q2",
+       "question": "الصوت بيزيد لما تفتح الباب؟",
+       "options": [
+        {
+         "option": "أيوه بيزيد",
+         "eliminates": [
+          "rf_noise-02",
+          "rf_noise-05"
+         ],
+         "favors": [
+          "rf_noise-03"
+         ]
+        },
+        {
+         "option": "لأ ثابت",
+         "eliminates": [
+          "rf_noise-03"
+         ],
+         "favors": [
+          "rf_noise-06",
+          "rf_noise-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_noise-01",
+       "cause": "ريشة مروحة المبخر تحك في شيء أو متكسرة أو بها عائق",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "افصل الكهرباء وأدر الريشة بيدك: لا تدور بحرية أو تحك = عائق أو ريشة تالفة. أزل العائق أو غيّر الريشة.",
+       "part": "ريشة مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-02",
+       "cause": "ريشة مروحة المكثف تحك أو بها عائق",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افحص مروحة المكثف أسفل/خلف الجهاز: عائق أو ريشة محنية. نظّف واستقم أو غيّر الريشة.",
+       "part": "ريشة مروحة المكثف",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-03",
+       "cause": "موتور مروحة المبخر تالف (صوت عالٍ يزيد عند فتح الباب)",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "لاحظ هل الصوت يزيد عند فتح الباب. قِس استمرارية ملف المروحة بالأوم؛ انقطاع أو صوت طحن = تغيير المروحة.",
+       "part": "موتور مروحة المبخر",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-04",
+       "cause": "دامبر الهواء (فتح/غلق بوابة الهواء) يصدر صوتًا مع التقدم في العمر",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "استمع عند فتحة الدامبر بين القسمين وقت تغيّر التبريد. صوت متكرر مع حركة البوابة = دامبر مشبوه.",
+       "part": "دامبر الهواء",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-05",
+       "cause": "ضغط ماء منخفض يجعل صمام دخول الماء يصدر صفيرًا أو اهتزازًا",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "قارن تدفق الماء في صنبور المطبخ. صفير/اهتزاز عند سحب الماء مع ضغط ضعيف = السبب في الضغط.",
+       "part": "صمام دخول الماء / ضغط الشبكة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-06",
+       "cause": "الجهاز غير مستوٍ أو يلامس شيئًا فيصدر رنين/اهتزاز",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "ميزان ماء واضبط الأرجل، وابعد الجهاز عن الحائط والأثاث، ثم أعد الاستماع.",
+       "part": "استواء الجهاز",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-07",
+       "cause": "موتور أو وحدة صانع الثلج تصدر صوتًا أثناء دورة التصنيع",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "حدد هل الصوت قادم من منطقة صانع الثلج أثناء دورة. صوت متكرر مرتبط بدورة التصنيع = فحص موتور/وحدة الصانع.",
+       "part": "صانع الثلج",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/56---/Refrigerator-Is-Noisy"
+       ]
+      },
+      {
+       "id": "rf_noise-08",
+       "cause": "الكومبريسور أو الريليه: طقطقة عند محاولة البدء",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "استمع للكومبريسور: طقطقة ثم توقف متكرر = ريليه/أوفرلود. قِس جهد التغذية للكومبريسور وافحص الريليه والأوفرلود.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_dead",
+     "symptom": "الثلاجة لا تعمل نهائيًا (لا إضاءة ولا صوت كومبريسور)",
+     "symptom_colloquial": "مش بتشتغل خالص / مفيش نور ولا صوت",
+     "aliases": [
+      "مش بتشتغل",
+      "مفيش كهرباء",
+      "النور مش شغال",
+      "الكومبريسور مش بيدور",
+      "الثلاجة ميتة"
+     ],
+     "cause_count": 7,
+     "questions": [
+      {
+       "id": "rfd-q1",
+       "question": "فيه نور جوه الثلاجة لما تفتح الباب؟",
+       "options": [
+        {
+         "option": "مفيش نور خالص",
+         "eliminates": [
+          "rf_dead-04",
+          "rf_dead-05"
+         ],
+         "favors": [
+          "rf_dead-01",
+          "rf_dead-02",
+          "rf_dead-03"
+         ]
+        },
+        {
+         "option": "النور شغال بس مفيش تبريد",
+         "eliminates": [
+          "rf_dead-01",
+          "rf_dead-02"
+         ],
+         "favors": [
+          "rf_dead-04",
+          "rf_dead-05",
+          "rf_dead-06"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfd-q2",
+       "question": "بتسمع صوت/اهتزاز من الكومبريسور؟",
+       "options": [
+        {
+         "option": "فيه صوت واهتزاز",
+         "eliminates": [
+          "rf_dead-05"
+         ],
+         "favors": [
+          "rf_dead-06",
+          "rf_dead-07"
+         ]
+        },
+        {
+         "option": "مفيش أي صوت",
+         "eliminates": [
+          "rf_dead-07"
+         ],
+         "favors": [
+          "rf_dead-05"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_dead-01",
+       "cause": "الفيشة غير مثبتة أو المقبس بلا كهرباء",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "أعد تثبيت الفيشة بقوة وجرّب المقبس بجهاز آخر أو قِس الجهد فيه.",
+       "part": "الفيشة/المقبس",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+       ]
+      },
+      {
+       "id": "rf_dead-02",
+       "cause": "القاطع مفصول أو خط التغذية لا يصل إليه جهد",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "افحص القاطع في لوحة التوزيع وأعده، وقِس الجهد في المقبس. لو القاطع يفصل مع تشغيل الثلاجة فراجع مسار التسريب/القصر مع كهربائي.",
+       "part": "القاطع/خط التغذية",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_dead-03",
+       "cause": "حامي الجهد (stabilizer) في وضع انتظار أو تالف",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "وصل الثلاجة مباشرة بمقبس سليم للاختبار. بعض أنواع الحامي تنتظر دقائق بعد عودة الكهرباء قبل التشغيل، وتلفه يقطع التغذية.",
+       "part": "حامي الجهد",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_dead-04",
+       "cause": "منظم الحرارة على وضع إيقاف أو تالف فلا يوصّل الكهرباء",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر المنظم من أقل لأعلى درجة واستمع لكليك، وقِس الاستمرارية على طرفيه في كل الأوضاع. لا استمرارية = تغيير.",
+       "part": "منظم الحرارة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_dead-05",
+       "cause": "الريليه أو الأوفرلود أو الكومبريسور تالف",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "قِس جهد التغذية الواصل للكومبريسور عند محاولة البدء، وافحص الريليه والأوفرلود، وقِس ملفات الكومبريسور بالأوم ومقارنتها بالداتا شيت. المصدر يحذّر من فك غطاء الكومبريسور أو التعامل مع دائرة الغاز.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_dead-06",
+       "cause": "بورد التحكم أو حساس (ثرمستور) تالف فلا تصدر أوامر التشغيل",
+       "location": "any",
+       "category": "إلكتروني",
+       "check": "قِس جهد الدخل للبورد، ثم خرجها للكومبريسور والمراوح بعد مراجعة الرسم البياني. دخل موجود وخرج غائب = البورد مشبوهة.",
+       "part": "البورد/الحساسات",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+       ]
+      },
+      {
+       "id": "rf_dead-07",
+       "cause": "توصيلات/ضفيرة داخلية مفكوكة أو محروقة",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افحص الجكات والأطراف على مسار التغذية (من الفيشة إلى البورد إلى الكومبريسور): اسحب كل طرف، وقِس الاستمرارية طرفًا بطرف.",
+       "part": "الضفيرة/الجكات",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_freezer_not_freezing",
+     "symptom": "الفريزر لا يجمّد الطعام (لا يتكوّن ثلج أو لا يصل لدرجة التجمد)",
+     "symptom_colloquial": "الفريزر مش بيجمد / مش بيعمل تلج",
+     "aliases": [
+      "مش بيجمد",
+      "مش بيعمل تلج",
+      "الفريزر دافي",
+      "الأكل مش بيتجمد",
+      "التلج بيسيح"
+     ],
+     "cause_count": 9,
+     "questions": [
+      {
+       "id": "rff-q1",
+       "question": "الكابينة (الثلاجة تحت) بتبرد عادي؟",
+       "options": [
+        {
+         "option": "أيوه الكابينة بتبرد",
+         "eliminates": [
+          "rf_frzn-05",
+          "rf_frzn-06",
+          "rf_frzn-09"
+         ],
+         "favors": [
+          "rf_frzn-03",
+          "rf_frzn-04"
+         ]
+        },
+        {
+         "option": "لأ الاتنين دافيين",
+         "eliminates": [
+          "rf_frzn-03"
+         ],
+         "favors": [
+          "rf_frzn-05",
+          "rf_frzn-06",
+          "rf_frzn-09",
+          "rf_frzn-01"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rff-q2",
+       "question": "فيه ثلج متراكم على جدار الفريزر؟",
+       "options": [
+        {
+         "option": "أيوه ثلج كتير",
+         "eliminates": [
+          "rf_frzn-06",
+          "rf_frzn-08"
+         ],
+         "favors": [
+          "rf_frzn-04"
+         ]
+        },
+        {
+         "option": "مفيش ثلج",
+         "eliminates": [
+          "rf_frzn-04"
+         ],
+         "favors": [
+          "rf_frzn-05",
+          "rf_frzn-06",
+          "rf_frzn-07"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_frzn-01",
+       "cause": "شبك المكثف متراكم بالتراب فيقلل الطرد ويضعف التجميد",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افصل الكهرباء وافحص الشبك (خلفًا أو أسفل): طبقة تراب/وبر = تنظيف بفرشاة أو شفاط.",
+       "part": "شبك المكثف",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-02",
+       "cause": "ضبط درجة الفريزر غير كافٍ أو منظم الحرارة على وضع ضعيف",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "اضبط الفريزر على 0 إلى 5 فهرنهايت (-18 إلى -15 مئوية) وانتظر 24 ساعة قبل الحكم.",
+       "part": "منظم الحرارة/الضبط",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling"
+       ]
+      },
+      {
+       "id": "rf_frzn-03",
+       "cause": "مروحة المبخر واقفة فلا تتوزع البرودة داخل الفريزر",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر ريشة المروحة بيدك: لا تدور بحرية = تغيير. لا تعمل: قِس استمرارية ملفها بالأوم.",
+       "part": "مروحة المبخر",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frzn-04",
+       "cause": "ثلج يغطي المبخر بسبب عطل الديفروست فيمنع التجميد الفعلي",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "افحص المبخر: تغطية كاملة بالثلج = عطل ديفروست. قِس هيتر الديفروست بالأوم وافحص ثرموستات الديفروست والتايمر.",
+       "part": "منظومة الديفروست",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-05",
+       "cause": "الكومبريسور لا يعمل أو يطقطق ويفصل (ريليه/أوفرلود/كومبريسور)",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "استمع للطقطقة المتكررة، وقِس جهد التغذية للكومبريسور، وافحص الريليه والأوفرلود وملفات الكومبريسور بالأوم مقابل الداتا شيت.",
+       "part": "الريليه/الأوفرلود/الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_frzn-06",
+       "cause": "نقص غاز أو تسريب في دورة التبريد",
+       "location": "back",
+       "category": "هيدروليكي",
+       "check": "ثلج على جزء من المبخر وبقية الملف عارية = مشكلة دورة تبريد تحتاج فنيًا لقياس الضغوط. المصدر يحذّر من التعامل مع دائرة الغاز.",
+       "part": "دورة التبريد",
+       "frequency": "شائع",
+       "source_count": 3,
+       "sources": [
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php",
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://ide-expert.com/guides/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-07",
+       "cause": "الباب مش محكم أو الجلدة تالفة فيتسرب البرد",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة حول باب الفريزر، وافحص الجلدة للتشققات والالتواء.",
+       "part": "جلدة باب الفريزر",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-08",
+       "cause": "فتح الباب المتكرر أو تحميل أكل ساخن يرفع الحرارة داخل الفريزر",
+       "location": "any",
+       "category": "تشغيل/استخدام",
+       "check": "راجع نمط الاستخدام: فتح متكرر أو أكل دافئ. برّد الأكل قبل التخزين وقلّل الفتح وراقب بعد ساعات.",
+       "part": "نمط الاستخدام",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_frzn-09",
+       "cause": "منظم الحرارة/الثرموستات تالف فلا يطلب تبريدًا للفريزر",
+       "location": "any",
+       "category": "كهربائي",
+       "check": "أدر المنظم واستمع لكليك، وقِس الاستمرارية على طرفيه في كل الأوضاع. لا استمرارية = تغيير.",
+       "part": "منظم الحرارة",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_warm_sides",
+     "symptom": "سخونة غير عادية في جوانب أو ظهر الثلاجة",
+     "symptom_colloquial": "جوانب الثلاجة سخنة",
+     "aliases": [
+      "الجوانب سخنة",
+      "بتسخن من برا",
+      "ظهر الثلاجة سخن",
+      "حرارة من جنب التلاجة"
+     ],
+     "cause_count": 5,
+     "questions": [
+      {
+       "id": "rfws-q1",
+       "question": "السخونة مستمرة ولا متقطعة؟",
+       "options": [
+        {
+         "option": "متقطعة (تزيد بعد دورة تبريد)",
+         "eliminates": [
+          "rf_warm-05"
+         ],
+         "favors": [
+          "rf_warm-01"
+         ]
+        },
+        {
+         "option": "مستمرة وسخنة جدًا",
+         "eliminates": [
+          "rf_warm-01"
+         ],
+         "favors": [
+          "rf_warm-02",
+          "rf_warm-03",
+          "rf_warm-05"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfws-q2",
+       "question": "الشبك الخلفي/السفلي متراكم عليه تراب؟",
+       "options": [
+        {
+         "option": "أيوه متراكم",
+         "eliminates": [
+          "rf_warm-01"
+         ],
+         "favors": [
+          "rf_warm-02"
+         ]
+        },
+        {
+         "option": "نظيف",
+         "eliminates": [
+          "rf_warm-02"
+         ],
+         "favors": [
+          "rf_warm-03",
+          "rf_warm-04"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_warm-01",
+       "cause": "سخونة الجوانب قد تكون طبيعية: الجهاز يطرد حرارة الأكل عن طريق شبك المكثف",
+       "location": "back",
+       "category": "تشغيل/استخدام",
+       "check": "قارن الحرارة على مدار اليوم: سخونة متقطعة تزيد بعد دورة تبريد وبعد تنظيف شامل تنخفض = سلوك طرد حرارة طبيعي. المصدر يشرح أن الشبك هو مسار طرد الحرارة.",
+       "part": "شبك المكثف",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_warm-02",
+       "cause": "شبك المكثف متراكم بالتراب فيسخن أكثر من اللازم",
+       "location": "back",
+       "category": "ميكانيكي",
+       "check": "افحص الشبك: تراب/وبر ظاهر = تنظيف. المصدر يوصي كل 6 إلى 12 شهرًا.",
+       "part": "شبك المكثف",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_warm-03",
+       "cause": "مروحة المكثف واقفة فلا تُبدد حرارة الشبك",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "أدر ريشة مروحة المكثف بيدك، وقِس استمرارية ملفها بالأوم. توقفتها = سخونة زائدة.",
+       "part": "مروحة المكثف",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      },
+      {
+       "id": "rf_warm-04",
+       "cause": "تهوية المكان سيئة أو مسافات غير كافية حول الجهاز",
+       "location": "back",
+       "category": "تشغيل/استخدام",
+       "check": "تأكد من وجود مسافة تهوية حول الجهاز حسب دليل التركيب، وأن المكان غير محكم أو حار.",
+       "part": "التهوية/التركيب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_warm-05",
+       "cause": "الكومبريسور يعمل بلا توقف بسبب حمل حراري أو نقص تبريد فيسخن",
+       "location": "back",
+       "category": "كهربائي",
+       "check": "راقب: الكومبريسور يعمل باستمرار والتبريد ضعيف مع شبك نظيف = حمل زائد أو مشكلة دورة تبريد. راجع مسار «مش بتبرد».",
+       "part": "الكومبريسور",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/",
+        "https://www.applianceaid.com/refrigerator-not-cold-enough.php"
+       ]
+      }
+     ]
+    },
+    {
+     "symptom_key": "rf_door_wont_close",
+     "symptom": "باب الثلاجة لا يُغلق بإحكام أو يبقى مفتوحًا قليلًا",
+     "symptom_colloquial": "الباب مش بيقفل / مش محكم",
+     "aliases": [
+      "الباب مش بيقفل",
+      "الباب مش محكم",
+      "الباب سايب",
+      "برودة بتتسرب",
+      "الباب مش بيلزق"
+     ],
+     "cause_count": 4,
+     "questions": [
+      {
+       "id": "rfd2-q1",
+       "question": "فيه عائق ظاهر في الباب (رف/برطمان/درج)؟",
+       "options": [
+        {
+         "option": "أيوه فيه عائق",
+         "eliminates": [
+          "rf_door-02",
+          "rf_door-03"
+         ],
+         "favors": [
+          "rf_door-01",
+          "rf_door-04"
+         ]
+        },
+        {
+         "option": "مفيش عائق",
+         "eliminates": [
+          "rf_door-01",
+          "rf_door-04"
+         ],
+         "favors": [
+          "rf_door-02",
+          "rf_door-03"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "rfd2-q2",
+       "question": "الجلدة سليمة ولا فيها تشقق/التواء؟",
+       "options": [
+        {
+         "option": "فيها تشقق أو التواء",
+         "eliminates": [
+          "rf_door-03"
+         ],
+         "favors": [
+          "rf_door-02"
+         ]
+        },
+        {
+         "option": "سليمة",
+         "eliminates": [
+          "rf_door-02"
+         ],
+         "favors": [
+          "rf_door-03"
+         ]
+        }
+       ]
+      }
+     ],
+     "causes": [
+      {
+       "id": "rf_door-01",
+       "cause": "رف أو برطمان بارز أو تحميل زائد على الباب يمنع الإغلاق الكامل",
+       "location": "door",
+       "category": "تشغيل/استخدام",
+       "check": "أغلق الباب وراقب موضع العائق. أعد ترتيب رفوف الباب والأكل.",
+       "part": "رفوف الباب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      },
+      {
+       "id": "rf_door-02",
+       "cause": "جلدة الباب مشقوقة أو ملتوية أو متسخة فلا تُحكم الإغلاق",
+       "location": "door",
+       "category": "ميكانيكي",
+       "check": "اختبار الورقة في عدة مواضع حول الباب: خروج سهل = تهريب. نظّف الجلدة بماء دافئ وصابون خفيف وافحص التشققات.",
+       "part": "جلدة الباب",
+       "frequency": "متكرر",
+       "source_count": 2,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/51---/Refrigerator-Not-Cooling",
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm",
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_door-03",
+       "cause": "الجهاز غير مستوٍ أو الباب منحرف فلا يصطف مع الإطار",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "ميزان ماء واضبط الأرجل، وراقب ميل الباب بالنسبة للإطار.",
+       "part": "استواء الجهاز/الباب",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://khadooom.com/blog/fridge-not-cooling/"
+       ]
+      },
+      {
+       "id": "rf_door-04",
+       "cause": "عائق داخلي (درج أو سلة) مش في مكانه",
+       "location": "any",
+       "category": "ميكانيكي",
+       "check": "افحص الأدراج والسلات: خروجها عن مسارها يمنع الإغلاق. أعدها لمكانها الصحيح.",
+       "part": "الأدراج/السلات",
+       "frequency": "نادر",
+       "source_count": 1,
+       "sources": [
+        "https://www.repairclinic.com/RepairHelp/How-To-Fix-A-Refrigerator/58---/Refrigerator-Freezer-Is-Cold-But-Refrigerator-Is-Warm"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
