@@ -99,8 +99,9 @@ json.dump({"v": 1, "causes": causes},
           ensure_ascii=False, separators=(",", ":"))
 written.append(("seed/diag/kb_causes.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_causes.json"))))
 
-# فهرس القياسات: نوع المكوّن + الجهاز + الموديل + نقطة القياس — صفوف بس اللي ليها نقطة قياس
-MFIELDS = ["device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page"]
+# فهرس القياسات: level = model (قياس موديل بنقطة قياس) · family (قيمة عيلة) · document (قيمة دليل عام)
+# التلاتة في ملف واحد، وكل واحد ليه قسمه في الشاشة — ممنوع تتحول قيمة عيلة لقياس موديل.
+MFIELDS = ["level", "device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page", "source", "why"]
 cl = k.get("component_library") or {}
 comps = {c.get("component_id"): c for c in (cl.get("components") or [])}
 mrows = []
@@ -119,15 +120,55 @@ for dc in (cl.get("device_components") or []):
             point = str(sp.get("measure_point") or "").strip()
             if not point:
                 continue
-            mrows.append([dname, dc.get("brand") or "", dc.get("model") or "", ctype, point,
+            mrows.append(["model", dname, dc.get("brand") or "", dc.get("model") or "", ctype, point,
                           "" if sp.get("value") is None else str(sp.get("value")),
                           sp.get("unit") or "", sp.get("tolerance") or "",
-                          sp.get("measure_method") or "", sp.get("source_page") or ""])
-json.dump({"v": 1, "fields": MFIELDS, "rows": mrows},
+                          sp.get("measure_method") or "", sp.get("source_page") or "", "", ""])
+
+labels = (cl.get("type_labels") or {})
+_skipped_types = {}
+def _type_ar(raw, fallback=""):
+    """بنحوّل معرّف النوع الإنجليزي للاسم العربي من قاموس صاحب القاعدة نفسه.
+       اللي مش في القاموس بيتمسك بره (مش بنخترع له اسم) وبيتسجل في التقرير."""
+    raw = (raw or "").strip()
+    if not raw:
+        return (fallback or "").strip()
+    if raw in labels:
+        return labels[raw]
+    _skipped_types[raw] = _skipped_types.get(raw, 0) + 1
+    return ""
+
+fam = k.get("family_values") or {}
+for r in (fam.get("values") or []):
+    _t = _type_ar(r.get("component_type"))
+    if not _t:
+        continue
+    mrows.append(["family", "", (r.get("brand") or "").strip(), (r.get("model_label") or "").strip(),
+                  _t, "", "" if r.get("value") is None else str(r.get("value")),
+                  r.get("unit") or "", "", r.get("measure_method") or "", str(r.get("page") or ""),
+                  (r.get("source_file") or "").split("/")[-1], r.get("why_family_ar") or ""])
+
+doc = k.get("document_level_values") or {}
+for r in (doc.get("values") or []):
+    _t = _type_ar(r.get("type_id"), r.get("label_ar"))
+    if not _t:
+        continue
+    mrows.append(["document", "", "", (r.get("source_title") or "").strip(),
+                  _t, "",
+                  "" if r.get("value") is None else str(r.get("value")),
+                  r.get("unit") or "", "", r.get("measure_method") or "", str(r.get("page") or ""),
+                  (r.get("source_file") or "").split("/")[-1], r.get("why_document_level_ar") or ""])
+
+json.dump({"v": 2, "fields": MFIELDS, "rows": mrows},
           open(os.path.join(ROOT, "seed/diag/kb_measure.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
 written.append(("seed/diag/kb_measure.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_measure.json"))))
-print("kb_diag: %d ملف جهاز · kb_measure %d صف" % (len(written) - 2, len(mrows)))
+if _skipped_types:
+    print("kb_measure: %d صف اتساب لأن نوعه مش في قاموس الأنواع: %s" % (sum(_skipped_types.values()), _skipped_types))
+print("kb_diag: %d ملف جهاز · kb_measure %d صف (موديل %d · عيلة %d · دليل %d)"
+      % (len(written) - 2, len(mrows), len(mrows) - len(fam.get("values") or []) - len(doc.get("values") or []),
+         len(fam.get("values") or []), len(doc.get("values") or [])))
+
 
 # قايمة المكتبة أوفلاين: نضيف/نحدّث ملفات التشخيص
 MAN = os.path.join(ROOT, "seed/lib_manifest.json")

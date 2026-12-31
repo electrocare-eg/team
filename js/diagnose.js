@@ -1,15 +1,15 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=246";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=246";
-import { buildMeasureIndex, measuresFor, modelsFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=246";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=247";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=247";
+import { buildMeasureIndex, measuresFor, modelsFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=247";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=246", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=247", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -22,7 +22,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=246", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=247", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -32,7 +32,7 @@ function kbCodes() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=246", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=247", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -42,7 +42,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=246", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=247", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -71,7 +71,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=246", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=247", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -87,7 +87,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=246", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=247", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -293,17 +293,33 @@ async function hydrateDiagRun(page, devKey, symKey) {
   const midx = hasType ? buildMeasureIndex(await kbMeasure()) : null;
   const models = hasType ? modelsFor(midx, devNames) : [];
   let mySel = null;
+  const line = (h) => el("div", { style: "margin-top:6px" },
+    el("div", { class: "t-meta", style: "color:#0c6b5e;font-weight:700" },
+      el("bdi", { dir: "auto", class: "bidi" }, h.type + (h.point ? " · " + h.point : ""))),
+    el("div", { class: "t-meta", style: "color:#0c6b5e" },
+      el("bdi", { dir: "auto", class: "bidi" }, [h.value + (h.unit && h.unit !== "—" ? " " + h.unit : ""), h.tolerance ? "المتوقع: " + h.tolerance : ""].filter(Boolean).join(" — "))),
+    el("div", { class: "t-meta" },
+      el("bdi", { dir: "auto", class: "bidi" }, [h.method, [h.brand, h.model].filter(Boolean).join(" "), h.page ? "ص " + h.page : ""].filter(Boolean).join(" · "))));
+  const section = (title, hits, note, warn) => {
+    if (!hits.length) return null;
+    const shown = hits.slice(0, 4);
+    const rest = hits.length - shown.length;
+    return el("div", { style: "margin-top:10px;padding-top:10px;border-top:1px dashed #e3e9ef" },
+      el("div", { class: "t-meta", style: "font-weight:700;color:" + (warn ? "#8a6200" : "#0c6b5e") }, title),
+      note ? el("div", { class: "t-meta", style: "color:" + (warn ? "#8a6200" : "var(--mut)") }, el("bdi", { dir: "auto", class: "bidi" }, note)) : null,
+      ...shown.map(line),
+      rest > 0 ? el("div", { class: "t-meta", style: "margin-top:6px" }, "و" + " " + arNum(rest) + " كمان لنفس النوع") : null);
+  };
   const measLine = (c) => {
     const hits = measuresFor(midx, devNames, causeTypes(c), mySel);
     if (!hits.length) return null;
-    const many = hits.length > 1;
-    return el("div", { style: "margin-top:10px;padding-top:10px;border-top:1px dashed #e3e9ef" },
-      el("div", { class: "t-meta", style: "color:#0c6b5e;font-weight:700" }, many ? "قياسات محتملة" : "القياس"),
-      ...hits.slice(0, 6).map((h) => el("div", { style: "margin-top:6px" },
-        el("div", { class: "t-meta", style: "color:#0c6b5e;font-weight:700" }, el("bdi", { dir: "auto", class: "bidi" }, h.type + " · " + h.point)),
-        el("div", { class: "t-meta", style: "color:#0c6b5e" },
-          el("bdi", { dir: "auto", class: "bidi" }, h.value + (h.unit ? " " + h.unit : "") + (h.tolerance ? " — المتوقع: " + h.tolerance : ""))),
-        el("div", { class: "t-meta" }, el("bdi", { dir: "auto", class: "bidi" }, [h.method, h.brand + " " + h.model, h.page].filter(Boolean).join(" · "))))));
+    const mine = hits.filter((h) => h.level === "model");
+    const fam = hits.filter((h) => h.level === "family");
+    const doc = hits.filter((h) => h.level === "document");
+    return el("div", {},
+      section("قياس الموديل", mine, null, false),
+      section("قيمة عيلة — مش من دليل الموديل ده", fam, "قيمة من دليل بيغطي عيلة موديلات، مش قياس للموديل اللي قدامك.", true),
+      section("قيمة دليل عام — مش قياس موديل", doc, "قيمة من دليل عام، مش قياس موديل.", true));
   };
 
   const finish = (c) => openSheet("تسجيل التشخيص", dev.device, (close) => {

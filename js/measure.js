@@ -1,5 +1,8 @@
-/* مطابقة القياسات على شاشة النتيجة: نوع المكوّن + الجهاز + الموديل + نقطة القياس.
-   مفيش مطابقة بالاسم المشابه — لو الشروط مش مكتملة، مفيش سطر خالص.
+/* مطابقة القياسات: نوع المكوّن + الجهاز + الموديل + نقطة القياس.
+   مفيش مطابقة بالاسم المشابه. وتلات طبقات ممنوع تختلط:
+   model    = قياس من دليل الموديل نفسه (بمحطة قياس)
+   family   = قيمة من دليل بيغطي عيلة موديلات — مش قياس موديل
+   document = قيمة من دليل عام — مش قياس موديل
    البيانات من seed/diag/kb_measure.json (صفوف مصفوفات + أسماء الأعمدة في fields). */
 export const nrm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
 
@@ -14,39 +17,51 @@ export const DEVICE_ALIAS = {
   minibar: ["ميني بار"],
 };
 
-const COLS = ["device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page"];
+const COLS = ["level", "device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page", "source", "why"];
 
-/* فهرس: اسم الجهاز (مطبَّع) → صفوف القياس */
 export function buildMeasureIndex(file) {
   const idx = new Map();
   const fields = (file && file.fields) || COLS;
   const c = {};
   fields.forEach((n, i) => { c[n] = i; });
   const at = (r, n) => (c[n] != null && r[c[n]] != null ? String(r[c[n]]) : "");
+  const all = [];
   for (const r of (file && file.rows) || []) {
-    const dev = nrm(at(r, "device"));
-    if (!dev) continue;
     const row = {
-      type: at(r, "type").trim(), point: at(r, "point").trim(),
-      value: at(r, "value").trim(), unit: at(r, "unit").trim(),
-      tolerance: at(r, "tolerance").trim(), method: at(r, "method").trim(),
-      brand: at(r, "brand").trim(), model: at(r, "model").trim(), page: at(r, "page").trim(),
+      level: at(r, "level") || "model",
+      device: at(r, "device").trim(),
+      brand: at(r, "brand").trim(),
+      model: at(r, "model").trim(),
+      type: at(r, "type").trim(),
+      point: at(r, "point").trim(),
+      value: at(r, "value").trim(),
+      unit: at(r, "unit").trim(),
+      tolerance: at(r, "tolerance").trim(),
+      method: at(r, "method").trim(),
+      page: at(r, "page").trim(),
+      source: at(r, "source").trim(),
+      why: at(r, "why").trim(),
     };
-    if (!row.type || !row.point) continue;
-    if (!idx.has(dev)) idx.set(dev, []);
-    idx.get(dev).push(row);
+    if (!row.type) continue;
+    if (row.level === "model" && (!row.device || !row.point)) continue; /* قياس موديل لازم نقطة قياس */
+    if (!row.device) { all.push(row); continue; }
+    const key = nrm(row.device);
+    if (!idx.has(key)) idx.set(key, []);
+    idx.get(key).push(row);
   }
+  idx.set("", all); /* الصفوف اللي مش مربوطة بجهاز (عيلة · دليل) */
   return idx;
 }
 
-/* موديلات الجهاز اللي عندها قياسات — للاختيار على شاشة النتيجة */
+/* موديلات الجهاز اللي عندها قياس موديل — للاختيار على شاشة النتيجة */
 export function modelsFor(idx, deviceNames) {
   const out = [];
   const seen = new Set();
   for (const dn of (deviceNames || [])) {
     for (const r of (idx.get(nrm(dn)) || [])) {
+      if (r.level !== "model" || !r.model) continue;
       const key = r.brand + "|" + r.model;
-      if (!r.model || seen.has(key)) continue;
+      if (seen.has(key)) continue;
       seen.add(key);
       out.push({ brand: r.brand, model: r.model });
     }
@@ -61,19 +76,27 @@ export function causeTypes(c) {
   return v ? [v] : [];
 }
 
-/* sel = {brand, model} — لازم يكون مختار، وإلا مفيش سطر */
+/* sel = {brand, model}. قياس الموديل مبيظهرش غير لما الموديل يكون مختار.
+   قيم العيلة والدليل مالهاش موديل، فبتتطابق بالنوع بس وبتتعرض في قسمها. */
 export function measuresFor(idx, deviceNames, componentTypes, sel) {
   const out = [];
   const types = (componentTypes || []).map(nrm).filter(Boolean);
-  if (!idx || !types.length || !sel || !sel.model) return out;
-  const wantBrand = nrm(sel.brand), wantModel = nrm(sel.model);
-  for (const dn of (deviceNames || [])) {
-    for (const r of (idx.get(nrm(dn)) || [])) {
-      if (nrm(r.model) !== wantModel) continue;
-      if (wantBrand && nrm(r.brand) !== wantBrand) continue;
-      if (!types.includes(nrm(r.type))) continue;
-      if (!out.includes(r)) out.push(r);
+  if (!idx || !types.length) return out;
+  const push = (r) => { if (r && types.includes(nrm(r.type)) && !out.includes(r)) out.push(r); };
+
+  if (sel && sel.model) {
+    const wantBrand = nrm(sel.brand), wantModel = nrm(sel.model);
+    for (const dn of (deviceNames || [])) {
+      for (const r of (idx.get(nrm(dn)) || [])) {
+        if (r.level !== "model" || nrm(r.model) !== wantModel) continue;
+        if (wantBrand && nrm(r.brand) !== wantBrand) continue;
+        push(r);
+      }
     }
+  }
+  for (const r of (idx.get("") || [])) {
+    if (r.level === "family" && sel && sel.brand && nrm(r.brand) !== nrm(sel.brand)) continue;
+    push(r);
   }
   return out;
 }
