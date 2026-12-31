@@ -1,13 +1,30 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=209";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=209";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=210";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=210";
 
-let K = null;
-async function kb() {
-  if (K) return K;
-  K = await fetch("./seed/diag/kb.json?v=209", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
-  return K;
+/* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
+let K = null, K_PROMISE = null;
+function kb() {
+  if (K) return Promise.resolve(K);
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=210", { cache: "no-store" })
+    .then((r) => r.json()).then((j) => { K = j; return j; })
+    .catch(() => { K_PROMISE = null; return null; });
+  return K_PROMISE;
+}
+/* نجيب التقيل في الخلفية والفني لسه بيتصفّح — عشان الضغط على العَرَض يبقى فوري */
+function prefetchKb() { kb(); }
+
+/* الفهرس الخفيف: كل اللي شاشة البداية والعَرَض والكود واللمبات محتاجاه.
+   النصوص متخزّنة مرة واحدة في k.s والصفوف بتشاور عليها برقم — عشان التنزيل يبقى صغير. */
+let KI = null, KI_PROMISE = null;
+function kbIndex() {
+  if (KI) return Promise.resolve(KI);
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=210", { cache: "no-store" })
+    .then((r) => r.json())
+    .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KI = j; return j; })
+    .catch(() => { KI_PROMISE = null; return null; });
+  return KI_PROMISE;
 }
 const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
 const FREQ = { "شائع": 0, "متكرر": 1, "نادر": 2 };
@@ -29,9 +46,10 @@ function stats(id) {
 /* ---------- شاشة البداية ---------- */
 export async function renderDiagnose() {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kb();
+  const k = await kbIndex();
   if (!k) return el("div", { class: "page" }, appbar("مساعد التشخيص", null, { hideBack: true, hideSearch: true }), emptyState("قاعدة التشخيص مش محمّلة — نزّل المكتبة."));
-  const keys = Object.keys(k.diagnosis || {});
+  prefetchKb();
+  const keys = Object.keys(k.devices || {});
   page.replaceChildren(
     appbar("مساعد التشخيص", null, { hideBack: true, hideSearch: true }),
     el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;padding:20px", onclick: () => { location.hash = "#/diag/s"; } },
@@ -45,24 +63,26 @@ export async function renderDiagnose() {
       el("div", { class: "t-meta" }, "جهاز من غير شاشة — اختار شكل اللمبات")),
     el("div", { class: "t-section" }, "الأجهزة"),
     ...keys.map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/s/" + key; } },
-      el("div", { class: "t-title" }, k.diagnosis[key].device),
-      el("div", { class: "t-meta" }, arNum((k.diagnosis[key].symptoms || []).length) + " عَرَض"))));
+      el("div", { class: "t-title" }, k.S(k.devices[key].name)),
+      el("div", { class: "t-meta" }, arNum((k.devices[key].symptoms || []).length) + " عَرَض"))));
   return page;
 }
 
 /* ---------- اختيار الجهاز ثم العَرَض ---------- */
 export async function renderDiagSymptoms(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kb();
+  const k = await kbIndex();
   if (!k) return el("div", { class: "page" }, appbar("مساعد التشخيص", "#/diag"), emptyState("قاعدة التشخيص مش محمّلة."));
+  prefetchKb();
+  const S = k.S;
   if (!devKey) {
     page.replaceChildren(appbar("مساعد التشخيص", "#/diag"),
-      ...Object.keys(k.diagnosis).map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/s/" + key; } },
-        el("div", { class: "t-title" }, k.diagnosis[key].device),
-        el("div", { class: "t-meta" }, arNum((k.diagnosis[key].symptoms || []).length) + " عَرَض"))));
+      ...Object.keys(k.devices).map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/s/" + key; } },
+        el("div", { class: "t-title" }, S(k.devices[key].name)),
+        el("div", { class: "t-meta" }, arNum((k.devices[key].symptoms || []).length) + " عَرَض"))));
     return page;
   }
-  const dev = k.diagnosis[devKey];
+  const dev = k.devices[devKey];
   if (!dev) return el("div", { class: "page" }, appbar("مساعد التشخيص", "#/diag"), emptyState("الجهاز مش موجود."));
   const box = el("div", {});
   const draw = (q) => {
@@ -71,33 +91,35 @@ export async function renderDiagSymptoms(devKey) {
     if (q && q.trim()) {
       const nq = norm(q);
       const toks = nq.split(/\s+/).filter((t) => t.length > 2);
-      items = all.map((s) => {
-        const hay = norm([s.symptom, s.symptom_colloquial, ...(s.aliases || [])].join(" "));
+      items = all.map((sy) => {
+        const hay = norm([S(sy.t), S(sy.c), ...(sy.a || []).map(S)].join(" "));
         let sc = 0;
         for (const t of toks) if (hay.includes(t)) sc += 2;
         if (hay.includes(nq)) sc += 5;
-        return { s, sc };
+        return { s: sy, sc };
       }).filter((x) => x.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 3).map((x) => x.s);
     }
     const rows = items.length
-      ? items.map((s) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/r/" + devKey + "/" + s.symptom_key; } },
-          el("div", { class: "t-title" }, s.symptom_colloquial || s.symptom),
-          el("div", { class: "t-meta" }, arNum((s.causes || []).length) + " سبب ممكن")))
+      ? items.map((sy) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/r/" + devKey + "/" + sy.k; } },
+          el("div", { class: "t-title" }, S(sy.c) || S(sy.t)),
+          el("div", { class: "t-meta" }, arNum(sy.n || 0) + " سبب ممكن")))
       : [el("div", { class: "ds-card" },
           el("div", { class: "t-title" }, "مفيش عَرَض مطابق"),
           el("div", { class: "t-meta", style: "margin-top:6px" }, "هنجيبلك أسباب الجهاز العامة اللي بتتكرر في كل الأعطال."),
-          el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => showGeneral(k, devKey) }, "اعرض الأسباب العامة"),
+          el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => showGeneral(devKey) }, "اعرض الأسباب العامة"),
           el("button", { class: "btn ghost block", style: "margin-top:8px", onclick: () => addSymptom(devKey, q) }, "أضف عَرَض جديد"))];
     box.replaceChildren(...rows);
   };
   const search = el("input", { placeholder: "اكتب العَرَض بكلامك (مثال: مش بتعصر)", oninput: (e) => draw(e.target.value) });
-  page.replaceChildren(appbar(dev.device, "#/diag/s"), el("div", { class: "search" }, search),
+  page.replaceChildren(appbar(S(dev.name), "#/diag/s"), el("div", { class: "search" }, search),
     el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, "اختار العَرَض اللي قدامك"), box);
   draw("");
   return page;
 }
 
-function showGeneral(k, devKey) {
+async function showGeneral(devKey) {
+  const k = await kb();
+  if (!k) { toast("محتاج نت… جرّب تاني", true); return; }
   const gens = (k.general_causes || {})[devKey] || [];
   openSheet("أسباب عامة", (k.diagnosis[devKey] || {}).device || "", () => el("div", {},
     ...gens.map((c) => el("div", { class: "ds-card" },
@@ -122,11 +144,15 @@ function addSymptom(devKey, text) {
 
 /* ---------- الأسئلة ثم النتيجة ---------- */
 export async function renderDiagRun(devKey, symKey) {
+  const shell = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  hydrateDiagRun(shell, devKey, symKey);
+  return shell;
+}
+async function hydrateDiagRun(page, devKey, symKey) {
   const k = await kb();
   const dev = k && k.diagnosis[devKey];
   const sym = dev && (dev.symptoms || []).find((s) => s.symptom_key === symKey);
-  if (!sym) return el("div", { class: "page" }, appbar("مساعد التشخيص", "#/diag"), emptyState("العَرَض مش موجود."));
-  const page = el("div", { class: "page" });
+  if (!sym) { page.replaceChildren(appbar("مساعد التشخيص", "#/diag"), emptyState("العَرَض مش موجود.")); return; }
   let qi = 0; const elim = new Set(), fav = new Set(), removed = new Set();
   const qs = (sym.questions || []).slice(0, 3);
   const pool = () => (sym.causes || []).filter((c) => !elim.has(c.id) && !removed.has(c.id));
@@ -200,7 +226,7 @@ export async function renderDiagRun(devKey, symKey) {
         el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "باقي الأسباب الممكنة (" + arNum(rest.length) + ")")),
         el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })) : null,
       restBox,
-      el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => showGeneral(k, devKey) },
+      el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => showGeneral(devKey) },
         el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "أسباب عامة للجهاز")),
         el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })));
   };
@@ -222,19 +248,20 @@ function bulbIcon(pattern, color) {
 
 export async function renderDiagLights(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kb();
-  const all = Array.isArray(k && k.indicator_patterns) ? k.indicator_patterns : [];
+  const k = await kbIndex();
+  const S = k ? k.S : (() => "");
+  const all = Array.isArray(k && k.patterns) ? k.patterns : [];
   const byDev = new Map();
   for (const p of all) {
     const key = p.device_key || "other";
     if (!byDev.has(key)) byDev.set(key, []);
     byDev.get(key).push(p);
   }
-  const devName = (k && k.diagnosis[devKey] && k.diagnosis[devKey].device) || devKey || "";
+  const devName = (k && k.devices[devKey] && S(k.devices[devKey].name)) || devKey || "";
 
   if (!devKey) {
     const rows = [...byDev.entries()].map(([key, list]) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/l/" + key; } },
-      el("div", { class: "t-title" }, ((k.diagnosis || {})[key] || {}).device || key),
+      el("div", { class: "t-title" }, (k.devices || {})[key] ? S(k.devices[key].name) : key),
       el("div", { class: "t-meta" }, arNum(list.length) + " نمط")));
     page.replaceChildren(appbar("عندي لمبة بترمش", "#/diag"),
       el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, "اختار الجهاز"),
@@ -253,18 +280,18 @@ export async function renderDiagLights(devKey) {
         el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => { location.hash = "#/diag/s/" + devKey; } }, "دوّر بالعَرَض")));
     return page;
   }
-  const openPattern = (p) => openSheet(p.indicator || "نمط اللمبات", devName, () => el("div", {},
-    el("div", { class: "t-title" }, p.meaning_ar || "—"),
-    p.brand ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الماركة: " + p.brand) : null,
-    p.check ? el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + p.check) : null,
-    p.how_to_exit ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + p.how_to_exit) : null,
+  const openPattern = (p) => openSheet(S(p.indicator) || "نمط اللمبات", devName, () => el("div", {},
+    el("div", { class: "t-title" }, S(p.meaning_ar) || "—"),
+    S(p.brand) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الماركة: " + S(p.brand)) : null,
+    S(p.check) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + S(p.check)) : null,
+    S(p.how_to_exit) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + S(p.how_to_exit)) : null,
     p.related_symptom_key ? el("button", { class: "btn primary block", style: "margin-top:14px", onclick: () => { location.hash = "#/diag/r/" + devKey + "/" + p.related_symptom_key; } }, "افتح الأسباب الممكنة") : null));
   page.replaceChildren(appbar("عندي لمبة بترمش", "#/diag/l"),
     el("div", { class: "t-title", style: "margin:-2px 0 6px" }, devName),
     el("div", { class: "t-meta", style: "margin-bottom:14px" }, "اختار الشكل اللي شبه اللي قدامك"),
     el("div", { class: "ds-grid" }, ...list.map((p) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:center;padding:16px", onclick: () => openPattern(p) },
       el("div", { html: bulbIcon(p.pattern, p.color) }),
-      el("div", { class: "t-meta", style: "margin-top:8px" }, p.meaning_ar ? String(p.meaning_ar).slice(0, 60) : (p.indicator || ""))))));
+      el("div", { class: "t-meta", style: "margin-top:8px" }, S(p.meaning_ar) ? String(S(p.meaning_ar)).slice(0, 60) : (S(p.indicator) || ""))))));
   return page;
 }
 
@@ -293,7 +320,7 @@ function causeNames(k, codeRow) {
 export function buildCodeIndex(codes) {
   const m = new Map();
   for (const c of codes || []) {
-    const key = (c.brand || "") + "|" + normCode(c.code);
+    const key = (c.brand || c.b || "") + "|" + normCode(c.code || c.c);
     const hit = m.get(key);
     if (hit) hit.push(c); else m.set(key, [c]);
   }
@@ -303,10 +330,12 @@ export function buildCodeIndex(codes) {
 /* ---------- عندي كود ---------- */
 export async function renderDiagCode(brand, code) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
-  const k = await kb();
-  const codes = (k && k.error_codes) || [];
+  const k = await kbIndex();
+  const S = k ? k.S : (() => "");
+  const codes = (k && k.codes) || [];
   const codeIndex = buildCodeIndex(codes);
-  const brands = [...new Set(codes.map((c) => c.brand).filter(Boolean))].sort();
+  const brands = [...new Set(codes.map((c) => c.b).filter(Boolean))].sort();
+  const causeNames = (row) => (row.cs || []).map((id) => (typeof k.causes[id] === "number" ? S(k.causes[id]) : "")).filter(Boolean);
   const out = el("div", {});
   const brandSel = el("select", {}, el("option", { value: "" }, "اختار الماركة"), ...brands.map((b) => el("option", { value: b }, b)));
   const codeInput = el("input", { dir: "ltr", placeholder: "اكتب الكود (مثال: E15)", value: code || "" });
@@ -322,13 +351,13 @@ export async function renderDiagCode(brand, code) {
       return;
     }
     out.replaceChildren(...hits.map((c) => el("div", { class: "ds-card", style: c.is_fault === false ? "background:#eef7f5" : "" },
-      el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.code),
-      el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.device || "غير واضح")),
-      el("div", { class: "t-title", style: "margin-top:8px" }, c.meaning_ar || "غير واضح"),
-      c.is_fault === false ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
-      c.how_to_exit ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + c.how_to_exit) : null,
-      c.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, c.note) : null,
-      causeNames(k, c).length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + causeNames(k, c).join(" · ")) : null)));
+      el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
+      el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, S(c.d) || "غير واضح")),
+      el("div", { class: "t-title", style: "margin-top:8px" }, S(c.m) || "غير واضح"),
+      c.f === false ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
+      S(c.x) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + S(c.x)) : null,
+      S(c.nt) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, S(c.nt)) : null,
+      causeNames(c).length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + causeNames(c).join(" · ")) : null)));
   };
   codeInput.addEventListener("input", run);
   brandSel.addEventListener("change", run);
