@@ -1,19 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=116";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=116";
-import { logActivity } from "./store.js?v=116";
-import { modelsTab } from "./models.js?v=116";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=116";
-import { openRefFlow } from "./refdx.js?v=116";
-import { openScanSheet } from "./ocr.js?v=116";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=116";
-import { extraPathsSection } from "./trees.js?v=116";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=117";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=117";
+import { logActivity } from "./store.js?v=117";
+import { modelsTab } from "./models.js?v=117";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=117";
+import { openRefFlow } from "./refdx.js?v=117";
+import { openScanSheet } from "./ocr.js?v=117";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=117";
+import { extraPathsSection } from "./trees.js?v=117";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=116");
+  const r = await fetch("./seed/diagnosis.json?v=117");
   DX = await r.json();
   return DX;
 }
@@ -161,14 +161,15 @@ export async function renderDxDevice(ME, device) {
                       : null)),
               el("span", { class: "pill" }, c.Component_Type || "—")))))));
     } else if (tab === "meas") {
-      body = el("div", {}, DX.measurements.map((m) => el("div", { class: "card" },
+      body = el("div", {}, DX.measurements.filter((m) => !m.Applies_To || m.Applies_To.includes(device)).map((m) => el("div", { class: "card" },
         el("div", { class: "row between" },
           el("div", {}, el("h3", {}, m.Measurement_Type_AR),
             el("div", { class: "tiny" }, m.Measurement_ID + " · " + m.Meter_Mode_EN)),
           el("span", { class: "pill" }, m.Unit || "—")),
         el("div", { class: "muted", style: "margin-top:6px" }, m.Purpose),
         el("div", { class: "tiny", style: "margin-top:6px" }, "القراءة المرجعية: " + (m.Reference_Reading || "غير موثقة")),
-        el("div", { class: "tiny" }, "السلامة: " + (m.Safety || "—")))));
+        el("div", { class: "tiny" }, "السلامة: " + (m.Safety || "—")),
+        m.Verification_Status ? el("span", { class: "pill work" }, m.Verification_Status) : null)));
     } else if (tab === "flow") {
       const flowCards = flows.map((f) => el("div", { class: "card" },
         el("div", { class: "row between" },
@@ -177,9 +178,8 @@ export async function renderDxDevice(ME, device) {
             el("div", { class: "tiny" }, f.Flow_ID + " · " + (f.Priority || ""))),
           el("button", { class: "btn primary sm", onclick: () => openFlow(f) }, "ابدأ")),
         el("div", { class: "muted", style: "margin-top:6px" }, "الاحتمالات: " + String(f.Potential_Causes || "—").slice(0, 160))));
-      body = el("div", {}, ...(flowCards.length ? flowCards : [emptyState("مفيش مسارات لهذا الجهاز.")]));
-    } else if (tab === "extra") {
-      body = extraPathsSection(DX, device);
+      body = el("div", {}, ...(flowCards.length ? flowCards : [emptyState("مفيش مسارات في قاعدة التشخيص لهذا الجهاز.")]),
+        extraPathsSection(DX, device));
     } else { body = el("div", {}); }
     if (tab === "eref") renderERef(device).then((v) => { const box = document.getElementById("eref_box"); if (box) box.replaceChildren(...v.childNodes); });
     page.replaceChildren(
@@ -188,7 +188,7 @@ export async function renderDxDevice(ME, device) {
       el("button", { class: "btn sm", style: "margin-bottom:8px", onclick: () => openScanSheet(null) }, "📷 ابحث بالصورة (ملصق الجهاز)"),
       el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps.length) + " مكوّن", arNum(flows.length) + " مسار"].filter(Boolean).join(" · ")),
       el("div", { class: "chips" },
-        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["extra", "مسارات إضافية"], ["model", "الموديلات"], ["eref", "المرجع الكهربائي"]].map(([k, label]) =>
+        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["model", "الموديلات"], ["eref", "المرجع الكهربائي"]].map(([k, label]) =>
           el("button", { class: "chip" + (tab === k ? " on" : ""), onclick: () => { tab = k; draw(); } }, label))),
       tab === "comp" ? el("div", { class: "search" }, el("input", { placeholder: "دوّر على مكوّن أو مرادف", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })) : null,
       tab === "comp" ? el("div", { class: "tiny" }, arNum(groups.length) + " مجموعة") : null,
@@ -553,7 +553,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=116");
+              const { updateWorkOrder } = await import("./store.js?v=117");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);

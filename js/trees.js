@@ -1,7 +1,7 @@
 /* مسارات إضافية — أشجار التشخيص اللي جاية من تطبيق رموز أعطال غسالات ١.٠.٠.
    دي مسارات على مستوى الماركة، مش مربوطة بموديل، وبتتعرض لوحدها تحت «مسارات إضافية»
    لحد ما بلال يقرر يعتمدها أو يدمجها. ممنوع تتدمج تلقائي مع مسارات قاعدة التشخيص. */
-import { el, arNum, openSheet } from "./ui.js?v=116";
+import { el, arNum, openSheet } from "./ui.js?v=117";
 
 export function allTrees(data) {
   return ((data && data.symptomTrees && data.symptomTrees.trees) || []);
@@ -24,8 +24,8 @@ export function extraPathsSection(data, applianceName, opts = {}) {
   box.append(
     el("div", { class: "section-title" }, "مسارات إضافية"),
     el("div", { class: "card", style: "background:#FFF6E5" },
-      el("div", { class: "tiny", style: "font-weight:700" }, "مسارات ماركة — من تطبيق رموز أعطال غسالات ١.٠.٠"),
-      el("div", { class: "tiny", style: "margin-top:4px" }, "دي مسارات جاهزة من التطبيق، مش مربوطة بموديل معيّن ومش مدمجة مع مسارات قاعدة التشخيص. الفني بيستخدمها كدليل أسئلة، والقرار النهائي بالاختبار."))
+      el("div", { class: "tiny", style: "font-weight:700" }, "مسارات ماركة — منفصلة عن مسارات قاعدة التشخيص"),
+      el("div", { class: "tiny", style: "margin-top:4px" }, "مسارات جاهزة، مش مربوطة بموديل معيّن ومش مدمجة مع مسارات قاعدة التشخيص. الفني بيستخدمها كدليل أسئلة، والقرار النهائي بالاختبار."))
   );
   if (!trees.length) {
     box.append(el("div", { class: "card" }, el("div", { class: "muted" }, "مفيش مسارات إضافية للجهاز ده.")));
@@ -38,13 +38,14 @@ export function extraPathsSection(data, applianceName, opts = {}) {
         el("div", { class: "tiny" }, [t.subtitle, arNum(Object.keys(t.nodes || {}).length) + " خطوة"].filter(Boolean).join(" · "))),
       el("button", { class: "btn primary sm", onclick: () => openTree(t, data) }, "ابدأ")),
     (t.keywords || []).length ? el("div", { class: "tiny", style: "margin-top:6px" }, "كلمات مفتاحية: " + t.keywords.join(" · ")) : null,
-    el("div", { class: "tiny", style: "margin-top:4px" }, "الأجهزة: " + (t.Appliance_Names_AR || []).join(" · "))
+    el("div", { class: "tiny", style: "margin-top:4px" }, "الأجهزة: " + (t.Appliance_Names_AR || []).join(" · ")),
+    t.Source_Document ? el("div", { class: "tiny", style: "margin-top:2px;color:#7e8ea1" }, "المصدر: " + t.Source_Document) : null
   ))));
   return box;
 }
 
 export function openTree(tree, data) {
-  const safety = (data && data.symptomTrees && data.symptomTrees.safety) || tree.Safety || "";
+  const safety = tree.Safety || (data && data.symptomTrees && data.symptomTrees.safety) || "";
   const state = { tree, nodeId: tree.start, trail: [], answers: [] };
   const node = () => (state.tree.nodes || {})[state.nodeId] || null;
 
