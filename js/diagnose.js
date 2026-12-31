@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=236";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=236";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=237";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=237";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=236", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=237", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=236", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=237", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=236", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=237", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=236", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=237", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -263,6 +263,26 @@ async function hydrateDiagRun(page, devKey, symKey) {
     return (FREQ[a.frequency] ?? 3) - (FREQ[b.frequency] ?? 3);
   });
   const body = el("div", {});
+  /* سطر القياس: بيظهر تحت القطعة لو فيه قياس بنفس الجهاز واسم المكوّن */
+  const measFor = (part) => {
+    const list = (k && k.measurements) || [];
+    const np = norm(String(part || ""));
+    if (!np || !list.length) return [];
+    const dn = norm(dev.device || "");
+    return list.filter((m) => {
+      const mi = norm(m.item || "");
+      if (!mi || !(mi.includes(np) || np.includes(mi))) return false;
+      const md = norm(m.device || "");
+      return !md || !dn || md.includes(dn) || dn.includes(md) || md.includes(norm(devKey));
+    });
+  };
+  const measLine = (part) => {
+    const hits = measFor(part);
+    if (!hits.length) return null;
+    return el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" },
+      ...hits.map((m) => el("div", { style: "margin-top:2px" },
+        el("bdi", { dir: "auto", class: "bidi" }, "قياس " + m.item + (m.brand ? " (" + m.brand + ")" : "") + ": " + (m.procedure || "") + (m.expected ? " — المتوقع: " + m.expected : "")))));
+  };
 
   const finish = (c) => openSheet("تسجيل التشخيص", dev.device, (close) => {
     const part = el("input", { value: c.part || "", placeholder: "القطعة اللي اتغيرت" });
@@ -297,6 +317,7 @@ async function hydrateDiagRun(page, devKey, symKey) {
         el("bdi", { dir: "auto", class: "t-title bidi", style: "display:block" }, c.cause),
         el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + (c.check || "—")),
         el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + (c.part || "—")),
+        measLine(c.part),
         c.field_note ? el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" }, "من الشغل الحقيقي: " + c.field_note) : null,
         c.note ? el("div", { class: "t-meta", style: "margin-top:4px;color:#9a6200" }, c.note) : null,
         st.n ? el("div", { class: "t-meta", style: "margin-top:4px" }, "طلع عندنا في " + arNum(st.n) + " من " + arNum(st.total) + " حالة") : null,
@@ -313,6 +334,7 @@ async function hydrateDiagRun(page, devKey, symKey) {
         el("bdi", { dir: "auto", class: "t-title bidi", style: "font-size:19px;margin:6px 0 12px;line-height:1.55;display:block" }, top.cause),
         el("div", { class: "t-meta" }, "اتأكد: " + (top.check || "—")),
         el("div", { class: "t-meta", style: "margin-top:6px" }, "القطعة: " + (top.part || "—")),
+        measLine(top.part),
         top.field_note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "من الشغل الحقيقي: " + top.field_note) : null,
         top.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, top.note) : null,
         el("div", { class: "row", style: "gap:8px;margin-top:14px" },
