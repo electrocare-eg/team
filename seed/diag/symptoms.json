@@ -35,7 +35,7 @@
   "questions": 883,
   "results": 1036,
   "causes_referenced": 6301,
-  "parts_referenced": 1356,
+  "parts_referenced": 2073,
   "devices_covered": [
    "غسالة أوتوماتيك أمامية (تحميل أمامي)",
    "غسالة أوتوماتيك علوية (تحميل علوي)",
@@ -129,10 +129,14 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
@@ -141,7 +145,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -182,19 +186,19 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تايمر/مؤقت",
@@ -202,7 +206,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -257,10 +261,14 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
@@ -273,7 +281,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -314,19 +322,19 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تايمر/مؤقت",
@@ -334,7 +342,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -399,10 +407,14 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
@@ -411,7 +423,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -456,19 +468,19 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تايمر/مؤقت",
@@ -476,7 +488,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -535,10 +547,14 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
@@ -551,7 +567,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -596,19 +612,19 @@
       "أصلح أو استبدل: محابس الماء"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تايمر/مؤقت",
@@ -616,7 +632,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -744,19 +760,23 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -805,15 +825,19 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -876,19 +900,19 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve",
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -896,11 +920,11 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "ثرموستات",
@@ -949,19 +973,19 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve",
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -969,7 +993,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "ثرموستات",
@@ -1030,15 +1054,19 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "ثرموستات",
@@ -1079,15 +1107,19 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "ثرموستات",
@@ -1142,23 +1174,23 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve",
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -1211,23 +1243,23 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة (temperature switch)"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve",
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -1382,7 +1414,16 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -1390,7 +1431,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -1398,10 +1439,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r001": {
      "type": "result",
@@ -1458,7 +1499,16 @@
       "أصلح أو استبدل: التاكونيراتور / حساس السرعة",
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -1466,7 +1516,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -1474,10 +1524,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r002": {
      "type": "result",
@@ -1534,7 +1584,16 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -1542,7 +1601,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -1550,10 +1609,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-00": {
      "type": "question",
@@ -1632,7 +1691,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -1644,7 +1712,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -1652,10 +1720,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r011": {
      "type": "result",
@@ -1716,7 +1784,16 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -1724,7 +1801,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -1736,10 +1813,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r012": {
      "type": "result",
@@ -1800,7 +1877,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -1808,7 +1894,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -1820,10 +1906,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-01": {
      "type": "question",
@@ -1902,11 +1988,20 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "مكثف",
@@ -1918,10 +2013,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r021": {
      "type": "result",
@@ -1982,11 +2077,20 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "مكثف",
@@ -1998,10 +2102,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r022": {
      "type": "result",
@@ -2062,7 +2166,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -2070,7 +2183,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -2078,10 +2191,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-02": {
      "type": "question",
@@ -2164,7 +2277,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -2176,7 +2298,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "مكثف",
@@ -2184,10 +2306,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r031": {
      "type": "result",
@@ -2252,7 +2374,16 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تاكو",
@@ -2260,7 +2391,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -2272,10 +2403,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r032": {
      "type": "result",
@@ -2340,7 +2471,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -2352,7 +2492,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -2360,10 +2500,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-03": {
      "type": "question",
@@ -2452,7 +2592,11 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -2460,10 +2604,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r101": {
      "type": "result",
@@ -2512,7 +2656,11 @@
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)",
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -2520,10 +2668,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r102": {
      "type": "result",
@@ -2572,7 +2720,11 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -2580,10 +2732,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-10": {
      "type": "question",
@@ -2650,7 +2802,11 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -2658,10 +2814,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r111": {
      "type": "result",
@@ -2710,7 +2866,11 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -2718,10 +2878,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r112": {
      "type": "result",
@@ -2770,7 +2930,11 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -2778,10 +2942,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-11": {
      "type": "question",
@@ -2840,14 +3004,18 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r121": {
      "type": "result",
@@ -2888,14 +3056,18 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r122": {
      "type": "result",
@@ -2936,14 +3108,18 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-12": {
      "type": "question",
@@ -3010,7 +3186,11 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -3018,10 +3198,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r131": {
      "type": "result",
@@ -3070,7 +3250,11 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -3078,10 +3262,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r132": {
      "type": "result",
@@ -3130,7 +3314,11 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -3138,10 +3326,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-13": {
      "type": "question",
@@ -3246,7 +3434,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -3254,7 +3451,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -3262,10 +3459,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r201": {
      "type": "result",
@@ -3330,7 +3527,16 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -3338,7 +3544,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -3346,10 +3552,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r202": {
      "type": "result",
@@ -3414,7 +3620,16 @@
       "أصلح أو استبدل: مفتاح الضغط / حساس المستوى",
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -3422,7 +3637,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -3430,10 +3645,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-20": {
      "type": "question",
@@ -3520,7 +3735,16 @@
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -3532,7 +3756,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -3540,10 +3764,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r211": {
      "type": "result",
@@ -3612,7 +3836,16 @@
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -3620,7 +3853,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -3632,10 +3865,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r212": {
      "type": "result",
@@ -3704,7 +3937,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -3712,7 +3954,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -3724,10 +3966,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-21": {
      "type": "question",
@@ -3814,11 +4056,20 @@
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "مكثف",
@@ -3830,10 +4081,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r221": {
      "type": "result",
@@ -3902,11 +4153,20 @@
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "مكثف",
@@ -3918,10 +4178,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r222": {
      "type": "result",
@@ -3990,7 +4250,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -3998,7 +4267,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تاكو",
@@ -4006,10 +4275,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-22": {
      "type": "question",
@@ -4100,7 +4369,16 @@
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تايمر/مؤقت",
@@ -4112,7 +4390,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "مكثف",
@@ -4120,10 +4398,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r231": {
      "type": "result",
@@ -4196,7 +4474,16 @@
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية",
       "أصلح أو استبدل: المضخة/الخراطيم (ترسبات)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "تاكو",
@@ -4204,7 +4491,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -4216,10 +4503,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-r232": {
      "type": "result",
@@ -4292,7 +4579,16 @@
       "أصلح أو استبدل: وحدة تنظيم السرعة (speed control module)",
       "أصلح أو استبدل: الضفيرة/الأسلاك الداخلية"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "مكثف",
@@ -4304,7 +4600,7 @@
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "تايمر/مؤقت",
@@ -4312,10 +4608,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_spin-q3-23": {
      "type": "question",
@@ -4512,14 +4808,23 @@
       "أصلح أو استبدل: ريشة مضخة الصرف",
       "أصلح أو استبدل: خرطوم الحلة إلى المضخة (sump hose)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_drain-r011": {
      "type": "result",
@@ -4548,14 +4853,23 @@
       "أصلح أو استبدل: ريشة مضخة الصرف",
       "أصلح أو استبدل: مضخة الصرف (drain pump)"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_drain-q3-01": {
      "type": "question",
@@ -4617,10 +4931,14 @@
       "أصلح أو استبدل: تركيب خرطوم الصرف"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
@@ -4633,7 +4951,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -4670,10 +4988,14 @@
       "أصلح أو استبدل: تركيب خرطوم الصرف"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
@@ -4686,7 +5008,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -4741,15 +5063,19 @@
       "أصلح أو استبدل: مفتاح/قفل الباب أو الغطاء"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
      ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -4761,7 +5087,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -4798,15 +5124,19 @@
       "أصلح أو استبدل: مفتاح/قفل الباب أو الغطاء"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
      ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -4818,7 +5148,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -4872,6 +5202,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-front-no_drain-q1"
+      },
+      {
+       "label": "العرض المرتبط: الغسالة مش بتعصر",
+       "goto": "sym-front-no_spin"
       }
      ]
     }
@@ -5561,14 +5895,22 @@
       "أصلح أو استبدل: فتحات تصريف كاوتش الباب",
       "أصلح أو استبدل: مفتاح الضغط / صمام الدخول / فتحة الفايض"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-heater-heater-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-heater-heater-beko-b13-b7s-b7sled",
+      "cmp-heater-سخان-مولد-البخار-lg-wm0742hga-wm2801h-a",
+      "cmp-heater-cfew70-124-heater",
+      "cmp-heater-l11-heater",
+      "cmp-heater-heater-midea-l11-cfew70-124",
+      "cmp-heater-heater-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "سخان",
-       "library_parts": 0
+       "library_parts": 8
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-leak-q3-20": {
      "type": "question",
@@ -5627,14 +5969,23 @@
       "أصلح أو استبدل: مفتاح الضغط / صمام الدخول / فتحة الفايض",
       "أصلح أو استبدل: ضغط شبكة الماء"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-leak-r211": {
      "type": "result",
@@ -5687,18 +6038,27 @@
       "أصلح أو استبدل: مفتاح الضغط / صمام الدخول / فتحة الفايض",
       "أصلح أو استبدل: ضغط شبكة الماء"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "سخان",
-       "library_parts": 0
+       "library_parts": 8
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-leak-q3-21": {
      "type": "question",
@@ -5796,14 +6156,22 @@
       "أصلح أو استبدل: فتحات تصريف كاوتش الباب",
       "أصلح أو استبدل: خراطيم الدخول والجوانات"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-heater-heater-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-heater-heater-beko-b13-b7s-b7sled",
+      "cmp-heater-سخان-مولد-البخار-lg-wm0742hga-wm2801h-a",
+      "cmp-heater-cfew70-124-heater",
+      "cmp-heater-l11-heater",
+      "cmp-heater-heater-midea-l11-cfew70-124",
+      "cmp-heater-heater-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "سخان",
-       "library_parts": 0
+       "library_parts": 8
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-leak-q3-22": {
      "type": "question",
@@ -6273,14 +6641,23 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r001": {
      "type": "result",
@@ -6330,14 +6707,23 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-00": {
      "type": "question",
@@ -6404,14 +6790,23 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r011": {
      "type": "result",
@@ -6460,14 +6855,23 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-01": {
      "type": "question",
@@ -6534,14 +6938,23 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r021": {
      "type": "result",
@@ -6590,14 +7003,23 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-02": {
      "type": "question",
@@ -6668,14 +7090,23 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الموتور / فرش الكربون"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r031": {
      "type": "result",
@@ -6728,14 +7159,23 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الموتور / فرش الكربون"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-03": {
      "type": "question",
@@ -6809,18 +7249,27 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r101": {
      "type": "result",
@@ -6858,18 +7307,27 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-10": {
      "type": "question",
@@ -6924,18 +7382,27 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r111": {
      "type": "result",
@@ -6976,18 +7443,27 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-11": {
      "type": "question",
@@ -7042,18 +7518,27 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r121": {
      "type": "result",
@@ -7094,18 +7579,27 @@
       "أصلح أو استبدل: الموتور / فرش الكربون",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-12": {
      "type": "question",
@@ -7160,18 +7654,27 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الموتور / فرش الكربون"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r131": {
      "type": "result",
@@ -7212,18 +7715,27 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الموتور / فرش الكربون"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-13": {
      "type": "question",
@@ -7317,18 +7829,27 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r201": {
      "type": "result",
@@ -7382,18 +7903,27 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-20": {
      "type": "question",
@@ -7464,18 +7994,27 @@
       "أصلح أو استبدل: ريش الحلة / الأجيتاتور",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r211": {
      "type": "result",
@@ -7528,18 +8067,27 @@
       "أصلح أو استبدل: ريش الحلة / الأجيتاتور",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-21": {
      "type": "question",
@@ -7610,18 +8158,27 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r221": {
      "type": "result",
@@ -7674,18 +8231,27 @@
       "أصلح أو استبدل: البكرة / الجيربوكس",
       "أصلح أو استبدل: الحلة الداخلية / كاوتش الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-22": {
      "type": "question",
@@ -7760,18 +8326,27 @@
       "أصلح أو استبدل: ريش الحلة / الأجيتاتور",
       "أصلح أو استبدل: البكرة / الجيربوكس"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-r231": {
      "type": "result",
@@ -7828,18 +8403,27 @@
       "أصلح أو استبدل: ريش الحلة / الأجيتاتور",
       "أصلح أو استبدل: البكرة / الجيربوكس"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr",
+      "cmp-motor-motor-midea-cfew70-124",
+      "cmp-motor-motor-midea-lad-أمامية-l11",
+      "cmp-motor-32016268",
+      "cmp-motor-32030654",
+      "cmp-motor-32016267",
+      "cmp-motor-32031898",
+      "cmp-motor-32030127"
+     ],
      "part_types": [
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-noise-q3-23": {
      "type": "question",
@@ -8123,14 +8707,23 @@
       "أصلح أو استبدل: بلي الحلة",
       "أصلح أو استبدل: مضخة الصرف"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-vibration-r101": {
      "type": "result",
@@ -8148,14 +8741,23 @@
      "fix": [
       "أصلح أو استبدل: مضخة الصرف"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-vibration-q3-10": {
      "type": "question",
@@ -8191,14 +8793,23 @@
       "أصلح أو استبدل: بلي الحلة",
       "أصلح أو استبدل: مضخة الصرف"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-vibration-r111": {
      "type": "result",
@@ -8216,14 +8827,23 @@
      "fix": [
       "أصلح أو استبدل: مضخة الصرف"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-drain_pump-drain-pump-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled",
+      "cmp-drain_pump-drain-pump-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-drain_pump-b13-b7s-b7sled-drain-pump",
+      "cmp-drain_pump-cfew70-124-drain-pump",
+      "cmp-drain_pump-l11-drain-pump",
+      "cmp-drain_pump-drain-pump-midea-l11-cfew70-124",
+      "cmp-drain_pump-drain-pump-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "طلمبة طرد",
-       "library_parts": 0
+       "library_parts": 11
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-vibration-q3-11": {
      "type": "question",
@@ -8337,19 +8957,23 @@
       "أصلح أو استبدل: موتور قفل الباب"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11",
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-NTC-ntc-lg-wm0742hga-wm2801h-a-ثرموستور-مولد-البخار",
+      "cmp-NTC-ntc-midea-cfew70-124"
      ],
      "part_types": [
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8357,7 +8981,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -8390,15 +9014,19 @@
       "أصلح أو استبدل: موتور قفل الباب"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-NTC-ntc-lg-wm0742hga-wm2801h-a-ثرموستور-مولد-البخار",
+      "cmp-NTC-ntc-midea-cfew70-124",
+      "cmp-ntc-cfew70-124-ntc",
+      "cmp-NTC-ntc-midea-lad-أمامية-l11",
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-"
      ],
      "part_types": [
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8406,7 +9034,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -8457,15 +9085,19 @@
       "أصلح أو استبدل: موتور قفل الباب"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11",
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11"
      ],
      "part_types": [
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8473,7 +9105,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -8510,10 +9142,14 @@
       "أصلح أو استبدل: بلي الحلة"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
@@ -8522,7 +9158,7 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -8573,19 +9209,23 @@
       "أصلح أو استبدل: موتور قفل الباب"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8626,15 +9266,19 @@
       "أصلح أو استبدل: موتور قفل الباب"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8703,19 +9347,23 @@
       "أصلح أو استبدل: بورد التحكم"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11",
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11"
      ],
      "part_types": [
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8748,15 +9396,19 @@
       "أصلح أو استبدل: بورد التحكم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8811,19 +9463,23 @@
       "أصلح أو استبدل: بورد التحكم"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11",
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11"
      ],
      "part_types": [
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8864,15 +9520,19 @@
       "أصلح أو استبدل: بورد التحكم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8927,19 +9587,23 @@
       "أصلح أو استبدل: بورد التحكم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -8980,15 +9644,19 @@
       "أصلح أو استبدل: بورد التحكم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -9530,14 +10198,22 @@
       "أصلح أو استبدل: الحوض / الكاوتش / الدرج",
       "أصلح أو استبدل: الحمولة"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-NTC-ntc-lg-wm0742hga-wm2801h-a-ثرموستور-مولد-البخار",
+      "cmp-NTC-ntc-midea-cfew70-124",
+      "cmp-ntc-cfew70-124-ntc",
+      "cmp-NTC-ntc-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-poor_wash-q2-0": {
      "type": "question",
@@ -9619,14 +10295,22 @@
       "أصلح أو استبدل: الحوض / الكاوتش / الدرج",
       "أصلح أو استبدل: الحمولة"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-NTC-ntc-lg-wm0742hga-wm2801h-a-ثرموستور-مولد-البخار",
+      "cmp-NTC-ntc-midea-cfew70-124",
+      "cmp-ntc-cfew70-124-ntc",
+      "cmp-NTC-ntc-midea-lad-أمامية-l11"
+     ],
      "part_types": [
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-poor_wash-q2-1": {
      "type": "question",
@@ -10109,15 +10793,19 @@
       "أصلح أو استبدل: حالة البرنامج"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -10151,15 +10839,19 @@
       "أصلح أو استبدل: حالة البرنامج"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       }
      ],
      "parts_kind": "model"
@@ -10250,15 +10942,19 @@
       "أصلح أو استبدل: حالة البرنامج"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -10361,15 +11057,19 @@
       "أصلح أو استبدل: الضفيرة/الجكة بين اللوك والبورد"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -10410,15 +11110,19 @@
       "أصلح أو استبدل: الضفيرة/الجكة بين اللوك والبورد"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -10465,15 +11169,19 @@
       "أصلح أو استبدل: الضفيرة/الجكة بين اللوك والبورد"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -10514,15 +11222,19 @@
       "أصلح أو استبدل: الضفيرة/الجكة بين اللوك والبورد"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -10662,23 +11374,23 @@
       "أصلح أو استبدل: الضفيرة/الجكات بين اللوحات"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve",
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تاكو",
@@ -10686,7 +11398,7 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -10751,19 +11463,19 @@
       "أصلح أو استبدل: توصيل الخراطيم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تاكو",
@@ -10771,11 +11483,11 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -10840,14 +11552,14 @@
       "أصلح أو استبدل: توصيل الخراطيم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
@@ -10856,19 +11568,19 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -10933,23 +11645,23 @@
       "أصلح أو استبدل: توصيل الخراطيم"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-NTC-ntc-lg-wm0742hga-wm2801h-a-ثرموستور-مولد-البخار",
+      "cmp-NTC-ntc-midea-cfew70-124",
+      "cmp-ntc-cfew70-124-ntc",
+      "cmp-NTC-ntc-midea-lad-أمامية-l11",
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-"
      ],
      "part_types": [
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تاكو",
@@ -10957,11 +11669,11 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -11044,23 +11756,23 @@
       "أصلح أو استبدل: الضفيرة/الجكات بين اللوحات"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve",
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تاكو",
@@ -11068,7 +11780,7 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -11129,19 +11841,19 @@
       "أصلح أو استبدل: توصيل الخراطيم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تاكو",
@@ -11149,11 +11861,11 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -11214,19 +11926,19 @@
       "أصلح أو استبدل: توصيل الخراطيم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تاكو",
@@ -11234,15 +11946,15 @@
       },
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -11303,19 +12015,19 @@
       "أصلح أو استبدل: توصيل الخراطيم"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "تاكو",
@@ -11323,15 +12035,15 @@
       },
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
      "parts_kind": "model"
@@ -11459,14 +12171,14 @@
       "أصلح أو استبدل: الضفيرة الداخلية"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
@@ -11475,11 +12187,11 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -11524,14 +12236,14 @@
       "أصلح أو استبدل: الضفيرة الداخلية"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
@@ -11540,11 +12252,11 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -11611,23 +12323,23 @@
       "أصلح أو استبدل: الضفيرة الداخلية"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-heater-heater-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-heater-heater-beko-b13-b7s-b7sled",
+      "cmp-heater-سخان-مولد-البخار-lg-wm0742hga-wm2801h-a",
+      "cmp-heater-cfew70-124-heater",
+      "cmp-heater-l11-heater",
+      "cmp-heater-heater-midea-l11-cfew70-124",
+      "cmp-heater-heater-midea-lad-أمامية-l11",
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr"
      ],
      "part_types": [
       {
        "type": "سخان",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "ترمنال بلوك",
@@ -11635,11 +12347,11 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -11684,23 +12396,23 @@
       "أصلح أو استبدل: الضفيرة الداخلية"
      ],
      "parts": [
-      "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-heater-heater-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-heater-heater-beko-b13-b7s-b7sled",
+      "cmp-heater-سخان-مولد-البخار-lg-wm0742hga-wm2801h-a",
+      "cmp-heater-cfew70-124-heater",
+      "cmp-heater-l11-heater",
+      "cmp-heater-heater-midea-l11-cfew70-124",
+      "cmp-heater-heater-midea-lad-أمامية-l11",
+      "cmp-motor-موتور-إدارة-الحلة-universal-bsh-wfl-2060-غسالة-ملابس-bsh-wfr"
      ],
      "part_types": [
       {
        "type": "سخان",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "موتور",
-       "library_parts": 0
+       "library_parts": 36
       },
       {
        "type": "ترمنال بلوك",
@@ -11708,11 +12420,11 @@
       },
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -11775,19 +12487,19 @@
       "أصلح أو استبدل: الضفيرة الداخلية"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "ترمنال بلوك",
@@ -11795,7 +12507,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -11840,19 +12552,19 @@
       "أصلح أو استبدل: الضفيرة الداخلية"
      ],
      "parts": [
+      "cmp-door_lock-موتور-قفل-الباب-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled",
+      "cmp-door_lock-door-lock-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-door_lock-b13-b7s-b7sled-door-lock",
+      "cmp-door_lock-door-lock-midea-l11",
+      "cmp-door_lock-door-lock-midea-lad-أمامية-l11",
       "cmp-door_lock-wfw3090gw0-door-lock",
-      "cmp-door_lock-wfw3090gw2-door-lock",
-      "cmp-door_lock-wfw3090jw0-door-lock",
-      "cmp-door_lock-wfw5090gw0-door-lock",
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-door_lock-wfw3090gw2-door-lock"
      ],
      "part_types": [
       {
        "type": "قفل باب",
-       "library_parts": 4
+       "library_parts": 11
       },
       {
        "type": "ترمنال بلوك",
@@ -11860,7 +12572,7 @@
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -11904,6 +12616,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-front-trips_breaker-q1"
+      },
+      {
+       "label": "العرض المرتبط: الجهاز مش بيشتغل",
+       "goto": "sym-front-no_start"
       }
      ]
     }
@@ -11981,15 +12697,24 @@
       "أصلح أو استبدل: مصافي/توصيل الخراطيم",
       "أصلح أو استبدل: شبكة الماء الساخن"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-heater-heater-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-heater-heater-beko-b13-b7s-b7sled",
+      "cmp-heater-سخان-مولد-البخار-lg-wm0742hga-wm2801h-a",
+      "cmp-heater-cfew70-124-heater",
+      "cmp-heater-l11-heater",
+      "cmp-heater-heater-midea-l11-cfew70-124",
+      "cmp-heater-heater-midea-lad-أمامية-l11",
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس"
+     ],
      "part_types": [
       {
        "type": "سخان",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "ثرموستات",
@@ -11997,10 +12722,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_heat-r01": {
      "type": "result",
@@ -12049,15 +12774,24 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة",
       "أصلح أو استبدل: حساس الحرارة"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-heater-heater-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-heater-heater-beko-b13-b7s-b7sled",
+      "cmp-heater-سخان-مولد-البخار-lg-wm0742hga-wm2801h-a",
+      "cmp-heater-cfew70-124-heater",
+      "cmp-heater-l11-heater",
+      "cmp-heater-heater-midea-l11-cfew70-124",
+      "cmp-heater-heater-midea-lad-أمامية-l11",
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس"
+     ],
      "part_types": [
       {
        "type": "سخان",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "ثرموستات",
@@ -12065,10 +12799,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_heat-q2-0": {
      "type": "question",
@@ -12123,11 +12857,20 @@
       "أصلح أو استبدل: مصافي/توصيل الخراطيم",
       "أصلح أو استبدل: شبكة الماء الساخن"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-NTC-ntc-lg-wm0742hga-wm2801h-a-ثرموستور-مولد-البخار",
+      "cmp-NTC-ntc-midea-cfew70-124",
+      "cmp-ntc-cfew70-124-ntc",
+      "cmp-NTC-ntc-midea-lad-أمامية-l11",
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga"
+     ],
      "part_types": [
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "ثرموستات",
@@ -12135,10 +12878,10 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_heat-r11": {
      "type": "result",
@@ -12183,7 +12926,16 @@
       "أصلح أو استبدل: مفتاح درجة الحرارة",
       "أصلح أو استبدل: حساس الحرارة"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-NTC-ntc-bsh-wfl-2060-غسالة-ملابس-bsh-wfr-2460-غسالة-ملابس",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled",
+      "cmp-NTC-ntc-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-NTC-ntc-lg-wm0742hga-wm2801h-a-ثرموستور-مولد-البخار",
+      "cmp-NTC-ntc-midea-cfew70-124",
+      "cmp-ntc-cfew70-124-ntc",
+      "cmp-NTC-ntc-midea-lad-أمامية-l11",
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga"
+     ],
      "part_types": [
       {
        "type": "ثرموستات",
@@ -12191,14 +12943,14 @@
       },
       {
        "type": "حساس حرارة NTC",
-       "library_parts": 0
+       "library_parts": 8
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-front-no_heat-q2-1": {
      "type": "question",
@@ -12306,15 +13058,19 @@
       "أصلح أو استبدل: حساس المستوى على البورد"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -12359,15 +13115,19 @@
       "أصلح أو استبدل: حساس المستوى على البورد"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       },
       {
        "type": "بورد التحكم (كارت إلكتروني)",
@@ -12430,10 +13190,14 @@
       "أصلح أو استبدل: حساس المستوى على البورد"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11",
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve"
      ],
      "part_types": [
       {
@@ -12442,11 +13206,11 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -12495,10 +13259,14 @@
       "أصلح أو استبدل: حساس المستوى على البورد"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-pressure_sensor-pressure-sensor-lg-wm2801h-a-wm0742hga",
+      "cmp-pressure_sensor-pressure-sensor-midea-l11",
+      "cmp-pressure_sensor-حساس-مستوى-المياه-midea-lad-أمامية-l11",
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve"
      ],
      "part_types": [
       {
@@ -12507,11 +13275,11 @@
       },
       {
        "type": "حساس ضغط",
-       "library_parts": 0
+       "library_parts": 3
       },
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -12551,6 +13319,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-front-overflow-q1"
+      },
+      {
+       "label": "العرض المرتبط: تسريب ميه من الغسالة",
+       "goto": "sym-front-leak"
       }
      ]
     }
@@ -12648,15 +13420,19 @@
       "أصلح أو استبدل: البرنامج/الحرارة"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -12747,15 +13523,19 @@
       "أصلح أو استبدل: البرنامج/الحرارة"
      ],
      "parts": [
-      "cmp-water_valve-wfw3090gw0-water-valve",
-      "cmp-water_valve-wfw3090gw2-water-valve",
-      "cmp-water_valve-wfw3090jw0-water-valve",
-      "cmp-water_valve-wfw5090gw0-water-valve"
+      "cmp-water_valve-صمام-مياه-بارد-مزدوج-main-wash-prewash-bsh-wfl-2060-غسالة-مل",
+      "cmp-water_valve-صمام-مياه-ساخن-bsh-wfl-2060-غسالة-ملابس",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled",
+      "cmp-water_valve-water-valve-beko-b13-b7s-b7sled-غسالة-ملابس",
+      "cmp-water_valve-b13-b7s-b7sled-water-valve",
+      "cmp-water_valve-water-valve-lg-wm2801h-a-wm0742hga",
+      "cmp-water_valve-cfew70-124-water-valve",
+      "cmp-water_valve-l11-water-valve"
      ],
      "part_types": [
       {
        "type": "صمام مياه",
-       "library_parts": 4
+       "library_parts": 14
       }
      ],
      "parts_kind": "model"
@@ -18017,6 +18797,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-top-no_drain-q1"
+      },
+      {
+       "label": "العرض المرتبط: الغسالة مش بتعصر",
+       "goto": "sym-top-no_spin"
       }
      ]
     }
@@ -24783,6 +25567,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-top-trips_breaker-q1"
+      },
+      {
+       "label": "العرض المرتبط: الجهاز مش بيشتغل",
+       "goto": "sym-top-no_start"
       }
      ]
     }
@@ -25446,6 +26234,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-top-overflow-q1"
+      },
+      {
+       "label": "العرض المرتبط: تسريب ميه من الغسالة",
+       "goto": "sym-top-leak"
       }
      ]
     }
@@ -26281,7 +27073,7 @@
      "part_types": [
       {
        "type": "ضاغط",
-       "library_parts": 61
+       "library_parts": 69
       },
       {
        "type": "ثرموستات",
@@ -26370,7 +27162,7 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 61
+       "library_parts": 69
       }
      ],
      "parts_kind": "model"
@@ -26455,7 +27247,7 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 61
+       "library_parts": 69
       }
      ],
      "parts_kind": "model"
@@ -26793,6 +27585,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-home-rf_fridge_warm-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-home-rf_no_cool"
       }
      ]
     }
@@ -26864,19 +27660,19 @@
       "أصلح أو استبدل: مروحة المبخر"
      ],
      "parts": [
+      "cmp-defrost_heater-defrost-heater-daewoo-frq501df01-daewoo-sxs-دليل-112-صفحة",
+      "cmp-defrost_heater-frq501df01-defrost-heater",
       "cmp-defrost_heater-doc-ccfe4f3f",
       "cmp-defrost_heater-doc-8d978969",
       "cmp-defrost_heater-frigidaire-electrolux-defrost-heater",
       "cmp-defrost_heater-defrost-heater-حسب-مقاس-الكابينة-frigidaire-electrolux-ثلاجا",
       "cmp-defrost_heater-795-78733-defrost-heater",
-      "cmp-defrost_heater-defrost-heater-lg-795-78733-795-787804-795-787800-795-787806",
-      "cmp-defrost_heater-795-787800-defrost-heater",
-      "cmp-defrost_heater-795-787804-defrost-heater"
+      "cmp-defrost_heater-defrost-heater-lg-795-78733-795-787804-795-787800-795-787806"
      ],
      "part_types": [
       {
        "type": "سخان ديفروست",
-       "library_parts": 39
+       "library_parts": 42
       },
       {
        "type": "حساس ديفروست",
@@ -26921,19 +27717,19 @@
       "أصلح أو استبدل: مروحة المبخر"
      ],
      "parts": [
+      "cmp-defrost_heater-defrost-heater-daewoo-frq501df01-daewoo-sxs-دليل-112-صفحة",
+      "cmp-defrost_heater-frq501df01-defrost-heater",
       "cmp-defrost_heater-doc-ccfe4f3f",
       "cmp-defrost_heater-doc-8d978969",
       "cmp-defrost_heater-frigidaire-electrolux-defrost-heater",
       "cmp-defrost_heater-defrost-heater-حسب-مقاس-الكابينة-frigidaire-electrolux-ثلاجا",
       "cmp-defrost_heater-795-78733-defrost-heater",
-      "cmp-defrost_heater-defrost-heater-lg-795-78733-795-787804-795-787800-795-787806",
-      "cmp-defrost_heater-795-787800-defrost-heater",
-      "cmp-defrost_heater-795-787804-defrost-heater"
+      "cmp-defrost_heater-defrost-heater-lg-795-78733-795-787804-795-787800-795-787806"
      ],
      "part_types": [
       {
        "type": "سخان ديفروست",
-       "library_parts": 39
+       "library_parts": 42
       },
       {
        "type": "حساس ديفروست",
@@ -27101,6 +27897,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-home-rf_frost-q1"
+      },
+      {
+       "label": "العرض المرتبط: الكاميرا مش بتبرد",
+       "goto": "sym-home-rf_fridge_warm"
       }
      ]
     }
@@ -28485,6 +29285,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-home-rf_freezer_not_freezing-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-home-rf_no_cool"
       }
      ]
     }
@@ -28651,7 +29455,7 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 61
+       "library_parts": 69
       }
      ],
      "parts_kind": "model"
@@ -28696,7 +29500,7 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 61
+       "library_parts": 69
       }
      ],
      "parts_kind": "model"
@@ -28973,6 +29777,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-home-rf_dispenser-r0"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-home-rf_no_cool"
       }
      ]
     }
@@ -29753,6 +30561,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-chest_freezer-rf_fridge_warm-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-chest_freezer-rf_no_cool"
       }
      ]
     }
@@ -30025,6 +30837,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-chest_freezer-rf_frost-q1"
+      },
+      {
+       "label": "العرض المرتبط: الكاميرا مش بتبرد",
+       "goto": "sym-chest_freezer-rf_fridge_warm"
       }
      ]
     }
@@ -31271,6 +32087,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-chest_freezer-rf_freezer_not_freezing-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-chest_freezer-rf_no_cool"
       }
      ]
     }
@@ -31970,11 +32790,17 @@
       "أصلح أو استبدل: نمط الاستخدام",
       "أصلح أو استبدل: الباب / رفوف الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-compressor-cma098njjm-compressor",
+      "cmp-compressor-cma057lhem-compressor",
+      "cmp-compressor-cma069lhem-compressor",
+      "cmp-compressor-bsa090njmv-compressor",
+      "cmp-compressor-mru21f2aww-compressor"
+     ],
      "part_types": [
       {
        "type": "ضاغط",
-       "library_parts": 0
+       "library_parts": 5
       },
       {
        "type": "ثرموستات",
@@ -31985,7 +32811,7 @@
        "library_parts": 0
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-upright_freezer-rf_no_cool-r11": {
      "type": "result",
@@ -32042,7 +32868,13 @@
       "أصلح أو استبدل: نمط الاستخدام",
       "أصلح أو استبدل: الباب / رفوف الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-compressor-cma098njjm-compressor",
+      "cmp-compressor-cma057lhem-compressor",
+      "cmp-compressor-cma069lhem-compressor",
+      "cmp-compressor-bsa090njmv-compressor",
+      "cmp-compressor-mru21f2aww-compressor"
+     ],
      "part_types": [
       {
        "type": "ثرموستات",
@@ -32054,10 +32886,10 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 0
+       "library_parts": 5
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-upright_freezer-rf_no_cool-r12": {
      "type": "result",
@@ -32118,7 +32950,13 @@
       "أصلح أو استبدل: نمط الاستخدام",
       "أصلح أو استبدل: الباب / رفوف الباب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-compressor-cma098njjm-compressor",
+      "cmp-compressor-cma057lhem-compressor",
+      "cmp-compressor-cma069lhem-compressor",
+      "cmp-compressor-bsa090njmv-compressor",
+      "cmp-compressor-mru21f2aww-compressor"
+     ],
      "part_types": [
       {
        "type": "ثرموستات",
@@ -32130,10 +32968,10 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 0
+       "library_parts": 5
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-upright_freezer-rf_no_cool-q2-1": {
      "type": "question",
@@ -32432,6 +33270,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-upright_freezer-rf_fridge_warm-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-upright_freezer-rf_no_cool"
       }
      ]
     }
@@ -32704,6 +33546,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-upright_freezer-rf_frost-q1"
+      },
+      {
+       "label": "العرض المرتبط: الكاميرا مش بتبرد",
+       "goto": "sym-upright_freezer-rf_fridge_warm"
       }
      ]
     }
@@ -33950,6 +34796,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-upright_freezer-rf_freezer_not_freezing-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-upright_freezer-rf_no_cool"
       }
      ]
     }
@@ -34081,7 +34931,13 @@
       "أصلح أو استبدل: الكومبريسور",
       "أصلح أو استبدل: التهوية/التركيب"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-compressor-cma098njjm-compressor",
+      "cmp-compressor-cma057lhem-compressor",
+      "cmp-compressor-cma069lhem-compressor",
+      "cmp-compressor-bsa090njmv-compressor",
+      "cmp-compressor-mru21f2aww-compressor"
+     ],
      "part_types": [
       {
        "type": "مروحة",
@@ -34089,10 +34945,10 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 0
+       "library_parts": 5
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-upright_freezer-rf_warm_sides-r11": {
      "type": "result",
@@ -34117,7 +34973,13 @@
       "أصلح أو استبدل: التهوية/التركيب",
       "أصلح أو استبدل: الكومبريسور"
      ],
-     "parts": [],
+     "parts": [
+      "cmp-compressor-cma098njjm-compressor",
+      "cmp-compressor-cma057lhem-compressor",
+      "cmp-compressor-cma069lhem-compressor",
+      "cmp-compressor-bsa090njmv-compressor",
+      "cmp-compressor-mru21f2aww-compressor"
+     ],
      "part_types": [
       {
        "type": "مروحة",
@@ -34125,10 +34987,10 @@
       },
       {
        "type": "ضاغط",
-       "library_parts": 0
+       "library_parts": 5
       }
      ],
-     "parts_kind": "type_only"
+     "parts_kind": "model"
     },
     "sym-upright_freezer-rf_warm_sides-q2-1": {
      "type": "question",
@@ -34402,6 +35264,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-upright_freezer-rf_dispenser-r0"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-upright_freezer-rf_no_cool"
       }
      ]
     }
@@ -34864,6 +35730,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-wh_gas-wh_gas_not_ignite-q1"
+      },
+      {
+       "label": "العرض المرتبط: مفيش ميه سخنة",
+       "goto": "sym-wh_gas-wh_no_heat"
       }
      ]
     }
@@ -35885,6 +36755,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-wh_gas-wh_smell_gas-q1"
+      },
+      {
+       "label": "ريحة غاز — اقفل المحبس وافتح الشبابيك ومتشغّلش أي مفتاح",
+       "goto": "sym-wh_gas-wh_leak"
       }
      ]
     }
@@ -37887,6 +38761,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-cooker_gas-ck_flame_goes_out-q1"
+      },
+      {
+       "label": "العرض المرتبط: الشعلة ضعيفة",
+       "goto": "sym-cooker_gas-ck_flame_weak"
       }
      ]
     }
@@ -38281,6 +39159,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-cooker_gas-ck_gas_oven-q1"
+      },
+      {
+       "label": "العرض المرتبط: العين مش بتولع",
+       "goto": "sym-cooker_gas-ck_burner_no_light"
       }
      ]
     }
@@ -41243,6 +42125,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-dw-dw_no_fill-r0"
+      },
+      {
+       "label": "العرض المرتبط: الأطباق مش بتتنضف",
+       "goto": "sym-dw-dw_not_cleaning"
       }
      ]
     }
@@ -42316,6 +43202,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-mw-mw_stops-q1"
+      },
+      {
+       "label": "العرض المرتبط: الميكروويف ميت",
+       "goto": "sym-mw-mw_dead"
       }
      ]
     }
@@ -43096,6 +43986,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-tv-tv_restart-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلفزيون مش بيفتح",
+       "goto": "sym-tv-tv_dead"
       }
      ]
     }
@@ -43422,6 +44316,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-vc-vc_cuts_out-r0"
+      },
+      {
+       "label": "العرض المرتبط: المكنسة مش بتشفط",
+       "goto": "sym-vc-vc_no_suction"
       }
      ]
     }
@@ -50232,6 +51130,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-wc-wc_no_flow-q1"
+      },
+      {
+       "label": "العرض المرتبط: الميه مش بتبرد",
+       "goto": "sym-wc-wc_not_cold"
       }
      ]
     }
@@ -51222,6 +52124,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-minibar-rf_fridge_warm-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-minibar-rf_no_cool"
       }
      ]
     }
@@ -51494,6 +52400,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-minibar-rf_frost-q1"
+      },
+      {
+       "label": "العرض المرتبط: الكاميرا مش بتبرد",
+       "goto": "sym-minibar-rf_fridge_warm"
       }
      ]
     }
@@ -52740,6 +53650,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-minibar-rf_freezer_not_freezing-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-minibar-rf_no_cool"
       }
      ]
     }
@@ -53196,6 +54110,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-minibar-rf_dispenser-r0"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-minibar-rf_no_cool"
       }
      ]
     }
@@ -53976,6 +54894,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-display-rf_fridge_warm-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-display-rf_no_cool"
       }
      ]
     }
@@ -54248,6 +55170,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-display-rf_frost-q1"
+      },
+      {
+       "label": "العرض المرتبط: الكاميرا مش بتبرد",
+       "goto": "sym-display-rf_fridge_warm"
       }
      ]
     }
@@ -55494,6 +56420,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-display-rf_freezer_not_freezing-q1"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-display-rf_no_cool"
       }
      ]
     }
@@ -55946,6 +56876,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-display-rf_dispenser-r0"
+      },
+      {
+       "label": "العرض المرتبط: التلاجة مش بتبرد",
+       "goto": "sym-display-rf_no_cool"
       }
      ]
     }
@@ -61260,6 +62194,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-twin-no_drain-q1"
+      },
+      {
+       "label": "العرض المرتبط: الغسالة مش بتعصر",
+       "goto": "sym-twin-no_spin"
       }
      ]
     }
@@ -67640,6 +68578,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-twin-trips_breaker-q1"
+      },
+      {
+       "label": "العرض المرتبط: الجهاز مش بيشتغل",
+       "goto": "sym-twin-no_start"
       }
      ]
     }
@@ -68267,6 +69209,10 @@
       {
        "label": "تمام، فهمت",
        "next": "sym-twin-overflow-q1"
+      },
+      {
+       "label": "العرض المرتبط: تسريب ميه من الغسالة",
+       "goto": "sym-twin-leak"
       }
      ]
     }

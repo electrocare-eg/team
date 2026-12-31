@@ -1,12 +1,12 @@
 /* شجرة الأعراض — كلها من ملف الباندل المحلي (seed/diag/symptoms.json). مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=414";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=415";
 
 let TR = null, TRP = null, EX = null, EXP = null;
 
 function kbTree() {
   if (TR) return Promise.resolve(TR);
   if (!TRP) {
-    TRP = fetch("./seed/diag/symptoms.json?v=414")
+    TRP = fetch("./seed/diag/symptoms.json?v=415")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { TR = j; return j; })
       .catch(() => { TRP = null; return null; });
@@ -17,7 +17,7 @@ function kbTree() {
 function kbNames() {
   if (EX) return Promise.resolve(EX);
   if (!EXP) {
-    EXP = fetch("./seed/diag/kb_extra.json?v=414")
+    EXP = fetch("./seed/diag/kb_extra.json?v=415")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -64,7 +64,16 @@ export async function renderDiagTree(symId) {
             /* بعد ما تجاوب، أزرار السؤال ده بتتقفل — المسار يفضل خط واحد */
             [...(ev.currentTarget.parentElement || ev.currentTarget).querySelectorAll(".chat-opt")].forEach((b) => { b.disabled = true; });
             push(bubble(o.label, "me"));
-            if (o.goto) { location.hash = "#/diag/tree/" + encodeURIComponent(o.goto); return; }
+            if (o.goto) {
+              /* انتقال لعَرَض تاني — بنسيب مسار رجوع واضح للعَرَض اللي كنا فيه */
+              const back = sy.id;
+              push(el("button", {
+                class: "chat-opt tree-back",
+                onclick: () => { location.hash = "#/diag/tree/" + encodeURIComponent(back); },
+              }, el("bdi", { dir: "auto", class: "bidi" }, "↩ رجوع للعَرَض اللي قبله")));
+              location.hash = "#/diag/tree/" + encodeURIComponent(o.goto);
+              return;
+            }
             showNode(o.next);
           },
         }, el("bdi", { dir: "auto", class: "bidi" }, o.label)))));
@@ -106,6 +115,7 @@ export async function renderDiagTree(symId) {
     return sy.start;
   })();
 
+  const from = new URLSearchParams((location.hash.split("?")[1] || "")).get("from");
   page.append(appbar("شجرة الأعراض", "#/diag/tree"),
     el("div", { class: "t-meta", style: "margin:-2px 0 6px" }, el("bdi", { dir: "auto", class: "bidi" }, sy.title || "")),
     t.safety ? el("div", { class: "tree-safety" }, el("bdi", { dir: "auto", class: "bidi" }, "سلامة أولًا: " + t.safety)) : null,

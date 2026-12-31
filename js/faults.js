@@ -1,14 +1,14 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=414";
-import { norm } from "./chat.js?v=414";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=415";
+import { norm } from "./chat.js?v=415";
 
 let IDX = null, IDXP = null;
 
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=414")
+    IDXP = fetch("./seed/diag/kb_index.json?v=415")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
