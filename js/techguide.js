@@ -1,19 +1,21 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=142";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=143";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=142").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=142").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=143").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=143").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
   for (const p of (tm.posts || [])) {
     const prev = byUrl.get(p.url);
     byUrl.set(p.url, { ...(prev || {}), ...p, local: true, labels: (prev && prev.labels) || [] });
+  } else if (e && !e.verified) {
+    box.append(el("div", { class: "tiny", style: "color:#8a6d3b;margin-top:6px" }, "الجدول لسه مش متأكد منه — بيتقرا بالعين قبل ما يظهر."));
   }
   const posts = [...byUrl.values()];
   for (const p of posts) {
@@ -26,20 +28,24 @@ async function load() {
 let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
-  EXTRACT = await fetch("./seed/extract.json?v=142").then((r) => r.json()).catch(() => ({ images: {} }));
+  const [auto, manual] = await Promise.all([
+    fetch("./seed/extract.json?v=143").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=143").then((r) => r.json()).catch(() => ({ images: {} })),
+  ]);
+  EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
 }
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=142").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=143").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=142").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=143").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -73,14 +79,15 @@ function photo(im, i) {
   const ex = (EXTRACT && EXTRACT.images) || {};
   const key = im.u || (im.f ? String(im.f).split("/").pop().replace(/\.[a-z]+$/i, "") : "");
   const e = ex[key];
-  if (e && (e.rows || e.fields)) {
+  if (e && e.verified && (e.rows || e.fields || e.steps)) {
     box.append(el("div", { style: "margin-top:8px" },
       el("div", { class: "tiny", style: "font-weight:700;color:#0f7a5a" }, e.type === "fault_table" ? "جدول أكواد مستخرج" : e.type === "data_plate" ? "بيانات مستخرجة" : "محتوى مستخرج"),
       ...(e.rows || []).slice(0, 40).map((r) => el("div", { class: "row between", style: "padding:3px 0;border-bottom:1px solid #eef2f6" },
         el("bdi", { dir: "ltr", class: "tiny", style: "font-weight:700" }, r.code || "غير مقروء"),
         el("span", { class: "tiny", style: "text-align:left" }, r.fault_ar || "—"))),
+      ...(e.steps || []).map((st, si) => el("div", { class: "tiny", style: "margin-top:3px" }, arNum(si + 1) + ". " + st)),
       ...(e.fields ? [el("div", { class: "tiny" }, Object.entries(e.fields).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(" · "))] : []),
-      e.needs_vision ? el("div", { class: "tiny", style: "color:#b13232;margin-top:4px" }, "فيه سطور محتاجة قراءة بشرية — الأكواد غير المقروءة مسجّلة «غير مقروء» ومش مخمّنة") : null));
+      null));
   }
   if (im.d) {
     box.append(el("div", { style: "margin-top:8px" },

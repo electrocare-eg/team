@@ -66,6 +66,7 @@ def fault_rows(text):
             "component": None,
             "notes": None,
             "needs_vision": (not confident),
+            "verified": False,
         })
     return rows, unsure
 
@@ -101,7 +102,7 @@ def main():
         if not text or len(text.strip()) < 12:
             continue
         typ = classify(text)
-        entry = {"type": typ, "raw_len": len(text)}
+        entry = {"type": typ, "raw_len": len(text), "verified": False}
         if typ == "fault_table":
             rows, unsure = fault_rows(text)
             if len(rows) >= 2:
