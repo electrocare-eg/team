@@ -1,5 +1,5 @@
 import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  serverTimestamp, runTransaction } from "./fb.js?v=260";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=261";
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -255,7 +255,17 @@ export async function listTechnicians() {
 
 /* ---------------- dashboard ---------------- */
 export async function dashboardStats(user) {
-  const bookings = await listBookings(300);
+  // الأرقام الكلية بالعدّ المباشر من فايرستور — مش محسوبة على أول ٣٠٠ سجل
+  let totalBookings = 0, newBookings = 0;
+  try {
+    const all = await getCountFromServer(collection(db, "bookings"));
+    totalBookings = all.data().count;
+    const nw = await getCountFromServer(query(collection(db, "bookings"), where("status", "==", "جديد")));
+    newBookings = nw.data().count;
+  } catch (e) {
+    const bookings = await listBookings(300);
+    totalBookings = bookings.length; newBookings = bookings.filter((b) => b.status === "جديد").length;
+  }
   const wos = await listWorkOrders(user, 300);
   const today = wos.filter((w) => {
     const t = w.createdAt?.toDate ? w.createdAt.toDate() : null;
@@ -271,8 +281,8 @@ export async function dashboardStats(user) {
     return t && (Date.now() - t.getTime()) > 3 * 86400000;
   });
   return {
-    newBookings: bookings.filter((b) => b.status === "جديد").length,
-    totalBookings: bookings.length,
+    newBookings,
+    totalBookings,
     active: active.length,
     today: today.length,
     done: done.length,

@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=260";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=260";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=260";
-import { getSettings } from "./settings.js?v=260";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=261";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=261";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=261";
+import { getSettings } from "./settings.js?v=261";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -20,14 +20,31 @@ export async function nextInvoiceCode() {
   });
 }
 
-export async function listInvoices(max = 300) {
-  const res = await getDocs(query(collection(db, "invoices"), orderBy("createdAt", "desc"), limit(max)));
-  return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+const PAGE = 300;
+
+/** بيقرا كل الصفحات — الأرقام المالية مايصحش تتحسب على أول ٣٠٠ سجل بس */
+async function readAll(name, orderField) {
+  const out = [];
+  let last = null;
+  for (let i = 0; i < 40; i++) {
+    const q = last
+      ? query(collection(db, name), orderBy(orderField, "desc"), startAfter(last), limit(PAGE))
+      : query(collection(db, name), orderBy(orderField, "desc"), limit(PAGE));
+    const res = await getDocs(q);
+    res.docs.forEach((d) => out.push({ id: d.id, ...d.data() }));
+    if (res.docs.length < PAGE) break;
+    last = res.docs[res.docs.length - 1];
+  }
+  return out;
+}
+
+export async function listInvoices(max = 0) {
+  const all = await readAll("invoices", "createdAt");
+  return max ? all.slice(0, max) : all;
 }
 
 export async function listPayments(invoiceId = null) {
-  const res = await getDocs(query(collection(db, "payments"), orderBy("createdAt", "desc"), limit(500)));
-  const all = res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  const all = await readAll("payments", "createdAt");
   return invoiceId ? all.filter((p) => p.invoiceId === invoiceId) : all;
 }
 

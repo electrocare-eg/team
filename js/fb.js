@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebas
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, EmailAuthProvider, reauthenticateWithCredential, updatePassword }
   from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, getDocs,
-  setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, limit, serverTimestamp, onSnapshot, runTransaction, writeBatch }
+  setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, getCountFromServer, serverTimestamp, onSnapshot, runTransaction, writeBatch }
   from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -25,5 +25,5 @@ export {
   EmailAuthProvider, reauthenticateWithCredential, updatePassword,
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
   collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
-  query, where, orderBy, limit, serverTimestamp, onSnapshot, runTransaction, writeBatch
+  query, where, orderBy, limit, startAfter, getCountFromServer, serverTimestamp, onSnapshot, runTransaction, writeBatch
 };
