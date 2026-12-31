@@ -262,3 +262,4 @@ a{color:inherit}
 .code-card{max-width:100%;margin-bottom:10px}
 .code-card .code-big{font-size:21px;font-weight:800;color:#0c6b5e;letter-spacing:.02em;line-height:1.2}
 .code-card .cc-t{font-size:13.5px;font-weight:600;margin-top:4px}
+.code-card .cc-parts{color:#8a6a2f;background:#fff8ec;border-radius:8px;padding:5px 8px;margin-top:6px}
