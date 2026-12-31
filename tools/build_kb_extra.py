@@ -180,6 +180,11 @@ files = [f for f in man.get("files", []) if not str(f.get("path", "")).startswit
          and f.get("path") not in ("./seed/diag/kb_causes.json", "./seed/diag/kb_measure.json")]
 for rel, size in written:
     files.append({"path": "./" + rel, "bytes": size})
+# ملفات الشجرة وخريطة الأسماء مش بيكتبها السكربت، بس لازم تكون في مكتبة الأوفلاين
+for extra in ("seed/diag/symptoms.json", "seed/diag/device_name_map.json"):
+    pth = os.path.join(ROOT, extra)
+    if os.path.exists(pth) and not any(f.get("path") == "./" + extra for f in files):
+        files.append({"path": "./" + extra, "bytes": os.path.getsize(pth)})
 man["files"] = files
 man["total_bytes"] = sum(int(f.get("bytes") or 0) for f in files)
 json.dump(man, open(MAN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

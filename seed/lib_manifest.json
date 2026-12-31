@@ -121,6 +121,14 @@
    "bytes": 123724
   },
   {
+   "path": "./seed/diag/symptoms.json",
+   "bytes": 3852601
+  },
+  {
+   "path": "./seed/diag/device_name_map.json",
+   "bytes": 13868
+  },
+  {
    "path": "./seed/diag/diag/ac.json",
    "bytes": 24196
   },
@@ -233,5 +241,5 @@
    "bytes": 593178
   }
  ],
- "total_bytes": 43195217
+ "total_bytes": 47061686
 }
