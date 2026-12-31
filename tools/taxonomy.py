@@ -10,10 +10,11 @@ from collections import Counter, defaultdict
 SEED = "seed"
 ARCHIVE = "/downloads/ElectroCare_CTechnician_Archive-af734c01.json"
 
-DEVICES = ["غسالة ملابس", "غسالة أطباق", "ثلاجة", "ديب فريزر", "فريزر عرض", "تكييف",
-           "ميكروويف", "بوتاجاز وفرن", "سخان", "مجفف", "أجهزة صغيرة"]
+DEVICES = ["غسالة ملابس", "غسالة أطباق", "ثلاجة", "ديب فريزر", "فريزر عرض", "مبرد مياه", "صانع الثلج",
+           "تكييف", "ميكروويف", "بوتاجاز وفرن", "سخان", "مجفف", "أجهزة صغيرة", "عام — متعدد الأجهزة"]
 TYPES = ["بيانات ومواصفات", "أكواد الأعطال", "تيست مود", "الدوائر والمخططات",
-         "الكروت واللوحات", "أطراف التوصيل", "جداول وقياسات", "قطع الغيار", "الأعطال والإصلاح"]
+         "الكروت واللوحات", "أطراف التوصيل", "جداول وقياسات", "قطع الغيار", "الأعطال والإصلاح",
+         "الضاغطات", "الأساسيات"]
 STANDALONE = ["مكونات وأساسيات التبريد", "إلكترونيات ولوحات تحكم"]
 
 DEV_KW = {
@@ -24,6 +25,8 @@ DEV_KW = {
  "ديب فريزر": ["ديب فريزر", "فريزر أرضي", "فريزر ارضي", "deep freezer", "chest freezer", "فريزر"],
  "فريزر عرض": ["فريزر عرض", "ثلاجة عرض", "تجميد وعرض", "aht", "alta", "paris", "malta", "manhattan",
                  "ibiza", "display freezer", "island freezer", "جوندولا", "فيترين", "مبرد عرض"],
+ "مبرد مياه": ["كولدير", "مبرد مياه", "مبرد ميه", "مبرد ماء", "water cooler", "كولر مياه"],
+ "صانع الثلج": ["ايس ميكر", "صانع ثلج", "صانع الثلج", "ice maker", "ice machine"],
  "تكييف": ["تكييف", "مكيف", "air condition", "split", "سبليت", "شباك", "كاسيت", "concealed", "ac "],
  "ميكروويف": ["ميكروويف", "ميكرويف", "microwave", "ميكروويف"],
  "بوتاجاز وفرن": ["بوتاجاز", "فرن", "cooker", "oven", "stove", "بلت إن", "بلت ان", "شواية"],
@@ -68,6 +71,45 @@ PREFIX = {
  "FTX": "تكييف", "FTK": "تكييف", "AHT": "فريزر عرض", "ALTA": "فريزر عرض", "PARIS": "فريزر عرض",
  "MALTA": "فريزر عرض", "MANHATTAN": "فريزر عرض", "IBIZA": "فريزر عرض",
 }
+
+# توجيهات بلال الصريحة (٣١ ديسمبر) — أقوى من أي إشارة آلية
+ROUTES = [
+    ("اطراف توصيل الكارتات واطراف لوك وليفل", "غسالة ملابس", "أطراف التوصيل"),
+    ("تعديل داره التغذيه لغسالاات lg", "غسالة ملابس", "الدوائر والمخططات"),
+    ("مخطط كارته اندست", "غسالة ملابس", "الكروت واللوحات"),
+    ("شرح لوحه تحكم شارب", "غسالة ملابس", "الكروت واللوحات"),
+    ("تست مود يونيفرسال فوق اتوماتيك", "غسالة ملابس", "تيست مود"),
+    ("جميع موديلات واكواد المواتير للكريازي", "غسالة ملابس", "قطع الغيار"),
+    ("اختبار الوظائف mode test", "غسالة أطباق", "تيست مود"),
+    ("كتاب شامل لاعطال", "عام — متعدد الأجهزة", "تيست مود"),
+    ("فريزر الكتروستار", "فريزر عرض", "بيانات ومواصفات"),
+    ("جينرال انفيرتر للارشيف", "تكييف", "بيانات ومواصفات"),
+    ("كارير برستيج 53qflt", "تكييف", "بيانات ومواصفات"),
+    ("كولدير", "مبرد مياه", "بيانات ومواصفات"),
+    ("مبرد مياه", "مبرد مياه", "بيانات ومواصفات"),
+    ("مبرد ميه", "مبرد مياه", "بيانات ومواصفات"),
+    ("مبرد ماء", "مبرد مياه", "بيانات ومواصفات"),
+    ("ايس ميكر", "صانع الثلج", "بيانات ومواصفات"),
+    ("كابلري", "مكونات وأساسيات التبريد", "جداول وقياسات"),
+    ("كابلارى", "مكونات وأساسيات التبريد", "جداول وقياسات"),
+    ("قوالب الثلج", "مكونات وأساسيات التبريد", "جداول وقياسات"),
+    ("قدرات ضواغط التبريد", "مكونات وأساسيات التبريد", "الضاغطات"),
+    ("اكواد وقدرات كباسات", "مكونات وأساسيات التبريد", "الضاغطات"),
+    ("تحويلات", "مكونات وأساسيات التبريد", "جداول وقياسات"),
+    ("التحويلات", "مكونات وأساسيات التبريد", "جداول وقياسات"),
+    ("كيفيه تحويل الكيلو واط", "مكونات وأساسيات التبريد", "جداول وقياسات"),
+    ("عمليات حسابيه سهله", "مكونات وأساسيات التبريد", "جداول وقياسات"),
+    ("اسس كهربيه ومبادئ الالكترونيات", "إلكترونيات ولوحات تحكم", "الأساسيات"),
+    ("دلتا", "إلكترونيات ولوحات تحكم", "الأساسيات"),
+    ("طريقه اختيار الكباس وبديله في موديلات كريازي", "ثلاجة", "بيانات ومواصفات"),
+]
+# أوراق بيانات موديلات كريازي/الأرشيف اللي بلال سمّاها بالاسم
+FROIDGE_ARCHIVE = ["ideal zanussi df 40", "الارشيف lg", "ويربول للارشيف", "وير بول للارشيف", "للارشيف نيكاي",
+                   "كريازي بدائره اذابه", "للارشيف كريازي الكارته الحديثه بزر", "كريازي للارشيف",
+                   "كريازى kiriazi kh 335", "كريازى kiriazi e280", "كريازى e 230v5/3"]
+for _t in FROIDGE_ARCHIVE:
+    ROUTES.append((_t, "ثلاجة", "بيانات ومواصفات"))
+
 MODEL_RE = re.compile(r"\b([A-Z]{2,6})[- ]?(\d{2,5}[A-Z0-9-]*)\b")
 
 
@@ -176,19 +218,52 @@ def main():
         if sp.get("type") in TYPES:
             ts[sp["type"]] += 2
 
-        dev = max(ds, key=ds.get) if ds and max(ds.values()) >= 3 else None
-        stand = max(ss, key=ss.get) if ss and max(ss.values()) >= 4 else None
-        # standalone wins when it clearly beats any device
-        if stand and (not dev or ss[stand] > ds[dev]):
-            dev, section = stand, "standalone"
+        types = None
+        pinned = False
+        # 1) توجيه صريح بالعنوان
+        routed = None
+        for needle, rdev, rtype in ROUTES:
+            if norm(needle) in title:
+                routed = (rdev, rtype)
+                break
+        if routed:
+            dev, types, section = routed[0], [routed[1]], ("standalone" if routed[0] in STANDALONE else "device")
+        # 2) القواعد الثابتة اللي بلال طلبها
+        elif re.search(r"للارشيف|الارشيف", title) and re.search(r"ثلاجه|تلاجه|براد", title):
+            dev, types, section, pinned = "ثلاجة", ["بيانات ومواصفات"], "device", True
+        elif re.search(r"كباس|كباسات|ضاغط|ضواغط|compressor", title) and not re.search(
+                r"غساله|ثلاجه|تكييف|ميكروويف|سخان|ديب فريزر", title):
+            dev, types, section, pinned = "مكونات وأساسيات التبريد", ["الضاغطات"], "standalone", True
+        elif re.search(r"كولدير|مبرد مياه|مبرد ميه|مبرد ماء", title):
+            dev, types, section, pinned = "مبرد مياه", None, "device", True
+        elif re.search(r"ايس ميكر|صانع ثلج|صانع الثلج", title):
+            dev, types, section, pinned = "صانع الثلج", None, "device", True
+        elif re.search(r"تحويل|تحويلات|وحدات|حصان|كيلو واط", title):
+            ts["جداول وقياسات"] += 6
+        if routed or pinned:
+            pass
         else:
-            section = "device" if dev else "unclassified"
-        if not dev:
-            dev = "غير مصنّف"
-        ranked = sorted(ts.items(), key=lambda kv: -kv[1])
-        types = [t for t, v in ranked if v >= 3][:2]
-        if not types:
-            types = ["غير مصنّف"]
+            dev = max(ds, key=ds.get) if ds and max(ds.values()) >= 3 else None
+        if routed or pinned:
+            pass
+        else:
+            stand = max(ss, key=ss.get) if ss and max(ss.values()) >= 4 else None
+            # standalone wins when it clearly beats any device
+            if stand and (not dev or ss[stand] > ds[dev]):
+                dev, section = stand, "standalone"
+            else:
+                section = "device" if dev else "unclassified"
+            if not dev:
+                dev = "غير مصنّف"
+        if not routed:
+            ranked = sorted(ts.items(), key=lambda kv: -kv[1])
+            auto = [t for t, v in ranked if v >= 3 and t not in ("الضاغطات", "الأساسيات")][:2]
+            if types is None:
+                types = auto or ["غير مصنّف"]
+        if section == "standalone" and dev == "مكونات وأساسيات التبريد" and re.search(r"كباس|ضاغط|ضواغط|compressor", title):
+            types = ["الضاغطات"]
+        if section == "standalone" and dev == "إلكترونيات ولوحات تحكم" and re.search(r"اسس كهربيه|مبادئ الالكترونيات|ستار ودلتا|star delta|اساسيات", title):
+            types = ["الأساسيات"]
         assign.append({
             "url": p["url"], "title": p.get("title"), "src": p["_src"],
             "device": dev, "section": section, "types": types,
