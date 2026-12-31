@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=223";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=223";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=224";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=224";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=223", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=224", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=223", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=224", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=223", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=224", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=223", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=224", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -390,47 +390,65 @@ export async function renderDiagComponents(devKey) {
   const e = await kbExtra();
   const S = e ? e.S : (() => "");
   const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
-  const rows = ((e && e.component_reference) || []).filter((r) => sameDev(r.device, devKey, devName));
+  const lib = (e && e.component_library && e.component_library.components) || [];
+  /* الموديلات المتاحة = اللي ظهرت في found_in، وكل مكوّن ليه سجل مستقل بموديله */
+  const models = [];
   const byModel = new Map();
-  for (const r of rows) {
-    const m = r.model || "موديلات متعددة";
-    if (!byModel.has(m)) byModel.set(m, []);
-    byModel.get(m).push(r);
-  }
-  const groups = [...byModel.entries()].map(([model, list]) => el("div", {},
-    el("div", { class: "t-section", style: "margin:18px 0 10px" }, model),
-    ...list.map((r) => el("div", { class: "ds-card", style: "padding:18px" },
-      el("div", { class: "t-title" }, r.component || "—"),
-      r.brand ? el("div", { class: "t-meta", style: "margin-top:4px" }, "الماركة: " + r.brand) : null,
-      r.measure_method ? el("div", { class: "t-meta", style: "margin-top:8px" }, el("bdi", { dir: "auto", class: "bidi" }, "طريقة القياس: " + r.measure_method)) : null,
-      (r.value || r.unit) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, el("bdi", { dir: "auto", class: "bidi" }, "القيمة: " + [r.value, r.unit].filter(Boolean).join(" "))) : null,
-      r.tolerance ? el("div", { class: "t-meta", style: "margin-top:6px" }, "السماحية: " + r.tolerance) : null,
-      r.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, r.note)) : null,
-      r.source ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, "المصدر: " + r.source + (r.source_page ? " — " + r.source_page : "")) : null))));
-  const missing = el("div", {});
-  page.replaceChildren(appbar("المكوّنات", "#/diag/s/" + devKey),
-    devName ? el("div", { class: "t-title", style: "margin:-2px 0 6px" }, devName) : null,
-    el("div", { class: "t-meta", style: "margin-bottom:6px" }, rows.length ? arNum(rows.length) + " مكوّن موثّق" : "مفيش مكوّنات موثقة للجهاز ده"),
-    ...groups, missing);
-  kb().then((k) => {
-    if (!k) return;
-    const dev = k.diagnosis && k.diagnosis[devKey];
-    if (!dev) return;
-    const documented = rows.map((r) => norm(r.component));
-    const parts = new Map();
-    for (const sy of dev.symptoms || []) for (const c of sy.causes || []) {
-      const part = String(c.part || "").trim();
-      if (!part) continue;
-      const np = norm(part);
-      if (documented.some((d) => d && (d.includes(np) || np.includes(d)))) continue;
-      if (!parts.has(np)) parts.set(np, part);
+  for (const c of lib) {
+    const list = Array.isArray(c.found_in) && c.found_in.length ? c.found_in : [c.model || ""];
+    for (const m of list) {
+      const key = String(m || "").trim();
+      if (!key) continue;
+      if (!byModel.has(key)) { byModel.set(key, []); models.push(key); }
+      byModel.get(key).push(c);
     }
-    if (!parts.size) return;
-    missing.replaceChildren(el("div", { class: "t-section", style: "margin:20px 0 10px" }, "مكوّنات محتاجة توثيق"),
-      ...[...parts.values()].map((p) => el("div", { class: "ds-card" },
-        el("div", { class: "t-title" }, p),
-        el("div", { class: "t-meta", style: "margin-top:4px" }, "مش موثقة للموديل ده"))));
-  });
+  }
+  models.sort((a, b) => a.localeCompare(b, "ar"));
+
+  const specLine = (sp) => el("div", { style: "margin-top:10px" },
+    sp.measure_method ? el("div", { class: "t-meta", style: "color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, sp.measure_method)) : null,
+    (sp.value !== "" && sp.value != null) || sp.unit
+      ? el("div", { class: "t-meta", style: "color:#0c6b5e;margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "القيمة: " + [sp.value, sp.unit].filter((x) => x !== "" && x != null).join(" "))) : null,
+    sp.tolerance ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "السماحية: " + sp.tolerance)) : null,
+    sp.measure_point ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "مكان القياس: " + sp.measure_point)) : null,
+    sp.source ? el("div", { class: "t-meta", style: "margin-top:2px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "المصدر: " + sp.source)) : null);
+
+  const out = el("div", {});
+  const showModel = (model) => {
+    const list = byModel.get(model) || [];
+    out.replaceChildren(
+      el("div", { class: "row", style: "gap:8px;align-items:center;margin:14px 0 10px" },
+        el("button", { class: "btn sm ghost", onclick: () => { out.replaceChildren(); drawList(""); } }, "رجوع"),
+        el("div", { class: "t-title", style: "flex:1;line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, model))),
+      !list.length
+        ? el("div", { class: "ds-card" }, el("div", { class: "t-title" }, "قايمة المكوّنات مش متوفرة للموديل ده"))
+        : el("div", {}, ...list.map((c) => {
+          const undoc = c.status === "not_documented_for_model";
+          return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px" },
+            el("div", { class: "t-title" }, c.component_type || "—"),
+            undoc
+              ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, "مش موثقة للموديل ده")
+              : el("div", {}, ...(c.specs || []).map(specLine)),
+            c.note ? el("div", { class: "t-meta", style: "margin-top:8px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, c.note)) : null);
+        })));
+  };
+  const listBox = el("div", {});
+  const drawList = (q) => {
+    const nq = norm(q || "");
+    const items = models.filter((m) => !nq || norm(m).includes(nq));
+    listBox.replaceChildren(
+      el("div", { class: "t-meta", style: "margin-bottom:10px" }, arNum(items.length) + " موديل عليه مكوّنات موثقة"),
+      ...items.map((m) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:10px", onclick: () => showModel(m) },
+        el("div", { class: "m-tx" },
+          el("div", { class: "t-title", style: "line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, m)),
+          el("div", { class: "t-meta", style: "margin-top:4px" }, arNum((byModel.get(m) || []).length) + " مكوّن")),
+        el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }))));
+  };
+  const search = el("input", { placeholder: "اكتب اسم الموديل", oninput: (ev) => drawList(ev.target.value) });
+  page.replaceChildren(appbar("المكوّنات", devKey ? "#/diag/s/" + devKey : "#/diag"),
+    devName ? el("div", { class: "t-meta", style: "margin:-2px 0 10px" }, devName) : null,
+    el("div", { class: "search" }, search), listBox, out);
+  drawList("");
   return page;
 }
 
