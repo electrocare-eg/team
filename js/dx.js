@@ -1,19 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=117";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=117";
-import { logActivity } from "./store.js?v=117";
-import { modelsTab } from "./models.js?v=117";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=117";
-import { openRefFlow } from "./refdx.js?v=117";
-import { openScanSheet } from "./ocr.js?v=117";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=117";
-import { extraPathsSection } from "./trees.js?v=117";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=118";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=118";
+import { logActivity } from "./store.js?v=118";
+import { modelsTab } from "./models.js?v=118";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=118";
+import { openRefFlow } from "./refdx.js?v=118";
+import { openScanSheet } from "./ocr.js?v=118";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=118";
+import { extraPathsSection, treesFor } from "./trees.js?v=118";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=117");
+  const r = await fetch("./seed/diagnosis.json?v=118");
   DX = await r.json();
   return DX;
 }
@@ -186,7 +186,7 @@ export async function renderDxDevice(ME, device) {
       el("button", { class: "back", onclick: () => location.hash = "#/dx" }, "→ رجوع للمكتبة"),
       el("h2", { class: "title" }, device),
       el("button", { class: "btn sm", style: "margin-bottom:8px", onclick: () => openScanSheet(null) }, "📷 ابحث بالصورة (ملصق الجهاز)"),
-      el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps.length) + " مكوّن", arNum(flows.length) + " مسار"].filter(Boolean).join(" · ")),
+      el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps.length) + " مكوّن", arNum(flows.length + treesFor(DX, device).length) + " مسار"].filter(Boolean).join(" · ")),
       el("div", { class: "chips" },
         [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["model", "الموديلات"], ["eref", "المرجع الكهربائي"]].map(([k, label]) =>
           el("button", { class: "chip" + (tab === k ? " on" : ""), onclick: () => { tab = k; draw(); } }, label))),
@@ -553,7 +553,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=117");
+              const { updateWorkOrder } = await import("./store.js?v=118");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
