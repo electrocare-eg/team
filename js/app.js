@@ -1,26 +1,26 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=148";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=148";
-import { renderInventory } from "./inventory.js?v=148";
-import { renderCustomers, renderCustomer } from "./crm.js?v=148";
-import { renderSyncSettings } from "./sync.js?v=148";
-import { renderAudit } from "./audit.js?v=148";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=148";
-import { renderSettings } from "./settings.js?v=148";
-import { renderInvoices, renderInvoice } from "./money.js?v=148";
-import { renderTeam as renderTeamScreen } from "./team.js?v=148";
-import { renderCustody, renderTechCustody } from "./custody.js?v=148";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=148";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=148";
-import { renderRefrig, renderBoards } from "./eref.js?v=148";
-import { renderQuality } from "./quality.js?v=148";
-import { renderTraining } from "./training.js?v=148";
-import { renderCompressors } from "./compressors.js?v=148";
-import { renderRefs } from "./refs.js?v=148";
-import { renderTechGuide } from "./techguide.js?v=148";
-import { renderAHT } from "./aht.js?v=148";
-import { importSheetBookings } from "./store.js?v=148";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=149";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=149";
+import { renderInventory } from "./inventory.js?v=149";
+import { renderCustomers, renderCustomer } from "./crm.js?v=149";
+import { renderSyncSettings } from "./sync.js?v=149";
+import { renderAudit } from "./audit.js?v=149";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=149";
+import { renderSettings } from "./settings.js?v=149";
+import { renderInvoices, renderInvoice } from "./money.js?v=149";
+import { renderTeam as renderTeamScreen } from "./team.js?v=149";
+import { renderCustody, renderTechCustody } from "./custody.js?v=149";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=149";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=149";
+import { renderRefrig, renderBoards } from "./eref.js?v=149";
+import { renderQuality } from "./quality.js?v=149";
+import { renderTraining } from "./training.js?v=149";
+import { renderCompressors } from "./compressors.js?v=149";
+import { renderRefs } from "./refs.js?v=149";
+import { renderTechGuide } from "./techguide.js?v=149";
+import { renderAHT } from "./aht.js?v=149";
+import { importSheetBookings } from "./store.js?v=149";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=148";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=149";
 
 const root = $("#root");
 let ME = null;
@@ -91,9 +91,9 @@ function renderPending() {
 /* ---------------- shell ---------------- */
 const NAV = [
   { key: "home", label: "الرئيسية", icon: "M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5" },
-  { key: "bookings", label: "الحجوزات", icon: "M4 6h16M4 12h16M4 18h10" },
-  { key: "wo", label: "أوامر الشغل", icon: "M4 7h16v13H4zM8 7V4h8v3" },
-  { key: "team", label: "الفريق", icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-3.3 3.6-5 8-5s8 1.7 8 5" },
+  { key: "techguide", label: "الأجهزة", icon: "M4 5h16v11H4zM8 20h8M12 16v4" },
+  { key: "search", label: "البحث", icon: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.2-4.2" },
+  { key: "training", label: "التدريب", icon: "M4 6.5 12 3l8 3.5-8 3.5-8-3.5zM6 10v6c0 1.7 2.7 3 6 3s6-1.3 6-3v-6" },
   { key: "more", label: "المزيد", icon: "M12 6h.01M12 12h.01M12 18h.01" }
 ];
 
@@ -144,12 +144,12 @@ async function render() {
     if (page === "coverage") { const v = await renderCoverage(); return root.replaceChildren(shell("more", v)); }
     if (page === "boards") { const v = await renderBoards(); return root.replaceChildren(shell("more", v)); }
     if (page === "refrig") { const v = await renderRefrig(); return root.replaceChildren(shell("more", v)); }
-    if (page === "search") { const v = await renderSearch(); return root.replaceChildren(shell("more", v)); }
+    if (page === "search") { const v = await renderSearch(); return root.replaceChildren(shell("search", v)); }
     if (page === "quality") { const v = await renderQuality(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "training") { const v = await renderTraining(ME); return root.replaceChildren(shell("more", v)); }
+    if (page === "training") { const v = await renderTraining(ME); return root.replaceChildren(shell("training", v)); }
     if (page === "compressors") { const v = await renderCompressors(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "refs") { const v = await renderRefs(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "techguide") { const v = await renderTechGuide(ME); return root.replaceChildren(shell("more", v)); }
+    if (page === "techguide") { const v = await renderTechGuide(ME); return root.replaceChildren(shell("techguide", v)); }
     if (page === "aht") { const v = await renderAHT(); return root.replaceChildren(shell("more", v)); }
     if (page === "custody") {
       if (route[1]) { const v = await renderTechCustody(ME, route[1]); return root.replaceChildren(shell("more", v)); }
@@ -653,5 +653,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=148").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=149").catch(() => {}));
 }
