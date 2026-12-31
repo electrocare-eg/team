@@ -227,3 +227,48 @@ json.dump({"v": 1, "codes": gaps}, open(os.path.join(ROOT, "seed/diag/kb_codes.j
           ensure_ascii=False, separators=(",", ":"))
 written.append(("seed/diag/kb_codes.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_codes.json"))))
 print("kb_codes.json: %d كود بيكمّل الفهرس" % len(gaps))
+
+# منحنيات الحرارة: درجة → مقاومة (وجهد لو موجود). بتتعرض كجدول، مش نص.
+CURVES = []
+def _add_curves(brand, arr, kind):
+    for c in (arr or []):
+        pts = c.get("points") or []
+        if not pts:
+            continue
+        rows = []
+        has_v = False
+        for p in pts:
+            v = p.get("voltage")
+            if v not in (None, ""):
+                has_v = True
+            rows.append([str(p.get("temp", "")), str(p.get("value", "")), "" if v is None else str(v), str(p.get("unit") or "")])
+        CURVES.append({
+            "brand": brand or "", "model": c.get("model") or "", "device": c.get("device") or "",
+            "type": c.get("component_type") or "", "point": c.get("measure_point") or "",
+            "temp_unit": (pts[0].get("temp_unit") or ""), "value_unit": (pts[0].get("unit") or ""),
+            "page": str(c.get("page") or ""), "manual": (c.get("manual") or "").split("/")[-1],
+            "has_voltage": has_v, "points": rows, "source_kind": kind,
+        })
+
+_add_curves("LG", (k.get("lg_values") or {}).get("curves"), "lg")
+_add_curves("", (k.get("visual_values") or {}).get("curves"), "visual")
+json.dump({"v": 1, "curves": CURVES}, open(os.path.join(ROOT, "seed/diag/kb_curves.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written.append(("seed/diag/kb_curves.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_curves.json"))))
+print("kb_curves.json: %d منحنى (%d فيهم جهد)" % (len(CURVES), sum(1 for c in CURVES if c["has_voltage"])))
+
+# فهرس الأكواد: بيتولّد من الباندل نفسه (نفس أعمدة الفهرس القديم) عشان يفضل مطابق للباندل
+IDXF = ["brand", "code", "meaning_ar", "device", "symptom_key", "is_fault", "how_to_exit", "note", "causes", "machine_action", "reset"]
+idx_rows = []
+for c in (k.get("error_codes") or []):
+    idx_rows.append([
+        c.get("brand") or "", c.get("code") or "", c.get("meaning_ar") or "", c.get("device") or "",
+        c.get("symptom_key") or "", 1 if c.get("is_fault") else 0,
+        c.get("how_to_exit") or "", c.get("note") or "", c.get("causes") or [],
+        c.get("machine_action") or "", c.get("reset") or "",
+    ])
+json.dump({"schema": "ELECTROCARE_KB_INDEX", "version": 1, "built_at": k.get("built_at") or "",
+           "note": "فهرس الأكواد — بيتولّد من الباندل", "fields": IDXF, "count": len(idx_rows), "codes": idx_rows},
+          open(os.path.join(ROOT, "seed/diag/kb_index.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+print("kb_index.json: %d كود · %d ماركة" % (len(idx_rows), len({r[0] for r in idx_rows})))

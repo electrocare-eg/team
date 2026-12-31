@@ -1,15 +1,15 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=249";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=249";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=249";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=250";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=250";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=250";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=249", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=250", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -22,17 +22,27 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=249", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=250", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
+}
+
+/* منحنيات الحرارة: درجة → مقاومة (وجهد لو موجود) */
+let KV = null, KV_PROMISE = null;
+function kbCurves() {
+  if (KV) return Promise.resolve(KV);
+  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=250", { cache: "no-store" })
+    .then((r) => r.json()).then((j) => { KV = j; return j; })
+    .catch(() => { KV_PROMISE = null; return null; });
+  return KV_PROMISE;
 }
 
 /* قياسات المكوّنات: بتتحمّل بس لما يكون فيه سبب عنده نوع مكوّن */
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=249", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=250", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -42,7 +52,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=249", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=250", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -71,7 +81,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=249", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=250", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -87,7 +97,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=249", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=250", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -492,9 +502,23 @@ function sameDev(a, b, c) {
   return x === n(b) || (c && x === n(c));
 }
 
+/* جدول المنحنى: درجة · مقاومة · جهد — أرقام زي ما الدليل كتبها، من غير تحويل */
+function openCurve(cv) {
+  const hasV = !!cv.has_voltage;
+  const th = (t) => el("th", { style: "padding:6px 4px;font-size:12px;color:#5b6b7b;font-weight:700;text-align:right;border-bottom:1px solid #e3e9ef" }, t);
+  const td = (t, strong) => el("td", { style: "padding:6px 4px;font-size:13px;text-align:right;border-bottom:1px solid #f0f4f7" + (strong ? ";font-weight:700;color:#0c6b5e" : "") }, el("bdi", { dir: "auto", class: "bidi" }, t));
+  const head = el("tr", {}, th("درجة (" + (cv.temp_unit || "") + ")"), th("مقاومة (" + (cv.value_unit || "") + ")"), hasV ? th("جهد (V)") : null);
+  const rows = cv.points.map((p) => el("tr", {}, td(p[0]), td(p[1], true), hasV ? td(p[2]) : null));
+  openSheet("منحنى حرارة", [cv.brand, cv.model, cv.type, cv.page ? "ص " + cv.page : ""].filter(Boolean).join(" · "), () =>
+    el("div", { style: "overflow-x:auto" },
+      el("table", { style: "width:100%;border-collapse:collapse" }, el("thead", {}, head), el("tbody", {}, ...rows)),
+      cv.manual ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, "الدليل: " + cv.manual) : null));
+}
+
 export async function renderDiagComponents(devKey) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const e = await kbExtra();
+  const CURVES = ((await kbCurves()) || {}).curves || [];
   const S = e ? e.S : (() => "");
   const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
   const lib = (e && e.component_library && e.component_library.components) || [];
@@ -581,6 +605,18 @@ export async function renderDiagComponents(devKey) {
       const basis = pl.evidence ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "الأساس: " + pl.evidence)) : null;
       return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px;border-right:4px solid #b98a00;background:#fffdf6" }, head, warn, ...valLines, evid, basis);
     });
+    const myCurves = CURVES.filter((c) => {
+      const a = norm(c.model), b = norm(model);
+      return a && b && (a === b || b.includes(a) || a.includes(b));
+    });
+    const curveCards = myCurves.length ? [el("div", { class: "t-section", style: "margin:22px 0 10px" }, "منحنيات الحرارة — من دليل الموديل")] : [];
+    for (const cv of myCurves) {
+      curveCards.push(el("div", { class: "ds-card", style: "padding:16px;margin-bottom:10px" },
+        el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, cv.type + (cv.point ? " · " + cv.point : ""))),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, el("bdi", { dir: "auto", class: "bidi" },
+          arNum(cv.points.length) + " نقطة · " + (cv.value_unit || "") + (cv.has_voltage ? " + جهد" : "") + (cv.page ? " · ص " + cv.page : ""))),
+        el("button", { class: "btn sm primary", style: "margin-top:10px", onclick: () => openCurve(cv) }, "افتح الجدول")));
+    }
     out.replaceChildren(
       el("div", { class: "row", style: "gap:8px;align-items:center;margin:14px 0 10px" },
         el("button", { class: "btn sm ghost", onclick: () => { out.replaceChildren(); searchWrap.hidden = false; drawList(""); } }, "رجوع"),
@@ -592,6 +628,7 @@ export async function renderDiagComponents(devKey) {
         al.service_manual_note ? el("div", { class: "t-meta", style: "margin-top:4px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, al.service_manual_note)) : null) : null,
       el("div", { class: "t-section", style: "margin:6px 0 10px" }, "قايمة المكوّنات — من دليل الموديل"),
       ...compCards,
+      ...curveCards,
       (pls.length && !pls.some((pl) => pl.display_section_ar)) ? el("div", { class: "t-section", style: "margin:22px 0 10px" }, "قيم المنصة اللي الموديل ده بيستخدمها") : null,
       ...platCards);
   };

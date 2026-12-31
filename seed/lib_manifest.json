@@ -126,7 +126,7 @@
   },
   {
    "path": "./seed/diag/diag/ch.json",
-   "bytes": 22639
+   "bytes": 22707
   },
   {
    "path": "./seed/diag/diag/coffee.json",
@@ -134,7 +134,7 @@
   },
   {
    "path": "./seed/diag/diag/cooker_gas.json",
-   "bytes": 30723
+   "bytes": 30753
   },
   {
    "path": "./seed/diag/diag/oven_electric.json",
@@ -146,7 +146,7 @@
   },
   {
    "path": "./seed/diag/diag/hob.json",
-   "bytes": 26878
+   "bytes": 26938
   },
   {
    "path": "./seed/diag/diag/dw.json",
@@ -198,15 +198,15 @@
   },
   {
    "path": "./seed/diag/diag/mw.json",
-   "bytes": 23174
+   "bytes": 23241
   },
   {
    "path": "./seed/diag/diag/tv.json",
-   "bytes": 21131
+   "bytes": 21258
   },
   {
    "path": "./seed/diag/diag/vc.json",
-   "bytes": 10737
+   "bytes": 10776
   },
   {
    "path": "./seed/diag/diag/front.json",
@@ -222,7 +222,7 @@
   },
   {
    "path": "./seed/diag/diag/wc.json",
-   "bytes": 25094
+   "bytes": 25131
   },
   {
    "path": "./seed/diag/kb_causes.json",
@@ -230,8 +230,8 @@
   },
   {
    "path": "./seed/diag/kb_measure.json",
-   "bytes": 340999
+   "bytes": 438093
   }
  ],
- "total_bytes": 42924994
+ "total_bytes": 43022516
 }
