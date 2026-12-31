@@ -1,11 +1,11 @@
 /* دليلك الفني — مقالات تيست مود من ctecnhician (غسالات وثلاجات) بالنص والصور ونص الصور المستخرج.
    كل حاجة من المصدر؛ نص الصورة مكتوب إنه OCR مستخرج مش تعديل يدوي. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=129";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=130";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/testmode.json?v=129");
+  const r = await fetch("./seed/testmode.json?v=130");
   DATA = await r.json();
   return DATA;
 }
@@ -37,11 +37,22 @@ function openPost(p) {
     ...(p.images || []).map((im, i) => el("div", { class: "card" },
       el("div", { class: "tiny", style: "font-weight:700;margin-bottom:6px" }, "صورة " + arNum(i + 1)),
       el("img", { src: "./" + im.f, alt: "صورة " + (i + 1), loading: "lazy", style: "width:100%;border-radius:10px;background:#eef2f6" }),
-      im.ocr
+      im.d
         ? el("div", { style: "margin-top:8px" },
-            el("div", { class: "tiny", style: "font-weight:700;color:#0f7a5a" }, "نص الصورة"),
-            el("div", { class: "tiny", style: "white-space:pre-wrap;line-height:1.6;margin-top:4px" }, im.ocr))
-        : el("div", { class: "tiny", style: "margin-top:6px;color:#9a6200" }, "نص الصورة لسه مستخرجش — الصورة نفسها هي المرجع.")))
+            el("div", { class: "row between" },
+              el("div", { class: "tiny", style: "font-weight:700;color:#0f7a5a" }, "وصف القطعة"),
+              im.d.section ? el("span", { class: "pill" }, im.d.section) : null),
+            el("div", { class: "tiny", style: "font-weight:700;margin-top:6px" }, im.d.title || ""),
+            ...[["النوع", im.d.type], ["عدد الأطراف", im.d.pins], ["ألوان الأسلاك", im.d.colors],
+                ["ترتيب الأطراف", im.d.order], ["الكتابة الظاهرة", im.d.text], ["ملاحظة فنية", im.d.note]]
+              .filter(([, v]) => v).map(([k, v]) => el("div", { style: "margin-top:4px" },
+                el("div", { class: "tiny", style: "color:#5c6b7a;font-weight:700" }, k),
+                el("div", { class: "tiny", style: "line-height:1.6" }, v))))
+        : im.ocr
+          ? el("div", { style: "margin-top:8px" },
+              el("div", { class: "tiny", style: "font-weight:700;color:#0f7a5a" }, "نص الصورة"),
+              el("div", { class: "tiny", style: "white-space:pre-wrap;line-height:1.6;margin-top:4px" }, im.ocr))
+          : el("div", { class: "tiny", style: "margin-top:6px;color:#9a6200" }, "نص الصورة لسه مستخرجش — الصورة نفسها هي المرجع.")))
   ));
 }
 
@@ -62,7 +73,8 @@ export async function renderTechGuide(ME) {
     const nq = nAr(q);
     if (nq) {
       list = posts.filter((p) => nAr(p.title).includes(nq) || nAr(p.text).includes(nq) ||
-        (p.images || []).some((im) => nAr(im.ocr).includes(nq)));
+        (p.images || []).some((im) => nAr(im.ocr).includes(nq) ||
+          (im.d && nAr(Object.values(im.d).join(" ")).includes(nq))));
     }
 
     const brandSel = el("select", {});
