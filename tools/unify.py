@@ -120,6 +120,25 @@ def main():
         bucket = extra["devices"] if target in extra["devices"] or target not in ("إلكترونيات ولوحات تحكم", "مكونات وأساسيات التبريد") else extra["standalone"]
         slot(bucket, target, typ).append({"kind": "quiz", "title": "بنك أسئلة " + cat, "count": qcount[cat], "route": "#/training"})
 
+
+    # فريزر عرض AHT — بيانات المصنع والوحدة المصوّرة
+    try:
+        aht = json.load(open("seed/display_freezer.json", encoding="utf-8"))
+        models = sum(len(f.get("models") or []) for f in aht.get("families") or [])
+        slot(extra["devices"], "فريزر عرض", "بيانات ومواصفات").append(
+            {"kind": "guide", "title": "بيانات AHT — %d موديل (MALTA/PARIS/MANHATTAN/IBIZA) + لوحة MALTA 145 AD" % models,
+             "count": models, "route": "#/aht"})
+        slot(extra["devices"], "فريزر عرض", "الضاغطات").append(
+            {"kind": "guide", "title": "ضاغطات R290 (SC12CNX / SC15CNX / SC18CNX / SC21CNX.2)",
+             "count": len((aht.get("compressors_r290") or {}).get("items") or []), "route": "#/aht"})
+        slot(extra["devices"], "فريزر عرض", "الكنترولر والإعدادات").append(
+            {"kind": "guide", "title": "كنترولر AHT — أزرار وإذابة وأكواد",
+             "count": len((aht.get("controller") or {}).get("error_codes") or []), "route": "#/aht"})
+        slot(extra["devices"], "فريزر عرض", "الأعطال والإصلاح").append(
+            {"kind": "guide", "title": "أعطال فريزر العرض بأعراضها وخطوات الفحص",
+             "count": len(aht.get("common_faults") or []), "route": "#/aht"})
+    except FileNotFoundError:
+        pass
     out = {"meta": extra["meta"], "devices": {}, "standalone": {}, "counts": {}}
     for scope in ("devices", "standalone"):
         for dev, types in extra[scope].items():

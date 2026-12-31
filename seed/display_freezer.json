@@ -1,0 +1,1497 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-31",
+  "brand": "AHT Cooling Systems GmbH (member of DAIKIN group)",
+  "device": {
+    "id": "display-freezer-aht",
+    "name_ar": "فريزر عرض / تجميد تجاري",
+    "name_en": "Commercial display freezer (chest freezer, plug-in)",
+    "family_requested": "ALTA / PARIS / MALTA / MANHATTAN / IBIZA",
+    "category": "أجهزة العرض التجارية — فريزر أفقي بغطاء زجاجي منزلق (Truhe)",
+    "sibling_categories_not_covered": [
+      "خزانة عرض علوية (Überbauschrank) = خط KINLEY في AHT — جهاز مختلف، غير مشمول هنا",
+      "ثلاجة عرض رأسية / رفوف مبردة (Kühlregal) = خطوط VENTO / BOREA — غير مشمولة هنا"
+    ],
+    "notes_ar": "كل موديلات هذه العائلات أجهزة Plug-in: الضاغط والكوندنسر داخل جسم الجهاز، بدون وحدة خارجية وبدون لحام مواسير في الموقع. الغاز R290 (بروبان) في كل الموديلات الحالية."
+  },
+  "verified_field_unit": {
+    "identity_confidence": "high",
+    "plate_text_as_read": "«ALTA 145(-)AD» — الحرف الأول مقطوع من الصورة",
+    "identification_ar": "الجهاز في الصور هو MALTA 145 (-) AD. كلمة ALTA على لوحة البيانات مقطوعة من يسار الصورة: نفس القطع حذف «S» من «Serienr.» فظهرت «erialnr». وكود الطراز على اللوحة B 862N مسجَّل في وثائق AHT لموديل MALTA 145، والسعة الصافية على اللوحة 370 dm³ تطابق MALTA 145 (371 لتر صافي). وليس هناك عائلة باسم ALTA في كتالوج AHT.",
+    "model": "MALTA 145 (-) AD",
+    "type_code": "B 862N",
+    "serial": "283472 00000962",
+    "provenance": "صورة ميدانية (لوحة البيانات) + مطابقة مع وثائق المصنع",
+    "plate": {
+      "voltage": "220-240 V / 50 Hz",
+      "power_w": 450,
+      "current_a": 2.8,
+      "energy_kwh_24h": 8.5,
+      "fuse_a": 16,
+      "climate_class": "3 (25 °C / 60 % rH)",
+      "refrigerant": "R290",
+      "charge_g": 80,
+      "net_content_dm3": 370,
+      "light_w": 50,
+      "light_a": 0.21,
+      "protection_class": null,
+      "made_in": "Austria"
+    },
+    "compressor_found": {
+      "brand": "Danfoss (Secop)",
+      "model": "SC15CNX",
+      "code": "104H · 592RMYN1",
+      "refrigerant": "R290",
+      "serial_visible": "856…",
+      "provenance": "صورة ميدانية (ملصق الضاغط)"
+    },
+    "controller_found": {
+      "brand": "AHT",
+      "buttons": [
+        "SET",
+        "MAN. DEFROST",
+        "STANDBY",
+        "+",
+        "-"
+      ],
+      "display_reading": "-5.0 °C",
+      "note_ar": "القراءة −5.0 °م على فريزر هدفه −18 إلى −23 °م: إما الجهاز في بداية التشغيل/بعد إذابة، أو عطل تبريد أو ضبط خاطئ. لازم قياس فعلي قبل الحكم.",
+      "provenance": "صورة ميدانية (لوحة الكنترولر)"
+    },
+    "plate_vs_datasheet": [
+      "لوحة الجهاز: 450 W / 2.8 A / 8.5 kWh/24h — داتاشيت MALTA 145 نسخة R290 متغيرة السرعة (VS): 440 W / 2.8 A / 5.6 kWh/24h. الفرق في استهلاك الطاقة يعني أن الجهاز في الصورة نسخة R290 بضاغط ثابت السرعة (غير VS)، وهي نسخة سابقة/أخرى من نفس الموديل.",
+      "لوحة الجهاز: إضاءة 50 W — الداتاشيت الحالي لموديل 145 يذكر 24 W LED. نسخة أقدم/مختلفة.",
+      "لوحة الجهاز: R290 بمقدار 80 g — مطابق تمامًا لداتاشيت MALTA 145 (80 g)."
+    ]
+  },
+  "families": [
+    {
+      "id": "malta",
+      "name": "MALTA",
+      "name_ar": "مالطا",
+      "type": "فريزر أفقي (جزيرة) — وصول وتحميل من الأربع جهات، غطاء زجاجي منزلق مقوّس",
+      "sizes": [
+        "145",
+        "185"
+      ],
+      "usage": "تجميد (-) ونسخة عالمية (U) للتبريد والتجميد",
+      "temp_ranges_c": {
+        "freezing": [
+          -23,
+          -18
+        ],
+        "cooling_U": [
+          3,
+          15
+        ],
+        "meat_U": [
+          0,
+          2
+        ]
+      },
+      "ambient_c": [
+        16,
+        25
+      ],
+      "climate_class": "3",
+      "refrigerant": "R290 (نسخ قديمة R404A موجودة في السوق)",
+      "notes_ar": "الأكثر انتشارًا في السوبر ماركت المصري المستعمل. المساحة 0.73 م² عرض للموديل 145.",
+      "models": [
+        {
+          "model": "MALTA 145 (-) AD",
+          "type_code": "B 822N / B 862N",
+          "gross_l": 555,
+          "net_l": 371,
+          "tda_m2": 0.73,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 80,
+          "power_w": 440,
+          "light_w": 24,
+          "current_a": 2.8,
+          "fuse_a": 16,
+          "energy_kwh_24h": 5.6,
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1456,
+            "D": 855,
+            "H_front": 770,
+            "H_rear": 833,
+            "L_inner": 1328,
+            "D_inner": 723
+          },
+          "weight_net_kg": 103,
+          "weight_gross_kg": 110,
+          "compressor": null,
+          "source_ids": [
+            "S2",
+            "S5",
+            "S16"
+          ]
+        },
+        {
+          "model": "MALTA 145 (U) AD",
+          "type_code": "B 822N / B 862N",
+          "gross_l": 555,
+          "net_l_by_mode": {
+            "cooling": 348,
+            "meat": 241,
+            "freezing": 331
+          },
+          "tda_m2": 0.73,
+          "temp_c": {
+            "cooling": [
+              3,
+              15
+            ],
+            "meat": [
+              0,
+              2
+            ],
+            "freezing": [
+              -23,
+              -18
+            ]
+          },
+          "refrigerant": "R290",
+          "charge_g": 80,
+          "power_w": 440,
+          "light_w": 24,
+          "current_a": 2.8,
+          "fuse_a": 16,
+          "energy_kwh_24h_by_mode": {
+            "cooling": 1.2,
+            "meat": 2.4,
+            "freezing": 5.6
+          },
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1456,
+            "D": 855,
+            "H_front": 770,
+            "H_rear": 833
+          },
+          "weight_net_kg": 117,
+          "weight_gross_kg": 125,
+          "compressor": null,
+          "source_ids": [
+            "S2",
+            "S5"
+          ]
+        },
+        {
+          "model": "MALTA 185 (-) AD",
+          "type_code": "B 828N",
+          "gross_l": 754,
+          "net_l": 500,
+          "tda_m2": 0.99,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 90,
+          "power_w": 450,
+          "light_w": 33,
+          "current_a": 2.8,
+          "fuse_a": 16,
+          "energy_kwh_24h": 6.1,
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1851,
+            "D": 855,
+            "H_front": 770,
+            "H_rear": 833,
+            "L_inner": 1723,
+            "D_inner": 723
+          },
+          "weight_net_kg": 122,
+          "weight_gross_kg": 132,
+          "compressor": null,
+          "source_ids": [
+            "S2",
+            "S5"
+          ]
+        },
+        {
+          "model": "MALTA 185 (U) AD",
+          "type_code": "B 828N",
+          "gross_l": 754,
+          "net_l_by_mode": {
+            "cooling": 483,
+            "meat": 336,
+            "freezing": 461
+          },
+          "tda_m2": 0.99,
+          "temp_c": {
+            "cooling": [
+              3,
+              15
+            ],
+            "meat": [
+              0,
+              2
+            ],
+            "freezing": [
+              -23,
+              -18
+            ]
+          },
+          "refrigerant": "R290",
+          "charge_g": 90,
+          "power_w": 450,
+          "light_w": 33,
+          "current_a": 2.8,
+          "fuse_a": 16,
+          "energy_kwh_24h_by_mode": {
+            "cooling": 1.4,
+            "meat": 2.7,
+            "freezing": 6.1
+          },
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1851,
+            "D": 855,
+            "H_front": 770,
+            "H_rear": 833
+          },
+          "weight_net_kg": 131,
+          "weight_gross_kg": 141,
+          "compressor": null,
+          "source_ids": [
+            "S2",
+            "S5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "name": "PARIS",
+      "name_ar": "باريس",
+      "type": "فريزر أفقي بغطاء زجاجي منزلق مقوّس (بانورامي) — الأكثر مبيعًا، يُركَّب فردي أو صف أو جزيرة",
+      "sizes": [
+        "145",
+        "185",
+        "210",
+        "250",
+        "175 / EC 180 / EC 185 (نسخ بأطوال أخرى)"
+      ],
+      "usage": "تجميد (-) ونسخة عالمية (U)",
+      "temp_ranges_c": {
+        "freezing": [
+          -23,
+          -18
+        ],
+        "cooling_U": [
+          3,
+          15
+        ],
+        "meat_U": [
+          0,
+          2
+        ]
+      },
+      "ambient_c": [
+        16,
+        25
+      ],
+      "climate_class": "3",
+      "refrigerant": "R290",
+      "notes_ar": "أكثر موديل موثّق في وثائق AHT. نسخة (U) تعمل في ثلاث مناطق حرارة بضغطة برمجة A1–A4.",
+      "models": [
+        {
+          "model": "PARIS 145 (-) AD",
+          "type_code": "B 823N",
+          "gross_l": 608,
+          "net_l": 425,
+          "tda_m2": 0.82,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 80,
+          "power_w": 320,
+          "light_w": 36,
+          "current_a": 1.6,
+          "fuse_a": 16,
+          "energy_kwh_24h": 5.3,
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1457,
+            "D": 853,
+            "H_front": 770,
+            "H_rear": 833,
+            "L_inner": 1328,
+            "D_inner": 723
+          },
+          "weight_net_kg": 95,
+          "weight_gross_kg": 101,
+          "compressor": null,
+          "source_ids": [
+            "S1",
+            "S5",
+            "S12"
+          ]
+        },
+        {
+          "model": "PARIS 145 (U) AD",
+          "type_code": "B 823N",
+          "gross_l": 608,
+          "net_l_by_mode": {
+            "cooling": 401,
+            "meat": 260,
+            "freezing": 383
+          },
+          "tda_m2": 0.82,
+          "temp_c": {
+            "cooling": [
+              3,
+              15
+            ],
+            "meat": [
+              0,
+              2
+            ],
+            "freezing": [
+              -23,
+              -18
+            ]
+          },
+          "refrigerant": "R290",
+          "charge_g": 80,
+          "power_w": 320,
+          "light_w": 36,
+          "current_a": 1.6,
+          "fuse_a": 16,
+          "energy_kwh_24h_by_mode": {
+            "cooling": 1.8,
+            "meat": 3.1,
+            "freezing": 5.3
+          },
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1457,
+            "D": 853,
+            "H_front": 770,
+            "H_rear": 833
+          },
+          "weight_net_kg": 104,
+          "weight_gross_kg": 110,
+          "compressor": null,
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "model": "PARIS 185 (-) AD",
+          "type_code": "B 824N / B 827N",
+          "gross_l": 800,
+          "net_l": 571,
+          "tda_m2": 1.02,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 90,
+          "power_w": 400,
+          "light_w": 41,
+          "current_a": 1.8,
+          "fuse_a": 16,
+          "energy_kwh_24h": 6.1,
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1854,
+            "D": 853,
+            "H_front": 770,
+            "H_rear": 833,
+            "L_inner": 1723,
+            "D_inner": 723
+          },
+          "weight_net_kg": 120,
+          "weight_gross_kg": 130,
+          "compressor": null,
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "model": "PARIS 185 (U) AD",
+          "type_code": "B 824N / B 827N",
+          "gross_l": 800,
+          "net_l_by_mode": {
+            "cooling": 552,
+            "meat": 361,
+            "freezing": 529
+          },
+          "tda_m2": 1.02,
+          "temp_c": {
+            "cooling": [
+              3,
+              15
+            ],
+            "meat": [
+              0,
+              2
+            ],
+            "freezing": [
+              -23,
+              -18
+            ]
+          },
+          "refrigerant": "R290",
+          "charge_g": 90,
+          "power_w": 400,
+          "light_w": 41,
+          "current_a": 1.8,
+          "fuse_a": 16,
+          "energy_kwh_24h_by_mode": {
+            "cooling": 2.1,
+            "meat": 3.3,
+            "freezing": 6.1
+          },
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 1854,
+            "D": 853,
+            "H_front": 770,
+            "H_rear": 833
+          },
+          "weight_net_kg": 129,
+          "weight_gross_kg": 139,
+          "compressor": null,
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "model": "PARIS 210 (-) AD",
+          "type_code": "B 825N",
+          "gross_l": 931,
+          "net_l": 664,
+          "tda_m2": 1.24,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 100,
+          "power_w": 400,
+          "light_w": 52,
+          "current_a": 1.8,
+          "fuse_a": 16,
+          "energy_kwh_24h": 6.3,
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 2102,
+            "D": 853,
+            "H_front": 770,
+            "H_rear": 833,
+            "L_inner": 1973,
+            "D_inner": 723
+          },
+          "weight_net_kg": 136,
+          "weight_gross_kg": 147,
+          "compressor": null,
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "model": "PARIS 210 (U) AD",
+          "type_code": "B 825N",
+          "gross_l": 931,
+          "net_l_by_mode": {
+            "cooling": 648,
+            "meat": 425,
+            "freezing": 622
+          },
+          "tda_m2": 1.24,
+          "temp_c": {
+            "cooling": [
+              3,
+              15
+            ],
+            "meat": [
+              0,
+              2
+            ],
+            "freezing": [
+              -23,
+              -18
+            ]
+          },
+          "refrigerant": "R290",
+          "charge_g": 100,
+          "power_w": 400,
+          "light_w": 52,
+          "current_a": 1.8,
+          "fuse_a": 16,
+          "energy_kwh_24h_by_mode": {
+            "cooling": 2.3,
+            "meat": 3.5,
+            "freezing": 6.3
+          },
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 2102,
+            "D": 853,
+            "H_front": 770,
+            "H_rear": 833
+          },
+          "weight_net_kg": 145,
+          "weight_gross_kg": 156,
+          "compressor": null,
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "model": "PARIS 250 (-) AD",
+          "type_code": "B 826N",
+          "gross_l": 1131,
+          "net_l": 812,
+          "tda_m2": 1.51,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 110,
+          "power_w": 450,
+          "light_w": 62,
+          "current_a": 2.0,
+          "fuse_a": 16,
+          "energy_kwh_24h": 6.9,
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 2502,
+            "D": 853,
+            "H_front": 770,
+            "H_rear": 833,
+            "L_inner": 2373,
+            "D_inner": 723
+          },
+          "weight_net_kg": 155,
+          "weight_gross_kg": 166,
+          "compressor": null,
+          "source_ids": [
+            "S1",
+            "S5"
+          ]
+        },
+        {
+          "model": "PARIS 175 / EC 180 / EC 185",
+          "type_code": "B 824N",
+          "gross_l": null,
+          "net_l": null,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "dims_mm": {
+            "PARIS 175": {
+              "L": 1752,
+              "D": 853,
+              "H_front": 770,
+              "H_rear": 833
+            },
+            "PARIS EC 180": {
+              "L": 1799,
+              "D": 853
+            },
+            "PARIS EC 185": {
+              "L": 1854,
+              "D": 853
+            }
+          },
+          "weight_max_kg": {
+            "PARIS 175": 130,
+            "PARIS EC 180": 135,
+            "PARIS EC 185": 140
+          },
+          "data_status": "أبعاد ووزن من كتالوج AHT؛ السعة والقدرة غير منشورة في الوثائق المتاحة — null",
+          "compressor": null,
+          "source_ids": [
+            "S5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manhattan",
+      "name": "MANHATTAN",
+      "name_ar": "مانهاتن",
+      "type": "فريزر أفقي بغطاء زجاجي منزلق مقسوم طوليًا (فتح من الجهتين)",
+      "sizes": [
+        "XL 175",
+        "XL 210"
+      ],
+      "usage": "تجميد (-) ونسخة عالمية (U)",
+      "temp_ranges_c": {
+        "freezing": [
+          -23,
+          -18
+        ],
+        "cooling_U": [
+          3,
+          15
+        ],
+        "meat_U": [
+          0,
+          2
+        ]
+      },
+      "ambient_c": [
+        16,
+        25
+      ],
+      "climate_class": "3",
+      "refrigerant": "R290",
+      "notes_ar": "أكبر عمقًا من PARIS (995 مم بدل 853) وارتفاع 910 مم.",
+      "models": [
+        {
+          "model": "MANHATTAN XL 175 (-) AD",
+          "type_code": "B 849N",
+          "gross_l": 992,
+          "net_l": 643,
+          "tda_m2": 1.44,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 100,
+          "power_w": 400,
+          "light_w": 43,
+          "current_a": 3.0,
+          "fuse_a": 16,
+          "energy_kwh_24h": 6.2,
+          "noise_db": 43.3,
+          "dims_mm": {
+            "L": 1753,
+            "D": 995,
+            "H_front": 804,
+            "H_rear": 910,
+            "L_inner": 1623,
+            "D_inner": 863
+          },
+          "weight_net_kg": 130,
+          "weight_gross_kg": 141,
+          "compressor": null,
+          "source_ids": [
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "model": "MANHATTAN XL 175 (U) AD",
+          "type_code": "B 849N",
+          "gross_l": 992,
+          "net_l_by_mode": {
+            "cooling": 630,
+            "meat": 402,
+            "freezing": 605
+          },
+          "tda_m2": 1.44,
+          "temp_c": {
+            "cooling": [
+              3,
+              15
+            ],
+            "meat": [
+              0,
+              2
+            ],
+            "freezing": [
+              -23,
+              -18
+            ]
+          },
+          "refrigerant": "R290",
+          "charge_g": 100,
+          "power_w": 400,
+          "light_w": 43,
+          "current_a": 3.0,
+          "fuse_a": 16,
+          "energy_kwh_24h_by_mode": {
+            "cooling": 2.9,
+            "meat": 3.2,
+            "freezing": 6.2
+          },
+          "noise_db": 43.3,
+          "dims_mm": {
+            "L": 1753,
+            "D": 995,
+            "H_front": 804,
+            "H_rear": 910
+          },
+          "weight_net_kg": 139,
+          "weight_gross_kg": 150,
+          "compressor": null,
+          "source_ids": [
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "model": "MANHATTAN XL 210 (-) AD",
+          "type_code": "B 847N",
+          "gross_l": 1221,
+          "net_l": 817,
+          "tda_m2": 1.75,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 110,
+          "power_w": 420,
+          "light_w": 39,
+          "current_a": 3.8,
+          "fuse_a": 16,
+          "energy_kwh_24h": 6.4,
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 2103,
+            "D": 995,
+            "H_front": 804,
+            "H_rear": 910,
+            "L_inner": 1973,
+            "D_inner": 863
+          },
+          "weight_net_kg": 145,
+          "weight_gross_kg": 156,
+          "compressor": null,
+          "source_ids": [
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "model": "MANHATTAN XL 210 (U) AD",
+          "type_code": "B 847N",
+          "gross_l": 1221,
+          "net_l_by_mode": {
+            "cooling": 799,
+            "meat": 513,
+            "freezing": 768
+          },
+          "tda_m2": 1.75,
+          "temp_c": {
+            "cooling": [
+              3,
+              15
+            ],
+            "meat": [
+              0,
+              2
+            ],
+            "freezing": [
+              -23,
+              -18
+            ]
+          },
+          "refrigerant": "R290",
+          "charge_g": 110,
+          "power_w": 420,
+          "light_w": 39,
+          "current_a": 3.8,
+          "fuse_a": 16,
+          "energy_kwh_24h_by_mode": {
+            "cooling": 3.2,
+            "meat": 3.5,
+            "freezing": 6.4
+          },
+          "noise_db": 43.6,
+          "dims_mm": {
+            "L": 2103,
+            "D": 995,
+            "H_front": 804,
+            "H_rear": 910
+          },
+          "weight_net_kg": 154,
+          "weight_gross_kg": 165,
+          "compressor": null,
+          "source_ids": [
+            "S3",
+            "S5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibiza",
+      "name": "IBIZA",
+      "name_ar": "إيبيزا",
+      "type": "فريزر أفقي منخفض الارتفاع بزجاج من أربع جهات (وصول كامل من كل الاتجاهات)",
+      "sizes": [
+        "100",
+        "145",
+        "210"
+      ],
+      "usage": "تجميد (-) أساسًا، ونسخ (U) موجودة",
+      "temp_ranges_c": {
+        "freezing": [
+          -23,
+          -18
+        ]
+      },
+      "ambient_c": [
+        16,
+        25
+      ],
+      "climate_class": "3",
+      "refrigerant": "R290",
+      "notes_ar": "أقل ارتفاعًا (925 مم) وغطاء زجاجي قابل للقفل. مناسب للعرض في الممرات الضيقة.",
+      "models": [
+        {
+          "model": "IBIZA 100 (-)",
+          "type_code": "B 839N",
+          "gross_l": 420,
+          "net_l": 228,
+          "tda_m2": 0.52,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 70,
+          "power_w": 350,
+          "light_w": 30,
+          "current_a": 2.4,
+          "fuse_a": 16,
+          "energy_kwh_24h": 4.5,
+          "noise_db": 43.8,
+          "dims_mm": {
+            "L": 1000,
+            "D": 851,
+            "H_front": 900,
+            "H_rear": 925,
+            "L_inner": 872,
+            "D_inner": 723,
+            "H_inner": 743
+          },
+          "weight_net_kg": 78,
+          "weight_gross_kg": 86,
+          "compressor": null,
+          "source_ids": [
+            "S4",
+            "S5"
+          ]
+        },
+        {
+          "model": "IBIZA 145 (-)",
+          "type_code": "B 839N",
+          "gross_l": 669,
+          "net_l": 382,
+          "tda_m2": 0.82,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 100,
+          "power_w": 400,
+          "light_w": 45,
+          "current_a": 3.5,
+          "fuse_a": 16,
+          "energy_kwh_24h": 5.5,
+          "noise_db": 43.8,
+          "dims_mm": {
+            "L": 1456,
+            "D": 851,
+            "H_front": 900,
+            "H_rear": 925,
+            "L_inner": 1328,
+            "D_inner": 723,
+            "H_inner": 743
+          },
+          "weight_net_kg": 101,
+          "weight_gross_kg": 108,
+          "compressor": null,
+          "source_ids": [
+            "S4",
+            "S5"
+          ]
+        },
+        {
+          "model": "IBIZA 210 (-)",
+          "type_code": "B 839N",
+          "gross_l": 1022,
+          "net_l": 566,
+          "tda_m2": 1.19,
+          "temp_c": [
+            -23,
+            -18
+          ],
+          "refrigerant": "R290",
+          "charge_g": 130,
+          "power_w": null,
+          "light_w": null,
+          "current_a": null,
+          "fuse_a": 16,
+          "energy_kwh_24h": 5.7,
+          "noise_db": 44,
+          "dims_mm": {
+            "L": 2100,
+            "D": 851,
+            "H_front": 900,
+            "H_rear": 925
+          },
+          "weight_max_kg": 155,
+          "data_status": "السعة والاستهلاك والغاز من قاعدة بيانات topten (موديل U LDHF، تصنيف C، مناخ 3) — ليست من داتاشيت المصنع؛ القدرة والأمبير غير متاحة",
+          "compressor": null,
+          "source_ids": [
+            "S5",
+            "S17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alta",
+      "name": "ALTA",
+      "name_ar": "ألتا",
+      "type": "غير مؤكد — لا وجود لعائلة بهذا الاسم في كتالوج AHT",
+      "sizes": [],
+      "usage": "غير مؤكد",
+      "temp_ranges_c": {},
+      "refrigerant": null,
+      "models": [],
+      "status": "not_found",
+      "finding_ar": "تم البحث في: خريطة موقع aht.at (كل صفحات المنتجات)، كتيّب الملحق «Beiblatt» بـ84 صفحة (كل الموديلات والأكواد)، كتالوجات PARIS/MALTA/MANHATTAN/IBIZA/MIAMI/ATHEN، وبحث وب عام بعدة لغات — لا يوجد خط إنتاج اسمه ALTA. الكلمة على لوحة الجهاز في الصور مقطوعة من اليسار (نفس القطع حذف حرف S من Serienr.)، والجهاز هو MALTA 145 (-) AD بدليل كود الطراز B 862N والسعة الصافية 370 dm³ وغاز R290 بمقدار 80 g.",
+      "recommendation_ar": "لو مازال هناك جهاز آخر مكتوب عليه ALTA فعلاً، ابعت صورة كاملة للوحة البيانات (بدون قطع) وأراجعها.",
+      "source_ids": [
+        "S19",
+        "S5",
+        "S16"
+      ]
+    }
+  ],
+  "compressors_r290": {
+    "note_ar": "كل الأرقام من داتاشيت Secop الرسمي (نسخة 10/2026 و12/2026). القدرة عند شروط ASHRAE LBP: تبخير −23.3 °م / تكثيف 54.4 °م / 32 °م سحب. مقاومة الملفات تُقاس بالأفوميتر بين الأطراف (بارد).",
+    "units": {
+      "capacity_w": "W",
+      "current_a": "A",
+      "resistance_ohm": "Ω",
+      "displacement_cm3": "cm³",
+      "weight_kg": "kg"
+    },
+    "items": [
+      {
+        "model": "SC12CNX",
+        "code": "104H8265",
+        "displacement_cm3": 12.87,
+        "capacity_lbp_w": 476,
+        "power_input_w": 362,
+        "current_at_rating_a": 1.86,
+        "rla_a": 4.3,
+        "lra_a": 23.4,
+        "run_cap_uf": 5,
+        "start_cap_uf": 40,
+        "motor": "CSCR",
+        "winding_main_ohm": 7.19,
+        "winding_aux_ohm": 27.23,
+        "oil": "POE 32 cSt",
+        "oil_ml": 506,
+        "weight_kg": 13.1,
+        "refrigerant_charge_limit_g": 150,
+        "use_ar": "الفريزرات الصغيرة/المتوسطة (فئة IBIZA 100 والقريبة)",
+        "source_ids": [
+          "S9"
+        ]
+      },
+      {
+        "model": "SC15CNX",
+        "code": "104H8565",
+        "displacement_cm3": 15.28,
+        "capacity_lbp_w": 599,
+        "power_input_w": 441,
+        "current_at_rating_a": 2.16,
+        "rla_a": 3.1,
+        "lra_a": 16.2,
+        "run_cap_uf": 10,
+        "start_cap_uf": 80,
+        "motor": "CSCR",
+        "winding_main_ohm": 5.13,
+        "winding_aux_ohm": 13.51,
+        "oil": "POE 32 cSt",
+        "oil_ml": 506,
+        "weight_kg": 13.1,
+        "refrigerant_charge_limit_g": 150,
+        "use_ar": "الضاغط الموجود فعليًا في الجهاز المصوَّر (MALTA 145 AD) — وأكثر ضاغط انتشارًا في فريزرات العرض 145/185",
+        "source_ids": [
+          "S8"
+        ]
+      },
+      {
+        "model": "SC18CNX",
+        "code": "104H8865",
+        "displacement_cm3": 17.69,
+        "capacity_lbp_w": 730,
+        "power_input_w": 536,
+        "current_at_rating_a": 2.72,
+        "rla_a": null,
+        "lra_a": null,
+        "run_cap_uf": 10,
+        "start_cap_uf": 80,
+        "motor": "CSCR",
+        "winding_main_ohm": 4.6,
+        "winding_aux_ohm": 17.8,
+        "oil": "POE 32 cSt",
+        "oil_ml": 550,
+        "weight_kg": 13.1,
+        "refrigerant_charge_limit_g": 150,
+        "use_ar": "الفريزرات 185–210",
+        "note": "الداتاشيت لا يذكر RLA/LRA لهذا الكود",
+        "source_ids": [
+          "S10"
+        ]
+      },
+      {
+        "model": "SC21CNX.2",
+        "code": "104H8156",
+        "displacement_cm3": 20.95,
+        "capacity_lbp_w": 915,
+        "power_input_w": 658,
+        "current_at_rating_a": 4.0,
+        "rla_a": 4.5,
+        "lra_a": 25,
+        "run_cap_uf": null,
+        "start_cap_uf": 125,
+        "motor": "CSIR",
+        "winding_main_ohm": 3.3,
+        "winding_aux_ohm": 16,
+        "oil": "POE 32 cSt",
+        "oil_ml": 550,
+        "weight_kg": 14.1,
+        "refrigerant_charge_limit_g": 150,
+        "use_ar": "الفريزرات الكبيرة 210–250",
+        "source_ids": [
+          "S11"
+        ]
+      }
+    ],
+    "mapping_model_to_compressor": {
+      "status": "غير منشور",
+      "note_ar": "AHT لا تنشر الضاغط لكل موديل في كتالوجاتها. الثابت بالدليل: MALTA 145 (-) AD المصوَّر = SC15CNX. باقي الموديلات: راجع ملصق الضاغط نفسه قبل الطلب. جدول الاستخدام أعلاه تقدير بحسب فئة السعة وليس كتالوج."
+    }
+  },
+  "controller": {
+    "brand": "AHT",
+    "variants": [
+      {
+        "name": "AHT 601 (°C) / AHT 701 (°F)",
+        "buttons": [
+          "SET / MAN. DEFROST",
+          "+",
+          "-",
+          "STANDBY"
+        ],
+        "note_ar": "النسخة الأقدم (دليل الخدمة) — نفس الأزرار الموجودة على الجهاز المصوَّر"
+      },
+      {
+        "name": "AHT (SECOP) — 3 أزرار",
+        "buttons": [
+          "+/-",
+          "MAN. DEFROST",
+          "STANDBY/RESET"
+        ],
+        "note_ar": "نسخة أحدث/مبسطة، بدون زر SET منفصل"
+      },
+      {
+        "name": "AHT مع ضاغط متغير السرعة (VS)",
+        "note_ar": "نفس الأزرار + أكواد عطل إضافية FU1–FU7 للإنفرتر"
+      }
+    ],
+    "display_and_buttons_ar": {
+      "SET / MAN. DEFROST": "ضغط قصير: بدء الإذابة اليدوية/نصف الأوتوماتيكية → تظهر «-d-» ثم «dFr.»؛ الضغط المطول داخل قائمة الضبط: تعديل قيمة الضبط",
+      "PLUS / MINUS": "اختيار منطقة التشغيل A1–A4، وتغيير القيمة، وتغيير عنوان الباص (Adr)",
+      "STANDBY": "إيقاف/تشغيل التبريد فقط (الكنترولر نفسه) — تظهر «---»؛ وفي حالة إنذار: استدعاء كود العطل",
+      "seven_segment": "شاشة 7 سيجمنت تعرض درجة الحرارة الحالية، أو الكود بالتبادل مع الحرارة عند وجود عطل"
+    },
+    "setpoint_ar": [
+      "الضبط ليس درجة حرارة رقمية حرة في الوضع العادي: تختار «منطقة تشغيل» جاهزة من المصنع.",
+      "عرض المنطقة الحالية: اضغط + أو − لثانية → يظهر «StP» ثم مثل «A1».",
+      "المناطق: A1 تجميد −18 °م، A2 تجميد −20 °م، A3 تبريد لحوم +1 °م، A4 تبريد عادي +4 °م.",
+      "التغيير: تنقّل بـ + أو − خلال المناطق المتاحة للجهاز (بعض المناطق قد تكون مقفولة من المصنع)، والاختيار يُعتمد تلقائيًا بعد 10 ثوانٍ.",
+      "ضبط حر: على بعض النسخ يمكن تعديل القيمة داخل A5 بين −30 و+15 °م بالضغط المطول على SET مع + أو −."
+    ],
+    "defrost_ar": [
+      "الإذابة نصف الأوتوماتيكية (نسخة AD) تعمل بجدول من المصنع: مرتين أسبوعيًا، ومدة تصل إلى 99 دقيقة حسب الموديل.",
+      "بدء يدوي: ضغط قصير على MAN. DEFROST → «-d-» ثم «dFr.».",
+      "قفل 24 ساعة: لو ظهرت «---» ثم عادت الحرارة، فالإذابة مقفولة 24 ساعة بعد آخر إذابة.",
+      "لا تفصل فيشة الجهاز لعمل إذابة: الجهاز جزء من باص، وفصله يسبب عطل باص لكل الأجهزة المتصلة."
+    ],
+    "address_ar": "الأجهزة تُسلَّم بعنوان 00 = جهاز مستقل. في الصف/الجزيرة: اضغط + و− معًا 5 ثوانٍ → «Adr» ثم العنوان؛ زِد بـ +؛ الانتظار 10 ثوانٍ للاعتماد. العنوان 01 إلزامي لأنه يحمل إدارة الطاقة. الحد الأقصى 48، وممنوع تكرار العنوان.",
+    "error_codes": [
+      {
+        "code": "Bus",
+        "meaning_ar": "عطل في الباص (سلك/عقدة)",
+        "check_ar": "افحص كابل الباص والطرف الأخير ومقاومة الإنهاء، وتأكد أن كل الأجهزة مولّدة"
+      },
+      {
+        "code": "Col",
+        "meaning_ar": "تعارض عناوين الباص",
+        "check_ar": "جهازان بنفس العنوان — أعد ترقيم الأجهزة بالترتيب"
+      },
+      {
+        "code": "F1",
+        "meaning_ar": "عطل حساس F1 (حساس المبخر/التبريد)",
+        "check_ar": "افحص الفيشة والكابل ومقاومة الحساس"
+      },
+      {
+        "code": "F2",
+        "meaning_ar": "عطل حساس F2 (حساس المبخر الثاني/الإذابة)",
+        "check_ar": "نفس الفحص"
+      },
+      {
+        "code": "F3",
+        "meaning_ar": "عطل حساس F3 (حساس الهواء/المنتج)",
+        "check_ar": "نفس الفحص"
+      },
+      {
+        "code": "dFr / F3",
+        "meaning_ar": "عطل في نظام الإذابة (يتبادل مع F3)",
+        "check_ar": "افحص سخان/دائرة الإذابة والحساس F3 والريلاي"
+      },
+      {
+        "code": "Uhr",
+        "meaning_ar": "الوقت/التاريخ غير صالح",
+        "check_ar": "الساعة/البطارية داخل الكنترولر — يعيد جدول الإذابة"
+      },
+      {
+        "code": "EE",
+        "meaning_ar": "عطل في ذاكرة البيانات (EEPROM)",
+        "check_ar": "إعادة تشغيل؛ لو تكرر → تغيير الكنترولر"
+      },
+      {
+        "code": "درجة حرارة بتومض",
+        "meaning_ar": "إنذار حرارة أعلى من الحد",
+        "check_ar": "أسباب التحميل/الباب/الأبواب المفتوحة ثم دائرة التبريد"
+      },
+      {
+        "code": "FU1–FU7",
+        "meaning_ar": "أعطال الإنفرتر (للنسخ VS فقط): تواصل مع الكنترولر، تيار زيادة لمروحة الإنفرتر، فشل بدء الضاغط، تيار زيادة للضاغط، حرارة زيادة للإنفرتر، عطل داخلي، جهد تغذية خارج الحدود",
+        "check_ar": "افحص تغذية الإنفرتر والمروحة والضاغط؛ الأعطال الداخلية = تغيير الوحدة"
+      }
+    ],
+    "alarm_ar": "الإنذار يظهر ككود يتبادل مع الحرارة لبضع دقائق، ثم يبقى نقطة حمراء تومض. كل ساعة يعود الكود 10 دقائق. كثير من الأكواد لا تُلغى بالزر: لازم إصلاح السبب؛ الإلغاء فقط بإيقاف/تشغيل التبريد من STANDBY.",
+    "bus_and_alarm_contact_ar": "النسخ (-) بها مخرج إنذار خارجي (اتصال مفتوح/مغلق) بجهد أمان أقصى 24 V / 2 A — يمكن توصيله بلمبة أو نظام مراقبة.",
+    "source_ids": [
+      "S6",
+      "S7"
+    ]
+  },
+  "common_faults": [
+    {
+      "id": "no_cooling",
+      "title_ar": "عدم التبريد / المنتج بيسيح",
+      "symptoms_ar": [
+        "الحرارة على الشاشة قريبة من حرارة الغرفة أو أعلى من −10 °م",
+        "الضاغط شغال بصفة مستمرة أو واقف تمامًا",
+        "الكوندنسر (الشبكة الخلفية/الجانبية) سخن جدًا أو بارد خالص"
+      ],
+      "causes_ordered_ar": [
+        "قلة/عدم وجود غاز R290 بسبب تسريب (الأكثر شيوعًا في الأجهزة المستعملة)",
+        "الكوندنسر مسدود بالتراب وشبكة التهوية مسدودة → الجهاز يفقد قدرته",
+        "مروحة المبخر واقفة أو ريشها مكسورة → توزيع برد غير منتظم",
+        "ضاغط ضعيف (مكبس/فالف داخلي) بعد عمر طويل أو بعد شحن زيادة",
+        "الإذابة لا تعمل فتتراكم الثلج وتسد مسار الهواء",
+        "إعداد المنطقة خطأ (A4 تبريد +4 بدل A1 تجميد −18) أو STANDBY مفعّل"
+      ],
+      "checks_ar": [
+        "قياس الجهد عند مأخذ الجهاز: 220–240 V (±10%)",
+        "تركيب مقياس ضغط على وصلة الخدمة: ضغط سحب منخفض جدًا (فراغ جزئي) = نقص غاز/تسريب",
+        "قياس تيار الضاغط بمقياس كلامب ومقارنته بـ RLA: SC15CNX = 3.1 A، SC12CNX = 4.3 A، SC21CNX.2 = 4.5 A",
+        "لمس خط السحب: لو بارد ونصف متجمد مع ضغط منخفض = نقص شحن؛ لو سخن = الاختناق/انسداد",
+        "تأكد من اختيار المنطقة A1 ومن أن الجهاز ليس على STANDBY («---»)"
+      ]
+    },
+    {
+      "id": "ice_build",
+      "title_ar": "تكوّن ثلج/صقيع شديد داخل الحاوية",
+      "symptoms_ar": [
+        "طبقة ثلج سميكة على الجدران أو على الغطاء الزجاجي",
+        "ضعف التبريد مع أن الضاغط شغال",
+        "ماء في قاع الحاوية"
+      ],
+      "causes_ordered_ar": [
+        "الكاوتش/الشريط المطاطي للغطاء الزجاجي تالف أو الغطاء لا يُقفل جيدًا → دخول هواء رطب",
+        "الغطاء متروك مفتوح أو مسنود",
+        "الإذابة نصف الأوتوماتيكية متوقفة أو مقفولة (AD) أو لم تُشغَّل يدويًا في النسخ غير AD",
+        "مجاري تصريف ماء الإذابة مسدودة فيتجمد الماء ويرجع للداخل",
+        "حساس الإذابة F3 تالف فيعمل الجهاز بدون إذابة صحيحة",
+        "رطوبة/حرارة الغرفة أعلى من مناخ 3 (25 °م / 60%) → تكوّن ثلج أسرع بشكل طبيعي"
+      ],
+      "checks_ar": [
+        "افحص الشريط المغناطيسي على طول الغطاء وعلى الجوانب",
+        "اختبر الإذابة اليدوية: MAN. DEFROST → لازم تظهر «-d-» ثم «dFr.» ويسخن المبخر",
+        "افحص سخان الإذابة/دائرة الإذابة بالأفوميتر (استمرارية) وقياس جهد الخرج وقت الإذابة",
+        "افحص تصريف الماء والخرطوم أسفل الحاوية",
+        "طبقة أقل من 10 مم تُزال بالكاشط البلاستيكي المرفق — لا تستخدم أداة معدنية على الزجاج"
+      ]
+    },
+    {
+      "id": "leak",
+      "title_ar": "تسريب غاز (R290)",
+      "symptoms_ar": [
+        "نقص تبريد تدريجي على أسابيع",
+        "زيت ظاهر أو أثر رطب على المواسير/اللحامات",
+        "صوت هسيس خفيف",
+        "ضغط سحب منخفض"
+      ],
+      "causes_ordered_ar": [
+        "لحام/وصلة مواسير (خصوصًا عند مرور المواسير من الحاوية للمقصورة)",
+        "مبخر مثقوب بسبب كشط الثلج بأداة حادة أو تآكل",
+        "صمامات الخدمة/الأوبريشن غير محكمة",
+        "تسريب من وصلة الضاغط (سحب/طرد)",
+        "تسريب من الكوندنسر (شبكة خلفية) بسبب الصدأ أو الخبطات"
+      ],
+      "checks_ar": [
+        "ابحث بجهاز كشف R290 أو بماء صابوني على كل الوصلات واللحامات",
+        "افحص المبخر من الداخل بحثًا عن نقط تآكل أو أثر كشط",
+        "قبل الشحن: فرّغ ونظّف الدائرة بغاز جاف، وأصلح التسريب، ثم فرّغ بالمكنة",
+        "الشحن بالأوزان: MALTA 145 = 80 g، PARIS 145 = 80 g، IBIZA 100 = 70 g، IBIZA 210 = 130 g — الشحن بالوزن لا بالتخمين",
+        "R290 قابل للاشتعال: ممنوع اللحام قبل التهوية والتفريغ، وممنوع الشحن في مكان مغلق بدون تهوية"
+      ]
+    },
+    {
+      "id": "compressor_not_starting",
+      "title_ar": "الضاغط مش بيدور (صوت طقطقة أو صامت)",
+      "symptoms_ar": [
+        "الكنترولر شغال والشاشة تعرض حرارة",
+        "الضاغط صامت تمامًا أو يحاول يبدأ ويقطع",
+        "أحيانًا يقطع الفيوز أو القاطع"
+      ],
+      "causes_ordered_ar": [
+        "الكباستور/الريلاي (تشغيل أو بدء) تالف — الأشهر في الأجهزة المستعملة",
+        "جهد التغذية منخفض أو غير مستقر",
+        "ملفات الضاغط محروقة أو مسربة للأرضي",
+        "الضاغط ميكانيكيًا مقفول (ملتحم) بعد توقف طويل أو انخفاض جهد",
+        "كنترولر لا يعطي أمر تشغيل (ريلاي الخرج/ترانزستور) أو إنذار F1/F2/F3 يعطل التبريد",
+        "نسخة VS: عطل إنفرتر FU3/FU4"
+      ],
+      "checks_ar": [
+        "قياس مقاومة الملفات: SC15CNX = 5.13 Ω (رئيسي) و13.51 Ω (مساعد)؛ SC12CNX = 7.19 / 27.23 Ω؛ SC18CNX = 4.6 / 17.8 Ω؛ SC21CNX.2 = 3.3 / 16 Ω",
+        "قياس العزل بين كل طرف والأرضي: أي استمرارية = ضاغط تالف",
+        "قياس جهد التشغيل عند الضاغط وقت محاولة البدء (لو أقل من 200 V → مشكلة تغذية/سلك)",
+        "فحص الكباستور: SC15CNX تشغيل 10 µF وبدء 80 µF؛ SC12CNX 5/40 µF؛ SC21CNX.2 بدء 125 µF",
+        "قياس تيار البدء: لو قريب من LRA (16.2 A لـ SC15CNX) ولا يقل → الضاغط مقفول",
+        "لو الملفات سليمة والكباستور سليم والجهد سليم ولا يبدأ → الضاغط نفسه"
+      ]
+    },
+    {
+      "id": "controller_alarm",
+      "title_ar": "الكنترولر بيعطي إنذار",
+      "symptoms_ar": [
+        "كود يتبادل مع درجة الحرارة على الشاشة",
+        "نقطة حمراء بتومض",
+        "أحيانًا صافرة (حسب النسخة)"
+      ],
+      "causes_ordered_ar": [
+        "عطل حساس (F1/F2/F3) أو فيشة/كابل الحساس — الأشهر",
+        "حرارة أعلى من الحد (باب مفتوح، تحميل منتج سخن، تسريب، مروحة)",
+        "عطل في نظام الإذابة (dFr/F3) — سخان أو حساس",
+        "مشكلة باص (Bus/Col) في الصفوف والجزر",
+        "عطل ذاكرة (EE) أو ساعة (Uhr)",
+        "أعطال الإنفرتر FU1–FU7 في النسخ VS"
+      ],
+      "checks_ar": [
+        "اقرأ الكود: اضغط STANDBY قصيرًا لو الكود اختفى من الشاشة",
+        "افحص فيشة كل حساس ومقاومته (حوالي 10 kΩ عند 25 °م للأنواع NTC الشائعة — القيمة النهائية حسب نوع الحساس؛ المهم التناسق مع جدول المقاومة/الحرارة)",
+        "قارن قراءة الشاشة بمقياس حرارة خارجي داخل الحاوية: فرق كبير = حساس أو معايرة",
+        "في الباص: افحص الكابل ومقاومة الإنهاء وتكرار العناوين",
+        "بعد الإصلاح: الكود يختفي تلقائيًا عند زوال السبب، وإلا استخدم إيقاف/تشغيل STANDBY"
+      ]
+    }
+  ],
+  "electrical": {
+    "supply_ar": "220–240 V / 50 Hz (بعض النسخ 60 Hz أو 110–120 V للسوق الأمريكي — راجع اللوحة دائمًا)",
+    "fuse_a": 16,
+    "protective_device_ar": "دليل AHT يوصي بـ RCBO/FI-LS: 10 A لجهاز واحد و16 A لجهازين، منحنى C، مقاوم للتيار المفاجئ (surge current resistant) لأن ضاغطات R290 لها تيار بدء عالي (LRA حتى 25 A)",
+    "cables_ar": "سلك تغذية بطول 1750 مم. الأجهزة ذات الإضاءة الداخلية لها سلكان: واحد للتبريد وواحد للإضاءة — لازم فصل الاثنين قبل أي عمل كهربائي",
+    "lighting_ar": "إضاءة LED داخلية بقدرة 24–62 W حسب الموديل (PARIS 145 = 36 W، MALTA 145 = 24 W، MANHATTAN XL 175 = 43 W، IBIZA 100 = 30 W). نسخ أقدم (زي الجهاز المصوَّر) تذكر 50 W / 0.21 A",
+    "controller_wiring_ar": "الكنترولر يغذي الضاغط والمروحة والإذابة ويقرأ الحساسات. في الصفوف/الجزر تُربط الأجهزة بكابل باص 6 أطراف مع مقاومة إنهاء على آخر جهاز. الإضاءة تُغذى من دائرة منفصلة",
+    "refrigerant_ar": "R290 (بروبان) — تصنيف أمان A3 قابل للاشتعال. الشحنات: 70–130 g حسب الموديل. أقصى ضغط تشغيل مسموح 30 bar",
+    "compressor_currents_ar": "تيار الحمل المقنن RLA: SC12CNX 4.3 A، SC15CNX 3.1 A، SC21CNX.2 4.5 A. تيار البدء LRA: 23.4 / 16.2 / 25 A",
+    "source_ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S6",
+      "S8",
+      "S9",
+      "S10",
+      "S11"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "AHT PARIS — Technisches Datenblatt (factory datasheet, PARIS 145/185/210/250, R290)",
+      "url": "https://dk.aht.at/wp-content/uploads/2020/12/datenblatt-paris-aht.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "سعات، قدرة، تيار، استهلاك، شحن الغاز، أبعاد وأوزان PARIS"
+    },
+    {
+      "id": "S2",
+      "title": "AHT MALTA — Technisches Datenblatt (factory datasheet, MALTA 145/185، نسختا R290 وR404A)",
+      "url": "https://dk.aht.at/wp-content/uploads/2020/12/datenblatt-malta-aht.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "كل بيانات MALTA"
+    },
+    {
+      "id": "S3",
+      "title": "AHT MANHATTAN — Technisches Datenblatt (XL 175 / XL 210)",
+      "url": "https://dk.aht.at/wp-content/uploads/2020/12/datenblatt-manhattan-aht.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "كل بيانات MANHATTAN"
+    },
+    {
+      "id": "S4",
+      "title": "AHT IBIZA — Technisches Datenblatt (IBIZA 100 / 145)",
+      "url": "https://dk.aht.at/wp-content/uploads/2021/01/datenblatt-ibiza-aht.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "بيانات IBIZA 100 و145"
+    },
+    {
+      "id": "S5",
+      "title": "AHT Beiblatt zur Betriebsanleitung (84 صفحة، جدول كل الموديلات: الأكواد والأبعاد والوزن الأقصى)",
+      "url": "https://dk.aht.at/wp-content/uploads/2021/02/DE-EN-beiblatt-athen-ibiza-macao-malta-manhattan-miami-montreal-paris-sydney-min.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "أكواد الطراز B…، الأبعاد، الوزن الأقصى، مناخ 3 = 25°م/60%"
+    },
+    {
+      "id": "S6",
+      "title": "AHT Betriebsanleitung (2018) — الكنترولر وأكواد الأعطال والتركيب الكهربائي",
+      "url": "https://dk.aht.at/wp-content/uploads/2020/12/32DE-EN-FR-ES-PT-betriebsanleitung-athen-ibizamacao-malta-manhattan-miami-palma-paris-salzburg-singapore-sydney-min.pdf",
+      "type": "دليل المصنع",
+      "used_for": "أزرار الكنترولر، مناطق A1–A4، الإذابة، الباص، أكواد F1/F2/F3/dFr/Uhr/EE/FU1–FU7، الفيوز والتوصيل، الإضاءة"
+    },
+    {
+      "id": "S7",
+      "title": "AHT Betriebs- und Wartungsanleitung (AHT 601/701) — نسخة أقدم بتفاصيل الكنترولر والإذابة",
+      "url": "https://www.kaelte-berlin.com/media/Links/Bedienungsanleitung_AHT_Kuehltruhe_Tiefkuehltruhe_Salzburg_Paris.pdf",
+      "type": "دليل خدمة (موزّع)",
+      "used_for": "شرح أزرار AHT 601/701، قفل الإذابة، مخرج الإنذار 24V/2A، حدود الضبط −30..+15"
+    },
+    {
+      "id": "S8",
+      "title": "Secop SC15CNX (104H8565) Technical Data Sheet — R290, 220-240V/50Hz",
+      "url": "https://www.secop.com/fileadmin/user_upload/SEPS/datasheets/en/sc15cnx_104h8565_r290_220v_50hz_10-2026_ds.pdf",
+      "type": "داتاشيت الضاغط",
+      "used_for": "القدرة، RLA/LRA، الكباستورات، مقاومة الملفات، الزيت، الوزن"
+    },
+    {
+      "id": "S9",
+      "title": "Secop SC12CNX (104H8265) Technical Data Sheet",
+      "url": "https://www.secop.com/fileadmin/user_upload/SEPS/datasheets/en/sc12cnx_104h8265_r290_220v_50hz_10-2026_ds.pdf",
+      "type": "داتاشيت الضاغط",
+      "used_for": "بيانات SC12CNX"
+    },
+    {
+      "id": "S10",
+      "title": "Secop SC18CNX (104H8865) Technical Data Sheet",
+      "url": "https://www.secop.com/fileadmin/user_upload/SEPS/datasheets/en/sc18cnx_104h8865_r290_220v_50hz_10-2026_ds.pdf",
+      "type": "داتاشيت الضاغط",
+      "used_for": "بيانات SC18CNX"
+    },
+    {
+      "id": "S11",
+      "title": "Secop SC21CNX.2 (104H8156) Technical Data Sheet",
+      "url": "https://www.secop.com/fileadmin/user_upload/SEPS/datasheets/en/sc21cnx2_104h8156_r290_220v_50hz_12-2026_ds.pdf",
+      "type": "داتاشيت الضاغط",
+      "used_for": "بيانات SC21CNX.2"
+    },
+    {
+      "id": "S12",
+      "title": "AHT PARIS salesfolder (EN, 2022)",
+      "url": "https://www.aht.at/wp-content/uploads/2022/04/salesfolder_paris_en_2204.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "نطاقات الحرارة، الأبعاد، الوصف"
+    },
+    {
+      "id": "S13",
+      "title": "AHT MALTA salesfolder (DE, 2022)",
+      "url": "https://www.aht.at/wp-content/uploads/2022/04/salesfolder_malta_de_2204.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "نطاقات الحرارة والأبعاد"
+    },
+    {
+      "id": "S14",
+      "title": "AHT IBIZA salesfolder (EN, 2022)",
+      "url": "https://sg.aht.at/wp-content/uploads/2022/04/salesfolder_ibiza_en_2204.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "وصف IBIZA ونطاقات الحرارة"
+    },
+    {
+      "id": "S15",
+      "title": "AHT MANHATTAN salesfolder (EN, 2022)",
+      "url": "https://nordic.aht.at/wp-content/uploads/2022/04/salesfolder_manhattan_en_2204.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "وصف MANHATTAN"
+    },
+    {
+      "id": "S16",
+      "title": "AHT Beiblatt — Elektronischer Regler CAREL (جدول أكواد الطراز B… لكل موديل)",
+      "url": "https://dk.aht.at/wp-content/uploads/2020/12/37DE-EN-beiblattcarel-regler-athen-ibiza-macao-malta-manhattan-miami-palma-paris-singapore-sydney-min.pdf",
+      "type": "كتالوج المصنع",
+      "used_for": "إثبات أن B 862N كود يخص MALTA 145"
+    },
+    {
+      "id": "S17",
+      "title": "topten.eu — AHT IBIZA 210 (U) LDHF (قاعدة بيانات أجهزة، بيانات الاتحاد الأوروبي)",
+      "url": "https://www.topten.eu/private/product/view/aht-ibiza-210-u-ldhf",
+      "type": "قاعدة بيانات طرف ثالث",
+      "used_for": "سعة/غاز/استهلاك IBIZA 210 (غير منشورة في داتاشيت المصنع المتاح)"
+    },
+    {
+      "id": "S18",
+      "title": "Kälte-Berlin — AHT Malta 145 (-) AD (صفحة موزّع بجدول بيانات)",
+      "url": "https://www.kaelte-berlin.com/AHT-Tiefkuehltruhe-Malta-145-AD.html",
+      "type": "موزّع",
+      "used_for": "مقارنة أرقام MALTA 145 (555/411 لتر، 495 W، 6.8 kWh) — تختلف عن الداتاشيت، استُخدمت للمقارنة فقط"
+    },
+    {
+      "id": "S19",
+      "title": "aht.at — خريطة منتجات الموقع (كل خطوط الإنتاج الحالية)",
+      "url": "https://www.aht.at/product-sitemap.xml",
+      "type": "موقع المصنع",
+      "used_for": "إثبات عدم وجود عائلة ALTA"
+    },
+    {
+      "id": "S20",
+      "title": "صور ميدانية (5 صور) للوحة بيانات الجهاز والضاغط والكنترولر",
+      "url": "attachment",
+      "type": "صورة ميدانية",
+      "used_for": "450 W، 2.8 A، 8.5 kWh/24h، R290 80 g، 16 A، مناخ 3، 370 dm³، B 862N، SC15CNX، لوحة AHT"
+    }
+  ],
+  "not_found": [
+    "عائلة ALTA: غير موجودة في أي مصدر من AHT — الجهاز المصوَّر هو MALTA 145 (-) AD (التفاصيل في verified_field_unit).",
+    "PARIS 175 / EC 180 / EC 185: الأبعاد والوزن موجودة، لكن السعة والقدرة والاستهلاك غير منشورة في الوثائق المتاحة.",
+    "IBIZA 210: داتاشيت المصنع يغطي 100 و145 فقط؛ بيانات 210 من قاعدة topten (سعة 1022/566 لتر، 130 g، 5.7 kWh/24h) والقدرة والأمبير غير متاحة.",
+    "خريطة الضاغط لكل موديل: AHT لا تنشرها. المثبت بالدليل هو SC15CNX في MALTA 145 AD فقط.",
+    "رقم موديل الكنترولر في الجهاز المصوَّر غير ظاهر في الصورة (اللوحة تحمل شعار AHT فقط).",
+    "طول مواسير/سعة دائرة التبريد لكل موديل: غير منشورة.",
+    "أسعار قطع الغيار: غير مطلوبة في هذا الملف ولم يتم جمعها."
+  ],
+  "data_rules": {
+    "null_means": "غير مؤكد أو غير موجود في مصدر موثوق — لم يتم تخمين أي رقم.",
+    "provenance": "كل موديل يحمل source_ids تشير إلى جدول المصادر. أي رقم من صورة ميدانية مذكور صريحًا في verified_field_unit.",
+    "unit_note": "dm³ = لتر. الأبعاد بالمليمتر. الاستهلاك kWh/24h عند 25 °م (مناخ 3)."
+  }
+}
