@@ -15,6 +15,8 @@ export const DEVICE_ALIAS = {
   dr: ["دراير (نشافة ملابس)"],
   home: ["تلاجة منزلية (باب علوي/سفلي/جنب لجنب)"],
   minibar: ["ميني بار"],
+  cooker_gas: ["بوتاجاز/فرن غاز"],
+  mw: ["ميكروويف"],
 };
 
 const COLS = ["level", "device", "brand", "model", "type", "point", "value", "unit", "tolerance", "method", "page", "source", "why"];
