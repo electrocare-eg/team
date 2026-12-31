@@ -1,20 +1,21 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=118";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=118";
-import { renderInventory } from "./inventory.js?v=118";
-import { renderCustomers, renderCustomer } from "./crm.js?v=118";
-import { renderSyncSettings } from "./sync.js?v=118";
-import { renderAudit } from "./audit.js?v=118";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=118";
-import { renderSettings } from "./settings.js?v=118";
-import { renderInvoices, renderInvoice } from "./money.js?v=118";
-import { renderTeam as renderTeamScreen } from "./team.js?v=118";
-import { renderCustody, renderTechCustody } from "./custody.js?v=118";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=118";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=118";
-import { renderRefrig, renderBoards } from "./eref.js?v=118";
-import { importSheetBookings } from "./store.js?v=118";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=119";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=119";
+import { renderInventory } from "./inventory.js?v=119";
+import { renderCustomers, renderCustomer } from "./crm.js?v=119";
+import { renderSyncSettings } from "./sync.js?v=119";
+import { renderAudit } from "./audit.js?v=119";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=119";
+import { renderSettings } from "./settings.js?v=119";
+import { renderInvoices, renderInvoice } from "./money.js?v=119";
+import { renderTeam as renderTeamScreen } from "./team.js?v=119";
+import { renderCustody, renderTechCustody } from "./custody.js?v=119";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=119";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=119";
+import { renderRefrig, renderBoards } from "./eref.js?v=119";
+import { renderQuality } from "./quality.js?v=119";
+import { importSheetBookings } from "./store.js?v=119";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=118";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=119";
 
 const root = $("#root");
 let ME = null;
@@ -139,6 +140,7 @@ async function render() {
     if (page === "boards") { const v = await renderBoards(); return root.replaceChildren(shell("more", v)); }
     if (page === "refrig") { const v = await renderRefrig(); return root.replaceChildren(shell("more", v)); }
     if (page === "search") { const v = await renderSearch(); return root.replaceChildren(shell("more", v)); }
+    if (page === "quality") { const v = await renderQuality(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "custody") {
       if (route[1]) { const v = await renderTechCustody(ME, route[1]); return root.replaceChildren(shell("more", v)); }
       const v = await renderCustody(ME); return root.replaceChildren(shell("more", v));
@@ -633,5 +635,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=118").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=119").catch(() => {}));
 }

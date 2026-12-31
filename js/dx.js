@@ -1,19 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=118";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=118";
-import { logActivity } from "./store.js?v=118";
-import { modelsTab } from "./models.js?v=118";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=118";
-import { openRefFlow } from "./refdx.js?v=118";
-import { openScanSheet } from "./ocr.js?v=118";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=118";
-import { extraPathsSection, treesFor } from "./trees.js?v=118";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=119";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=119";
+import { logActivity } from "./store.js?v=119";
+import { modelsTab } from "./models.js?v=119";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=119";
+import { openRefFlow } from "./refdx.js?v=119";
+import { openScanSheet } from "./ocr.js?v=119";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=119";
+import { extraPathsSection, treesFor } from "./trees.js?v=119";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=118");
+  const r = await fetch("./seed/diagnosis.json?v=119");
   DX = await r.json();
   return DX;
 }
@@ -92,6 +92,7 @@ export async function renderDxLibrary(ME) {
         [["dev", "الأجهزة"], ["brand", "الماركات"]].map(([k, label]) =>
           el("button", { class: "chip" + (mode === k ? " on" : ""), onclick: () => { mode = k; draw(); } }, label)),
         el("button", { class: "chip", onclick: () => location.hash = "#/coverage" }, "التغطية والجودة"),
+        el("button", { class: "chip", onclick: () => location.hash = "#/quality" }, "جودة البيانات"),
         el("button", { class: "chip", onclick: () => location.hash = "#/search" }, "بحث فني"),
         el("button", { class: "chip", onclick: () => location.hash = "#/refrig" }, "مرجع التبريد"),
         el("button", { class: "chip", onclick: () => location.hash = "#/boards" }, "لوحات التحكم")),
@@ -553,7 +554,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=118");
+              const { updateWorkOrder } = await import("./store.js?v=119");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);

@@ -1,12 +1,12 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي.
    أكواد التطبيق المستوردة على مستوى الماركة — بتظهر بتحذير إن المصدر مش موديلك بالذات. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=118";
+import { el, openSheet, arNum, toast } from "./ui.js?v=119";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=118");
+  const r = await fetch("./seed/diagnosis.json?v=119");
   DATA = await r.json();
   return DATA;
 }
@@ -157,17 +157,30 @@ function rowCard(rows, data) {
 
 function conflictsScreen(data) {
   const list = data.faultCodeOverlaps || [];
-  openSheet("تعارضات المصادر", arNum(list.length) + " كود متكرر بين البحث والتطبيق", () => el("div", {},
-    el("div", { class: "card", style: "background:#F4F7FA" },
-      el("div", { class: "tiny" }, "الكود اللي موجود في مصدرين بمعنى مختلف بيتسجل هنا — مفيش اختيار تلقائي. «متوافق» يعني نفس المعنى بصياغة مختلفة.")),
-    ...(list.length ? list.map((o) => el("div", { class: "card", style: o.Status.indexOf("تعارض") === 0 ? "background:#FDE8E8" : "" },
+  const brandIssues = (data.dataQuality && data.dataQuality.brandNameIssues) || [];
+  const codeCards = list.map((o) => {
+    const bad = String(o.Status || "").indexOf("تعارض") === 0;
+    const kids = [
       el("div", { class: "row between" },
-        el("h3", {}, o.Fault_Code + " · " + (o.Brand_Name_EN || "")),
-        el("span", { class: "pill " + (o.Status.indexOf("تعارض") === 0 ? "warn" : "done") }, o.Status)),
+        el("h3", {}, (o.Fault_Code || "") + " · " + (o.Brand_Name_EN || "")),
+        el("span", { class: "pill " + (bad ? "warn" : "done") }, o.Status || "")),
       el("div", { class: "tiny", style: "margin-top:4px" }, o.Appliance_Name_AR || ""),
-      el("div", { class: "muted", style: "margin-top:6px" }, "مصدر البحث (" + (o.Old_Source || "—") + "): " + o.Old_Meaning),
-      ...(o.New_Meanings || []).map((n) => el("div", { class: "tiny", style: "margin-top:4px" }, "التطبيق (" + n.Model_Group + "): " + n.Meaning))))
-      : [el("div", { class: "card" }, el("div", { class: "muted" }, "مفيش تعارضات مسجلة."))])
+      el("div", { class: "muted", style: "margin-top:6px" }, "مصدر البحث (" + (o.Old_Source || "—") + "): " + (o.Old_Meaning || "")),
+    ];
+    for (const n of (o.New_Meanings || [])) kids.push(el("div", { class: "tiny", style: "margin-top:4px" }, "التطبيق (" + n.Model_Group + "): " + n.Meaning));
+    return el("div", { class: "card", style: bad ? "background:#FDE8E8" : "" }, kids);
+  });
+  const brandCards = brandIssues.map((i) => el("div", { class: "card", style: "background:#FFF6E5" },
+    el("div", { class: "tiny", style: "font-weight:700" }, i.issue),
+    el("div", { class: "tiny", style: "margin-top:4px" }, (i.names || []).join(" · ")),
+    el("div", { class: "tiny", style: "margin-top:4px;font-weight:700" }, i.note)));
+  openSheet("تعارضات المصادر", arNum(list.length) + " كود + " + arNum(brandIssues.length) + " اسم ماركة", () => el("div", {},
+    el("div", { class: "card", style: "background:#F4F7FA" },
+      el("div", { class: "tiny" }, "أي كود موجود في مصدرين بمعنى مختلف بيتسجل هنا — مفيش اختيار تلقائي. «متوافق» يعني نفس المعنى بصياغة مختلفة.")),
+    el("div", { class: "section-title" }, "معنى مختلف لنفس الكود"),
+    ...(codeCards.length ? codeCards : [el("div", { class: "card" }, el("div", { class: "muted" }, "مفيش"))]),
+    el("div", { class: "section-title" }, "اسم ماركة مكرر"),
+    ...(brandCards.length ? brandCards : [el("div", { class: "card" }, el("div", { class: "muted" }, "مفيش"))])
   ));
 }
 
