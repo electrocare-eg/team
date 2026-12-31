@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=135";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=136";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=135").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=135").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=136").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=136").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -23,10 +23,17 @@ async function load() {
   return DATA;
 }
 
+let EXTRA = null;
+async function loadExtra() {
+  if (EXTRA) return EXTRA;
+  EXTRA = await fetch("./seed/library_extra.json?v=136").then((r) => r.json())
+    .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
+  return EXTRA;
+}
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=135").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=136").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -97,7 +104,9 @@ function openPost(p) {
 
 export async function renderTechGuide(ME) {
   const page = el("div", { class: "page" }, loadingState());
-  const [d, tax] = await Promise.all([load(), loadTax()]);
+  const [d, tax, extra] = await Promise.all([load(), loadTax(), loadExtra()]);
+  const exOf = (dv, tp) => ((extra.devices || {})[dv] || {})[tp] || ((extra.standalone || {})[dv] || {})[tp] || [];
+  const exCount = (dv, tp) => exOf(dv, tp).reduce((n, i) => n + (Number(i.count) || 1), 0);
   const posts = d.posts || [];
   const byUrl = new Map(posts.map((p) => [p.url, p]));
   const assign = new Map((tax.assign || []).map((a) => [a.url, a]));
@@ -176,7 +185,7 @@ export async function renderTechGuide(ME) {
         el("div", { class: "grid2" }, ...(dv.types || []).map((tp) => el("button", {
           class: "card tap block", style: "width:100%;text-align:right", onclick: () => { type = tp.name; limit = 60; draw(); },
         }, el("div", { class: "row between" }, el("h3", {}, tp.name), el("span", { class: "pill" }, arNum(tp.posts) + " مقال")),
-          el("div", { class: "tiny" }, arNum(tp.images) + " صورة")))),
+          el("div", { class: "tiny" }, arNum(tp.images) + " صورة" + (exCount(dev, tp.name) ? " · +" + arNum(exCount(dev, tp.name)) + " من قواعد البيانات" : ""))))),
       ];
     } else {
       const list = devPosts(dev).filter((a) => (a.types || []).includes(type)).map((a) => byUrl.get(a.url)).filter(Boolean);
@@ -188,7 +197,25 @@ export async function renderTechGuide(ME) {
       for (const b of brands) brandSel.append(el("option", { value: b }, b + " (" + arNum(list.filter((p) => (p.brands || []).includes(b)).length) + ")"));
       brandSel.value = brand;
       brandSel.addEventListener("change", (e) => { brand = e.target.value; draw(); });
+      const exItems = exOf(dev, type);
+      const exCards = exItems.filter((i) => i.kind).map((i) => el("button", {
+        class: "card tap block", style: "width:100%;text-align:right", onclick: () => { if (i.route) location.hash = i.route; },
+      }, el("div", { class: "row between" }, el("h3", {}, i.title || i.kind),
+        el("span", { class: "pill" }, arNum(i.count || 1))),
+        el("div", { class: "tiny" }, i.kind === "tree" ? "مسار تشخيص تفاعلي" : i.kind === "quiz" ? "بنك أسئلة" : i.kind === "guide" ? "دليل كامل" : "مرجع فني")));
+      const codeItems = exItems.filter((i) => !i.kind && i.code);
+      const codesShown = codeItems.slice(0, 40);
       body = [
+        exCards.length ? el("div", { class: "section-title" }, "من قواعد البيانات") : null,
+        ...exCards,
+        codeItems.length ? el("div", { class: "section-title" }, "أكواد الأعطال (" + arNum(codeItems.length) + ")") : null,
+        ...codesShown.map((c) => el("div", { class: "card" },
+          el("div", { class: "row between" },
+            el("h3", {}, c.code || "—"),
+            el("span", { class: "pill" }, c.brand || "—")),
+          el("div", { class: "tiny" }, c.desc || "غير واضح"),
+          c.action ? el("div", { class: "tiny", style: "margin-top:4px;color:#5c6b7a" }, String(c.action).slice(0, 220) + (String(c.action).length > 220 ? "…" : "")) : null)),
+        codeItems.length > codesShown.length ? el("div", { class: "tiny" }, "بيظهر " + arNum(codesShown.length) + " من " + arNum(codeItems.length) + " — استخدم البحث فوق") : null,
         brands.length ? el("div", { style: "margin:8px 0" }, brandSel) : null,
         el("div", { class: "tiny" }, arNum(shownAll.length) + " من " + arNum(shown.length) + " مقال"),
         ...(shown.length ? shownAll.map((p) => card(p, dev)) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
