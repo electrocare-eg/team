@@ -138,7 +138,7 @@ export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "")
 let BRAND_INDEX = {};
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=172");
+    const r = await fetch("./seed/brands.json?v=173");
     BRAND_INDEX = (await r.json()).devices || {};
   } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
   return BRAND_INDEX;
@@ -181,5 +181,5 @@ export function appbar(title, backHash, opts = {}) {
   return el("header", { class: "appbar" },
     opts.hideBack ? el("span", { style: "width:36px" }) : back,
     el("div", { class: "ab-title" }, title || ""),
-    search);
+    opts.hideSearch ? el("span", { style: "width:36px" }) : search);
 }

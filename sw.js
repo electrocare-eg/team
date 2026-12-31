@@ -1,6 +1,7 @@
-const CACHE = "ec-team-v74";
+const CACHE = "ec-team-v75";
 const ASSETS = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/ui.js", "./js/fb.js", "./js/store.js",
-  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const IMG = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -12,7 +13,14 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // network-first: التحديثات تظهر على طول، والكاش للطوارئ بس
+  const isImg = IMG.test(url.pathname);
+  if (isImg) {
+    // الصور: كاش أول — أول فتحة تنزّلها وتبقى أوفلاين بعد كده
+    e.respondWith(caches.open(CACHE).then((c) => c.match(e.request).then((hit) =>
+      hit || fetch(e.request).then((res) => { if (res && res.ok) c.put(e.request, res.clone()); return res; }))));
+    return;
+  }
+  // الباقي: شبكة أول والكاش للطوارئ، وأي ملف اتفتح بيتحفظ
   e.respondWith(
     fetch(e.request).then((res) => {
       const copy = res.clone();
