@@ -1,6 +1,33 @@
-const CACHE = "ec-team-v171";
+const CACHE = "ec-team-v172";
 const ASSETS = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/ui.js", "./js/fb.js", "./js/store.js",
-  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./js/measure.js", "./js/chat.js", "./js/offline.js", "./seed/diag/kb_index.json", "./seed/diag/kb_extra.json", "./seed/diag/kb_causes.json", "./seed/diag/kb_codes.json", "./seed/diag/kb_measure.json", "./seed/diag/kb_curves.json", "./seed/diag/kb_sensors.json", "./seed/lib_manifest.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+  "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./js/measure.js", "./js/chat.js", "./js/offline.js", "./seed/diag/kb_index.json", "./seed/diag/kb_extra.json", "./seed/diag/kb_causes.json", "./seed/diag/kb_codes.json", "./seed/diag/kb_measure.json", "./seed/diag/kb_curves.json", "./seed/diag/kb_sensors.json", "./seed/lib_manifest.json",
+  "./seed/diag/diag/ac.json",
+  "./seed/diag/diag/ch.json",
+  "./seed/diag/diag/chest_freezer.json",
+  "./seed/diag/diag/coffee.json",
+  "./seed/diag/diag/cooker_gas.json",
+  "./seed/diag/diag/display.json",
+  "./seed/diag/diag/dr.json",
+  "./seed/diag/diag/dw.json",
+  "./seed/diag/diag/front.json",
+  "./seed/diag/diag/hb.json",
+  "./seed/diag/diag/hd.json",
+  "./seed/diag/diag/hob.json",
+  "./seed/diag/diag/home.json",
+  "./seed/diag/diag/kn.json",
+  "./seed/diag/diag/minibar.json",
+  "./seed/diag/diag/mw.json",
+  "./seed/diag/diag/oven_builtin.json",
+  "./seed/diag/diag/oven_electric.json",
+  "./seed/diag/diag/top.json",
+  "./seed/diag/diag/tv.json",
+  "./seed/diag/diag/twin.json",
+  "./seed/diag/diag/upright_freezer.json",
+  "./seed/diag/diag/vc.json",
+  "./seed/diag/diag/wc.json",
+  "./seed/diag/diag/wh_electric.json",
+  "./seed/diag/diag/wh_gas.json",
+  "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 let NETBLOCK = false;
 self.addEventListener("message", (e) => { if (e.data && typeof e.data.netblock === "boolean") NETBLOCK = e.data.netblock; });
 const IMG = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
