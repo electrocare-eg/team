@@ -1,14 +1,14 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=166";
-import { fixText, splitTitle } from "./textfix.js?v=166";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=167";
+import { fixText, splitTitle } from "./textfix.js?v=167";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=166").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=166").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=167").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=167").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -28,8 +28,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=166").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=166").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=167").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=167").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -37,7 +37,7 @@ async function loadExtract() {
 let AHT = null;
 async function loadAht() {
   if (AHT) return AHT;
-  const d = await fetch("./seed/display_freezer.json?v=166").then((r) => r.json()).catch(() => ({ families: [] }));
+  const d = await fetch("./seed/display_freezer.json?v=167").then((r) => r.json()).catch(() => ({ families: [] }));
   const fams = (d.families || []).filter((f) => (f.models || []).length);
   AHT = { models: fams.reduce((n, f) => n + f.models.length, 0), families: fams.length };
   return AHT;
@@ -45,14 +45,14 @@ async function loadAht() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=166").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=167").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=166").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=167").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -154,19 +154,13 @@ export async function renderTechGuide(ME) {
       el("div", { class: "t-meta" }, [tt.sub, sub].filter(Boolean).join(" · ")));
   };
 
-  const ahtTile = () => {
-    const n = aht.models, f = aht.families;
-    return el("button", { class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/aht"; } },
-      el("span", { class: "dev-ic", html: ICON }),
-      el("div", {}, el("div", { class: "dev-name" }, "فريزر العرض"),
-        el("div", { class: "dev-meta" }, arCount(n, "dev") + " · " + arNum(f) + " عائلات")));
-  };
   const devTile = (dv) => {
     const list = postsOf(dv.name);
-    return el("button", { class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { dev = dv.name; type = null; limit = 60; draw(); } },
+    const isAht = dv.name === "فريزر عرض";
+    return el("button", { class: "ds-card tap block dev-card", style: "width:100%;text-align:right", onclick: () => { if (isAht) { location.hash = "#/aht"; return; } dev = dv.name; type = null; limit = 60; draw(); } },
       el("span", { class: "dev-ic", html: ICON }),
       el("div", {}, el("div", { class: "dev-name" }, dv.name),
-        el("div", { class: "dev-meta" }, arCount(list.length, "art") + " · " + arCount(imgsOf(list), "img"))));
+        el("div", { class: "dev-meta" }, isAht && !list.length ? arCount(aht.models, "dev") + " · " + arNum(aht.families) + " عائلات" : arCount(list.length, "art") + " · " + arCount(imgsOf(list), "img"))));
   };
 
   const draw = () => {
@@ -174,7 +168,7 @@ export async function renderTechGuide(ME) {
     if (!dev) {
       page.replaceChildren(head,
         el("div", { class: "t-section" }, "الأجهزة"),
-        el("div", { class: "ds-grid" }, ...devices.map(devTile), ahtTile()),
+        el("div", { class: "ds-grid" }, ...devices.map(devTile)),
         standalone.length ? el("div", { class: "t-section" }, "أقسام عامة") : null,
         standalone.length ? el("div", { class: "ds-grid" }, ...standalone.map(devTile)) : null);
       return;
