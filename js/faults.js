@@ -1,14 +1,14 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=413";
-import { norm } from "./chat.js?v=413";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=414";
+import { norm } from "./chat.js?v=414";
 
 let IDX = null, IDXP = null;
 
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=413")
+    IDXP = fetch("./seed/diag/kb_index.json?v=414")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -84,6 +84,20 @@ function matches(row, q) {
   return norm([row.meaning, row.note, row.action, row.how].join(" ")).includes(qn);
 }
 
+/* ترتيب نتايج البحث: الكود المطابق بالظبط الأول، وبعده اللي بيبدأ بيه، وبعده معنى */
+function searchRows(rows, q) {
+  const raw = String(q || "").trim().toLowerCase().replace(/\s+/g, "");
+  const hit = rows.filter((r) => matches(r, q));
+  const rank = (r) => {
+    const c = r.code.toLowerCase().replace(/\s+/g, "");
+    if (c === raw) return 0;
+    if (raw && c.startsWith(raw)) return 1;
+    if (raw && c.includes(raw)) return 2;
+    return 3;
+  };
+  return hit.sort((a, b) => rank(a) - rank(b) || a.code.length - b.code.length).slice(0, 60);
+}
+
 export async function renderDiagFaults(deviceArg, brandArg) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const all = await kbIdx();
@@ -115,7 +129,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
 
       const pool = all.filter((r) => !brandFilter || r.brand === brandFilter);
       if (q.trim()) {
-        const hits = pool.filter((r) => matches(r, q)).slice(0, 60);
+        const hits = searchRows(pool, q);
         body.replaceChildren(
           el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (hits.length === 60 ? " (أول ٦٠)" : "")),
           ...(hits.length ? hits.map(card) : [emptyState("مفيش كود بالكلمة دي.")]));
@@ -143,7 +157,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     if (!brand) {
       const brands = [...new Set(pool.map((r) => r.brand))].sort();
       if (q.trim()) {
-        const hits = pool.filter((r) => matches(r, q)).slice(0, 60);
+        const hits = searchRows(pool, q);
         body.replaceChildren(
           el("div", { class: "tree-count" }, arNum(hits.length) + " كود"),
           ...(hits.length ? hits.map(card) : [emptyState("مفيش كود بالكلمة دي في الجهاز ده.")]));
@@ -161,7 +175,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     }
 
     /* ٣) أكواد الماركة — مجمّعة بعائلة العَرَض، والبحث بيقطع المجموعة */
-    const hits = pool.filter((r) => matches(r, q));
+    const hits = q.trim() ? searchRows(pool, q) : pool;
     const groups = new Map();
     for (const r of hits) {
       const k = r.symptom || "";
