@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=202";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=202";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=202";
-import { getSettings } from "./settings.js?v=202";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, serverTimestamp, runTransaction } from "./fb.js?v=203";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=203";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=203";
+import { getSettings } from "./settings.js?v=203";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -45,18 +45,17 @@ export async function renderInvoices(ME) {
   const paidAll = Object.values(paidBy).reduce((s, v) => s + v, 0);
 
   page.replaceChildren(
-    el("div", { class: "row between" },
-      el("div", {}, el("h2", { class: "title" }, "الفواتير والتحصيل"),
-        el("div", { class: "subtitle" }, arNum(invs.length) + " فاتورة")),
+    el("div", { class: "page-head" },
+      el("h2", { class: "title" }, "الفواتير والتحصيل"),
       can(ME, "invoices.write")
         ? el("button", { class: "btn primary sm", onclick: () => openNewInvoice(ME) }, "+ فاتورة")
         : null),
-    el("div", { class: "stats" },
-      el("div", { class: "stat" }, el("b", {}, arNum(totalAll.toFixed(0))), el("span", {}, "إجمالي الفواتير")),
-      el("div", { class: "stat acc" }, el("b", {}, arNum(paidAll.toFixed(0))), el("span", {}, "المحصّل")),
-      el("div", { class: "stat warn" }, el("b", {}, arNum((totalAll - paidAll).toFixed(0))), el("span", {}, "المتبقي"))),
     ...(invs.length
-      ? invs.map((i) => invoiceCard(i, paidBy[i.id] || 0, ME))
+      ? [el("div", { class: "stats" },
+          el("div", { class: "stat" }, el("b", {}, arNum(totalAll.toFixed(0))), el("span", {}, "إجمالي الفواتير")),
+          el("div", { class: "stat acc" }, el("b", {}, arNum(paidAll.toFixed(0))), el("span", {}, "المحصّل")),
+          el("div", { class: "stat warn" }, el("b", {}, arNum((totalAll - paidAll).toFixed(0))), el("span", {}, "المتبقي"))),
+        ...invs.map((i) => invoiceCard(i, paidBy[i.id] || 0, ME))]
       : [emptyState("مفيش فواتير لسه.")])
   );
   return page;

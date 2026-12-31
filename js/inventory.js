@@ -1,6 +1,6 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=202";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=202";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=202";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=203";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=203";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=203";
 
 let PARTS = [];
 let TAB = "part";
@@ -9,7 +9,8 @@ let DEVICE_FILTER = "";
 let TEXT_FILTER = "";
 
 const num = (v) => (v === null || v === undefined || v === "") ? null : Number(v);
-const fmtNum = (v) => (v === null || v === undefined || v === "") ? "غير محددة" : arNum(v);
+const hasQty = (p) => !(p.qty === null || p.qty === undefined || p.qty === "");
+const fmtNum = (v) => hasQty({ qty: v }) ? arNum(v) : "";
 
 export async function loadParts() {
   /* من غير orderBy: الأصناف القديمة (المعدات) ملهاش كود، وorderBy بيستبعد أي مستند ناقص الحقل */
@@ -37,12 +38,10 @@ export async function renderInventory(ME) {
     const devCount = DEVICE_FILTER ? list.length : 0;
 
     page.replaceChildren(
-      el("div", { class: "row between" },
-        el("div", {}, el("h2", { class: "title" }, "المخزن"),
-          el("div", { class: "subtitle" }, arNum(tabList.length) + (TAB === "part" ? " قطعة غيار" : " معدة") + " · " + arNum(noQty) + " بدون كمية" + (DEVICE_FILTER ? " · " + DEVICE_FILTER + ": " + arNum(devCount) : ""))),
-        el("div", { class: "row" },
-          can(ME, "parts.write") && !PARTS.length ? el("button", { class: "btn ghost sm", onclick: () => importCatalog(ME, draw) }, "استيراد الكتالوج") : null,
-          can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, draw) }, "+ إضافة") : null)),
+      el("div", { class: "page-head" },
+        el("h2", { class: "title" }, "المخزن"),
+        can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, draw) }, "+ إضافة") : null),
+      can(ME, "parts.write") && !PARTS.length ? el("button", { class: "btn ghost block", onclick: () => importCatalog(ME, draw) }, "استيراد الكتالوج") : null,
       el("div", { class: "chips" },
         [["part", "قطع غيار"], ["equipment", "معدات"]].map(([k, label]) =>
           el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; DEVICE_FILTER = ""; draw(); } }, label))),
@@ -102,7 +101,7 @@ function partCard(p, ME, redraw) {
         el("h3", {}, p.name || "—"),
         el("div", { class: "muted" }, [p.group, p.device].filter(Boolean).join(" · ")),
         el("div", { class: "tiny" }, [p.code, p.alt].filter(Boolean).join(" · "))),
-      el("span", { class: "pill " + (p.qty ? "done" : "late") }, fmtNum(p.qty))),
+      hasQty(p) ? el("span", { class: "pill " + (Number(p.qty) > 0 ? "done" : "late") }, arNum(p.qty)) : null),
     el("div", { class: "row between", style: "margin-top:8px" },
       el("span", { class: "tiny" }, [p.brand, p.model].filter(Boolean).join(" · ") || (p.nature || "")),
       can(ME, "parts.write") ? el("button", { class: "btn sm ghost", onclick: () => openEditPart(p, ME, redraw) }, "تعديل") : null));

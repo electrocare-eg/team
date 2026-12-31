@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=202";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=203";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/compressors.json?v=202");
+  const r = await fetch("./seed/compressors.json?v=203");
   DATA = await r.json();
   return DATA;
 }
@@ -113,21 +113,44 @@ export async function renderCompressors(ME) {
       onclick: () => { state.app = k; draw(); },
     }, k || "كل التطبيقات"));
 
+    const activeFilters = () => [state.brand, state.ref, state.min !== "" || state.max !== "" ? "1" : ""].filter(Boolean).length;
+
+    const openFilters = () => {
+      const brandSel = el("select", {});
+      brandSel.append(el("option", { value: "" }, "كل الماركات"));
+      for (const b of brands) brandSel.append(el("option", { value: b }, b));
+      brandSel.value = state.brand;
+      const refSel = el("select", {});
+      refSel.append(el("option", { value: "" }, "كل الفريونات"));
+      for (const r of refs) refSel.append(el("option", { value: r }, r));
+      refSel.value = state.ref;
+      const minI = el("input", { placeholder: "من", inputmode: "numeric", value: state.min });
+      const maxI = el("input", { placeholder: "إلى", inputmode: "numeric", value: state.max });
+      const close = openSheet("تصفية", "الفلاتر بتتطبق على القايمة", () => el("div", {},
+        el("div", { class: "tiny", style: "font-weight:700" }, "الماركة"), brandSel,
+        el("div", { class: "tiny", style: "margin-top:10px;font-weight:700" }, "الفريون"), refSel,
+        el("div", { class: "tiny", style: "margin-top:10px;font-weight:700" }, "مدى الكاباسيتي BTU"),
+        el("div", { class: "row", style: "gap:8px;margin-top:4px" }, minI, maxI),
+        el("button", { class: "btn primary block", style: "margin-top:14px", onclick: () => {
+          state.brand = brandSel.value; state.ref = refSel.value;
+          state.min = minI.value; state.max = maxI.value;
+          close(); draw();
+        } }, "طبّق"),
+        el("button", { class: "btn ghost block", style: "margin-top:8px", onclick: () => {
+          state.brand = ""; state.ref = ""; state.min = ""; state.max = "";
+          close(); draw();
+        } }, "امسح الفلاتر")));
+    };
+
     page.replaceChildren(
       appbar("دليل الضواغط", "#/more"),
-      el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arNum(all.length) + " ضاغط · " + arNum(brands.length) + " ماركة · " + arNum(refs.length) + " فريون"),
       el("div", { class: "search" }, el("input", {
         placeholder: "اكتب الموديل (مثال: B22H)", value: state.q,
         oninput: (e) => { state.q = e.target.value; draw(); },
       })),
-      el("div", { class: "card" },
-        el("div", { class: "tiny", style: "font-weight:700" }, "الماركة"), brandSel,
-        el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "الفريون"), refSel,
-        el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "مدى الكاباسيتي BTU"),
-        el("div", { class: "row", style: "gap:8px;margin-top:4px" },
-          el("input", { placeholder: "من", inputmode: "numeric", value: state.min, oninput: (e) => { state.min = e.target.value; draw(); } }),
-          el("input", { placeholder: "إلى", inputmode: "numeric", value: state.max, oninput: (e) => { state.max = e.target.value; draw(); } }))),
-      el("div", { class: "chips" }, ...chips),
+      el("div", { class: "row between", style: "margin:8px 0" },
+        el("div", { class: "chips", style: "margin:0" }, ...chips),
+        el("button", { class: "btn ghost sm", onclick: openFilters }, activeFilters() ? "تصفية (" + arNum(activeFilters()) + ")" : "تصفية")),
       el("div", { class: "tiny", style: "margin:6px 0" }, arNum(rows.length) + " نتيجة" + (rows.length > 60 ? " — بيظهر أول ٦٠" : "")),
       el("div", {}, ...(rows.length ? rows.slice(0, 60).map((c) => el("button", { class: "card tap block", style: "width:100%;text-align:right", onclick: () => openCompressor(c, all) },
         el("div", { class: "row between" },
@@ -136,8 +159,7 @@ export async function renderCompressors(ME) {
             el("div", { class: "tiny" }, [c.b, c.ref, c.app].filter(Boolean).join(" · ")),
             el("div", { class: "tiny", style: "color:#7e8ea1" }, [c.cc ? arNum(c.cc) + " cc" : "", c.hp ? arNum(c.hp) + " HP" : ""].filter(Boolean).join(" · "))),
           el("span", { class: "pill " + ((c.at || []).length ? "done" : "") }, c.btu ? arNum(c.btu) + " BTU" : "—"))))
-        : [emptyState("مفيش ضاغط مطابق — جرّب موديل تاني أو شيل الفلاتر.")])),
-      el("div", { class: "tiny", style: "margin-top:12px" }, "المصدر: " + (d.source || "—") + " — البيانات زي ما هي من الملف، والقيم الفاضية بتظهر «—» مش متخمّنة.")
+        : [emptyState("مفيش ضاغط مطابق — جرّب موديل تاني أو شيل الفلاتر.")]))
     );
   };
   draw();

@@ -1,11 +1,11 @@
 /* المراجع الفنية — ترموستات، حاسبة كابيلاري، أداة المكثف، أعطال التكييف، رموز الإلكترونيات، الومضات، والصفحات.
    كل الأرقام من الداتا المستخرجة؛ واللي مش في الداتا بيتقال إنه غير موثق. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=202";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=203";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/refs.json?v=202");
+  const r = await fetch("./seed/refs.json?v=203");
   DATA = await r.json();
   return DATA;
 }
@@ -206,10 +206,8 @@ export async function renderRefs(ME) {
 
     page.replaceChildren(
       appbar("المراجع الفنية", "#/more"),
-      el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arNum((d.thermostats || []).length) + " ترموستات · " + arNum(Object.keys(d.capillary && d.capillary.thermoDB || {}).length) + " غاز · " + arNum((d.condenser && d.condenser.rows || []).length) + " مقاس مكثف · " + arNum((d.errors || []).length) + " عطل تكييف · " + arNum((d.electronics || []).length) + " رمز إلكتروني · " + arNum(Object.keys(d.prose || {}).length) + " صفحة"),
       el("div", { class: "chips" }, ...chips),
-      body,
-      el("div", { class: "tiny", style: "margin-top:12px" }, "المصدر: " + (d.source || "—"))
+      body
     );
   };
   draw();

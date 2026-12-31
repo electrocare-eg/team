@@ -1,13 +1,13 @@
 /* تدريب واختبار — بنك الأسئلة الفنية (٢١٩٢ سؤال، منها ٢٠٦٧ قابلة للتقييم).
    الاختبار بيتم بالكامل في المتصفح، والنتيجة بتتسجل في Firestore كملف تدريب للفني. */
-import { el, arNum, toast, openSheet, loadingState, emptyState, appbar, arCount } from "./ui.js?v=202";
-import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=202";
-import { logActivity } from "./store.js?v=202";
+import { el, arNum, toast, openSheet, loadingState, emptyState, appbar, arCount } from "./ui.js?v=203";
+import { db, collection, addDoc, getDocs, query, where, limit, serverTimestamp } from "./fb.js?v=203";
+import { logActivity } from "./store.js?v=203";
 
 let BANK = null;
 async function loadBank() {
   if (BANK) return BANK;
-  const r = await fetch("./seed/questions.json?v=202");
+  const r = await fetch("./seed/questions.json?v=203");
   BANK = await r.json();
   return BANK;
 }
@@ -203,7 +203,6 @@ export async function renderTraining(ME) {
 
     page.replaceChildren(
       appbar("تدريب واختبار", "#/more"),
-      el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arCount(usable.length, "q") + " · " + arNum(cats.length) + " أقسام · محاولاتك " + arNum(myRows.length) + " · أعلى نتيجة " + arNum(best) + "%"),
       el("div", { class: "card" },
         el("div", { class: "tiny", style: "font-weight:700" }, "القسم"), catSel,
         el("div", { class: "tiny", style: "margin-top:8px;font-weight:700" }, "المستوى"), lvSel,
@@ -212,15 +211,6 @@ export async function renderTraining(ME) {
           el("button", { class: "btn primary sm", onclick: () => start(false) }, "ابدأ اختبار " + arCount(state.count, "q")),
           el("button", { class: "btn ghost sm", onclick: () => start(true) }, "اختبار كامل للقسم"))),
       noKey > 0 ? el("div", { class: "t-meta", style: "margin:2px 0 10px" }, arCount(noKey, "q") + " مش داخلين التصحيح") : null,
-      el("div", { class: "section-title" }, canSeeAll ? "محاولات الفريق" : "محاولاتي"),
-      rows.length ? el("div", {}, ...rows.slice(0, 30).map((r) => el("div", { class: "card" },
-        el("div", { class: "row between" },
-          el("div", {},
-            el("h3", {}, (r.userName || "—")),
-            el("div", { class: "tiny" }, [r.categoryName || r.category || "", r.levelName || r.level || "شامل"].filter(Boolean).join(" · ")),
-            el("div", { class: "t-meta" }, r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleString("ar-EG") : (r.createdAt ? new Date(r.createdAt).toLocaleString("ar-EG") : ""))),
-          el("span", { class: "pill " + (Number(r.percent) >= 70 ? "done" : "warn") }, arNum(r.correct) + "/" + arNum(r.total) + " · " + arNum(r.percent) + "%"))))) :
-        emptyState("مفيش محاولات لسه — ابدأ أول اختبار."),
     );
   };
   await draw();
