@@ -49,6 +49,10 @@
 "bytes": 6103
 },
 {
+"path": "./seed/lib_manifest.json",
+"bytes": 1514
+},
+{
 "path": "./seed/library_extra.json",
 "bytes": 269475
 },
@@ -93,6 +97,14 @@
 "bytes": 10923060
 },
 {
+"path": "./vendor/ocr/tesseract-core-lstm.wasm.js",
+"bytes": 3938276
+},
+{
+"path": "./vendor/ocr/tesseract-core-simd-lstm.wasm.js",
+"bytes": 3938656
+},
+{
 "path": "./vendor/ocr/tesseract-core-simd.wasm.js",
 "bytes": 4735152
 },
@@ -105,5 +117,5 @@
 "bytes": 123724
 }
 ],
-"total_bytes": 31991731
+"total_bytes": 39870177
 }
