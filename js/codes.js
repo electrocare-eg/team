@@ -1,12 +1,12 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي.
    أكواد التطبيق المستوردة على مستوى الماركة — بتظهر بتحذير إن المصدر مش موديلك بالذات. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=115";
+import { el, openSheet, arNum, toast } from "./ui.js?v=116";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=115");
+  const r = await fetch("./seed/diagnosis.json?v=116");
   DATA = await r.json();
   return DATA;
 }
@@ -58,15 +58,22 @@ export function codeRows(data) {
   return (data.faultCodes || []).filter((x) => x && (x.Fault_Code || x.Code));
 }
 /* عدد الأكواد المميزة (كود + ماركة + جهاز) — السطور المتعددة لمجموعات موديلات بتتحسب كود واحد */
+/* مفتاح الماركة: أكواد الدليل بتستخدم الاسم الإنجليزي، وأكواد التطبيق ليها Brand_Keys — بنوحّدهم
+   عشان نفس الكود (مثلاً LG 1E) مايتحسبش مرتين */
+function brandKey(x) {
+  const keys = x.Brand_Keys || [];
+  if (keys.length) return [...keys].sort().join("|");
+  return x.Brand_Name_EN || brandAR(x) || "";
+}
 export function codeKeyCount(data) {
   const s = new Set();
-  for (const r of codeRows(data)) s.add([brandAR(r) || brandEN(r), normCode(codeOf(r)), r.Appliance_Name_AR || ""].join("|"));
+  for (const r of codeRows(data)) s.add([brandKey(r), normCode(codeOf(r)), r.Appliance_Name_AR || ""].join("|"));
   return s.size;
 }
 export function groupRows(rows) {
   const map = new Map();
   for (const r of rows) {
-    const k = [brandAR(r) || brandEN(r), normCode(codeOf(r)), r.Appliance_Name_AR || ""].join("|");
+    const k = [brandKey(r), normCode(codeOf(r)), r.Appliance_Name_AR || ""].join("|");
     if (!map.has(k)) map.set(k, []);
     map.get(k).push(r);
   }
