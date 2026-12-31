@@ -1,14 +1,34 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=416";
-import { norm } from "./chat.js?v=416";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=417";
+import { norm } from "./chat.js?v=417";
 
-let IDX = null, IDXP = null;
+let IDX = null, IDXP = null, MAP = null, MAPP = null;
+
+/* خريطة توحيد أسماء الأجهزة — من الباندل، ممنوع أي دمج من عندي */
+function kbMap() {
+  if (MAP) return Promise.resolve(MAP);
+  if (!MAPP) {
+    MAPP = fetch("./seed/diag/device_name_map.json?v=417")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j) return null;
+        const byName = new Map();
+        for (const v of j.variants || []) byName.set(v.name, v.canonical_id);
+        const labels = new Map();
+        for (const c of j.canonical_devices || []) labels.set(c.id, c.label_ar || c.id);
+        MAP = { byName, labels };
+        return MAP;
+      })
+      .catch(() => { MAPP = null; return null; });
+  }
+  return MAPP;
+}
 
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=416")
+    IDXP = fetch("./seed/diag/kb_index.json?v=417")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -102,9 +122,14 @@ function searchRows(rows, q) {
 export async function renderDiagFaults(deviceArg, brandArg) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const all = await kbIdx();
+  const map = await kbMap();
   if (!all) return el("div", { class: "page" }, appbar("الأجهزة", "#/diag"), emptyState("فهرس الأكواد مش محمّل."));
 
-  const device = deviceArg ? decodeURIComponent(deviceArg) : "";
+  /* الجهاز بقى بالمعرف القانوني؛ لو جاله اسم قديم بنحوّله بالخريطة */
+  const rawDevice = deviceArg ? decodeURIComponent(deviceArg) : "";
+  const device = rawDevice && map ? (map.labels.has(rawDevice) ? rawDevice : (map.byName.get(rawDevice) || rawDevice)) : rawDevice;
+  const devLabel = (id) => (map && map.labels.get(id)) || id;
+  const canonOf = (row) => (map ? (map.byName.get(row.device) || row.device) : row.device);
   const brand = brandArg ? decodeURIComponent(brandArg) : "";
   const back = device ? (brand ? "#/diag/faults/" + encodeURIComponent(device) : "#/diag/faults") : "#/diag";
 
@@ -115,7 +140,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const renderBody = () => {
     /* ١) مستوى الأجهزة + بحث شامل */
     if (!device) {
-      const devs = [...new Set(all.map((r) => r.device).filter(Boolean))].sort();
+      const devs = [...new Set(all.map(canonOf).filter(Boolean))].sort((a, b) => devLabel(a).localeCompare(devLabel(b), "ar"));
       const brands = [...new Set(all.map((r) => r.brand))].sort();
       const chips = el("div", { class: "tree-chips" },
         ...[["", "كل الماركات"], ...brands.map((b) => [b, b])].map(([k, name]) => el("button", {
@@ -140,19 +165,19 @@ export async function renderDiagFaults(deviceArg, brandArg) {
         chips,
         el("div", { class: "tree-count" }, arNum(devs.length) + " نوع جهاز · " + arNum(pool.length) + " كود"),
         ...devs.map((d) => {
-          const n = pool.filter((r) => r.device === d).length;
+          const n = pool.filter((r) => canonOf(r) === d).length;
           if (!n) return null;
           return el("button", {
             class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:10px",
             onclick: () => { location.hash = "#/diag/faults/" + encodeURIComponent(d); },
           },
-            el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, d)),
+            el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, devLabel(d))),
             el("div", { class: "t-meta" }, arNum(n) + " كود"));
         }));
       return;
     }
 
-    const pool = all.filter((r) => r.device === device && (!brandFilter || r.brand === brandFilter));
+    const pool = all.filter((r) => canonOf(r) === device && (!brandFilter || r.brand === brandFilter));
 
     /* ٢) مستوى الماركات جوه الجهاز */
     if (!brand) {
@@ -195,7 +220,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   };
 
   const search = searchBar((v) => { q = v; renderBody(); });
-  page.replaceChildren(appbar(device ? (brand || device) : "الأجهزة", back), search, body);
+  page.replaceChildren(appbar(device ? (brand || devLabel(device)) : "الأجهزة", back), search, body);
   renderBody();
   return page;
 }

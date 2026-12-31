@@ -178,7 +178,7 @@
   },
   {
    "path": "./seed/diag/diag/wh_gas.json",
-   "bytes": 24231
+   "bytes": 27906
   },
   {
    "path": "./seed/diag/diag/wh_electric.json",
@@ -226,12 +226,12 @@
   },
   {
    "path": "./seed/diag/kb_causes.json",
-   "bytes": 12799
+   "bytes": 12877
   },
   {
    "path": "./seed/diag/kb_measure.json",
-   "bytes": 582632
+   "bytes": 593042
   }
  ],
- "total_bytes": 43180918
+ "total_bytes": 43195081
 }
