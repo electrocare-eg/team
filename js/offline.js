@@ -1,5 +1,5 @@
-/* المكتبة أوفلاين: تنزيل صريح بحجم معروف، شريط تقدم، إكمال بعد القطع، وحالة جاهزية. */
-import { el, arNum, toast } from "./ui.js?v=178";
+/* المكتبة أوفلاين: حالة واحدة في أي لحظة (مش متنزّلة / بتنزّل / جاهزة) + تنزيل صريح بالحجم. */
+import { el, arNum, toast, openSheet } from "./ui.js?v=179";
 
 const CACHE = "ec-lib-v2";
 let MAN = null;
@@ -10,82 +10,89 @@ export async function loadManifest() {
   return MAN;
 }
 
-export const fmtMB = (bytes) => (bytes / 1048576).toFixed(1);
+export const fmtMB = (b) => (b / 1048576).toFixed(1);
 
-async function haveAll(man) {
-  if (!("caches" in window)) return 0;
-  const c = await caches.open(CACHE);
-  let n = 0;
-  for (const f of man.files) if (await c.match(f.path)) n++;
-  return n;
+export async function libStatus() {
+  const man = await loadManifest();
+  let have = 0;
+  if ("caches" in window) {
+    const c = await caches.open(CACHE);
+    for (const f of man.files) if (await c.match(f.path)) have++;
+  }
+  let at = 0;
+  try { at = Number(localStorage.getItem("ec_lib_at") || 0); } catch (_) {}
+  return { ready: man.files.length > 0 && have === man.files.length, have, total: man.files.length, bytes: man.total_bytes, at };
 }
 
-export async function downloadLibrary(onProgress) {
+async function download(onProgress) {
   const man = await loadManifest();
   const c = await caches.open(CACHE);
   let done = 0, bytes = 0;
   for (const f of man.files) {
-    if (await c.match(f.path)) { done++; bytes += f.bytes; onProgress && onProgress(done, man.files.length, bytes, man.total_bytes); continue; }
+    if (await c.match(f.path)) { done++; bytes += f.bytes; onProgress(done, man.files.length, bytes, man.total_bytes); continue; }
     const res = await fetch(f.path, { cache: "no-store" });
-    if (!res.ok) throw new Error("فشل تنزيل " + f.path);
+    if (!res.ok) throw new Error("failed");
     await c.put(f.path, res.clone());
     done++; bytes += f.bytes;
-    onProgress && onProgress(done, man.files.length, bytes, man.total_bytes);
+    onProgress(done, man.files.length, bytes, man.total_bytes);
   }
   try { localStorage.setItem("ec_lib_at", String(Date.now())); } catch (_) {}
-  return { done, bytes };
 }
 
-export async function clearLibrary() {
+async function clearLib() {
   if ("caches" in window) await caches.delete(CACHE);
   try { localStorage.removeItem("ec_lib_at"); } catch (_) {}
 }
 
-export async function renderOffline() {
-  const man = await loadManifest();
-  const page = el("div", { class: "page" });
-  const total = man.total_bytes;
-  const have = await haveAll(man);
-  const ready = have === man.files.length;
-  let at = 0;
-  try { at = Number(localStorage.getItem("ec_lib_at") || 0); } catch (_) {}
-
-  const bar = el("div", { style: "height:8px;border-radius:99px;background:#e9eef4;overflow:hidden;margin:12px 0 8px" },
-    el("div", { style: `height:100%;width:${ready ? 100 : Math.round((have / Math.max(1, man.files.length)) * 100)}%;background:var(--acc);transition:width .2s` }));
-  const note = el("div", { class: "t-meta" }, ready ? "كل الملفات على الجهاز" : have ? `نزّلت ${arNum(have)} من ${arNum(man.files.length)} ملف` : "لسه ماتنزّلتش");
-  const stateTitle = el("div", { class: "t-title" }, ready ? "جاهزة على الجهاز" : "مش متنزّلة");
-  const btn = el("button", { class: "btn primary block" }, ready ? "المكتبة جاهزة" : `نزّل المكتبة للاستخدام أوفلاين (${fmtMB(total)} ميجا)`);
-
-  btn.addEventListener("click", async () => {
-    if (btn.disabled) return;
-    btn.disabled = true;
-    btn.textContent = "بننزّل…";
-    try {
-      const r = await downloadLibrary((d, n, b, t) => {
-        bar.firstChild.style.width = Math.round((b / Math.max(1, t)) * 100) + "%";
-        note.textContent = `بننزّل ${arNum(d)} من ${arNum(n)} · ${fmtMB(b)} من ${fmtMB(t)} ميجا`;
-      });
-      note.textContent = "كل الملفات على الجهاز";
-      stateTitle.textContent = "جاهزة على الجهاز";
-      btn.textContent = "المكتبة جاهزة";
-      toast("المكتبة بقت أوفلاين");
-    } catch (e) {
-      note.textContent = "التنزيل اتقطع — دوس تاني وهو يكمل من حيث وقف";
-      btn.disabled = false;
-      btn.textContent = "كمّل التنزيل";
-    }
+/* صف في «المزيد»: حالة قصيرة، والدوس يفتح الشيت */
+export function offlineRow() {
+  const state = el("div", { class: "t-meta" }, "…");
+  libStatus().then((s) => {
+    state.textContent = s.ready ? "جاهزة على الجهاز" : `مش متنزّلة · ${fmtMB(s.bytes)} ميجا`;
   });
+  return el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => openOfflineSheet() },
+    el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "المكتبة أوفلاين"), state));
+}
 
-  const parts = [
-    el("div", { class: "t-section", style: "margin-top:8px" }, "المكتبة أوفلاين"),
-    el("div", { class: "ds-card" },
-      stateTitle,
-      note, bar,
-      el("div", { class: "t-meta" }, `الحجم ${fmtMB(total)} ميجا — كل الأكواد والأعطال والمراجع وفهرس الموديلات وقارئ اللوحات.`),
-      at ? el("div", { class: "t-meta" }, "آخر تنزيل: " + new Date(at).toLocaleDateString("ar-EG")) : null,
-      el("div", { style: "margin-top:12px" }, btn)),
-    ready ? el("button", { class: "btn ghost block", onclick: async () => { await clearLibrary(); location.reload(); } }, "امسح المكتبة من الجهاز") : null,
-  ];
-  page.append(...parts.filter(Boolean));
-  return page;
+export async function openOfflineSheet() {
+  const s = await libStatus();
+  openSheet("المكتبة أوفلاين", "", (close) => {
+    const box = el("div", {});
+    if (s.ready) {
+      box.append(
+        el("div", { class: "t-title" }, "✓ جاهزة على الجهاز"),
+        el("div", { class: "t-meta", style: "margin-top:6px" },
+          (s.at ? "آخر تحديث " + new Date(s.at).toLocaleDateString("ar-EG") + " · " : "") + `بتاخد ${fmtMB(s.bytes)} ميجا`),
+        el("button", { class: "btn ghost block", style: "margin-top:16px", onclick: async () => { await clearLib(); close(); location.reload(); } }, "مسح"));
+      return box;
+    }
+    const bar = el("div", { style: "height:8px;border-radius:99px;background:#e9eef4;overflow:hidden;margin:14px 0 8px" },
+      el("div", { style: "height:100%;width:0%;background:var(--acc);transition:width .2s" }));
+    const pct = el("div", { class: "t-meta" }, "");
+    const start = el("button", { class: "btn primary block", style: "margin-top:14px" }, "نزّل المكتبة");
+    box.append(
+      el("div", { class: "t-meta" }, `${fmtMB(s.bytes)} ميجا — كل الأكواد والأعطال والمراجع وفهرس الموديلات وقارئ اللوحات`),
+      start);
+    start.addEventListener("click", async () => {
+      start.remove();
+      box.append(bar, pct);
+      try {
+        await download((d, n, b, t) => {
+          bar.firstChild.style.width = Math.round((b / Math.max(1, t)) * 100) + "%";
+          pct.textContent = `${arNum(d)} من ${arNum(n)} · ${fmtMB(b)} من ${fmtMB(t)} ميجا`;
+        });
+        box.replaceChildren(
+          el("div", { class: "t-title" }, "✓ جاهزة على الجهاز"),
+          el("div", { class: "t-meta", style: "margin-top:6px" }, `بتاخد ${fmtMB(s.bytes)} ميجا`));
+        toast("المكتبة بقت أوفلاين");
+      } catch (e) {
+        bar.remove(); pct.remove();
+        box.append(el("div", { class: "t-meta", style: "margin-top:10px" }, "وقفنا، هنكمل لما ترجع"));
+        const again = el("button", { class: "btn primary block", style: "margin-top:12px" }, "كمّل التنزيل");
+        again.addEventListener("click", () => { again.remove(); openOfflineSheet(); });
+        box.append(again);
+      }
+    });
+    return box;
+  });
 }
