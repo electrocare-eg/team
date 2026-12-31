@@ -200,6 +200,7 @@ async function renderHome() {
 }
 
 /* ---------------- bookings ---------------- */
+const bookCount = (n) => (n === 1 ? "حجز واحد مسجّل" : n === 2 ? "حجزين مسجّلين" : n >= 3 && n <= 10 ? arNum(n) + " حجوزات مسجّلة" : arNum(n) + " حجز مسجّل");
 let bookingFilter = "الكل", bookingQuery = "";
 
 async function renderBookings() {
@@ -208,8 +209,9 @@ async function renderBookings() {
   CACHE.bookings = all;
   const draw = () => {
     const q = bookingQuery.trim();
-    let list = all.filter((b) => bookingFilter === "الكل" || b.status === bookingFilter);
-    if (bookingFilter === "النهاردة") list = all.filter((b) => isToday(b.createdAt));
+    const isTest = (b) => /اختبار|يتشال/.test(String(b.name || ""));
+    let list = all.filter((b) => (bookingFilter === "اختبارات" ? isTest(b) : !isTest(b) && (bookingFilter === "الكل" || b.status === bookingFilter)));
+    if (bookingFilter === "النهاردة") list = all.filter((b) => !isTest(b) && isToday(b.createdAt));
     if (q) list = list.filter((b) => [b.name, b.phone, b.orderCode, b.device, b.village, b.address].join(" ").includes(q));
     const listNode = el("div", {}, list.length ? list.map(bookingCard) : emptyState("مفيش حجوزات في القسم ده."));
     $("#bList").replaceChildren(listNode);
@@ -218,9 +220,13 @@ async function renderBookings() {
     el("div", { class: "page" },
       el("header", { class: "appbar" }, el("span", { style: "width:36px" }),
         el("div", { class: "ab-title" }, "الحجوزات"),
-        can(ME, "bookings.write") ? el("button", { onclick: () => openNewBooking(), html: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>' }) : el("span", { style: "width:36px" })),
-      el("div", { class: "t-meta", style: "margin:-6px 0 8px" }, arNum(all.length) + " حجز مسجّل"),
-      el("div", { class: "chips" }, ["الكل", ...BOOKING_STATUS, "النهاردة"].map((f) =>
+        el("button", { onclick: () => openSheet("أدوات الحجوزات", "", () => el("div", {},
+          el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/sync"; } }, el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "المزامنة مع الشيت"))),
+          el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/import"; } }, el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "استيراد الحجوزات"))),
+          el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/renumber"; } }, el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "إعادة ترقيم الحجوزات"))))),
+          html: '<svg viewBox="0 0 24 24"><path d="M12 6h.01M12 12h.01M12 18h.01"/></svg>' })),
+      el("div", { class: "t-meta", style: "margin:-6px 0 8px" }, bookCount(all.length)),
+      el("div", { class: "chips" }, ["الكل", ...BOOKING_STATUS, "النهاردة", "اختبارات"].map((f) =>
         el("button", { class: "chip" + (f === bookingFilter ? " on" : ""), onclick: (e) => {
           bookingFilter = f;
           [...e.target.parentNode.children].forEach((c) => c.classList.remove("on"));
@@ -592,13 +598,17 @@ async function renderMore() {
     row("parts", "المخزن وقطع الغيار", "#/parts"),
     row("users", "العملاء والأجهزة", "#/customers"),
     row("book", "عهدة الفنيين", "#/custody"),
+    row("log", "الفواتير والتحصيل", "#/invoices"),
     el("div", { class: "t-section" }, "الإدارة"),
     row("gear", "الإعدادات", "#/settings"),
+    row("log", "سجل النشاط", "#/audit"),
     row("info", "عن التطبيق", "#/about")
   )));
 }
 
 async function renderAbout() {
+  const line = (label, value, href) => el("a", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;text-decoration:none", href },
+    el("div", { class: "m-tx" }, el("div", { class: "t-meta" }, label), el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, value)));
   return el("div", { class: "page" },
     el("header", { class: "appbar" },
       el("button", { onclick: () => { location.hash = "#/more"; }, html: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>' }),
@@ -607,12 +617,10 @@ async function renderAbout() {
     el("div", { class: "ds-card" },
       el("div", { class: "t-title" }, "إلكتروكير تيم"),
       el("div", { class: "t-meta", style: "margin-top:6px;line-height:1.8" },
-        "تطبيق فريق الصيانة: الحجوزات وأوامر الشغل، والمكتبة الفنية للأجهزة (أكواد الأعطال، التيست مود، الدوائر، الضواغط، المراجع)، وتدريب الفنيين."),
-      el("div", { class: "t-meta", style: "margin-top:10px;line-height:1.8" },
-        "الأكواد والقيم في المكتبة منقولة من مصادرها، واللي مش موثق بيظهر «—» ومش بيتخمن.")),
-    el("div", { class: "ds-card" },
-      el("div", { class: "t-title" }, "التواصل"),
-      el("div", { class: "t-meta", style: "margin-top:6px" }, "electrocare35@gmail.com")));
+        "تطبيق فريق الصيانة: الحجوزات وأوامر الشغل والمكتبة الفنية وتدريب الفنيين.")),
+    el("div", { class: "t-section" }, "التواصل"),
+    line("واتساب", "01095625658", "https://wa.me/201095625658"),
+    line("اتصال", "01555943492", "tel:01555943492"));
 }
 
 render();
