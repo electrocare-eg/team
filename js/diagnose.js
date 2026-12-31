@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=216";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=216";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=217";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=217";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=216", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=217", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=216", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=217", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -47,11 +47,41 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=216", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=217", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
   return KE_PROMISE;
+}
+
+/* أوضاع التست: ملف مستقل، بيوصل من صاحب القاعدة. مفيش ملف = القسم مش بيظهر خالص.
+   الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل. */
+let TM = null, TM_PROMISE = null;
+function kbTestModes() {
+  if (TM) return Promise.resolve(TM);
+  if (!TM_PROMISE) TM_PROMISE = fetch("./seed/diag/kb_test_modes.json?v=217", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => {
+      if (!j) { TM = []; return TM; }
+      const def = ["brand", "device", "title", "steps", "notes", "source"];
+      const cols = {};
+      (j.fields || def).forEach((f, i) => { cols[f] = i; });
+      const col = (r, name, fb) => { const i = cols[name] != null ? cols[name] : fb; return i != null ? r[i] : ""; };
+      TM = (j.rows || j.test_modes || j.modes || []).map((r) => ({
+        brand: col(r, "brand", 0) || "", device: col(r, "device", 1) || "",
+        title: col(r, "title", 2) || "", steps: col(r, "steps", 3) || [],
+        notes: col(r, "notes", 4) || "", source: col(r, "source", 5) || "",
+      })).filter((x) => x.title || (x.steps || []).length);
+      return TM;
+    })
+    .catch(() => { TM = []; return TM; });
+  return TM_PROMISE;
+}
+function testRowsFor(list, devKey, devName) {
+  if (!Array.isArray(list) || !list.length) return [];
+  const n = (v) => norm(String(v || ""));
+  const key = n(devKey), name = n(devName);
+  return list.filter((r) => { const d = n(r.device); return d === key || (name && d === name) || (key && d === name); });
 }
 
 const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
@@ -139,9 +169,18 @@ export async function renderDiagSymptoms(devKey) {
     box.replaceChildren(...rows);
   };
   const search = el("input", { placeholder: "اكتب العَرَض بكلامك (مثال: مش بتعصر)", oninput: (e) => draw(e.target.value) });
+  const tmBox = el("div", {});
   page.replaceChildren(appbar(S(dev.name), "#/diag/s"), el("div", { class: "search" }, search),
-    el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, "اختار العَرَض اللي قدامك"), box);
+    el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, "اختار العَرَض اللي قدامك"), box, tmBox);
   draw("");
+  kbTestModes().then((list) => {
+    if (!testRowsFor(list, devKey, S(dev.name)).length) return;
+    tmBox.replaceChildren(el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:16px", onclick: () => { location.hash = "#/diag/t/" + devKey; } },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title" }, "وضع التست"),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, "خطوات تفعيل وضع الاختبار للجهاز ده")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })));
+  });
   return page;
 }
 
@@ -261,6 +300,46 @@ async function hydrateDiagRun(page, devKey, symKey) {
   page.replaceChildren(appbar("التشخيص", "#/diag/s/" + devKey),
     el("div", { class: "t-title", style: "margin:-2px 0 14px;line-height:1.5" }, sym.symptom_colloquial || sym.symptom), body);
   render();
+  return page;
+}
+
+/* ---------- وضع التست ---------- */
+export async function renderDiagTestMode(devKey) {
+  const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  const e = await kbExtra();
+  const S = e ? e.S : (() => "");
+  const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
+  const list = testRowsFor(await kbTestModes(), devKey, devName);
+  if (!list.length) {
+    page.replaceChildren(appbar("وضع التست", "#/diag/s/" + devKey),
+      emptyState("مفيش خطوات وضع تست مسجلة للجهاز ده."));
+    return page;
+  }
+  const brands = [...new Set(list.map((r) => r.brand).filter(Boolean))];
+  const body = el("div", {});
+  const draw = (brand) => {
+    const rows = list.filter((r) => !brand || !r.brand || r.brand === brand);
+    body.replaceChildren(...rows.map((r) => el("div", { class: "ds-card", style: "padding:20px" },
+      r.title ? el("div", { class: "t-title", style: "margin-bottom:12px" }, r.title) : null,
+      r.brand ? el("div", { class: "t-meta", style: "margin-bottom:10px" }, "الماركة: " + r.brand) : null,
+      ...(r.steps || []).map((st, i) => el("div", { class: "row", style: "gap:10px;align-items:flex-start;margin-bottom:10px" },
+        el("span", { class: "t-title", dir: "ltr", style: "min-width:22px;color:#0c6b5e" }, String(i + 1) + "."),
+        el("bdi", { dir: "auto", class: "t-meta bidi", style: "flex:1;line-height:1.7" }, String(st)))),
+      r.notes ? el("div", { class: "t-meta", style: "margin-top:8px;color:#9a6200" }, r.notes) : null,
+      r.source ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, "المصدر: " + r.source) : null)));
+  };
+  const chips = brands.length > 1
+    ? [el("div", { class: "row", style: "gap:8px;flex-wrap:wrap;margin-bottom:14px" },
+        ...["", ...brands].map((b) => el("button", { class: "btn sm" + (b ? " ghost" : " primary"), onclick: (ev) => {
+          [...ev.target.parentNode.children].forEach((x) => { x.className = "btn sm ghost"; });
+          ev.target.className = "btn sm primary";
+          draw(b);
+        } }, b || "الكل")))]
+    : [];
+  page.replaceChildren(appbar("وضع التست", "#/diag/s/" + devKey),
+    devName ? el("div", { class: "t-title", style: "margin:-2px 0 14px" }, devName) : null,
+    ...chips, body);
+  draw("");
   return page;
 }
 
