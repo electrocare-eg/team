@@ -46,12 +46,13 @@ export function buildMeasureIndex(file) {
     };
     if (!row.type) continue;
     if (row.level === "model" && (!row.device || !row.point)) continue; /* قياس موديل لازم نقطة قياس */
-    if (!row.device) { all.push(row); continue; }
+    all.push(row); /* كل الصفوف — عشان قيم العيلة والدليل تتلاقى حتى لو ليها جهاز */
+    if (!row.device) continue;
     const key = nrm(row.device);
     if (!idx.has(key)) idx.set(key, []);
     idx.get(key).push(row);
   }
-  idx.set("", all); /* الصفوف اللي مش مربوطة بجهاز (عيلة · دليل) */
+  idx.set("", all);
   return idx;
 }
 
