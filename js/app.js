@@ -1,28 +1,28 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=176";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=176";
-import { renderInventory } from "./inventory.js?v=176";
-import { renderCustomers, renderCustomer } from "./crm.js?v=176";
-import { renderSyncSettings } from "./sync.js?v=176";
-import { renderAudit } from "./audit.js?v=176";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=176";
-import { renderSettings } from "./settings.js?v=176";
-import { renderInvoices, renderInvoice } from "./money.js?v=176";
-import { renderTeam as renderTeamScreen } from "./team.js?v=176";
-import { renderCustody, renderTechCustody } from "./custody.js?v=176";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=176";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=176";
-import { renderRefrig, renderBoards } from "./eref.js?v=176";
-import { renderQuality } from "./quality.js?v=176";
-import { renderTraining } from "./training.js?v=176";
-import { renderCompressors } from "./compressors.js?v=176";
-import { renderRefs } from "./refs.js?v=176";
-import { renderTechGuide } from "./techguide.js?v=176";
-import { renderOffline } from "./offline.js?v=176";
-import { renderAHT } from "./aht.js?v=176";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=176";
-import { importSheetBookings } from "./store.js?v=176";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=177";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=177";
+import { renderInventory } from "./inventory.js?v=177";
+import { renderCustomers, renderCustomer } from "./crm.js?v=177";
+import { renderSyncSettings } from "./sync.js?v=177";
+import { renderAudit } from "./audit.js?v=177";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=177";
+import { renderSettings } from "./settings.js?v=177";
+import { renderInvoices, renderInvoice } from "./money.js?v=177";
+import { renderTeam as renderTeamScreen } from "./team.js?v=177";
+import { renderCustody, renderTechCustody } from "./custody.js?v=177";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=177";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=177";
+import { renderRefrig, renderBoards } from "./eref.js?v=177";
+import { renderQuality } from "./quality.js?v=177";
+import { renderTraining } from "./training.js?v=177";
+import { renderCompressors } from "./compressors.js?v=177";
+import { renderRefs } from "./refs.js?v=177";
+import { renderTechGuide } from "./techguide.js?v=177";
+import { renderOffline } from "./offline.js?v=177";
+import { renderAHT } from "./aht.js?v=177";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=177";
+import { importSheetBookings } from "./store.js?v=177";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=176";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=177";
 
 const root = $("#root");
 let ME = null;
@@ -679,5 +679,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=176").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=177").catch(() => {}));
 }

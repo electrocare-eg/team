@@ -1,5 +1,5 @@
 /* المكتبة أوفلاين: تنزيل صريح بحجم معروف، شريط تقدم، إكمال بعد القطع، وحالة جاهزية. */
-import { el, arNum, toast } from "./ui.js?v=176";
+import { el, arNum, toast } from "./ui.js?v=177";
 
 const CACHE = "ec-lib-v2";
 let MAN = null;
@@ -53,6 +53,7 @@ export async function renderOffline() {
   const bar = el("div", { style: "height:8px;border-radius:99px;background:#e9eef4;overflow:hidden;margin:12px 0 8px" },
     el("div", { style: `height:100%;width:${ready ? 100 : Math.round((have / Math.max(1, man.files.length)) * 100)}%;background:var(--acc);transition:width .2s` }));
   const note = el("div", { class: "t-meta" }, ready ? "كل الملفات على الجهاز" : have ? `نزّلت ${arNum(have)} من ${arNum(man.files.length)} ملف` : "لسه ماتنزّلتش");
+  const stateTitle = el("div", { class: "t-title" }, ready ? "جاهزة على الجهاز" : "مش متنزّلة");
   const btn = el("button", { class: "btn primary block" }, ready ? "المكتبة جاهزة" : `نزّل المكتبة للاستخدام أوفلاين (${fmtMB(total)} ميجا)`);
 
   btn.addEventListener("click", async () => {
@@ -64,7 +65,8 @@ export async function renderOffline() {
         bar.firstChild.style.width = Math.round((b / Math.max(1, t)) * 100) + "%";
         note.textContent = `بننزّل ${arNum(d)} من ${arNum(n)} · ${fmtMB(b)} من ${fmtMB(t)} ميجا`;
       });
-      note.textContent = "المكتبة جاهزة على الجهاز";
+      note.textContent = "كل الملفات على الجهاز";
+      stateTitle.textContent = "جاهزة على الجهاز";
       btn.textContent = "المكتبة جاهزة";
       toast("المكتبة بقت أوفلاين");
     } catch (e) {
@@ -77,7 +79,7 @@ export async function renderOffline() {
   const parts = [
     el("div", { class: "t-section", style: "margin-top:8px" }, "المكتبة أوفلاين"),
     el("div", { class: "ds-card" },
-      el("div", { class: "t-title" }, ready ? "جاهزة على الجهاز" : "مش متنزّلة"),
+      stateTitle,
       note, bar,
       el("div", { class: "t-meta" }, `الحجم ${fmtMB(total)} ميجا — كل الأكواد والأعطال والمراجع وفهرس الموديلات وقارئ اللوحات.`),
       at ? el("div", { class: "t-meta" }, "آخر تنزيل: " + new Date(at).toLocaleDateString("ar-EG")) : null,
