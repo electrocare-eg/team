@@ -1,7 +1,7 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=185";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=185";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=186";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=186";
 
 let K = null;
 async function kb() {
