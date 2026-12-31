@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=141";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=142";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=141").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=141").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=142").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=142").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -23,17 +23,23 @@ async function load() {
   return DATA;
 }
 
+let EXTRACT = null;
+async function loadExtract() {
+  if (EXTRACT) return EXTRACT;
+  EXTRACT = await fetch("./seed/extract.json?v=142").then((r) => r.json()).catch(() => ({ images: {} }));
+  return EXTRACT;
+}
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=141").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=142").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=141").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=142").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -64,6 +70,18 @@ function photo(im, i) {
   img.addEventListener("load", () => { holder.style.display = "none"; });
   img.addEventListener("error", () => { holder.replaceChildren(el("span", { class: "tiny", style: "color:#b13232;padding:8px" }, "الصورة مش راضية تتحمل — افتح المقال الأصلي")); });
   box.append(holder, img);
+  const ex = (EXTRACT && EXTRACT.images) || {};
+  const key = im.u || (im.f ? String(im.f).split("/").pop().replace(/\.[a-z]+$/i, "") : "");
+  const e = ex[key];
+  if (e && (e.rows || e.fields)) {
+    box.append(el("div", { style: "margin-top:8px" },
+      el("div", { class: "tiny", style: "font-weight:700;color:#0f7a5a" }, e.type === "fault_table" ? "جدول أكواد مستخرج" : e.type === "data_plate" ? "بيانات مستخرجة" : "محتوى مستخرج"),
+      ...(e.rows || []).slice(0, 40).map((r) => el("div", { class: "row between", style: "padding:3px 0;border-bottom:1px solid #eef2f6" },
+        el("bdi", { dir: "ltr", class: "tiny", style: "font-weight:700" }, r.code || "غير مقروء"),
+        el("span", { class: "tiny", style: "text-align:left" }, r.fault_ar || "—"))),
+      ...(e.fields ? [el("div", { class: "tiny" }, Object.entries(e.fields).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(" · "))] : []),
+      e.needs_vision ? el("div", { class: "tiny", style: "color:#b13232;margin-top:4px" }, "فيه سطور محتاجة قراءة بشرية — الأكواد غير المقروءة مسجّلة «غير مقروء» ومش مخمّنة") : null));
+  }
   if (im.d) {
     box.append(el("div", { style: "margin-top:8px" },
       el("div", { class: "row between" },
@@ -104,7 +122,7 @@ function openPost(p) {
 
 export async function renderTechGuide(ME) {
   const page = el("div", { class: "page" }, loadingState());
-  const [d, tax, extra] = await Promise.all([load(), loadTax(), loadExtra()]);
+  const [d, tax, extra] = await Promise.all([load(), loadTax(), loadExtra(), loadExtract()]);
   const exOf = (dv, tp) => ((extra.devices || {})[dv] || {})[tp] || ((extra.standalone || {})[dv] || {})[tp] || [];
   const exCount = (dv, tp) => exOf(dv, tp).reduce((n, i) => n + (Number(i.count) || 1), 0);
   const posts = d.posts || [];
