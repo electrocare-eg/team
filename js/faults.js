@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=419";
-import { norm } from "./chat.js?v=419";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=420";
+import { norm } from "./chat.js?v=420";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null;
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=419")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=420")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -28,7 +28,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=419")
+    IDXP = fetch("./seed/diag/kb_index.json?v=420")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;

@@ -1,12 +1,12 @@
 /* شجرة الأعراض — كلها من ملف الباندل المحلي (seed/diag/symptoms.json). مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=419";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=420";
 
 let TR = null, TRP = null, EX = null, EXP = null;
 
 function kbTree() {
   if (TR) return Promise.resolve(TR);
   if (!TRP) {
-    TRP = fetch("./seed/diag/symptoms.json?v=419")
+    TRP = fetch("./seed/diag/symptoms.json?v=420")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { TR = j; return j; })
       .catch(() => { TRP = null; return null; });
@@ -17,7 +17,7 @@ function kbTree() {
 function kbNames() {
   if (EX) return Promise.resolve(EX);
   if (!EXP) {
-    EXP = fetch("./seed/diag/kb_extra.json?v=419")
+    EXP = fetch("./seed/diag/kb_extra.json?v=420")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -40,7 +40,7 @@ export async function renderDiagTree(symId) {
   const names = await kbNames();
   const label = (k) => shortDev(names ? names.S((names.devices[k] || {}).name) : "") || k;
 
-  if (!symId) return renderList(t, label);
+  if (!symId) return renderList(t, label, names);
 
   const sy = (t.symptoms || []).find((s) => s.id === symId);
   if (!sy) return el("div", { class: "page" }, appbar("شجرة الأعراض", "#/diag/tree"), emptyState("العَرَض ده مش موجود في الملف."));
@@ -124,7 +124,7 @@ export async function renderDiagTree(symId) {
   return page;
 }
 
-function renderList(t, label) {
+function renderList(t, label, names) {
   const page = el("div", { class: "page" });
   const list = el("div", {});
   const input = el("input", { class: "tree-search", placeholder: "دوّر على عَرَض…", dir: "auto" });
