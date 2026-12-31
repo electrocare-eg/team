@@ -1,7 +1,7 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=187";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=187";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=188";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=188";
 
 let K = null;
 async function kb() {
@@ -40,6 +40,9 @@ export async function renderDiagnose() {
     el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;padding:20px;margin-top:12px", onclick: () => { location.hash = "#/diag/c"; } },
       el("div", { class: "t-title", style: "font-size:18px" }, "عندي كود"),
       el("div", { class: "t-meta" }, "اكتب الكود اللي على شاشة الجهاز")),
+    el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;padding:20px;margin-top:12px", onclick: () => { location.hash = "#/diag/l"; } },
+      el("div", { class: "t-title", style: "font-size:18px" }, "عندي لمبة بترمش"),
+      el("div", { class: "t-meta" }, "جهاز من غير شاشة — اختار شكل اللمبات")),
     el("div", { class: "t-section" }, "الأجهزة"),
     ...keys.map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/s/" + key; } },
       el("div", { class: "t-title" }, k.diagnosis[key].device),
@@ -189,13 +192,68 @@ export async function renderDiagRun(devKey, symKey) {
           el("button", { class: "btn primary", style: "flex:1", onclick: () => finish(top) }, "ده هو العطل"),
           el("button", { class: "btn ghost", style: "flex:1", onclick: () => { removed.add(top.id); render(); } }, "اتفحص وطلع سليم")),
         el("button", { class: "btn block", style: "background:transparent;color:var(--mut);margin-top:6px", onclick: () => { removed.add(top.id); render(); } }, "مش عارف — وريني اللي بعده")) : emptyState("كل الأسباب اتفحصت وطلعت سليمة — راجع الجهاز من الأول."),
-      rest.length ? el("button", { class: "btn ghost block", style: "margin-top:14px", onclick: () => { restBox.hidden = !restBox.hidden; } }, "باقي الأسباب الممكنة (" + arNum(rest.length) + ")") : null,
+      rest.length ? el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { removed.add(top.id); render(); } },
+        el("div", { class: "t-meta" }, "أرجح حاجة تانية"),
+        el("div", { class: "t-title", style: "margin-top:4px" }, rest[0].cause),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + (rest[0].part || "—"))) : null,
+      rest.length ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:14px", onclick: () => { restBox.hidden = !restBox.hidden; } },
+        el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "باقي الأسباب الممكنة (" + arNum(rest.length) + ")")),
+        el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })) : null,
       restBox,
-      el("button", { class: "btn block", style: "background:transparent;color:var(--mut);margin-top:16px", onclick: () => showGeneral(k, devKey) }, "أسباب عامة للجهاز"));
+      el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => showGeneral(k, devKey) },
+        el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "أسباب عامة للجهاز")),
+        el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })));
   };
   page.replaceChildren(appbar("التشخيص", "#/diag/s/" + devKey),
-    el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, sym.symptom_colloquial || sym.symptom), body);
+    el("div", { class: "t-title", style: "margin:-2px 0 14px;line-height:1.5" }, sym.symptom_colloquial || sym.symptom), body);
   render();
+  return page;
+}
+
+/* ---------- عندي لمبة بترمش ---------- */
+function bulbIcon(blinks, color) {
+  const c = color === "red" ? "#d64545" : color === "green" ? "#1FA97A" : "#E08A00";
+  const dots = blinks > 0 ? Array.from({ length: Math.min(blinks, 5) }).map((_, i) =>
+    `<circle cx="${18 + i * 13}" cy="46" r="3.4" fill="${c}" opacity=".9"/>`).join("") : `<rect x="16" y="43" width="40" height="6" rx="3" fill="${c}" opacity=".25"/>`;
+  return `<svg viewBox="0 0 80 56" width="80" height="56"><circle cx="40" cy="24" r="15" fill="${c}" opacity=".18"/><circle cx="40" cy="24" r="10" fill="${c}"/>${dots}</svg>`;
+}
+
+export async function renderDiagLights(devKey) {
+  const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  const k = await kb();
+  const pats = (k && k.indicator_patterns) || {};
+  const keys = Object.keys(pats);
+  const devName = (k && k.diagnosis[devKey] && k.diagnosis[devKey].device) || devKey || "";
+  const openPattern = (p) => {
+    openSheet(p.label || "نمط اللمبات", devName, () => {
+      const box = el("div", {});
+      box.append(el("div", { class: "t-title" }, p.meaning || p.label || "—"));
+      for (const c of (p.causes || [])) {
+        box.append(el("div", { class: "ds-card" },
+          el("div", { class: "t-title" }, c.cause || String(c)),
+          c.check ? el("div", { class: "t-meta", style: "margin-top:6px" }, "اتأكد: " + c.check) : null,
+          c.part ? el("div", { class: "t-meta", style: "margin-top:4px" }, "القطعة: " + c.part) : null));
+      }
+      return box;
+    });
+  };
+  if (!devKey || !pats[devKey]) {
+    const rows = keys.map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/l/" + key; } },
+      el("div", { class: "t-title" }, ((k.diagnosis || {})[key] || {}).device || key)));
+    page.replaceChildren(appbar("عندي لمبة بترمش", "#/diag"),
+      el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, "اختار الجهاز"),
+      ...rows,
+      el("div", { class: "ds-card", style: "margin-top:12px" },
+        el("div", { class: "t-title" }, "أنماط اللمبات لسه بتتجهز"),
+        el("div", { class: "t-meta", style: "margin-top:6px" }, "الشاشة جاهزة وهتتربط بالبيانات أول ما توصل.")));
+    return page;
+  }
+  const tiles = (pats[devKey] || []).map((p) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:center;padding:16px", onclick: () => openPattern(p) },
+    el("div", { html: bulbIcon(p.blink_count || 0, p.color) }),
+    el("div", { class: "t-meta", style: "margin-top:8px" }, p.label || "")));
+  page.replaceChildren(appbar("عندي لمبة بترمش", "#/diag/l"),
+    el("div", { class: "t-title", style: "margin:-2px 0 14px" }, devName),
+    el("div", { class: "ds-grid" }, ...tiles));
   return page;
 }
 
