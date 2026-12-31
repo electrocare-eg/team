@@ -1,14 +1,14 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=159";
-import { fixText, splitTitle } from "./textfix.js?v=159";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=160";
+import { fixText, splitTitle } from "./textfix.js?v=160";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=159").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=159").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=160").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=160").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -28,8 +28,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=159").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=159").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=160").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=160").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -37,14 +37,14 @@ async function loadExtract() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=159").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=160").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=159").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=160").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -133,7 +133,8 @@ export async function renderTechGuide(ME) {
     for (const t of Object.keys((extra.devices || {})[name] || (extra.standalone || {})[name] || {})) set.add(t);
     return [...set];
   };
-  const postsOf = (name, tp) => devAssign(name).filter((a) => !tp || (a.types || []).includes(tp)).map((a) => byUrl.get(a.url)).filter(Boolean);
+  const primary = (a) => ((a.types || [])[0] || "متنوع");
+  const postsOf = (name, tp) => devAssign(name).filter((a) => !tp || primary(a) === tp).map((a) => byUrl.get(a.url)).filter(Boolean);
   const imgsOf = (list) => list.reduce((n, p) => n + (p.images || []).length, 0);
   const exOfAll = (name, tp) => (tp ? exOf(name, tp) : typeNames(name).flatMap((t) => exOf(name, t)));
   const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg>';
@@ -163,7 +164,7 @@ export async function renderTechGuide(ME) {
         standalone.length ? el("div", { class: "ds-grid" }, ...standalone.map(devTile)) : null);
       return;
     }
-    const names = typeNames(dev);
+    const names = [...new Set([...devAssign(dev).map(primary), ...Object.keys((extra.devices || {})[dev] || (extra.standalone || {})[dev] || {})])];
     const all = postsOf(dev);
     const list = postsOf(dev, type);
     const brands = [...new Set(list.flatMap((p) => p.brands || []))].sort();
@@ -174,6 +175,7 @@ export async function renderTechGuide(ME) {
     const codeItems = exItems.filter((i) => !i.kind && i.code);
     const codesShown = codeItems.slice(0, limit);
     const tabCount = (t) => postsOf(dev, t).length + exOf(dev, t).length;
+    const tabLabel = (t) => (t === "غير مصنّف" ? "متنوع" : t);
     const chip = (label, n, on, fn) => el("button", { class: "chip" + (on ? " on" : ""), onclick: fn }, label, el("span", { class: "c" }, arNum(n)));
 
     let brandRow = null;
@@ -181,14 +183,14 @@ export async function renderTechGuide(ME) {
       const bchip = (label, val, n) => el("button", { class: "chip" + (brand === val ? " on" : ""), onclick: () => { brand = val; draw(); } }, label, el("span", { class: "c" }, arNum(n)));
       brandRow = el("div", { class: "chips brand-chips" },
         bchip("كل الماركات", "", list.length),
-        ...brands.map((b) => bchip(b, b, list.filter((p) => (p.brands || []).includes(b)).length)));
+        ...brands.slice(0, 8).map((b) => bchip(b, b, list.filter((p) => (p.brands || []).includes(b)).length)));
     }
 
     page.replaceChildren(head,
       el("div", { class: "dev-head" },
         el("span", { class: "dev-ic big", html: ICON }),
         el("div", { class: "dev-hd-txt" },
-          el("div", { class: "dh-name" }, arNum(all.length) + " مقال"),
+          el("div", { class: "dh-name" }, arCount(imgsOf(all), "img")),
           el("div", { class: "dh-meta" }, arCount(imgsOf(all), "img")))),
       el("div", { class: "chips type-tabs" },
         chip("الكل", all.length + exOfAll(dev, null).filter((i) => i.kind).length, !type, () => { type = null; limit = 60; brand = ""; draw(); }),
