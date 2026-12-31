@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=229";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=229";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=230";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=230";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=229", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=230", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=229", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=230", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=229", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=230", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=229", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=230", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -133,6 +133,11 @@ export async function renderDiagnose() {
       el("div", { class: "m-tx" },
         el("div", { class: "t-title" }, "المدارس"),
         el("div", { class: "t-meta", style: "margin-top:4px" }, "إحنا واقفين فين مع كل ماركة")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })),
+    el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/cf"; } },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title" }, "دائرة التبريد"),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, "أعطال الدائرة · الضغوط · التحذيرات")),
       el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })),
     el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/ref"; } },
       el("div", { class: "m-tx" },
@@ -529,6 +534,63 @@ export async function renderDiagSchools() {
   page.replaceChildren(appbar("المدارس", "#/diag"),
     el("div", { class: "t-meta", style: "margin:-2px 0 12px" }, arNum(rows.length) + " ماركة · " + arNum(ready) + " مكتملة على قالب الدليل الكامل"),
     ...rows.map(card));
+  return page;
+}
+
+/* ---------- أعطال دائرة التبريد ---------- */
+const CF_LABELS = {
+  definition_ar: "التعريف", causes_ar: "الأسباب", symptoms_ar: "الأعراض",
+  distinguish_from_ar: "متلخبطش بينه وبين", confirm_without_gauges_ar: "تأكيد من غير جاجات",
+  leak_detection_ar: "كشف التسريب", repair_ar: "الإصلاح", repair_detail_ar: "تفصيل الإصلاح",
+  alternative_fix: "بديل (مش إجراء أساسي)", types_ar: "الأنواع", warnings_ar: "تحذيرات",
+  warning_ar: "تحذير", caveat_ar: "تحفظ", service_valve_leak_causes_ar: "أسباب تسريب بلف الخدمة",
+};
+const arrText = (v) => (Array.isArray(v) ? v.filter(Boolean).join(" · ") : (typeof v === "object" && v ? Object.values(v).filter(Boolean).join(" · ") : String(v || "")));
+
+export async function renderDiagCooling() {
+  const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  const e = await kbExtra();
+  const cf = (e && e.cooling_faults) || {};
+  const faults = cf.faults || [];
+  const list = el("div", {});
+  const detail = el("div", {});
+  const show = (f) => {
+    list.hidden = true;
+    const rows = [];
+    if (f.safety_warning) rows.push(el("div", { class: "ds-card", style: "background:#fdecec;border-right:4px solid #d64545;margin-bottom:12px" },
+      el("div", { class: "t-title", style: "color:#b13232" }, "تنبيه سلامة"),
+      el("div", { class: "t-meta", style: "margin-top:6px;color:#8f2222" }, el("bdi", { dir: "auto", class: "bidi" }, f.safety_warning))));
+    if (f.distinguish_from_ar) rows.push(el("div", { class: "ds-card", style: "background:#fff7e6;border-right:4px solid #b98a00;margin-bottom:12px" },
+      el("div", { class: "t-title", style: "color:#8a6200" }, "قبل أي إضافة شحنة"),
+      el("div", { class: "t-meta", style: "margin-top:6px;color:#7a5600" }, el("bdi", { dir: "auto", class: "bidi" }, f.distinguish_from_ar))));
+    for (const k of Object.keys(CF_LABELS)) {
+      const v = f[k];
+      if (!v || (Array.isArray(v) && !v.length)) continue;
+      rows.push(el("div", { class: "ds-card", style: "margin-bottom:10px" },
+        el("div", { class: "t-meta", style: "color:var(--mut)" }, CF_LABELS[k]),
+        el("div", { class: "t-meta", style: "margin-top:4px;line-height:1.7" }, el("bdi", { dir: "auto", class: "bidi" }, arrText(v)))));
+    }
+    if (f.readings_ar) rows.push(el("div", { class: "ds-card", style: "margin-bottom:10px" },
+      el("div", { class: "t-meta", style: "color:var(--mut)" }, "قراءات (مثال من مرجع فني)"),
+      ...Object.values(f.readings_ar).filter(Boolean).map((x) => el("div", { class: "t-meta", style: "margin-top:4px" }, el("bdi", { dir: "auto", class: "bidi" }, String(x))))));
+    if (f.pages) rows.push(el("div", { class: "t-meta", style: "margin-top:6px;color:var(--mut)" }, "المرجع: " + (cf.source || "") + " — ص " + (Array.isArray(f.pages) ? f.pages.join("، ") : f.pages)));
+    detail.replaceChildren(
+      el("div", { class: "row", style: "gap:8px;align-items:center;margin:0 0 12px" },
+        el("button", { class: "btn sm ghost", onclick: () => { detail.replaceChildren(); list.hidden = false; } }, "رجوع"),
+        el("div", { class: "t-title", style: "flex:1;line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, f.title_ar || ""))),
+      ...rows);
+  };
+  list.replaceChildren(
+    el("div", { class: "t-meta", style: "margin:-2px 0 10px" }, arNum(faults.length) + " عطل — دائرة التبريد والهواء"),
+    cf.safety_warning ? el("div", { class: "ds-card", style: "background:#fdecec;border-right:4px solid #d64545;margin-bottom:14px" },
+      el("div", { class: "t-title", style: "color:#b13232" }, "تنبيه سلامة"),
+      el("div", { class: "t-meta", style: "margin-top:6px;color:#8f2222" }, el("bdi", { dir: "auto", class: "bidi" }, cf.safety_warning))) : null,
+    ...faults.map((f) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:10px", onclick: () => show(f) },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title", style: "line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, f.title_ar || "")),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, el("bdi", { dir: "auto", class: "bidi" }, f.group_ar || ""))),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }))));
+  page.replaceChildren(appbar("دائرة التبريد", "#/diag"), list, detail);
   return page;
 }
 
