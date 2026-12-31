@@ -14,8 +14,6 @@ async function load() {
   for (const p of (tm.posts || [])) {
     const prev = byUrl.get(p.url);
     byUrl.set(p.url, { ...(prev || {}), ...p, local: true, labels: (prev && prev.labels) || [] });
-  } else if (e && !e.verified) {
-    box.append(el("div", { class: "tiny", style: "color:#8a6d3b;margin-top:6px" }, "الجدول لسه مش متأكد منه — بيتقرا بالعين قبل ما يظهر."));
   }
   const posts = [...byUrl.values()];
   for (const p of posts) {
@@ -88,6 +86,8 @@ function photo(im, i) {
       ...(e.steps || []).map((st, si) => el("div", { class: "tiny", style: "margin-top:3px" }, arNum(si + 1) + ". " + st)),
       ...(e.fields ? [el("div", { class: "tiny" }, Object.entries(e.fields).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join(" · "))] : []),
       null));
+  } else if (e && !e.verified) {
+    box.append(el("div", { class: "tiny", style: "color:#8a6d3b;margin-top:6px" }, "الجدول لسه مش متأكد منه — بيتقرا بالعين قبل ما يظهر."));
   }
   if (im.d) {
     box.append(el("div", { style: "margin-top:8px" },
