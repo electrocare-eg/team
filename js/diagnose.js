@@ -1,7 +1,7 @@
 /* مساعد التشخيص — يقرا قاعدة المعرفة (seed/diag) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=183";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=183";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=184";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=184";
 
 const FILES = {
   washers: ["./seed/diag/washers.json", "غسالات"],
@@ -99,16 +99,16 @@ export async function renderDiagSymptoms(fam, devKey) {
         return { s, score };
       }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3).map((x) => x.s);
     }
-    listBox.replaceChildren(
-      ...(items.length
-        ? items.map((s) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/r/" + fam + "/" + devKey + "/" + s.symptom_key; } },
-            el("div", { class: "t-title" }, s.symptom_colloquial || s.symptom),
-            el("div", { class: "t-meta" }, arNum((s.causes || []).length) + " سبب ممكن")))
-        : [el("div", { class: "ds-card" },
-            el("div", { class: "t-title" }, "مفيش عَرَض مطابق"),
-            el("div", { class: "t-meta", style: "margin-top:6px" }, "هنجيبلك أسباب الجهاز العامة اللي بتتكرر في كل الأعطال."),
-            el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => showGeneral(fam, devKey) }, "اعرض الأسباب العامة"),
-            el("button", { class: "btn ghost block", style: "margin-top:8px", onclick: () => addSymptom(fam, devKey, q) }, "أضف عَرَض جديد"))]);
+    const rows = items.length
+      ? items.map((sy) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/r/" + fam + "/" + devKey + "/" + sy.symptom_key; } },
+          el("div", { class: "t-title" }, sy.symptom_colloquial || sy.symptom),
+          el("div", { class: "t-meta" }, arNum((sy.causes || []).length) + " سبب ممكن")))
+      : [el("div", { class: "ds-card" },
+          el("div", { class: "t-title" }, "مفيش عَرَض مطابق"),
+          el("div", { class: "t-meta", style: "margin-top:6px" }, "هنجيبلك أسباب الجهاز العامة اللي بتتكرر في كل الأعطال."),
+          el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => showGeneral(fam, devKey) }, "اعرض الأسباب العامة"),
+          el("button", { class: "btn ghost block", style: "margin-top:8px", onclick: () => addSymptom(fam, devKey, q) }, "أضف عَرَض جديد"))];
+    listBox.replaceChildren(...rows);
   };
   const search = el("input", { placeholder: "اكتب العَرَض بكلامك (مثال: مش بتعصر)", oninput: (e) => draw(e.target.value) });
   page.replaceChildren(
