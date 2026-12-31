@@ -1,18 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=114";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=114";
-import { logActivity } from "./store.js?v=114";
-import { modelsTab } from "./models.js?v=114";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=114";
-import { openRefFlow } from "./refdx.js?v=114";
-import { openScanSheet } from "./ocr.js?v=114";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=114";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=115";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=115";
+import { logActivity } from "./store.js?v=115";
+import { modelsTab } from "./models.js?v=115";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=115";
+import { openRefFlow } from "./refdx.js?v=115";
+import { openScanSheet } from "./ocr.js?v=115";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=115";
+import { extraPathsSection } from "./trees.js?v=115";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=114");
+  const r = await fetch("./seed/diagnosis.json?v=115");
   DX = await r.json();
   return DX;
 }
@@ -177,6 +178,8 @@ export async function renderDxDevice(ME, device) {
           el("button", { class: "btn primary sm", onclick: () => openFlow(f) }, "ابدأ")),
         el("div", { class: "muted", style: "margin-top:6px" }, "الاحتمالات: " + String(f.Potential_Causes || "—").slice(0, 160))));
       body = el("div", {}, ...(flowCards.length ? flowCards : [emptyState("مفيش مسارات لهذا الجهاز.")]));
+    } else if (tab === "extra") {
+      body = extraPathsSection(DX, device);
     } else { body = el("div", {}); }
     if (tab === "eref") renderERef(device).then((v) => { const box = document.getElementById("eref_box"); if (box) box.replaceChildren(...v.childNodes); });
     page.replaceChildren(
@@ -185,7 +188,7 @@ export async function renderDxDevice(ME, device) {
       el("button", { class: "btn sm", style: "margin-bottom:8px", onclick: () => openScanSheet(null) }, "📷 ابحث بالصورة (ملصق الجهاز)"),
       el("div", { class: "subtitle" }, [app.Appliance_Family, arNum(comps.length) + " مكوّن", arNum(flows.length) + " مسار"].filter(Boolean).join(" · ")),
       el("div", { class: "chips" },
-        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["model", "الموديلات"], ["eref", "المرجع الكهربائي"]].map(([k, label]) =>
+        [["comp", "المكونات"], ["meas", "طرق القياس"], ["flow", "مسارات التشخيص"], ["extra", "مسارات إضافية"], ["model", "الموديلات"], ["eref", "المرجع الكهربائي"]].map(([k, label]) =>
           el("button", { class: "chip" + (tab === k ? " on" : ""), onclick: () => { tab = k; draw(); } }, label))),
       tab === "comp" ? el("div", { class: "search" }, el("input", { placeholder: "دوّر على مكوّن أو مرادف", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })) : null,
       tab === "comp" ? el("div", { class: "tiny" }, arNum(groups.length) + " مجموعة") : null,
@@ -313,7 +316,8 @@ export async function openDiagnosisForWorkOrder(wo, ME, onSaved) {
   openSheet("اختر شكوى العميل", (wo.device || "") + " · " + wo.woCode, (close) => el("div", {},
     flows.map((f) => el("button", { class: "btn ghost block", style: "margin-bottom:8px;justify-content:flex-start;text-align:right",
       onclick: () => { close(); openFlow(f, { wo, ME, onSaved }); } }, f.Customer_Symptom)),
-    el("div", { class: "tiny", style: "margin-top:8px" }, arNum(flows.length) + " مسار لهذا الجهاز — كل مسار بيبدأ من الشكوى ويوصل لاختبار تأكيدي.")));
+    el("div", { class: "tiny", style: "margin-top:8px" }, arNum(flows.length) + " مسار لهذا الجهاز — كل مسار بيبدأ من الشكوى ويوصل لاختبار تأكيدي."),
+    extraPathsSection(DX, appliance)));
 }
 
 /* ---------------- قاعدة الدليل ----------------
@@ -549,7 +553,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=114");
+              const { updateWorkOrder } = await import("./store.js?v=115");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
