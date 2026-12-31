@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=134";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=135";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=134").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive.json?v=134").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=135").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=135").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -26,7 +26,7 @@ async function load() {
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=134").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=135").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
@@ -105,7 +105,7 @@ export async function renderTechGuide(ME) {
   const standalone = tax.standalone || [];
   const unclassified = tax.unclassified || [];
   const totals = tax.totals || {};
-  let dev = null, type = null, q = "", brand = "";
+  let dev = null, type = null, q = "", brand = "", limit = 60;
 
   const devPosts = (name) => (tax.assign || []).filter((a) => a.device === name);
   const unclsPosts = () => (tax.assign || []).filter((a) => a.section === "unclassified");
@@ -174,7 +174,7 @@ export async function renderTechGuide(ME) {
       body = [
         el("div", { class: "section-title" }, "أنواع المحتوى في «" + dev + "»"),
         el("div", { class: "grid2" }, ...(dv.types || []).map((tp) => el("button", {
-          class: "card tap block", style: "width:100%;text-align:right", onclick: () => { type = tp.name; draw(); },
+          class: "card tap block", style: "width:100%;text-align:right", onclick: () => { type = tp.name; limit = 60; draw(); },
         }, el("div", { class: "row between" }, el("h3", {}, tp.name), el("span", { class: "pill" }, arNum(tp.posts) + " مقال")),
           el("div", { class: "tiny" }, arNum(tp.images) + " صورة")))),
       ];
@@ -182,6 +182,7 @@ export async function renderTechGuide(ME) {
       const list = devPosts(dev).filter((a) => (a.types || []).includes(type)).map((a) => byUrl.get(a.url)).filter(Boolean);
       const brands = [...new Set(list.flatMap((p) => p.brands || []))].sort();
       let shown = brand ? list.filter((p) => (p.brands || []).includes(brand)) : list;
+      const shownAll = shown.slice(0, limit);
       const brandSel = el("select", {});
       brandSel.append(el("option", { value: "" }, "كل الماركات"));
       for (const b of brands) brandSel.append(el("option", { value: b }, b + " (" + arNum(list.filter((p) => (p.brands || []).includes(b)).length) + ")"));
@@ -189,8 +190,9 @@ export async function renderTechGuide(ME) {
       brandSel.addEventListener("change", (e) => { brand = e.target.value; draw(); });
       body = [
         brands.length ? el("div", { style: "margin:8px 0" }, brandSel) : null,
-        el("div", { class: "tiny" }, arNum(shown.length) + " مقال" + (shown.length > 80 ? " — بيظهر أول ٨٠، استخدم البحث" : "")),
-        ...(shown.length ? shown.slice(0, 80).map((p) => card(p, dev)) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
+        el("div", { class: "tiny" }, arNum(shownAll.length) + " من " + arNum(shown.length) + " مقال"),
+        ...(shown.length ? shownAll.map((p) => card(p, dev)) : [emptyState("مفيش محتوى في النوع ده لسه.")]),
+        shown.length > shownAll.length ? el("button", { class: "card tap block", style: "width:100%;margin-top:8px", onclick: () => { limit += 60; draw(); } }, "اعرض المزيد (" + arNum(shown.length - shownAll.length) + " فاضل)") : null,
       ];
     }
 
