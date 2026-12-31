@@ -122,116 +122,116 @@
   },
   {
    "path": "./seed/diag/diag/ac.json",
-   "bytes": 24045
+   "bytes": 24196
   },
   {
    "path": "./seed/diag/diag/ch.json",
-   "bytes": 22707
+   "bytes": 22780
   },
   {
    "path": "./seed/diag/diag/coffee.json",
-   "bytes": 24224
+   "bytes": 24443
   },
   {
    "path": "./seed/diag/diag/cooker_gas.json",
-   "bytes": 30753
+   "bytes": 31093
   },
   {
    "path": "./seed/diag/diag/oven_electric.json",
-   "bytes": 23095
+   "bytes": 23124
   },
   {
    "path": "./seed/diag/diag/oven_builtin.json",
-   "bytes": 19217
+   "bytes": 19246
   },
   {
    "path": "./seed/diag/diag/hob.json",
-   "bytes": 26938
+   "bytes": 27148
   },
   {
    "path": "./seed/diag/diag/dw.json",
-   "bytes": 24817
+   "bytes": 25104
   },
   {
    "path": "./seed/diag/diag/dr.json",
-   "bytes": 4810
+   "bytes": 4843
   },
   {
    "path": "./seed/diag/diag/home.json",
-   "bytes": 68199
+   "bytes": 68920
   },
   {
    "path": "./seed/diag/diag/display.json",
-   "bytes": 68186
+   "bytes": 68907
   },
   {
    "path": "./seed/diag/diag/chest_freezer.json",
-   "bytes": 65409
+   "bytes": 65972
   },
   {
    "path": "./seed/diag/diag/upright_freezer.json",
-   "bytes": 68163
+   "bytes": 68884
   },
   {
    "path": "./seed/diag/diag/minibar.json",
-   "bytes": 68151
+   "bytes": 68872
   },
   {
    "path": "./seed/diag/diag/wh_gas.json",
-   "bytes": 23833
+   "bytes": 24231
   },
   {
    "path": "./seed/diag/diag/wh_electric.json",
-   "bytes": 24916
+   "bytes": 25179
   },
   {
    "path": "./seed/diag/diag/hb.json",
-   "bytes": 27304
+   "bytes": 27362
   },
   {
    "path": "./seed/diag/diag/hd.json",
-   "bytes": 16168
+   "bytes": 16199
   },
   {
    "path": "./seed/diag/diag/kn.json",
-   "bytes": 19583
+   "bytes": 19699
   },
   {
    "path": "./seed/diag/diag/mw.json",
-   "bytes": 23241
+   "bytes": 23478
   },
   {
    "path": "./seed/diag/diag/tv.json",
-   "bytes": 21258
+   "bytes": 21349
   },
   {
    "path": "./seed/diag/diag/vc.json",
-   "bytes": 10776
+   "bytes": 10907
   },
   {
    "path": "./seed/diag/diag/front.json",
-   "bytes": 180304
+   "bytes": 182713
   },
   {
    "path": "./seed/diag/diag/top.json",
-   "bytes": 171976
+   "bytes": 174385
   },
   {
    "path": "./seed/diag/diag/twin.json",
-   "bytes": 162941
+   "bytes": 165410
   },
   {
    "path": "./seed/diag/diag/wc.json",
-   "bytes": 25131
+   "bytes": 25411
   },
   {
    "path": "./seed/diag/kb_causes.json",
-   "bytes": 12646
+   "bytes": 12799
   },
   {
    "path": "./seed/diag/kb_measure.json",
-   "bytes": 512917
+   "bytes": 557036
   }
  ],
- "total_bytes": 43097340
+ "total_bytes": 43155322
 }
