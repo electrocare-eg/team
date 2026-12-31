@@ -2,8 +2,8 @@
  "generated": "2026-12-31",
  "note": "المرجع الوحيد لأسماء الماركات. name_ar = الاسم اللي على رف المحل في مصر. name_en_confirmed=false معناها إن مفيش لاتيني مؤكد للماركة.",
  "counts": {
-  "visible": 124,
-  "hidden_pending": 172
+  "visible": 140,
+  "hidden_pending": 156
  },
  "checks": {
   "null_fields": 0,
@@ -918,6 +918,22 @@
    "name_en_confirmed": true
   },
   {
+   "brand_id": "touchelzenouki",
+   "name_en": "TOUCH EL ZENOUKI",
+   "name_ar": "TOUCH EL ZENOUKI",
+   "aliases": [
+    "TOUCH EL ZENOUKI"
+   ],
+   "devices": [
+    "chopper",
+    "heater_electric",
+    "mixer"
+   ],
+   "models_count": 6,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
    "brand_id": "basab",
    "name_en": "BASAB",
    "name_ar": "باساب",
@@ -1160,6 +1176,22 @@
    "models_count": 4,
    "status": "visible",
    "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ar-b48874494",
+   "name_en": "سمارت",
+   "name_ar": "سمارت",
+   "aliases": [
+    "سمارت"
+   ],
+   "devices": [
+    "chopper",
+    "coffee",
+    "microwave"
+   ],
+   "models_count": 3,
+   "status": "visible",
+   "name_en_confirmed": false
   },
   {
    "brand_id": "arzumokka",
@@ -1472,6 +1504,20 @@
    "name_en_confirmed": true
   },
   {
+   "brand_id": "ar-b90828808",
+   "name_en": "جيجابايت",
+   "name_ar": "جيجابايت",
+   "aliases": [
+    "جيجابايت"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 2,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
    "brand_id": "atlantic",
    "name_en": "ATLANTIC",
    "name_ar": "اتلانتيك",
@@ -1715,6 +1761,132 @@
    "name_en_confirmed": true
   },
   {
+   "brand_id": "ar-b32826004",
+   "name_en": "فيرولي",
+   "name_ar": "فيرولي",
+   "aliases": [
+    "فيرولي"
+   ],
+   "devices": [
+    "heater_gas"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b35956098",
+   "name_en": "يونيون تك",
+   "name_ar": "يونيون تك",
+   "aliases": [
+    "يونيون تك"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b36776962",
+   "name_en": "يوفي",
+   "name_ar": "يوفي",
+   "aliases": [
+    "يوفي"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b49600297",
+   "name_en": "جاماكي",
+   "name_ar": "جاماكي",
+   "aliases": [
+    "جاماكي"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b58539178",
+   "name_en": "كلاج",
+   "name_ar": "كلاج",
+   "aliases": [
+    "كلاج"
+   ],
+   "devices": [
+    "heater_electric"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b70126147",
+   "name_en": "كرنفال",
+   "name_ar": "كرنفال",
+   "aliases": [
+    "كرنفال"
+   ],
+   "devices": [
+    "water_cooler"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b83159129",
+   "name_en": "روفو",
+   "name_ar": "روفو",
+   "aliases": [
+    "روفو"
+   ],
+   "devices": [
+    "coffee"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b88107450",
+   "name_en": "إيه أو سي",
+   "name_ar": "إيه أو سي",
+   "aliases": [
+    "إيه أو سي"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "ar-b91816497",
+   "name_en": "إلكترو جولد",
+   "name_ar": "إلكترو جولد",
+   "aliases": [
+    "إلكترو جولد"
+   ],
+   "devices": [
+    "vacuum"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
    "brand_id": "armadillo",
    "name_en": "ARMADILLO",
    "name_ar": "أرماديللو",
@@ -1785,6 +1957,20 @@
    ],
    "devices": [
     "hood"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "dsp",
+   "name_en": "DSP",
+   "name_ar": "DSP",
+   "aliases": [
+    "DSP"
+   ],
+   "devices": [
+    "vacuum"
    ],
    "models_count": 1,
    "status": "visible",
@@ -1940,6 +2126,20 @@
    "name_en_confirmed": true
   },
   {
+   "brand_id": "jack",
+   "name_en": "JACK",
+   "name_ar": "JACK",
+   "aliases": [
+    "JACK"
+   ],
+   "devices": [
+    "screens"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
    "brand_id": "kumtel",
    "name_en": "KUMTEL",
    "name_ar": "KUMTEL",
@@ -2073,6 +2273,20 @@
    "name_en_confirmed": true
   },
   {
+   "brand_id": "ssmart",
+   "name_en": "S SMART",
+   "name_ar": "S SMART",
+   "aliases": [
+    "S SMART"
+   ],
+   "devices": [
+    "chopper"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
    "brand_id": "stiebel",
    "name_en": "STIEBEL",
    "name_ar": "ستيبل",
@@ -2097,6 +2311,21 @@
    ],
    "devices": [
     "cooker"
+   ],
+   "models_count": 1,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "tefal",
+   "name_en": "TEFAL",
+   "name_ar": "تيفال",
+   "aliases": [
+    "TEFAL",
+    "تيفال"
+   ],
+   "devices": [
+    "vacuum"
    ],
    "models_count": 1,
    "status": "visible",
@@ -2610,21 +2839,6 @@
    "name_en_confirmed": false
   },
   {
-   "brand_id": "ar-b32826004",
-   "name_en": "فيرولي",
-   "name_ar": "فيرولي",
-   "aliases": [
-    "فيرولي"
-   ],
-   "devices": [
-    "heater_electric",
-    "heater_gas"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
    "brand_id": "ar-b34652138",
    "name_en": "اوركا",
    "name_ar": "اوركا",
@@ -2644,34 +2858,6 @@
    "name_ar": "يسون",
    "aliases": [
     "يسون"
-   ],
-   "devices": [
-    "vacuum"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
-   "brand_id": "ar-b35956098",
-   "name_en": "يونيون تك",
-   "name_ar": "يونيون تك",
-   "aliases": [
-    "يونيون تك"
-   ],
-   "devices": [
-    "heater_electric"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
-   "brand_id": "ar-b36776962",
-   "name_en": "يوفي",
-   "name_ar": "يوفي",
-   "aliases": [
-    "يوفي"
    ],
    "devices": [
     "vacuum"
@@ -2835,42 +3021,11 @@
    "name_en_confirmed": false
   },
   {
-   "brand_id": "ar-b48874494",
-   "name_en": "سمارت",
-   "name_ar": "سمارت",
-   "aliases": [
-    "سمارت"
-   ],
-   "devices": [
-    "chopper",
-    "coffee",
-    "microwave",
-    "vacuum"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
    "brand_id": "ar-b49197830",
    "name_en": "توروس",
    "name_ar": "توروس",
    "aliases": [
     "توروس"
-   ],
-   "devices": [
-    "coffee"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
-   "brand_id": "ar-b49600297",
-   "name_en": "جاماكي",
-   "name_ar": "جاماكي",
-   "aliases": [
-    "جاماكي"
    ],
    "devices": [
     "coffee"
@@ -3030,20 +3185,6 @@
    "name_en_confirmed": false
   },
   {
-   "brand_id": "ar-b58539178",
-   "name_en": "كلاج",
-   "name_ar": "كلاج",
-   "aliases": [
-    "كلاج"
-   ],
-   "devices": [
-    "heater_electric"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
    "brand_id": "ar-b59296991",
    "name_en": "ايدو",
    "name_ar": "ايدو",
@@ -3181,21 +3322,6 @@
    ],
    "devices": [
     "heater_electric"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
-   "brand_id": "ar-b70126147",
-   "name_en": "كرنفال",
-   "name_ar": "كرنفال",
-   "aliases": [
-    "كرنفال"
-   ],
-   "devices": [
-    "vacuum",
-    "water_cooler"
    ],
    "models_count": 0,
    "status": "hidden_pending",
@@ -3405,20 +3531,6 @@
    "name_en_confirmed": false
   },
   {
-   "brand_id": "ar-b83159129",
-   "name_en": "روفو",
-   "name_ar": "روفو",
-   "aliases": [
-    "روفو"
-   ],
-   "devices": [
-    "coffee"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
    "brand_id": "ar-b83288061",
    "name_en": "هوود",
    "name_ar": "هوود",
@@ -3462,20 +3574,6 @@
    "name_en_confirmed": false
   },
   {
-   "brand_id": "ar-b88107450",
-   "name_en": "إيه أو سي",
-   "name_ar": "إيه أو سي",
-   "aliases": [
-    "إيه أو سي"
-   ],
-   "devices": [
-    "screens"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
    "brand_id": "ar-b88673178",
    "name_en": "بيسيل",
    "name_ar": "بيسيل",
@@ -3498,34 +3596,6 @@
    ],
    "devices": [
     "cooker"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
-   "brand_id": "ar-b90828808",
-   "name_en": "جيجابايت",
-   "name_ar": "جيجابايت",
-   "aliases": [
-    "جيجابايت"
-   ],
-   "devices": [
-    "screens"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": false
-  },
-  {
-   "brand_id": "ar-b91816497",
-   "name_en": "إلكترو جولد",
-   "name_ar": "إلكترو جولد",
-   "aliases": [
-    "إلكترو جولد"
-   ],
-   "devices": [
-    "vacuum"
    ],
    "models_count": 0,
    "status": "hidden_pending",
@@ -3793,22 +3863,6 @@
    "name_en_confirmed": true
   },
   {
-   "brand_id": "dsp",
-   "name_en": "DSP",
-   "name_ar": "DSP",
-   "aliases": [
-    "DSP"
-   ],
-   "devices": [
-    "chopper",
-    "mixer",
-    "vacuum"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": true
-  },
-  {
    "brand_id": "elba-2",
    "name_en": "ELBA",
    "name_ar": "إلبا",
@@ -4043,20 +4097,6 @@
    ],
    "devices": [
     "oven_builtin"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": true
-  },
-  {
-   "brand_id": "jack",
-   "name_en": "JACK",
-   "name_ar": "JACK",
-   "aliases": [
-    "JACK"
-   ],
-   "devices": [
-    "screens"
    ],
    "models_count": 0,
    "status": "hidden_pending",
@@ -4412,21 +4452,6 @@
    "name_en_confirmed": true
   },
   {
-   "brand_id": "ssmart",
-   "name_en": "S SMART",
-   "name_ar": "S SMART",
-   "aliases": [
-    "S SMART"
-   ],
-   "devices": [
-    "chopper",
-    "vacuum"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": true
-  },
-  {
    "brand_id": "stargate",
    "name_en": "STARGATE",
    "name_ar": "STARGATE",
@@ -4500,22 +4525,6 @@
    "name_en_confirmed": true
   },
   {
-   "brand_id": "tefal",
-   "name_en": "TEFAL",
-   "name_ar": "تيفال",
-   "aliases": [
-    "TEFAL",
-    "تيفال"
-   ],
-   "devices": [
-    "oven_electric",
-    "vacuum"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": true
-  },
-  {
    "brand_id": "touch",
    "name_en": "TOUCH",
    "name_ar": "TOUCH",
@@ -4526,22 +4535,6 @@
     "cooker",
     "heater_electric",
     "vacuum"
-   ],
-   "models_count": 0,
-   "status": "hidden_pending",
-   "name_en_confirmed": true
-  },
-  {
-   "brand_id": "touchelzenouki",
-   "name_en": "TOUCH EL ZENOUKI",
-   "name_ar": "TOUCH EL ZENOUKI",
-   "aliases": [
-    "TOUCH EL ZENOUKI"
-   ],
-   "devices": [
-    "chopper",
-    "heater_electric",
-    "mixer"
    ],
    "models_count": 0,
    "status": "hidden_pending",

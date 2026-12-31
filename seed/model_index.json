@@ -7,7 +7,7 @@
   "fridge_display": 6,
   "freezer_chest": 61,
   "freezer_upright": 42,
-  "water_cooler": 19,
+  "water_cooler": 20,
   "minibar": 24,
   "washer_front": 117,
   "washer_top": 41,
@@ -15,22 +15,22 @@
   "dryer": 4,
   "cooker": 90,
   "oven_electric": 9,
-  "microwave": 39,
+  "microwave": 40,
   "hob_gas": 30,
   "hob_electric": 4,
   "hood": 150,
   "dishwasher": 51,
-  "heater_gas": 25,
-  "heater_electric": 78,
-  "vacuum": 78,
-  "mixer": 11,
-  "chopper": 52,
-  "coffee": 49,
-  "screens": 53,
+  "heater_gas": 26,
+  "heater_electric": 81,
+  "vacuum": 82,
+  "mixer": 13,
+  "chopper": 57,
+  "coffee": 52,
+  "screens": 57,
   "oven_builtin": 97,
   "air_cooler": 31
  },
- "total": 1357,
+ "total": 1381,
  "devices": {
   "fridge_home": {
    "label_ar": "تلاجة منزلية",
@@ -8035,6 +8035,27 @@
         "domain": "2b.com.eg",
         "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%85%D8%A8%D8%B1%D8%AF+%D9%85%D9%8A%D8%A7%D9%87",
         "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "كرنفال": [
+     {
+      "code": "EG-S805STS",
+      "brand": "كرنفال",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/carnival-cold-and-hot-water-dispenser-white-black-eg-s805sts-international-warranty-dis-carnival-int-white-black-teba",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/carnival-cold-hot-water-dispenser-white-black-egs805sts",
+        "code_in_url": true
        }
       ],
       "code_evidence": "url"
@@ -16933,6 +16954,34 @@
       "code_evidence": "url"
      }
     ],
+    "سمارت": [
+     {
+      "code": "SMW254ARR",
+      "brand": "سمارت",
+      "attrs": {
+       "capacity_raw": "25 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/smart-digital-microwave-25-liter-1000-watt-silver-smw254arr-18885",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/smart-microwave-grill-25l-silver-smw254arr",
+        "code_in_url": true
+       },
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/smart-digital-microwave-25-liter-1000-watt-silver-smw254arr-18886",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "سميج": [
      {
       "code": "FMI320X2",
@@ -23531,6 +23580,29 @@
       "code_evidence": "url"
      }
     ],
+    "فيرولي": [
+     {
+      "code": "ARGOS 5 NG",
+      "brand": "فيرولي",
+      "attrs": {
+       "capacity_raw": "5 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/ferroli-argos-gas-water-heater-5-liter-white-argos-5-ng",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/ferroli-gas-water-heater-5l-argos5ng",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "FRESH": [
      {
       "code": "500010985",
@@ -24476,6 +24548,34 @@
         "domain": "sperrio.com",
         "url": "https://sperrio.com/product/%d8%b3%d8%ae%d8%a7%d9%86-%d9%85%d9%8a%d8%a7%d9%87-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d9%83%d8%a7%d8%b3%d9%8a%d9%84-%d8%af%d9%8a%d8%ac%d9%8a%d8%aa%d8%a7%d9%84%d8%8c-80-%d9%84%d8%aa%d8%b1%d8%8c/",
         "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "كلاج": [
+     {
+      "code": "DEX12 Next",
+      "brand": "كلاج",
+      "attrs": {
+       "capacity_raw": "12 كيلو"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/clage-e-comfort-digital-instant-water-heater-12-kw-white-dex12-next-7-dex12-next-white-agheztyha",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/clage-instant-water-heater-dex12next",
+        "code_in_url": true
+       },
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/clage-e-comfort-digital-instant-water-heater-12-kw-white-dex12-next-7-dex12-next-white-agheztyha-89489492",
+        "code_in_url": true
        }
       ],
       "code_evidence": "url"
@@ -26143,6 +26243,55 @@
       ],
       "code_evidence": "url"
      }
+    ],
+    "TOUCH EL ZENOUKI": [
+     {
+      "code": "41109",
+      "brand": "TOUCH EL ZENOUKI",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d8%af%d9%81%d8%a7%d9%8a%d8%a9-%d9%87%d9%88%d8%a7%d8%a6%d9%8a%d8%a9-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%89%d8%8c-2000-%d9%88%d8%a7%d8%aa%d8%8c-41109-%d8%a7%d8%b3%d9%88/",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/touch-fan-heater-2000w-41109",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d8%af%d9%81%d8%a7%d9%8a%d8%a9-%d9%87%d9%88%d8%a7%d8%a6%d9%8a%d8%a9-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%89%d8%8c-2000-%d9%88%d8%a7%d8%aa%d8%8c-41109-%d8%a7%d8%a8%d9%8a/",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "يونيون تك": [
+     {
+      "code": "EWH30C100VPR3",
+      "brand": "يونيون تك",
+      "attrs": {
+       "capacity_raw": "30 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d8%b3%d8%ae%d8%a7%d9%86-%d9%85%d9%8a%d8%a7%d9%87-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d9%8a%d9%88%d9%86%d9%8a%d9%88%d9%86-%d8%aa%d9%83-i-heat%d8%8c-30-%d9%84%d8%aa%d8%b1%d8%8c-%d8%a7%d8%a8%d9%8a/",
+        "code_in_url": false
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/unionaire-i-heat-electric-water-heater-30-liters-white-ewh30c100vpr3",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
     ]
    },
    "collection_mode": "catalog"
@@ -26433,6 +26582,48 @@
        }
       ],
       "code_evidence": "page_content"
+     }
+    ],
+    "إلكترو جولد": [
+     {
+      "code": "PVC-2600",
+      "brand": "إلكترو جولد",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/electro-gold-bagged-canister-vacuum-cleaner-2600-watt-black-pvc-2600-pvc-2600-black-madmoon",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/electro-gold-canister-vacuum-cleaner-blue-silver-pvc2600w",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "يوفي": [
+     {
+      "code": "T2280V11",
+      "brand": "يوفي",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/eufy-omni-c20-bagged-robotic-vacuum-cleaner-black-t2280v11-t2280v11-dr-mobile",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/eufy-omni-c20-robotic-vacuum-with-self-cleaning-station-black-t2280v11",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
      }
     ],
     "FRESH": [
@@ -27549,6 +27740,27 @@
       "code_evidence": "url"
      }
     ],
+    "TEFAL": [
+     {
+      "code": "TW4835EG",
+      "brand": "TEFAL",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/tefal-extent-power-bagless-canister-vacuum-cleaner-890-watt-2100-watt-efficiency-black-tw4835eg-1-ff39165e",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/tefal-extent-power-bagless-canister-vacuum-cleaner-850w-black-and-white-tw4835eg",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "TORNADO": [
      {
       "code": "TVC-1200B",
@@ -27977,6 +28189,29 @@
       "code_evidence": "url"
      }
     ],
+    "DSP": [
+     {
+      "code": "KD2004",
+      "brand": "DSP",
+      "attrs": {
+       "capacity_raw": "25 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d9%83%d9%86%d8%b3%d8%a9-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a6%d9%8a%d8%a9-%d8%af%d9%8a-%d8%a5%d8%b3-%d8%a8%d9%8a%d8%8c-1200-%d9%88%d8%a7%d8%aa%d8%8c-25-%d9%84%d8%aa%d8%b1%d8%8c-kd2004-%d9%81/",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/dsp-wet-and-dry-drum-vacuum-cleaner-black-silver-kd2004",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "ONE LIFE": [
      {
       "code": "VC25BL",
@@ -28169,6 +28404,50 @@
       "code_evidence": "url"
      }
     ],
+    "TOUCH EL ZENOUKI": [
+     {
+      "code": "40509",
+      "brand": "TOUCH EL ZENOUKI",
+      "attrs": {
+       "capacity_raw": "4 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d8%b9%d8%ac%d8%a7%d9%86-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%89%d8%8c-600-%d9%88%d8%a7%d8%aa%d8%8c-4-%d9%84%d8%aa%d8%b1%d8%8c-40509-%d8%a7%d8%b3%d9%88%d8%af-%d9%81%d8%b6/",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/touch-elzenouky-40509-stand-mixer",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     },
+     {
+      "code": "40566",
+      "brand": "TOUCH EL ZENOUKI",
+      "attrs": {
+       "capacity_raw": "5 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d8%b9%d8%ac%d8%a7%d9%86-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%89%d8%8c-1200-%d9%88%d8%a7%d8%aa%d8%8c-5-%d9%84%d8%aa%d8%b1%d8%8c-40566-%d8%a7%d8%b3%d9%88%d8%af/",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/touch-stand-mixer-1200w-40566",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "JAC": [
      {
       "code": "NGS-11600",
@@ -28262,7 +28541,7 @@
       "code_evidence": "page_content"
      }
     ],
-    "Black & White": [
+    "Black &amp; White": [
      {
       "code": "SV-1020D",
       "brand": "Black &amp; White",
@@ -29171,6 +29450,29 @@
       "code_evidence": "url"
      }
     ],
+    "سمارت": [
+     {
+      "code": "SHBS46T",
+      "brand": "سمارت",
+      "attrs": {
+       "capacity_raw": "1.5 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/smart-food-processor-15-liter-1000-watt-white-shbs46t-1",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/smart-food-processor-1000watt-white-shbs46t",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "SOKANY": [
      {
       "code": "SK-03062N",
@@ -29476,6 +29778,74 @@
       "code_evidence": "url"
      }
     ],
+    "TOUCH EL ZENOUKI": [
+     {
+      "code": "40544B",
+      "brand": "TOUCH EL ZENOUKI",
+      "attrs": {
+       "capacity_raw": "1.5 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%83%d8%a8%d8%a9-%d9%84%d8%ad%d9%85-%d9%88-%d9%82%d8%b4%d8%a7%d8%b1%d8%a9-%d8%ab%d9%88%d9%85-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%89%d8%8c-700-%d9%88%d8%a7%d8%aa%d8%8c-1/",
+        "code_in_url": false
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/touch-el-zenouki-electric-chopper-1-5-liter-700-watt-transparent-and-black-40544b",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     },
+     {
+      "code": "40558",
+      "brand": "TOUCH EL ZENOUKI",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d9%81%d8%b1%d9%85%d8%a9-%d9%84%d8%ad%d9%85-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%89%d8%8c-2000-%d9%88%d8%a7%d8%aa%d8%8c-3-%d9%85%d9%84%d8%ad%d9%82%d8%a7%d8%aa-%d9%84/",
+        "code_in_url": false
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/touch-meat-grinder-2000w-40558",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%85%d9%81%d8%b1%d9%85%d8%a9-%d9%84%d8%ad%d9%85%d8%a9-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%8a%d8%8c-2000-%d9%88%d8%a7%d8%aa%d8%8c-%d8%b9%d8%a7%d9%83%d8%b3-%d8%a7%d8%aa/",
+        "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     },
+     {
+      "code": "40565",
+      "brand": "TOUCH EL ZENOUKI",
+      "attrs": {
+       "capacity_raw": "1 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%83%d8%a8%d8%a9-%d9%84%d8%ad%d9%88%d9%85-%d8%af%d9%88%d8%b1%d9%82-%d8%b2%d8%ac%d8%a7%d8%ac-%d8%aa%d8%a7%d8%aa%d8%b4-%d8%a7%d9%84%d8%b2%d9%86%d9%88%d9%83%d9%89%d8%8c-1-%d9%84%d8%aa%d8%b1%d8%8c-700/",
+        "code_in_url": false
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/touch-chopper-700w-40565",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "ONE LIFE": [
      {
       "code": "BL712BK",
@@ -29546,6 +29916,34 @@
         "domain": "sperrio.com",
         "url": "https://sperrio.com/product/%d9%85%d8%ad%d8%b6%d8%b1-%d8%b7%d8%b9%d8%a7%d9%85-%d9%88%d8%a7%d9%86-%d9%84%d8%a7%d9%8a%d9%81%d8%8c-1000-%d9%88%d8%a7%d8%aa%d8%8c-3-%d8%a5%d8%b9%d8%af%d8%a7%d8%af%d8%a7%d8%aa-%d8%b3%d8%b1%d8%b9%d8%a9/",
         "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "S SMART": [
+     {
+      "code": "SCH6111EU",
+      "brand": "S SMART",
+      "attrs": {
+       "capacity_raw": "2 لتر"
+      },
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%82%d8%b7%d8%a7%d8%b9%d8%a9-%d8%a7%d8%b3-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa%d8%8c-2-%d9%84%d8%aa%d8%b1%d8%8c-600-%d9%88%d8%a7%d8%aa%d8%8c-sch6111eu-%d8%a7%d8%ad%d9%85%d8%b1/",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/smart-chopper-600w-red-sch6111eu",
+        "code_in_url": true
+       },
+       {
+        "domain": "sperrio.com",
+        "url": "https://sperrio.com/product/%d9%83%d8%a8%d8%a9-%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a6%d9%8a%d8%a9-%d8%a7%d8%b3-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa%d8%8c-2-%d9%84%d8%aa%d8%b1%d8%8c-700-%d9%88%d8%a7%d8%aa%d8%8c-sch6111eu-%d8%a7%d8%ad/",
+        "code_in_url": true
        }
       ],
       "code_evidence": "url"
@@ -30149,6 +30547,27 @@
       "code_evidence": "url"
      }
     ],
+    "جاماكي": [
+     {
+      "code": "JMK902",
+      "brand": "جاماكي",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/jamaky-coffee-grinder-1000-watt-black-jmk9029",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/jamaky-spice-and-coffee-grinder-1000-gm-1000-watt-black-jmk9029",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "ميديا تك": [
      {
       "code": "MTCFM925",
@@ -30352,6 +30771,48 @@
         "domain": "2b.com.eg",
         "url": "https://2b.com.eg/ar/catalogsearch/result/?q=%D9%85%D8%A7%D9%83%D9%8A%D9%86%D8%A9+%D9%82%D9%87%D9%88%D8%A9",
         "code_in_url": false
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "روفو": [
+     {
+      "code": "CP-530P",
+      "brand": "روفو",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/rovo-turkish-coffee-maker-350-watt-red-cp-530p-bw-745604650366",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/rovo-turkish-coffee-machine-500ml-350-watt-red-cp530p",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "سمارت": [
+     {
+      "code": "SCM187T",
+      "brand": "سمارت",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/smart-turkish-coffee-maker-535-watt-beige-scm187t-1",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/s-smart-turkish-coffee-maker-scm187t",
+        "code_in_url": true
        }
       ],
       "code_evidence": "url"
@@ -30767,6 +31228,27 @@
   "screens": {
    "label_ar": "شاشات",
    "brands": {
+    "إيه أو سي": [
+     {
+      "code": "24G50Z",
+      "brand": "إيه أو سي",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/aoc-238-inch-fhd-wled-gaming-monitor-260hz-24g50z-24g50z-elite",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/aoc-24g50z2-23-8-inch-fhd-gaming-monitor-260-hertz-0-3-millisecond-black",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
     "ARMADILLO": [
      {
       "code": "ARM43VA4S",
@@ -30920,6 +31402,46 @@
        {
         "domain": "rayashop.com",
         "url": "https://www.rayashop.com/ar/fresh-50-inch-fhd-smart-qled-tv-50mfq435g-1-90614454-cdd84494-40796ed1",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "جيجابايت": [
+     {
+      "code": "GS25F2A",
+      "brand": "جيجابايت",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/gigabyte-245-inch-fhd-ss-ips-gaming-monitor-240hz-gs25f2a-1",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/gigabyte-gs25f2a-24-5-inch-fhd-flat-gaming-monitor-240-hertz-1-millisecond-black-89",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     },
+     {
+      "code": "GS27F2",
+      "brand": "جيجابايت",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "rayashop.com",
+        "url": "https://www.rayashop.com/ar/gigabyte-27-inch-fhd-ss-ips-gaming-monitor-240hz-gs27f2-2",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/gigabyte-gs27f2-27-inch-fhd-flat-gaming-monitor-240-hertz-1-millisecond-black-28",
         "code_in_url": true
        }
       ],
@@ -31890,6 +32412,27 @@
        {
         "domain": "btech.com",
         "url": "https://btech.com/ar/p/castle-32-inch-hd-led-tv-ct2132",
+        "code_in_url": true
+       }
+      ],
+      "code_evidence": "url"
+     }
+    ],
+    "JACK": [
+     {
+      "code": "55JB631",
+      "brand": "JACK",
+      "attrs": {},
+      "n_domains": 2,
+      "sources": [
+       {
+        "domain": "alhaythamgroup.com",
+        "url": "https://alhaythamgroup.com/المنتجات/%d8%aa%d9%84%d9%81%d8%b2%d9%8a%d9%88%d9%86-%d8%b3%d9%85%d8%a7%d8%b1%d8%aa-%d8%ac%d8%a7%d9%83%d8%8c-55-%d8%a8%d9%88%d8%b5%d8%a9%d8%8c-4k%d8%8c-uhd%d8%8c-led%d8%8c-55jb631-%d8%a7%d8%b3%d9%88%d8%af/",
+        "code_in_url": true
+       },
+       {
+        "domain": "btech.com",
+        "url": "https://btech.com/ar/p/jac-55inch-fhd-smart-led-tv-black-55jb631",
         "code_in_url": true
        }
       ],
