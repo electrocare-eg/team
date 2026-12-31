@@ -1,15 +1,50 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=422";
-import { norm } from "./chat.js?v=422";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=423";
+import { norm } from "./chat.js?v=423";
 
-let IDX = null, IDXP = null, MAP = null, MAPP = null;
+let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
+
+/* أنواع القطع المتوقعة لكل (عائلة عطل + جهاز) — من نتيجة الشجرة نفسها، مش من فهرس الأكواد */
+function kbParts() {
+  if (PTS) return Promise.resolve(PTS);
+  if (!PTSP) {
+    PTSP = fetch("./seed/diag/symptoms.json?v=423")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j) return null;
+        const map = new Map(); /* "machine|key" -> Map(type -> library_parts) */
+        for (const sy of j.symptoms || []) {
+          const key = String(sy.id || "").split("-").slice(2).join("-");
+          if (!key) continue;
+          for (const machine of sy.machines || []) {
+            const mk = machine + "|" + key;
+            if (!map.has(mk)) map.set(mk, new Map());
+            const bucket = map.get(mk);
+            for (const nd of Object.values(sy.nodes || {})) {
+              if (nd.type !== "result") continue;
+              for (const t of nd.part_types || []) {
+                const name = t && t.type;
+                if (!name) continue;
+                const n = Number(t.library_parts || 0);
+                bucket.set(name, Math.max(bucket.get(name) || 0, n));
+              }
+            }
+          }
+        }
+        PTS = map;
+        return PTS;
+      })
+      .catch(() => { PTSP = null; return null; });
+  }
+  return PTSP;
+}
 
 /* خريطة توحيد أسماء الأجهزة — من الباندل، ممنوع أي دمج من عندي */
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=422")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=423")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -17,7 +52,7 @@ function kbMap() {
         for (const v of j.variants || []) byName.set(v.name, v.canonical_id);
         const labels = new Map();
         for (const c of j.canonical_devices || []) labels.set(c.id, c.label_ar || c.id);
-        MAP = { byName, labels };
+        MAP = { byName, labels, variants: j.variants || [] };
         return MAP;
       })
       .catch(() => { MAPP = null; return null; });
@@ -28,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=422")
+    IDXP = fetch("./seed/diag/kb_index.json?v=423")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -71,13 +106,19 @@ const oneLine = (t, n = 62) => {
   return s.slice(0, cut > 24 ? cut : n).trim() + "…";
 };
 
-const card = (row) => {
+const card = (row, likely) => {
   const more = el("div", { class: "cc-more", hidden: true },
     row.how ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, row.how)) : null,
     row.action ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, row.action)) : null,
     row.reset ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "إعادة الضبط: " + row.reset)) : null,
     row.note ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.note)) : null,
-    el("div", { class: "cc-s cc-parts" }, el("bdi", { dir: "auto", class: "bidi" }, "القطع مش مربوطة بالكود ده لسه")),
+    (likely && likely.length)
+      ? el("div", { class: "cc-likely" },
+          el("div", { class: "cc-h" }, "قطع محتملة لنوع العطل ده — مش القطعة المؤكدة للموديل"),
+          ...likely.map((p) => el("div", { class: "tree-li" }, el("bdi", { dir: "auto", class: "bidi" },
+            p.name + (p.n ? " — " + arNum(p.n) + " قطعة في المكتبة" : " — مفيش قطع مسجلة")))),
+          el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, "لازم تتأكد بالقياس وبالموديل قبل ما تطلب قطعة.")))
+      : el("div", { class: "cc-s cc-parts" }, el("bdi", { dir: "auto", class: "bidi" }, "القطع مش مربوطة بالكود ده لسه")),
     row.device ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.device)) : null);
   const btn = el("button", { class: "cc-btn", onclick: () => { more.hidden = !more.hidden; btn.textContent = more.hidden ? "تفاصيل" : "إخفاء"; } }, "تفاصيل");
   return el("div", { class: "chat-card code-card" },
@@ -130,6 +171,33 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const device = rawDevice && map ? (map.labels.has(rawDevice) ? rawDevice : (map.byName.get(rawDevice) || rawDevice)) : rawDevice;
   const devLabel = (id) => (map && map.labels.get(id)) || id;
   const canonOf = (row) => (map ? (map.byName.get(row.device) || row.device) : row.device);
+  const partsFor = await kbParts();
+  const machineKeys = (canon) => {
+    const out = [];
+    if (!map || !map.variants) return out;
+    for (const v of map.variants) if (v.canonical_id === canon && v.device_key_26) out.push(v.device_key_26);
+    return [...new Set(out)];
+  };
+  const likelyFor = (row) => {
+    if (!partsFor || !row.symptom) return [];
+    const canon = canonOf(row);
+    const keys = machineKeys(canon);
+    const merged = new Map();
+    const take = (mk) => {
+      const b = partsFor.get(mk);
+      if (!b) return;
+      for (const [name, n] of b) merged.set(name, Math.max(merged.get(name) || 0, n));
+    };
+    for (const m of keys) take(m + "|" + row.symptom);
+    if (!merged.size) {
+      /* مفيش مطابقة للجهاز: نعرض العائلة نفسها من غير فلتر جهاز */
+      for (const [mk, b] of partsFor) {
+        if (!mk.endsWith("|" + row.symptom)) continue;
+        for (const [name, n] of b) merged.set(name, Math.max(merged.get(name) || 0, n));
+      }
+    }
+    return [...merged.entries()].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n).slice(0, 6);
+  };
   const brand = brandArg ? decodeURIComponent(brandArg) : "";
   const back = device ? (brand ? "#/diag/faults/" + encodeURIComponent(device) : "#/diag/faults") : "#/diag";
 
@@ -158,7 +226,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
         const hits = searchRows(pool, q);
         body.replaceChildren(
           el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (hits.length === 60 ? " (أول ٦٠)" : "")),
-          ...(hits.length ? hits.map(card) : [emptyState("مفيش كود بالكلمة دي.")]));
+          ...(hits.length ? hits.map((r) => card(r, likelyFor(r))) : [emptyState("مفيش كود بالكلمة دي.")]));
         return;
       }
       body.replaceChildren(
@@ -186,7 +254,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
         const hits = searchRows(pool, q);
         body.replaceChildren(
           el("div", { class: "tree-count" }, arNum(hits.length) + " كود"),
-          ...(hits.length ? hits.map(card) : [emptyState("مفيش كود بالكلمة دي في الجهاز ده.")]));
+          ...(hits.length ? hits.map((r) => card(r, likelyFor(r))) : [emptyState("مفيش كود بالكلمة دي في الجهاز ده.")]));
         return;
       }
       body.replaceChildren(
@@ -212,7 +280,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     for (const [k, rows] of [...groups.entries()].sort((a, b) => b[1].length - a[1].length)) {
       const label = symLabel(k);
       if (label) blocks.push(el("div", { class: "tree-h", style: "margin:12px 0 6px" }, el("bdi", { dir: "auto", class: "bidi" }, label + " · " + arNum(rows.length))));
-      blocks.push(...rows.map(card));
+      blocks.push(...rows.map((r) => card(r, likelyFor(r))));
     }
     body.replaceChildren(
       el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (brandFilter ? " · " + brandFilter : "")),
