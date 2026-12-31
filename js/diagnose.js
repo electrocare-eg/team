@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=237";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=237";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=238";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=238";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=237", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=238", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=237", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=238", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=237", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=238", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=237", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=238", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -468,7 +468,7 @@ export async function renderDiagComponents(devKey) {
     if (key && !byModel.has(key)) { byModel.set(key, []); models.push(key); }
   }
   const aliasFor = (model) => aliases.find((al) => String(al.egypt_code || "").trim() === String(model || "").trim()) || null;
-  const platformsFor = (model) => platforms.filter((pl) => (pl.models || []).some((m) => {
+  const platformsFor = (model) => platforms.filter((pl) => [...(pl.models || []), ...(pl.models_egypt || [])].some((m) => {
     const a = norm(String(m || "")), b = norm(String(model || ""));
     return a && b && (a === b || b.includes(a));
   }));
@@ -514,12 +514,16 @@ export async function renderDiagComponents(devKey) {
         for (const v of (c.values || [])) {
           const txt = [v.value, v.unit].filter((x) => x !== "" && x != null).join(" ") + (v.tolerance ? " · " + v.tolerance : "") + (v.measure_point ? " · " + v.measure_point : "");
           valLines.push(el("div", { class: "t-meta", style: "margin-top:4px;color:#0c6b5e" }, el("bdi", { dir: "auto", class: "bidi" }, txt)));
+          if (v.source_model || v.source_page) {
+            valLines.push(el("div", { class: "t-meta", style: "margin-top:2px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "من موديل " + (v.source_model || "") + (v.source_page ? " · " + v.source_page : ""))));
+          }
         }
       }
-      const head = el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, (pl.brand ? pl.brand + " — " : "") + (pl.name || pl.platform_id || "")));
+      const head = el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, pl.display_section_ar || ((pl.brand ? pl.brand + " — " : "") + (pl.name || pl.platform_id || ""))));
       const warn = el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, warnAr));
+      const evid = pl.evidence ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, pl.evidence)) : null;
       const basis = pl.evidence ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "الأساس: " + pl.evidence)) : null;
-      return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px;border-right:4px solid #b98a00;background:#fffdf6" }, head, warn, ...valLines, basis);
+      return el("div", { class: "ds-card", style: "padding:18px;margin-bottom:10px;border-right:4px solid #b98a00;background:#fffdf6" }, head, warn, ...valLines, evid, basis);
     });
     out.replaceChildren(
       el("div", { class: "row", style: "gap:8px;align-items:center;margin:14px 0 10px" },
@@ -837,13 +841,15 @@ export async function renderDiagCode(brand, code) {
       const h = hv.find((x) => normCode(x.code) === normCode(c.c)) || null;
       const ids = (c.cs && c.cs.length) ? c.cs : (h ? (h.causes || []) : []);
       const names = ids.map((id) => (extraCause && extraCause[id]) || (causeName && causeName.get(id)) || "").filter(Boolean);
-      return el("div", { class: "ds-card", style: c.f === 0 ? "background:#eef7f5" : "" },
+      const fieldSrc = /مصدر ميداني/.test(String(c.nt || ""));
+      return el("div", { class: "ds-card", style: fieldSrc ? "background:#fffdf6;border-right:4px solid #b98a00" : (c.f === 0 ? "background:#eef7f5" : "") },
         el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, c.c),
         el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, c.d || "غير واضح")),
         el("div", { class: "t-title", style: "margin-top:8px" }, c.m || "غير واضح"),
         c.f === 0 ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
         (c.x || (h && h.how_to_exit)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + (c.x || h.how_to_exit)) : null,
         (c.nt || (h && h.note)) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, (c.nt || h.note)) : null,
+        fieldSrc ? el("div", { class: "t-meta", style: "margin-top:6px;color:#8a6200" }, "مصدر ميداني — راجع مع دليل الصانع قبل الحكم") : null,
         (c.ma || (h && h.machine_action)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الجهاز بيعمل إيه: " + (c.ma || h.machine_action)) : null,
         (c.rs || (h && h.reset)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "إعادة الضبط: " + (c.rs || h.reset)) : null,
         names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null,
