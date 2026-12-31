@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=219";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=219";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=220";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=220";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=219", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=220", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=219", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=220", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -34,6 +34,7 @@ function kbIndex() {
         d: col(r, "device", 3), sk: col(r, "symptom_key", 4), f: col(r, "is_fault", 5),
         x: col(r, "how_to_exit", null), nt: col(r, "note", null),
         cs: (() => { const v = col(r, "causes", null); return Array.isArray(v) ? v : []; })(),
+        ma: col(r, "machine_action", null), rs: col(r, "reset", null),
       }));
       KI = { rows };
       return KI;
@@ -47,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=219", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=220", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -63,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=219", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=220", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -128,6 +129,11 @@ export async function renderDiagnose() {
     el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;padding:20px;margin-top:12px", onclick: () => { location.hash = "#/diag/l"; } },
       el("div", { class: "t-title", style: "font-size:18px" }, "عندي لمبة بترمش"),
       el("div", { class: "t-meta" }, "جهاز من غير شاشة — اختار شكل اللمبات")),
+    el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/ref"; } },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title" }, "الجداول المرجعية"),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, "ضغط · قدرة · حساسات · أكواد موتورات")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })),
     el("div", { class: "t-section" }, "الأجهزة"),
     ...keys.map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => { location.hash = "#/diag/s/" + key; } },
       el("div", { class: "t-title" }, k.S(k.devices[key].name)),
@@ -182,6 +188,15 @@ export async function renderDiagSymptoms(devKey) {
   page.replaceChildren(appbar(S(dev.name), "#/diag/s"), el("div", { class: "search" }, search),
     el("div", { class: "t-meta", style: "margin:-4px 0 12px" }, "اختار العَرَض اللي قدامك"), box, tmBox);
   draw("");
+  kbExtra().then((x) => {
+    const comps = ((x && x.component_reference) || []).filter((r) => sameDev(r.device, devKey, S(dev.name)));
+    if (!comps.length) return;
+    tmBox.appendChild(el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/k/" + devKey; } },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title" }, "المكوّنات والقياسات"),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, arNum(comps.length) + " مكوّن بقيم وطرق قياس")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' })));
+  });
   kbTestModes().then((list) => {
     if (!testRowsFor(list, devKey, S(dev.name)).length) return;
     tmBox.replaceChildren(el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-top:16px", onclick: () => { location.hash = "#/diag/t/" + devKey; } },
@@ -352,6 +367,109 @@ export async function renderDiagTestMode(devKey) {
   return page;
 }
 
+/* ---------- المكوّنات والقياسات ---------- */
+const COL_AR = {
+  temp_c: "الحرارة °C", rt_r25: "نسبة المقاومة R/R25", r_dev_pct: "الانحراف %",
+  resistance_kohm: "المقاومة (كيلو أوم)", resistance_ohm: "المقاومة (أوم)",
+  motor_code: "كود الموتور", supplier: "المورد", stator: "ملف التشغيل (ستاتور)",
+  aux_winding: "الملف المساعد", tacho: "التاكو", refrigerant: "الفريون",
+  condenser_psi: "ضغط المكثف (PSI)", device_ar: "الجهاز", cooling_temp_c: "درجة التبريد °C",
+  hp: "الحصان (HP)", fridge_ft3: "الثلاجة (قدم³)", fridge_liter: "الثلاجة (لتر)",
+  freezer_ft3: "الفريزر (قدم³)", freezer_liter: "الفريزر (لتر)", freezer_width_cm: "عرض الفريزر (سم)",
+};
+const colLabel = (k) => COL_AR[k] || String(k || "").replace(/_/g, " ");
+
+function sameDev(a, b, c) {
+  const n = (v) => norm(String(v || ""));
+  const x = n(a);
+  return x === n(b) || (c && x === n(c));
+}
+
+export async function renderDiagComponents(devKey) {
+  const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  const e = await kbExtra();
+  const S = e ? e.S : (() => "");
+  const devName = e && e.devices[devKey] ? S(e.devices[devKey].name) : "";
+  const rows = ((e && e.component_reference) || []).filter((r) => sameDev(r.device, devKey, devName));
+  const byModel = new Map();
+  for (const r of rows) {
+    const m = r.model || "موديلات متعددة";
+    if (!byModel.has(m)) byModel.set(m, []);
+    byModel.get(m).push(r);
+  }
+  const groups = [...byModel.entries()].map(([model, list]) => el("div", {},
+    el("div", { class: "t-section", style: "margin:18px 0 10px" }, model),
+    ...list.map((r) => el("div", { class: "ds-card", style: "padding:18px" },
+      el("div", { class: "t-title" }, r.component || "—"),
+      r.brand ? el("div", { class: "t-meta", style: "margin-top:4px" }, "الماركة: " + r.brand) : null,
+      r.measure_method ? el("div", { class: "t-meta", style: "margin-top:8px" }, el("bdi", { dir: "auto", class: "bidi" }, "طريقة القياس: " + r.measure_method)) : null,
+      (r.value || r.unit) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, el("bdi", { dir: "auto", class: "bidi" }, "القيمة: " + [r.value, r.unit].filter(Boolean).join(" "))) : null,
+      r.tolerance ? el("div", { class: "t-meta", style: "margin-top:6px" }, "السماحية: " + r.tolerance) : null,
+      r.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, r.note)) : null,
+      r.source ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, "المصدر: " + r.source + (r.source_page ? " — " + r.source_page : "")) : null))));
+  const missing = el("div", {});
+  page.replaceChildren(appbar("المكوّنات والقياسات", "#/diag/s/" + devKey),
+    devName ? el("div", { class: "t-title", style: "margin:-2px 0 6px" }, devName) : null,
+    el("div", { class: "t-meta", style: "margin-bottom:6px" }, rows.length ? arNum(rows.length) + " مكوّن موثّق" : "مفيش مكوّنات موثقة للجهاز ده"),
+    ...groups, missing);
+  kb().then((k) => {
+    if (!k) return;
+    const dev = k.diagnosis && k.diagnosis[devKey];
+    if (!dev) return;
+    const documented = rows.map((r) => norm(r.component));
+    const parts = new Map();
+    for (const sy of dev.symptoms || []) for (const c of sy.causes || []) {
+      const part = String(c.part || "").trim();
+      if (!part) continue;
+      const np = norm(part);
+      if (documented.some((d) => d && (d.includes(np) || np.includes(d)))) continue;
+      if (!parts.has(np)) parts.set(np, part);
+    }
+    if (!parts.size) return;
+    missing.replaceChildren(el("div", { class: "t-section", style: "margin:20px 0 10px" }, "مكوّنات محتاجة توثيق"),
+      ...[...parts.values()].map((p) => el("div", { class: "ds-card" },
+        el("div", { class: "t-title" }, p),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, "مش موثقة للموديل ده"))));
+  });
+  return page;
+}
+
+/* ---------- الجداول المرجعية ---------- */
+export async function renderDiagTables() {
+  const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  const e = await kbExtra();
+  const S = e ? e.S : (() => "");
+  const list = (e && e.reference_tables) || [];
+  page.replaceChildren(appbar("الجداول المرجعية", "#/diag"),
+    el("div", { class: "t-meta", style: "margin:-2px 0 12px" }, "جداول جاهزة ترجع لها وأنت واقف على الجهاز"),
+    ...list.map((t) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:10px", onclick: () => { location.hash = "#/diag/ref/" + t.id; } },
+      el("div", { class: "m-tx" },
+        el("div", { class: "t-title", style: "line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, t.title_ar || t.id)),
+        el("div", { class: "t-meta", style: "margin-top:4px" }, arNum((t.rows || []).length) + " صف")),
+      el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }))));
+  return page;
+}
+
+export async function renderDiagTable(id) {
+  const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
+  const e = await kbExtra();
+  const t = ((e && e.reference_tables) || []).find((x) => x.id === id);
+  if (!t) { page.replaceChildren(appbar("الجداول المرجعية", "#/diag/ref"), emptyState("الجدول مش موجود.")); return page; }
+  const cols = t.columns || [];
+  const head = el("div", { class: "row", style: "gap:8px;padding:0 4px 8px;border-bottom:1px solid #e6ecea" },
+    ...cols.map((c) => el("div", { class: "t-meta", style: "flex:1;min-width:0;color:var(--mut)" }, colLabel(c))));
+  const body = (t.rows || []).map((r, i) => el("div", { class: "row", style: "gap:8px;padding:9px 4px;" + (i % 2 ? "background:#f7faf9" : "") },
+    ...cols.map((c) => el("div", { class: "t-meta", dir: "ltr", style: "flex:1;min-width:0;text-align:right" }, r[c] == null || r[c] === "" ? "—" : String(r[c])))));
+  page.replaceChildren(appbar("الجداول المرجعية", "#/diag/ref"),
+    el("div", { class: "t-title", style: "margin:-2px 0 8px;line-height:1.5" }, el("bdi", { dir: "auto", class: "bidi" }, t.title_ar || "")),
+    (t.brand || t.model) ? el("div", { class: "t-meta", style: "margin-bottom:4px" }, [t.brand, t.model].filter(Boolean).join(" · ")) : null,
+    t.component ? el("div", { class: "t-meta", style: "margin-bottom:10px" }, el("bdi", { dir: "auto", class: "bidi" }, t.component)) : null,
+    el("div", { class: "ds-card", style: "padding:12px 8px" }, head, ...body),
+    t.note ? el("div", { class: "t-meta", style: "margin-top:10px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, t.note)) : null,
+    t.source ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, "المصدر: " + t.source + (t.source_page ? " — " + t.source_page : "")) : null);
+  return page;
+}
+
 /* ---------- عندي لمبة بترمش ---------- */
 function bulbIcon(pattern, color) {
   const c = color === "red" ? "#d64545" : color === "green" ? "#1FA97A" : "#E08A00";
@@ -481,6 +599,8 @@ export async function renderDiagCode(brand, code) {
         c.f === 0 ? el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" }, "ده مش عطل") : null,
         (c.x || (h && h.how_to_exit)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الخروج من الوضع: " + (c.x || h.how_to_exit)) : null,
         (c.nt || (h && h.note)) ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, (c.nt || h.note)) : null,
+        (c.ma || (h && h.machine_action)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الجهاز بيعمل إيه: " + (c.ma || h.machine_action)) : null,
+        (c.rs || (h && h.reset)) ? el("div", { class: "t-meta", style: "margin-top:6px" }, "إعادة الضبط: " + (c.rs || h.reset)) : null,
         names.length ? el("div", { class: "t-meta", style: "margin-top:6px" }, "الأسباب المرتبطة: " + names.join(" · ")) : null);
     }));
   };

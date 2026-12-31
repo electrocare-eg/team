@@ -60,10 +60,14 @@ for p in k.get("indicator_patterns") or []:
 
 extra = {"v": 1, "s": pool, "devices": devices, "causes": causes, "patterns": patterns}
 
+extra["component_reference"] = k.get("component_reference") or []
+extra["reference_tables"] = k.get("reference_tables") or []
+extra["code_display_behavior"] = k.get("code_display_behavior") or []
 extra["test_modes"] = k.get("test_modes") or []
 extra["measurements"] = k.get("measurements") or []
 
 json.dump(extra, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print("kb_extra.json: %d components · %d tables" % (len(extra["component_reference"]), len(extra["reference_tables"])))
 print("kb_extra.json: %d test_modes · %d measurements" % (len(extra["test_modes"]), len(extra["measurements"])))
 print("kb_extra.json: %d devices · %d symptoms · %d causes · %d patterns · %d KB"
       % (len(devices), sum(len(d["symptoms"]) for d in devices.values()), len(causes),
