@@ -1,14 +1,14 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=184";
-import { fixText, splitTitle } from "./textfix.js?v=184";
+import { el, arNum, openSheet, loadingState, emptyState, appbar, skeletonList, arCount } from "./ui.js?v=185";
+import { fixText, splitTitle } from "./textfix.js?v=185";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=184").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=184").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=185").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=185").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -28,8 +28,8 @@ let EXTRACT = null;
 async function loadExtract() {
   if (EXTRACT) return EXTRACT;
   const [auto, manual] = await Promise.all([
-    fetch("./seed/extract.json?v=184").then((r) => r.json()).catch(() => ({ images: {} })),
-    fetch("./seed/extract_verified.json?v=184").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract.json?v=185").then((r) => r.json()).catch(() => ({ images: {} })),
+    fetch("./seed/extract_verified.json?v=185").then((r) => r.json()).catch(() => ({ images: {} })),
   ]);
   EXTRACT = { images: Object.assign({}, (auto && auto.images) || {}, (manual && manual.images) || {}) };
   return EXTRACT;
@@ -37,7 +37,7 @@ async function loadExtract() {
 let AHT = null;
 async function loadAht() {
   if (AHT) return AHT;
-  const d = await fetch("./seed/display_freezer.json?v=184").then((r) => r.json()).catch(() => ({ families: [] }));
+  const d = await fetch("./seed/display_freezer.json?v=185").then((r) => r.json()).catch(() => ({ families: [] }));
   const fams = (d.families || []).filter((f) => (f.models || []).length);
   AHT = { models: fams.reduce((n, f) => n + f.models.length, 0), families: fams.length };
   return AHT;
@@ -45,27 +45,31 @@ async function loadAht() {
 let EXTRA = null;
 async function loadExtra() {
   if (EXTRA) return EXTRA;
-  EXTRA = await fetch("./seed/library_extra.json?v=184").then((r) => r.json())
+  EXTRA = await fetch("./seed/library_extra.json?v=185").then((r) => r.json())
     .catch(() => ({ devices: {}, standalone: {}, counts: {} }));
   return EXTRA;
 }
 let TAX = null;
 async function loadTax() {
   if (TAX) return TAX;
-  TAX = await fetch("./seed/taxonomy.json?v=184").then((r) => r.json())
+  TAX = await fetch("./seed/taxonomy.json?v=185").then((r) => r.json())
     .catch(() => ({ devices: [], standalone: [], unclassified: [], assign: [], totals: {} }));
   return TAX;
 }
 
 const KIND = { washing: "غسالة", fridge: "ثلاجة / فريزر" };
 const DIAG_MAP = {
-  "غسالة ملابس": "#/diag/s/washers",
-  "غسالة أطباق": "#/diag",
-  "تلاجة": "#/diag/s/fridges",
-  "ديب فريزر": "#/diag/s/fridges",
-  "فريزر عرض": "#/diag/s/fridges",
-  "بوتاجاز وفرن": "#/diag/s/cookers",
-  "سخان": "#/diag/s/water_heaters",
+  "غسالة ملابس": "#/diag/s/front",
+  "غسالة أطباق": "#/diag/s/dw",
+  "تلاجة": "#/diag/s/home",
+  "ديب فريزر": "#/diag/s/chest_freezer",
+  "فريزر عرض": "#/diag/s/display",
+  "بوتاجاز وفرن": "#/diag/s/cooker_gas",
+  "سخان": "#/diag/s/wh_electric",
+  "ميكروويف": "#/diag/s/mw",
+  "مكنسة": "#/diag/s/vc",
+  "مبرد مياه": "#/diag/s/wc",
+  "شفاط": "#/diag/s/hd",
 };
 const nAr = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const imgSrc = (im) => (im.f ? "./" + im.f : im.u);

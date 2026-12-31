@@ -29,20 +29,8 @@
 "bytes": 7303
 },
 {
-"path": "./seed/diag/cookers.json",
-"bytes": 83129
-},
-{
-"path": "./seed/diag/fridges.json",
-"bytes": 155893
-},
-{
-"path": "./seed/diag/washers.json",
-"bytes": 591410
-},
-{
-"path": "./seed/diag/water_heaters.json",
-"bytes": 57266
+"path": "./seed/diag/kb.json",
+"bytes": 1298761
 },
 {
 "path": "./seed/diagnosis.json",
@@ -66,7 +54,7 @@
 },
 {
 "path": "./seed/lib_manifest.json",
-"bytes": 1722
+"bytes": 1954
 },
 {
 "path": "./seed/library_extra.json",
@@ -133,5 +121,5 @@
 "bytes": 123724
 }
 ],
-"total_bytes": 40758083
+"total_bytes": 41169378
 }
