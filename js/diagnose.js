@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=217";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=217";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=218";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=218";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=217", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=218", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=217", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=218", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -47,7 +47,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=217", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=218", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -59,22 +59,31 @@ function kbExtra() {
 let TM = null, TM_PROMISE = null;
 function kbTestModes() {
   if (TM) return Promise.resolve(TM);
-  if (!TM_PROMISE) TM_PROMISE = fetch("./seed/diag/kb_test_modes.json?v=217", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((j) => {
-      if (!j) { TM = []; return TM; }
-      const def = ["brand", "device", "title", "steps", "notes", "source"];
-      const cols = {};
-      (j.fields || def).forEach((f, i) => { cols[f] = i; });
-      const col = (r, name, fb) => { const i = cols[name] != null ? cols[name] : fb; return i != null ? r[i] : ""; };
-      TM = (j.rows || j.test_modes || j.modes || []).map((r) => ({
-        brand: col(r, "brand", 0) || "", device: col(r, "device", 1) || "",
-        title: col(r, "title", 2) || "", steps: col(r, "steps", 3) || [],
-        notes: col(r, "notes", 4) || "", source: col(r, "source", 5) || "",
-      })).filter((x) => x.title || (x.steps || []).length);
-      return TM;
-    })
-    .catch(() => { TM = []; return TM; });
+  if (!TM_PROMISE) {
+    TM_PROMISE = kbExtra()
+      .then((e) => {
+        if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
+        return fetch("./seed/diag/kb_test_modes.json?v=218", { cache: "no-store" })
+          .then((r) => (r && r.ok ? r.json() : null))
+          .then((j) => {
+            if (!j) return [];
+            const def = ["brand", "device", "title", "steps", "notes", "source"];
+            const cols = {};
+            (j.fields || def).forEach((f, i) => { cols[f] = i; });
+            const col = (r, name, fb) => { const i = cols[name] != null ? cols[name] : fb; return i != null ? r[i] : ""; };
+            return (j.rows || j.test_modes || j.modes || []).map((r) => ({
+              brand: col(r, "brand", 0) || "", device: col(r, "device", 1) || "",
+              title: col(r, "title", 2) || "", steps: col(r, "steps", 3) || [],
+              notes: col(r, "notes", 4) || "", source: col(r, "source", 5) || "",
+            }));
+          });
+      })
+      .then((list) => {
+        TM = (list || []).filter((x) => x && (x.title || (x.steps || []).length));
+        return TM;
+      })
+      .catch(() => { TM = []; return TM; });
+  }
   return TM_PROMISE;
 }
 function testRowsFor(list, devKey, devName) {
