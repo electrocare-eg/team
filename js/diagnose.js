@@ -1,13 +1,13 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=222";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=222";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=223";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=223";
 
 /* الملف التقيل (kb.json) بيتحمّل بس لما الفني يفتح نتيجة عَرَض */
 let K = null, K_PROMISE = null;
 function kb() {
   if (K) return Promise.resolve(K);
-  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=222", { cache: "no-store" })
+  if (!K_PROMISE) K_PROMISE = fetch("./seed/diag/kb.json?v=223", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { K = j; return j; })
     .catch(() => { K_PROMISE = null; return null; });
   return K_PROMISE;
@@ -19,7 +19,7 @@ function prefetchKb() { kb(); }
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=222", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=223", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -48,7 +48,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=222", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=223", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -64,7 +64,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=222", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=223", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -408,7 +408,7 @@ export async function renderDiagComponents(devKey) {
       r.note ? el("div", { class: "t-meta", style: "margin-top:6px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, r.note)) : null,
       r.source ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, "المصدر: " + r.source + (r.source_page ? " — " + r.source_page : "")) : null))));
   const missing = el("div", {});
-  page.replaceChildren(appbar("المكوّنات والقياسات", "#/diag/s/" + devKey),
+  page.replaceChildren(appbar("المكوّنات", "#/diag/s/" + devKey),
     devName ? el("div", { class: "t-title", style: "margin:-2px 0 6px" }, devName) : null,
     el("div", { class: "t-meta", style: "margin-bottom:6px" }, rows.length ? arNum(rows.length) + " مكوّن موثّق" : "مفيش مكوّنات موثقة للجهاز ده"),
     ...groups, missing);

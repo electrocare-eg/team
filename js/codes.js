@@ -1,12 +1,12 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي.
    أكواد التطبيق المستوردة على مستوى الماركة — بتظهر بتحذير إن المصدر مش موديلك بالذات. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=222";
+import { el, openSheet, arNum, toast } from "./ui.js?v=223";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=222");
+  const r = await fetch("./seed/diagnosis.json?v=223");
   DATA = await r.json();
   return DATA;
 }
