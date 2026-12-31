@@ -1,26 +1,26 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=163";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=163";
-import { renderInventory } from "./inventory.js?v=163";
-import { renderCustomers, renderCustomer } from "./crm.js?v=163";
-import { renderSyncSettings } from "./sync.js?v=163";
-import { renderAudit } from "./audit.js?v=163";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=163";
-import { renderSettings } from "./settings.js?v=163";
-import { renderInvoices, renderInvoice } from "./money.js?v=163";
-import { renderTeam as renderTeamScreen } from "./team.js?v=163";
-import { renderCustody, renderTechCustody } from "./custody.js?v=163";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=163";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=163";
-import { renderRefrig, renderBoards } from "./eref.js?v=163";
-import { renderQuality } from "./quality.js?v=163";
-import { renderTraining } from "./training.js?v=163";
-import { renderCompressors } from "./compressors.js?v=163";
-import { renderRefs } from "./refs.js?v=163";
-import { renderTechGuide } from "./techguide.js?v=163";
-import { renderAHT } from "./aht.js?v=163";
-import { importSheetBookings } from "./store.js?v=163";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=162";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink } from "./ui.js?v=162";
+import { renderInventory } from "./inventory.js?v=162";
+import { renderCustomers, renderCustomer } from "./crm.js?v=162";
+import { renderSyncSettings } from "./sync.js?v=162";
+import { renderAudit } from "./audit.js?v=162";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=162";
+import { renderSettings } from "./settings.js?v=162";
+import { renderInvoices, renderInvoice } from "./money.js?v=162";
+import { renderTeam as renderTeamScreen } from "./team.js?v=162";
+import { renderCustody, renderTechCustody } from "./custody.js?v=162";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=162";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=162";
+import { renderRefrig, renderBoards } from "./eref.js?v=162";
+import { renderQuality } from "./quality.js?v=162";
+import { renderTraining } from "./training.js?v=162";
+import { renderCompressors } from "./compressors.js?v=162";
+import { renderRefs } from "./refs.js?v=162";
+import { renderTechGuide } from "./techguide.js?v=162";
+import { renderAHT } from "./aht.js?v=162";
+import { importSheetBookings } from "./store.js?v=162";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=163";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=162";
 
 const root = $("#root");
 let ME = null;
@@ -558,45 +558,62 @@ async function renderParts() {
   } catch (e) {
     console.error("inventory", e);
     root.replaceChildren(shell("more", el("div", { class: "page" },
+      emptyState("شاشة المخزن مش جاهزة دلوقتي — " + (e.message || e)))));
+  }
+}
+
+/* ---------------- more ---------------- */
+async function renderMore() {
+  const IC = {
+    guide: "M4 5h16v14H4zM8 9h8M8 13h5",
+    comp: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8",
+    refs: "M5 4h9l5 5v11H5zM14 4v5h5",
+    train: "M4 6.5 12 3l8 3.5-8 3.5-8-3.5zM6 10v6c0 1.7 2.7 3 6 3s6-1.3 6-3v-6",
+    aht: "M4 5h16v11H4zM8 20h8M12 16v4",
+    parts: "M4 7h16v13H4zM4 7l4-3h8l4 3",
+    users: "M8 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 2.2-5 5-5s5 2 5 5",
+    book: "M4 5h7v15H4zM13 5h7v15h-7z",
+    gear: "M12 15a3 3 0 100-6 3 3 0 000 6zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4",
+    info: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8h.01M11 12h1v5h1"
+  };
+  const row = (icon, label, href) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right", onclick: () => { location.hash = href; } },
+    el("span", { class: "m-ic", html: '<svg viewBox="0 0 24 24"><path d="' + (IC[icon] || IC.info) + '"/></svg>' }),
+    el("div", { class: "m-tx" }, el("div", { class: "t-title" }, label)),
+    el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }));
+  root.replaceChildren(shell("more", el("div", { class: "page" },
     el("h2", { class: "title", style: "margin-bottom:10px" }, "المزيد"),
     el("div", { class: "t-section" }, "المكتبة الفنية"),
-    row("guide", "دليلك الفني", "", "#/techguide"),
-    row("comp", "دليل الضواغط", "", "#/compressors"),
-    row("refs", "المراجع الفنية", "", "#/refs"),
-    row("train", "تدريب واختبار", "", "#/training"),
-    row("aht", "فريزر العرض", "", "#/aht"),
+    row("guide", "دليلك الفني", "#/techguide"),
+    row("comp", "دليل الضواغط", "#/compressors"),
+    row("refs", "المراجع الفنية", "#/refs"),
+    row("train", "تدريب واختبار", "#/training"),
+    row("aht", "فريزر العرض", "#/aht"),
     el("div", { class: "t-section" }, "الشغل"),
-    row("parts", "المخزن وقطع الغيار", "", "#/parts"),
-    row("users", "العملاء والأجهزة", "", "#/customers"),
-    row("book", "عهدة الفنيين", "", "#/custody"),
+    row("parts", "المخزن وقطع الغيار", "#/parts"),
+    row("users", "العملاء والأجهزة", "#/customers"),
+    row("book", "عهدة الفنيين", "#/custody"),
     el("div", { class: "t-section" }, "الإدارة"),
-    row("gear", "الإعدادات", "", "#/settings"),
-    row("info", "عن التطبيق", "", "#/about")
+    row("gear", "الإعدادات", "#/settings"),
+    row("info", "عن التطبيق", "#/about")
   )));
 }
 
-/* ---------------- about ---------------- */
 async function renderAbout() {
   return el("div", { class: "page" },
-    appbarAbout(),
+    el("header", { class: "appbar" },
+      el("button", { onclick: () => { location.hash = "#/more"; }, html: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>' }),
+      el("div", { class: "ab-title" }, "عن التطبيق"),
+      el("span", { style: "width:36px" })),
     el("div", { class: "ds-card" },
       el("div", { class: "t-title" }, "إلكتروكير تيم"),
       el("div", { class: "t-meta", style: "margin-top:6px;line-height:1.8" },
         "تطبيق فريق الصيانة: الحجوزات وأوامر الشغل، والمكتبة الفنية للأجهزة (أكواد الأعطال، التيست مود، الدوائر، الضواغط، المراجع)، وتدريب الفنيين."),
       el("div", { class: "t-meta", style: "margin-top:10px;line-height:1.8" },
-        "كل الأكواد والقيم في المكتبة منقولة من مصادرها، واللي مش موثق بيظهر «—» ومش بيتخمن.")),
+        "الأكواد والقيم في المكتبة منقولة من مصادرها، واللي مش موثق بيظهر «—» ومش بيتخمن.")),
     el("div", { class: "ds-card" },
       el("div", { class: "t-title" }, "التواصل"),
-      el("div", { class: "t-meta", style: "margin-top:6px" }, "electrocare35@gmail.com"))
-  );
+      el("div", { class: "t-meta", style: "margin-top:6px" }, "electrocare35@gmail.com")));
 }
-function appbarAbout() {
-  return el("div", { class: "appbar" },
-    el("button", { onclick: () => { location.hash = "#/more"; }, html: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>' }),
-    el("div", { class: "ab-title" }, "عن التطبيق"),
-    el("span", { style: "width:36px" }));
-}
-
 
 render();
 
@@ -634,5 +651,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=163").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=162").catch(() => {}));
 }
