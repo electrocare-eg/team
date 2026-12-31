@@ -1,13 +1,13 @@
 /* دليلك الفني — أرشيف ctecnhician: مقالات تيست مود (بصور محلية + وصف + OCR) وأقسام الموقع (نص كامل، صور lazy من المصدر).
    مفيش دمج بالعنوان: الدمج بالـurl، ومقال واحد مايتكررش. */
-import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=132";
+import { el, arNum, openSheet, loadingState, emptyState } from "./ui.js?v=133";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=132").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive.json?v=132").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=133").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive.json?v=133").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const byUrl = new Map();
   for (const p of (ar.posts || [])) byUrl.set(p.url, { ...p, kind: null, local: false });
@@ -43,11 +43,11 @@ function photo(im, i) {
   box.append(el("div", { class: "tiny", style: "font-weight:700;margin-bottom:6px" }, "صورة " + arNum(i + 1)));
   const holder = el("div", { style: "width:100%;min-height:120px;border-radius:10px;background:#eef2f6;display:flex;align-items:center;justify-content:center" },
     el("span", { class: "tiny", style: "color:#7e8ea1" }, "جاري تحميل الصورة…"));
-  const img = el("img", { src: imgSrc(im), alt: "صورة " + (i + 1), loading: "lazy",
-    style: "width:100%;border-radius:10px;background:#eef2f6;display:none" });
-  img.addEventListener("load", () => { img.style.display = "block"; holder.style.display = "none"; });
+  const img = el("img", { src: imgSrc(im), alt: "صورة " + (i + 1), loading: im.u ? "lazy" : "eager",
+    style: "width:100%;border-radius:10px;background:#eef2f6" });
+  img.addEventListener("load", () => { holder.style.display = "none"; });
   img.addEventListener("error", () => { holder.replaceChildren(el("span", { class: "tiny", style: "color:#b13232;padding:8px" }, "الصورة مش راضية تتحمل — افتح المقال الأصلي")); });
-  box.append(img, holder);
+  box.append(holder, img);
   if (im.d) {
     box.append(el("div", { style: "margin-top:8px" },
       el("div", { class: "row between" },
