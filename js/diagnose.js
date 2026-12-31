@@ -1,16 +1,16 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=405";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=405";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=405";
-import { buildIndex, matchComplaint, parseRange, judge } from "./chat.js?v=405";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=406";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=406";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=406";
+import { buildIndex, matchComplaint, parseRange, judge, matchDevice, matchOption, splitBubbles } from "./chat.js?v=406";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=405", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=406", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -23,7 +23,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=405", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=406", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -33,7 +33,7 @@ function kbCodes() {
 let KS = null, KS_PROMISE = null;
 function kbSensors() {
   if (KS) return Promise.resolve(KS);
-  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=405", { cache: "no-store" })
+  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=406", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KS = j; return j; })
     .catch(() => { KS_PROMISE = null; return null; });
   return KS_PROMISE;
@@ -43,7 +43,7 @@ function kbSensors() {
 let KV = null, KV_PROMISE = null;
 function kbCurves() {
   if (KV) return Promise.resolve(KV);
-  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=405", { cache: "no-store" })
+  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=406", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KV = j; return j; })
     .catch(() => { KV_PROMISE = null; return null; });
   return KV_PROMISE;
@@ -53,7 +53,7 @@ function kbCurves() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=405", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=406", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -63,7 +63,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=405", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=406", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -92,7 +92,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=405", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=406", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -108,7 +108,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=405", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=406", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -1081,15 +1081,56 @@ export async function renderDiagCode(brand, code, dev) {
 
 /* ---------- المساعد: محادثة مع الفني ---------- */
 /* كل الردود من الباندل. مفيش تشخيص نهائي من غير قياس يأكده. */
+
+/* اسم قصير للجهاز من اسمه نفسه (اللي قبل القوس) */
+const shortDev = (name) => String(name || "").split("(")[0].split("/")[0].trim();
+
 export async function renderDiagChatPicker() {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const e = await kbExtra();
   if (!e) return el("div", { class: "page" }, appbar("المساعد", "#/diag"), emptyState("قاعدة التشخيص مش محمّلة."));
   const S = e.S;
+  const devices = Object.keys(e.devices).map((key) => ({ key, name: S(e.devices[key].name) }));
+  const feed = el("div", { class: "chat-feed" });
+  const input = el("input", { placeholder: "تلاجة · غسالة · بوتاجاز · ميكروويف…", dir: "auto" });
+  const go = el("button", { class: "chat-send" }, "افتح");
+  const bar = el("div", { class: "chat-bar" }, input, go);
+
+  const say = (text) => {
+    for (const part of splitBubbles(text)) feed.append(el("div", { class: "chat-b bot" }, el("bdi", { dir: "auto", class: "bidi" }, part)));
+    feed.scrollTop = feed.scrollHeight;
+  };
+  const chips = (list) => {
+    const b = el("div", { class: "chat-b bot" }, list.map((c) => el("button", { class: "chat-opt", onclick: () => c.run() },
+      el("bdi", { dir: "auto", class: "bidi" }, c.label))));
+    feed.append(b); feed.scrollTop = feed.scrollHeight;
+  };
+
+  const open = (key) => { location.hash = "#/diag/chat/" + key; };
+
+  const submit = () => {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    feed.append(el("div", { class: "chat-b me" }, el("bdi", { dir: "auto", class: "bidi" }, text)));
+    const m = matchDevice(text, devices);
+    if (m.key && !m.ambiguous) { open(m.key); return; }
+    if (m.ambiguous) {
+      const names = m.candidates.map((c) => shortDev(c.name));
+      say("تقصد " + names.slice(0, 2).join(" ولا ") + "؟");
+      chips(m.candidates.map((c) => ({ label: shortDev(c.name), run: () => open(c.key) })));
+      return;
+    }
+    say("مش لاقي جهاز بالاسم ده. اختار من القائمة تحت، أو اكتبه تاني.");
+  };
+  go.addEventListener("click", submit);
+  input.addEventListener("keydown", (ev) => { if (ev.key === "Enter") submit(); });
+
+  say("اكتب اسم الجهاز وأنا أفتحه.");
   page.replaceChildren(appbar("المساعد", "#/diag"),
-    el("div", { class: "t-meta", style: "margin:-2px 0 12px" }, "اختار الجهاز الأول، وبعدها اكتب الشكوى بكلامك"),
-    ...Object.keys(e.devices).map((key) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:10px", onclick: () => { location.hash = "#/diag/chat/" + key; } },
-      el("div", { class: "t-title" }, S(e.devices[key].name)))));
+    el("div", { class: "t-meta", style: "margin:-2px 0 8px" }, "المساعد بيسأل ويقيس معاك — من بيانات الخدمة"),
+    feed, bar);
+  page.style.paddingBottom = "74px";
   return page;
 }
 
@@ -1110,12 +1151,23 @@ export async function renderDiagChat(devKey) {
   const st = { stage: "complaint", hypotheses: [], ruledOut: new Set(), confirmed: null, asked: 0, symptom: null };
 
   const scroll = () => { feed.scrollTop = feed.scrollHeight; };
+  /* فقاعة = سطر أو سطرين: النص الطويل بيتقسم رسايل قصيرة */
   const say = (text, kind) => {
-    const b = el("div", { class: "chat-b " + (kind || "bot") }, el("bdi", { dir: "auto", class: "bidi" }, text));
-    feed.append(b); scroll(); return b;
+    let last = null;
+    for (const part of splitBubbles(text)) {
+      last = el("div", { class: "chat-b " + (kind || "bot") }, el("bdi", { dir: "auto", class: "bidi" }, part));
+      feed.append(last);
+    }
+    scroll(); return last;
   };
   const sayNodes = (nodes) => { const b = el("div", { class: "chat-b bot" }, ...nodes); feed.append(b); scroll(); return b; };
   const me = (text) => { const b = el("div", { class: "chat-b me" }, el("bdi", { dir: "auto", class: "bidi" }, text)); feed.append(b); scroll(); };
+  /* سؤال + أزراره في نفس الفقاعة */
+  const ask = (question, options) => sayNodes([
+    el("bdi", { dir: "auto", class: "bidi" }, question),
+    ...options.map((o) => el("button", { class: "chat-opt", onclick: () => { me(o.label); o.run(); } },
+      el("bdi", { dir: "auto", class: "bidi" }, o.label))),
+  ]);
 
   /* القياس المتاح لسبب: موديل (لو موديل مختار) أو قيمة عيلة/دليل بنفس الجهاز */
   const measureFor = (cause) => {
@@ -1123,26 +1175,28 @@ export async function renderDiagChat(devKey) {
     return (hits.model[0] || hits.family[0] || hits.document[0] || null);
   };
 
-  /* كارت مقروء جوه الشات: عنوان + قيمة كبيرة + نقطة القياس + الدليل */
+  /* كارت مقروء: عنوان + سطر اختبار واحد + زرار «تفاصيل» — التفاصيل مش مفرودة */
   const card = (h, i) => {
     const m = h.measure;
-    const head = el("div", { class: "chat-card" },
+    const one = String(h.cause.check || "").split(/[.؟]/)[0].trim();
+    const more = el("div", { class: "cc-more", hidden: true },
+      m ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "القيمة المتوقعة: " + m.value + (m.unit && m.unit !== "—" ? " " + m.unit : ""))) : null,
+      m && m.point ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "نقطة القياس: " + m.point)) : null,
+      m && m.tolerance ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "المدى: " + m.tolerance)) : null,
+      m ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, [m.type, m.brand, m.model, m.page].filter(Boolean).join(" · "))) : null,
+      h.cause.check ? el("div", { class: "cc-c" }, el("bdi", { dir: "auto", class: "bidi" }, h.cause.check)) : null);
+    const btn = el("button", { class: "cc-btn", onclick: () => { more.hidden = !more.hidden; btn.textContent = more.hidden ? "تفاصيل" : "إخفاء"; } }, "تفاصيل");
+    return el("div", { class: "chat-card" },
       el("div", { class: "cc-k" }, "احتمال " + arNum(i + 1)),
       el("div", { class: "cc-t" }, el("bdi", { dir: "auto", class: "bidi" }, h.cause.cause || "")),
-      m ? el("div", { class: "cc-v" }, el("bdi", { dir: "auto", class: "bidi" }, m.value + (m.unit && m.unit !== "—" ? " " + m.unit : ""))) : null,
-      m && m.point ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "نقطة القياس: " + m.point)) : null,
-      m && m.tolerance ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "المتوقع: " + m.tolerance)) : null,
-      m ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, [m.type, m.brand, m.model, m.page].filter(Boolean).join(" · "))) : null,
-      h.cause.check ? el("div", { class: "cc-c" }, el("bdi", { dir: "auto", class: "bidi" }, "اختبر: " + h.cause.check)) : null);
-    return head;
+      one ? el("div", { class: "cc-one" }, el("bdi", { dir: "auto", class: "bidi" }, "اختبر: " + one)) : null,
+      btn, more);
   };
-  const chips = (list) => sayNodes(list.map((c) => el("button", { class: "chat-opt", onclick: () => { me(c.label); c.run(); } },
-    el("bdi", { dir: "auto", class: "bidi" }, c.label))));
 
   const showHypotheses = () => {
     const list = st.hypotheses.slice(0, 5);
     if (!list.length) { say("مفيش احتمال واضح من البيانات. اكتب الشكوى بشكل تاني أو استخدم «عندي عَرَض»."); return; }
-    say("أقرب " + arNum(list.length) + " احتمال — مش تشخيص، كل واحد محتاج قياس يأكده:");
+    say("أقرب " + arNum(list.length) + " احتمال — مش تشخيص، وكل واحد محتاج قياس يأكده.");
     list.forEach((h, i) => {
       const m = measureFor(h.cause);
       h.measure = m;
@@ -1150,8 +1204,7 @@ export async function renderDiagChat(devKey) {
       feed.append(el("div", { class: "chat-b bot", style: "padding:0;background:transparent;box-shadow:none" }, card(h, i)));
       scroll();
     });
-    say("ابعتلي القراءة اللي طلعت (رقم)، أو دوس:");
-    chips([
+    ask("ابعتلي القراءة اللي طلعت، أو دوس:", [
       { label: "طبيعي", run: () => handleReading("طبيعي") },
       { label: "تالف", run: () => handleReading("تالف") },
       { label: "مقدرتش أقيس", run: () => handleReading("مقدرتش أقيس") },
@@ -1165,9 +1218,7 @@ export async function renderDiagChat(devKey) {
     const q = qs[st.asked];
     if (!q) { showHypotheses(); return; }
     st.asked++;
-    say(q.question);
-    sayNodes((q.options || []).map((o) => el("button", { class: "chat-opt", onclick: () => { me(o.option); applyAnswer(o); } },
-      el("bdi", { dir: "auto", class: "bidi" }, o.option))));
+    ask(q.question, (q.options || []).map((o) => ({ label: o.option, run: () => applyAnswer(o) })));
     st.stage = "question";
     st.currentQuestion = q;
   };
@@ -1179,26 +1230,40 @@ export async function renderDiagChat(devKey) {
     showHypotheses();
   };
 
-  const handleComplaint = (text) => {
-    const r = matchComplaint(text, index);
-    if (r.weak || !r.symptoms.length) {
-      say("مش فاهم الشكوى كويس. تقصد إيه بالظبط؟");
-      const opts = [...new Set(d.symptoms.map((s) => s.symptom_colloquial || s.symptom))].slice(0, 6);
-      sayNodes(opts.map((name) => el("button", { class: "chat-opt", onclick: () => { me(name); startFromSymptom(name); } }, el("bdi", { dir: "auto", class: "bidi" }, name))));
-      st.stage = "clarify";
-      return;
-    }
-    st.symptom = r.symptoms[0].symptomKey;
-    st.hypotheses = r.symptoms[0].causes.map((c) => ({ cause: c.doc.cause, score: c.score }));
-    say("فهمت: " + (r.symptoms[0].symptomName || "").trim());
-    if (st.hypotheses.length > 2) askQuestion(); else showHypotheses();
-  };
-
   const startFromSymptom = (name) => {
     const sy = d.symptoms.find((s) => (s.symptom_colloquial || s.symptom) === name);
     if (!sy) return;
     st.symptom = sy.symptom_key;
     st.hypotheses = (sy.causes || []).map((c) => ({ cause: c }));
+    if (st.hypotheses.length > 2) askQuestion(); else showHypotheses();
+  };
+
+  const handleComplaint = (text) => {
+    const r = matchComplaint(text, index);
+    /* ضعيفة: مسألش وأخمّن — نسأل «قصدك إيه؟» */
+    if (r.weak) {
+      const cands = r.candidates.map((c) => c.name).filter(Boolean).slice(0, 5);
+      if (!cands.length) {
+        say("مش فاهم الشكوى. اكتبها تاني بجملة قصيرة، أو اختار من القائمة:");
+      } else {
+        say("مش متأكد إني فهمت. قصدك إيه من:");
+      }
+      const names = cands.length ? cands : [...new Set(d.symptoms.map((s) => s.symptom_colloquial || s.symptom))].slice(0, 5);
+      ask("اختار الأقرب للي بيحصل:", names.map((n) => ({ label: n, run: () => startFromSymptom(n) })));
+      st.stage = "clarify";
+      return;
+    }
+    /* ملتبس: حاجتين قريبين — نسأل بينهم بدل ما نختار */
+    if (r.ambiguous) {
+      const cands = r.candidates.slice(0, 2);
+      say("في حاجتين قريبين من كلامك. " + "تقصد " + cands.map((c) => "«" + c.name + "»").join(" ولا ") + "؟");
+      ask("اختار:", cands.map((c) => ({ label: c.name, run: () => startFromSymptom(c.name) })));
+      st.stage = "clarify";
+      return;
+    }
+    st.symptom = r.symptoms[0].key;
+    st.hypotheses = r.symptoms[0].causes.map((c) => ({ cause: c.cause, score: c.score }));
+    say("فهمت: " + (r.symptoms[0].name || "").trim());
     if (st.hypotheses.length > 2) askQuestion(); else showHypotheses();
   };
 
@@ -1208,14 +1273,13 @@ export async function renderDiagChat(devKey) {
     const t = String(text || "").trim();
     if (t === "مقدرتش أقيس") {
       open.done = true;
-      say("تمام — سيب الاحتمال ده مفتوح ومتكمّلش عليه. لو عايز، جرّب احتمال تاني.");
+      say("تمام — سيب الاحتمال ده مفتوح ومتكمّلش عليه.");
       const left0 = st.hypotheses.filter((h) => !st.ruledOut.has(h.cause.id) && !h.done);
       if (!left0.length) say("مفيش احتمالات تانية مفتوحة عندنا.");
       return;
     }
     if (t === "طبيعي" || t === "تالف") {
-      const inRange = t === "طبيعي";
-      if (inRange) {
+      if (t === "طبيعي") {
         st.ruledOut.add(open.cause.id); open.done = true;
         say("تمام — القياس طبيعي، يبقى الاحتمال ده مش العيب. بشطبه.");
         const left = st.hypotheses.filter((h) => !st.ruledOut.has(h.cause.id) && !h.done);
@@ -1231,7 +1295,7 @@ export async function renderDiagChat(devKey) {
     }
     const j = judge(text, open.range);
     if (j.verdict === "unclear") {
-      say("القراءة دي مش واضحة بالنسبة للقياس: " + j.why + ". اكتب رقم بالوحدة اللي في السطر، أو «مش متاح».");
+      say("القراءة دي مش واضحة: " + j.why + ". اكتب رقم بالوحدة اللي في السطر.");
       return;
     }
     if (j.verdict === "in") {
@@ -1247,7 +1311,6 @@ export async function renderDiagChat(devKey) {
     open.done = true;
     st.confirmed = open.cause;
     say("بره المدى (" + j.why + ") — ده العطل، واتأكد بالقياس. القطعة: " + (open.cause.part || "—"));
-    say("لو عايز، سجّل الحالة من شاشة النتيجة.");
     st.stage = "done";
   };
 
@@ -1256,16 +1319,27 @@ export async function renderDiagChat(devKey) {
     if (!text) return;
     me(text);
     input.value = "";
-    if (st.stage === "complaint" || st.stage === "clarify") handleComplaint(text);
-    else if (st.stage === "reading") handleReading(text);
-    else if (st.stage === "question") { say("اختار من اللي فوق، أو اكتب «مش عارف»."); }
-    else say("تمام — ابعت شكوى تانية لو عايز.");
+    if (st.stage === "complaint" || st.stage === "clarify") { handleComplaint(text); return; }
+    if (st.stage === "question") {
+      /* رد مكتوب بدل الزرار: بنقارنه بنص الاختيارات اللي في الباندل */
+      const o = matchOption(text, st.currentQuestion ? st.currentQuestion.options || [] : []);
+      if (o) { applyAnswer(o); return; }
+      say("مش لاقي الاختيار ده. دوس على واحد من اللي فوق، أو اكتبه زي ما هو مكتوب.");
+      return;
+    }
+    if (st.stage === "reading") {
+      const picked = matchOption(text, ["طبيعي", "تالف", "مقدرتش أقيس"]);
+      if (picked) { handleReading(picked); return; }
+      handleReading(text);
+      return;
+    }
+    say("تمام — ابعت شكوى تانية لو عايز.");
   };
   sendBtn.addEventListener("click", submit);
   input.addEventListener("keydown", (ev) => { if (ev.key === "Enter") submit(); });
 
   page.replaceChildren(appbar("المساعد", "#/diag"), el("div", { class: "t-meta", style: "margin:-2px 0 8px" }, devName), feed, bar);
-  say("أهلًا. أنا مساعد التشخيص على " + devName + ".");
-  say("اكتب الشكوى بكلامك — مثال: «مش بتعصر والهدام بتطلع مبلولة».");
+  say("إيه المشكلة في " + shortDev(devName) + "؟");
+  say("اكتبها بكلامك — مثال: «مش بتعصر والهدام بتطلع مبلولة».");
   return page;
 }
