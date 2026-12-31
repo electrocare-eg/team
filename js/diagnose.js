@@ -1,15 +1,15 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=245";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=245";
-import { buildMeasureIndex, measuresFor, modelsFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=245";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=246";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=246";
+import { buildMeasureIndex, measuresFor, modelsFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=246";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=245", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=246", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -22,7 +22,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=245", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=246", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -32,7 +32,7 @@ function kbCodes() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=245", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=246", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -42,7 +42,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=245", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=246", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -71,7 +71,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=245", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=246", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -87,7 +87,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=245", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=246", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
