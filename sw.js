@@ -1,4 +1,4 @@
-const CACHE = "ec-team-v81";
+const CACHE = "ec-team-v82";
 const ASSETS = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/ui.js", "./js/fb.js", "./js/store.js",
   "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./js/offline.js", "./seed/lib_manifest.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 let NETBLOCK = false;
@@ -9,7 +9,7 @@ self.addEventListener("install", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith("ec-lib-")).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
