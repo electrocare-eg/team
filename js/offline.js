@@ -1,5 +1,5 @@
 /* المكتبة أوفلاين: تنزيل صريح بحجم معروف، شريط تقدم، إكمال بعد القطع، وحالة جاهزية. */
-import { el, arNum, toast } from "./ui.js?v=177";
+import { el, arNum, toast } from "./ui.js?v=178";
 
 const CACHE = "ec-lib-v2";
 let MAN = null;

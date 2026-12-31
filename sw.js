@@ -1,6 +1,8 @@
-const CACHE = "ec-team-v79";
+const CACHE = "ec-team-v80";
 const ASSETS = ["./", "./index.html", "./css/app.css", "./js/app.js", "./js/ui.js", "./js/fb.js", "./js/store.js",
   "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./js/offline.js", "./seed/lib_manifest.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+let NETBLOCK = false;
+self.addEventListener("message", (e) => { if (e.data && typeof e.data.netblock === "boolean") NETBLOCK = e.data.netblock; });
 const IMG = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -13,6 +15,11 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (NETBLOCK) {
+    // وضع اختبار «مفيش شبكة»: الكاش بس، أي طلب شبكة يفشل
+    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || new Response("offline", { status: 504 })));
+    return;
+  }
   const isImg = IMG.test(url.pathname);
   if (isImg) {
     // الصور: كاش أول — أول فتحة تنزّلها وتبقى أوفلاين بعد كده
