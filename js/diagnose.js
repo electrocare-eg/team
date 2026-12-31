@@ -1,16 +1,16 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=403";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=403";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=403";
-import { buildIndex, matchComplaint, parseRange, judge } from "./chat.js?v=403";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=404";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=404";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=404";
+import { buildIndex, matchComplaint, parseRange, judge } from "./chat.js?v=404";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=403", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=404", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -23,7 +23,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=403", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=404", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -33,7 +33,7 @@ function kbCodes() {
 let KS = null, KS_PROMISE = null;
 function kbSensors() {
   if (KS) return Promise.resolve(KS);
-  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=403", { cache: "no-store" })
+  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=404", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KS = j; return j; })
     .catch(() => { KS_PROMISE = null; return null; });
   return KS_PROMISE;
@@ -43,7 +43,7 @@ function kbSensors() {
 let KV = null, KV_PROMISE = null;
 function kbCurves() {
   if (KV) return Promise.resolve(KV);
-  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=403", { cache: "no-store" })
+  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=404", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KV = j; return j; })
     .catch(() => { KV_PROMISE = null; return null; });
   return KV_PROMISE;
@@ -53,7 +53,7 @@ function kbCurves() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=403", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=404", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -63,7 +63,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=403", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=404", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -92,7 +92,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=403", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=404", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -108,7 +108,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=403", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=404", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -1123,30 +1123,39 @@ export async function renderDiagChat(devKey) {
     return (hits.model[0] || hits.family[0] || hits.document[0] || null);
   };
 
+  /* كارت مقروء جوه الشات: عنوان + قيمة كبيرة + نقطة القياس + الدليل */
+  const card = (h, i) => {
+    const m = h.measure;
+    const head = el("div", { class: "chat-card" },
+      el("div", { class: "cc-k" }, "احتمال " + arNum(i + 1)),
+      el("div", { class: "cc-t" }, el("bdi", { dir: "auto", class: "bidi" }, h.cause.cause || "")),
+      m ? el("div", { class: "cc-v" }, el("bdi", { dir: "auto", class: "bidi" }, m.value + (m.unit && m.unit !== "—" ? " " + m.unit : ""))) : null,
+      m && m.point ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "نقطة القياس: " + m.point)) : null,
+      m && m.tolerance ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, "المتوقع: " + m.tolerance)) : null,
+      m ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, [m.type, m.brand, m.model, m.page].filter(Boolean).join(" · "))) : null,
+      h.cause.check ? el("div", { class: "cc-c" }, el("bdi", { dir: "auto", class: "bidi" }, "اختبر: " + h.cause.check)) : null);
+    return head;
+  };
+  const chips = (list) => sayNodes(list.map((c) => el("button", { class: "chat-opt", onclick: () => { me(c.label); c.run(); } },
+    el("bdi", { dir: "auto", class: "bidi" }, c.label))));
+
   const showHypotheses = () => {
     const list = st.hypotheses.slice(0, 5);
     if (!list.length) { say("مفيش احتمال واضح من البيانات. اكتب الشكوى بشكل تاني أو استخدم «عندي عَرَض»."); return; }
     say("أقرب " + arNum(list.length) + " احتمال — مش تشخيص، كل واحد محتاج قياس يأكده:");
     list.forEach((h, i) => {
       const m = measureFor(h.cause);
-      const nodes = [
-        el("div", { class: "t-title", style: "font-size:15px" }, el("bdi", { dir: "auto", class: "bidi" }, arNum(i + 1) + ". " + (h.cause.cause || ""))),
-        h.cause.check ? el("div", { class: "t-meta", style: "margin-top:6px" }, el("bdi", { dir: "auto", class: "bidi" }, "اختبر: " + h.cause.check)) : null,
-      ];
-      if (m) {
-        const range = parseRange(m.tolerance, m.value);
-        h.range = range;
-        h.measure = m;
-        nodes.push(el("div", { class: "t-meta", style: "margin-top:6px;color:#0c6b5e" },
-          el("bdi", { dir: "auto", class: "bidi" }, "قيس: " + m.type + (m.point ? " · " + m.point : "") + " — " + m.value + (m.unit ? " " + m.unit : "") + (m.tolerance ? " (المتوقع " + m.tolerance + ")" : ""))));
-        nodes.push(el("div", { class: "t-meta", style: "margin-top:2px;color:var(--mut)" },
-          el("bdi", { dir: "auto", class: "bidi" }, [m.brand, m.model, m.page].filter(Boolean).join(" · "))));
-      } else {
-        nodes.push(el("div", { class: "t-meta", style: "margin-top:6px;color:#8a6200" }, "مفيش قيمة مرجعية لهذا المكوّن — اتبع خطوات الاختبار."));
-      }
-      sayNodes(nodes);
+      h.measure = m;
+      h.range = m ? parseRange(m.tolerance, m.value) : null;
+      feed.append(el("div", { class: "chat-b bot", style: "padding:0;background:transparent;box-shadow:none" }, card(h, i)));
+      scroll();
     });
-    say("ابعتلي القراءة اللي طلعت (رقم)، وأنا أقولك جوه المدى ولا لأ.");
+    say("ابعتلي القراءة اللي طلعت (رقم)، أو دوس:");
+    chips([
+      { label: "طبيعي", run: () => handleReading("طبيعي") },
+      { label: "تالف", run: () => handleReading("تالف") },
+      { label: "مقدرتش أقيس", run: () => handleReading("مقدرتش أقيس") },
+    ]);
     st.stage = "reading";
   };
 
@@ -1196,6 +1205,30 @@ export async function renderDiagChat(devKey) {
   const handleReading = (text) => {
     const open = st.hypotheses.find((h) => !st.ruledOut.has(h.cause.id) && !h.done);
     if (!open) { say("مفيش احتمال مفتوح. ابعت شكوى تانية لو الحالة اتغيرت."); return; }
+    const t = String(text || "").trim();
+    if (t === "مقدرتش أقيس") {
+      open.done = true;
+      say("تمام — سيب الاحتمال ده مفتوح ومتكمّلش عليه. لو عايز، جرّب احتمال تاني.");
+      const left0 = st.hypotheses.filter((h) => !st.ruledOut.has(h.cause.id) && !h.done);
+      if (!left0.length) say("مفيش احتمالات تانية مفتوحة عندنا.");
+      return;
+    }
+    if (t === "طبيعي" || t === "تالف") {
+      const inRange = t === "طبيعي";
+      if (inRange) {
+        st.ruledOut.add(open.cause.id); open.done = true;
+        say("تمام — القياس طبيعي، يبقى الاحتمال ده مش العيب. بشطبه.");
+        const left = st.hypotheses.filter((h) => !st.ruledOut.has(h.cause.id) && !h.done);
+        if (!left.length) { say("كل الاحتمالات اتشطبت — راجع الجهاز من الأول أو اكتب شكوى تانية."); return; }
+        const next = left.find((h) => h.range);
+        if (next) say("جرّب اللي بعده: " + next.measure.type + (next.measure.point ? " · " + next.measure.point : "") + " — المتوقع " + (next.measure.tolerance || next.measure.value));
+        return;
+      }
+      open.done = true; st.confirmed = open.cause;
+      say("تمام — القياس تالف، ده العطل. القطعة: " + (open.cause.part || "—"));
+      st.stage = "done";
+      return;
+    }
     const j = judge(text, open.range);
     if (j.verdict === "unclear") {
       say("القراءة دي مش واضحة بالنسبة للقياس: " + j.why + ". اكتب رقم بالوحدة اللي في السطر، أو «مش متاح».");
