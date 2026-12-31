@@ -82,7 +82,7 @@ export const DEVICES = [
   "غسالة أوتوماتيك", "غسالة فوق أوتوماتيك", "غسالة حوضين", "مجفف",
   "بوتاجاز", "فرن كهربائي", "فرن بلت إن", "ميكروويف", "مسطح غاز", "مسطح سيراميك",
   "شفاط مطبخ", "غسالة أطباق", "سخان كهرباء", "سخان غاز", "مكنسة كهربائية",
-  "عجان", "كبة ومحضر طعام", "ماكينة قهوة", "قلاية هوائية", "تليفزيون", "مبرد هواء"
+  "عجان", "كبة ومحضر طعام", "ماكينة قهوة", "قلاية هوائية", "تكييف", "تليفزيون", "مبرد هواء"
 ];
 
 export function statusPill(status) {
@@ -120,7 +120,7 @@ export const waLink = (p) => "https://wa.me/2" + phoneLink(p).replace(/^\+/, "")
 let BRAND_INDEX = {};
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brands.json?v=119");
+    const r = await fetch("./seed/brands.json?v=120");
     BRAND_INDEX = (await r.json()).devices || {};
   } catch (e) { console.warn("brands", e); BRAND_INDEX = {}; }
   return BRAND_INDEX;

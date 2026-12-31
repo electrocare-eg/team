@@ -1,19 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=119";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=119";
-import { logActivity } from "./store.js?v=119";
-import { modelsTab } from "./models.js?v=119";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=119";
-import { openRefFlow } from "./refdx.js?v=119";
-import { openScanSheet } from "./ocr.js?v=119";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=119";
-import { extraPathsSection, treesFor } from "./trees.js?v=119";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=120";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=120";
+import { logActivity } from "./store.js?v=120";
+import { modelsTab } from "./models.js?v=120";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=120";
+import { openRefFlow } from "./refdx.js?v=120";
+import { openScanSheet } from "./ocr.js?v=120";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=120";
+import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=120";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=119");
+  const r = await fetch("./seed/diagnosis.json?v=120");
   DX = await r.json();
   return DX;
 }
@@ -38,7 +38,8 @@ export const APPLIANCE_MAP = {
   "فريزر رأسي": "الفريزر الرأسي", "ميني بار": "الميني بار", "كولر مياه": "كولدير / مبرد مياه",
   "غسالة أوتوماتيك": "الغسالة الأوتوماتيك", "غسالة فوق أوتوماتيك": "الغسالة فوق الأوتوماتيك",
   "غسالة حوضين": "الغسالة نصف أوتوماتيك / حوضين", "مجفف": "مجفف الملابس", "بوتاجاز": "البوتاجاز",
-  "فرن كهربائي": "الفرن الكهربائي", "فرن بلت إن": "الفرن الكهربائي", "قلاية هوائية": "القلاية الهوائية",
+  "فرن كهربائي": "الفرن الكهربائي", "فرن بلت إن": "فرن بلت إن", "قلاية هوائية": "القلاية الهوائية",
+  "تكييف": "تكييف",
   "ميكروويف": "الميكروويف", "مسطح غاز": "المسطح الغاز", "مسطح سيراميك": "المسطح الكهربائي / السيراميك / الحث",
   "شفاط مطبخ": "شفاط المطبخ", "غسالة أطباق": "غسالة الأطباق", "سخان كهرباء": "سخان المياه",
   "سخان غاز": "سخان المياه", "مكنسة كهربائية": "المكنسة الكهربائية", "عجان": "العجان / ماكينة العجن",
@@ -87,7 +88,7 @@ export async function renderDxLibrary(ME) {
       el("button", { class: "back", onclick: () => location.hash = "#/more" }, "→ رجوع"),
       el("h2", { class: "title" }, "المكتبة الفنية"),
       el("button", { class: "btn sm", style: "margin:8px 0", onclick: () => openCodesScreen(null) }, "🔎 أكواد الأعطال"),
-      el("div", { class: "subtitle" }, arNum(DX.appliances.length) + " جهاز · " + arNum(DX.brands.length) + " ماركة · " + arNum(DX.components.length) + " مكوّن · " + arNum(DX.flows.length) + " مسار تشخيص · " + arNum(DX.measurements.length) + " طريقة قياس"),
+      el("div", { class: "subtitle" }, arNum(DX.appliances.length) + " جهاز · " + arNum(DX.brands.length) + " ماركة · " + arNum(DX.components.length) + " مكوّن · " + arNum(DX.flows.length + allTrees(DX).length) + " مسار تشخيص · " + arNum(DX.measurements.length) + " طريقة قياس"),
       el("div", { class: "chips" },
         [["dev", "الأجهزة"], ["brand", "الماركات"]].map(([k, label]) =>
           el("button", { class: "chip" + (mode === k ? " on" : ""), onclick: () => { mode = k; draw(); } }, label)),
@@ -554,7 +555,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=119");
+              const { updateWorkOrder } = await import("./store.js?v=120");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
