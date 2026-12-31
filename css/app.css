@@ -5,7 +5,7 @@
   --shadow:0 6px 20px rgba(8,15,27,.08);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overflow-x:hidden}
 body{
   font-family:Alexandria,Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
   background:var(--bg); color:var(--ink); font-size:15px; line-height:1.65;
@@ -134,7 +134,7 @@ a{color:inherit}
 
 /* ---------- app bar (one per screen) ---------- */
 .appbar{position:sticky;top:0;z-index:45;height:56px;display:flex;align-items:center;gap:var(--sp2);
-  background:#fff;border-bottom:1px solid var(--line);padding:0 var(--sp3);margin:0 -16px var(--sp3)}
+  background:#fff;border-bottom:1px solid var(--line);padding:0 var(--sp3);margin:0 0 var(--sp3)}
 .appbar .ab-title{flex:1;font-size:var(--fs-section);font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appbar button{background:none;border:0;width:36px;height:36px;display:grid;place-items:center;color:var(--ink);cursor:pointer;border-radius:10px}
 .appbar button:active{background:#eef3f7}
