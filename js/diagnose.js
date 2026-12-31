@@ -1,12 +1,12 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=196";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=196";
+import { el, arNum, appbar, loadingState, emptyState, toast, openSheet } from "./ui.js?v=197";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=197";
 
 let K = null;
 async function kb() {
   if (K) return K;
-  K = await fetch("./seed/diag/kb.json?v=196", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+  K = await fetch("./seed/diag/kb.json?v=197", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
   return K;
 }
 const norm = (s) => String(s || "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
