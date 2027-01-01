@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=502";
-import { norm } from "./chat.js?v=502";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=503";
+import { norm } from "./chat.js?v=503";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=502")
+    PTSP = fetch("./seed/diag/symptoms.json?v=503")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=502")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=503")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=502")
+    IDXP = fetch("./seed/diag/kb_index.json?v=503")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -168,7 +168,7 @@ function searchRows(rows, q) {
     if (raw && c.includes(raw)) return 2;
     return 3;
   };
-  return hit.sort((a, b) => rank(a) - rank(b) || a.code.length - b.code.length).slice(0, 60);
+  return hit.sort((a, b) => rank(a) - rank(b) || a.code.length - b.code.length).slice(0, 300);
 }
 
 export async function renderDiagFaults(deviceArg, brandArg) {
@@ -248,18 +248,53 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     }, el("bdi", { dir: "auto", class: "bidi" }, name))));
   };
 
+  /* كل الأكواد معروضة مقسّمة على الأجهزة — البناء على دفعات عشان الشاشة تفضل سريعة على الموبايل */
+  let buildToken = 0;
+  const drawGroups = (pool) => {
+    const token = ++buildToken;
+    const groups = new Map();
+    for (const r of pool) {
+      const k = canonOf(r) || "";
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(r);
+    }
+    const keys = [...groups.keys()].sort((a, b) => devLabel(a).localeCompare(devLabel(b), "ar"));
+    results.replaceChildren(el("div", { class: "tree-count" }, arNum(pool.length) + " كود في " + arNum(keys.length) + " جهاز"));
+    const sections = keys.map((k) => {
+      const rows = groups.get(k);
+      const body = el("div", {});
+      const head = el("button", { class: "code-group-h", type: "button" },
+        el("span", { class: "cg-t" }, el("bdi", { dir: "auto", class: "bidi" }, devLabel(k) || "غير محدد")),
+        el("span", { class: "cg-n" }, arNum(rows.length) + " كود"));
+      head.addEventListener("click", () => { body.hidden = !body.hidden; });
+      const box = el("div", { class: "code-group" }, head, body);
+      results.append(box);
+      return { rows, body };
+    });
+    let gi = 0, ri = 0;
+    const step = () => {
+      if (token !== buildToken) return;
+      const t0 = Date.now();
+      while (gi < sections.length && Date.now() - t0 < 14) {
+        const s = sections[gi];
+        const slice = s.rows.slice(ri, ri + 40);
+        for (const r of slice) s.body.append(card(r, likelyFor(r)));
+        ri += slice.length;
+        if (ri >= s.rows.length) { gi++; ri = 0; }
+      }
+      if (gi < sections.length) setTimeout(step, 0);
+    };
+    setTimeout(step, 0);
+  };
+
   const draw = () => {
     const pool = all.filter((r) => !device || canonOf(r) === device);
     const text = input.value.trim();
-    if (!text) {
-      results.replaceChildren(
-        el("div", { class: "tree-count" }, arNum(pool.length) + " كود — اكتب كود أو ماركة أو كلمة"),
-        emptyState("مثال: E21 · LG · مش بتصرف"));
-      return;
-    }
+    if (!text) { drawGroups(pool); return; }
+    buildToken++;
     const hits = searchRows(pool, text);
     results.replaceChildren(
-      el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (hits.length === 60 ? " (أول ٦٠)" : "")),
+      el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (hits.length >= 300 ? " (أول ٣٠٠)" : "")),
       ...(hits.length ? hits.map((r) => card(r, likelyFor(r))) : [emptyState("مفيش كود بالكلمة دي.")]));
   };
 
