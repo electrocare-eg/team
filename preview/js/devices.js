@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=prev36";
+import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=470";
 
 const BASE = "./seed/devices/";
-const VER = "?v=prev36";
+const VER = "?v=470";
 let INDEX = null;
 const files = {};
 
@@ -113,7 +113,9 @@ export async function renderDeviceBrand(devSlug, fileKey) {
     const blocks = models.map(([m, list]) => el("details", { class: "card", style: "padding:12px" },
       el("summary", { style: "cursor:pointer;font-weight:600;font-size:14px" },
         el("bdi", { dir: "auto", class: "bidi" }, m) + " · " + arNum(list.length) + " بند"),
-      el("div", { style: "margin-top:8px" }, ...list.map(itemBlock))));
+      el("div", { style: "margin-top:8px" }, ...list.slice(0, 40).map(itemBlock),
+        list.length > 40 ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" },
+          "بيتعرض أول " + arNum(40) + " من " + arNum(list.length) + " — ضيّق البحث بالكود أو المكوّن.") : null)));
     page.replaceChildren(
       el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, el("bdi", { dir: "auto", class: "bidi" }, data.brand || "—")),
