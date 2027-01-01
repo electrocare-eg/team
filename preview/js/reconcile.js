@@ -1,8 +1,8 @@
 /* مطابقة المخزون — للمدير بس. مفيش أي كتابة ولا تعديل:
    بتقارن العدّ اللحظي (getCountFromServer) بمسح كامل للأصناف، وبتطلع الفرق لو فيه.
    «نافد» بيتحسب هنا من حركات المخزون، لأنه مش ممكن بالعدّ. */
-import { db, collection, getDocs, query, limit, where, getCountFromServer } from "./fb.js?v=prev14";
-import { el, arNum, loadingState, fmtDateTime, emptyState } from "./ui.js?v=prev14";
+import { db, collection, getDocs, query, limit, where, getCountFromServer } from "./fb.js?v=prev15";
+import { el, arNum, loadingState, fmtDateTime, emptyState } from "./ui.js?v=prev15";
 
 let LAST = null;
 
@@ -42,7 +42,7 @@ async function runCheck() {
     at: Date.now(),
     counts: { total: cTotal, zero: cZero, positive: cPositive },
     scan: { total: parts.length, zero, positive, notCounted, below, depleted, negative },
-    reads: 3 + parts.length + moves.length,
+    reads: 3 + parts.length + Math.max(1, moves.length),
   };
 }
 
