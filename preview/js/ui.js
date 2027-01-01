@@ -148,7 +148,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("../seed/brand_registry.json?v=prev2");
+    const r = await fetch("../seed/brand_registry.json?v=prev3");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];
@@ -231,4 +231,18 @@ export function appbar(title, backHash, opts = {}) {
   }
   if (window.scrollY > 4) head.classList.add("scrolled");
   return head;
+}
+
+/* يفرّق بين أنواع فشل القراءة: ممنوع · مفيش اتصال · فشل تحميل. بيرجع كود مختصر للّوج ونص عربي للمستخدم */
+export function describeReadError(err) {
+  const code = String((err && (err.code || err.name)) || "");
+  const msg = String((err && err.message) || "");
+  const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
+  if (code === "permission-denied" || /insufficient permissions/i.test(msg)) {
+    return { kind: "denied", log: "permission-denied", text: "مش مسموح لك تقرا البيانات دي. كلّم مدير النظام يظبط صلاحياتك." };
+  }
+  if (offline || code === "unavailable" || /network|offline|failed to get|timeout/i.test(msg)) {
+    return { kind: "network", log: offline ? "offline" : (code || "network"), text: "مفيش اتصال بالبيانات دلوقتي. اتأكد من النت وجرّب تاني." };
+  }
+  return { kind: "other", log: code || "unknown", text: "مش قادر أحمل البيانات. جرّب تاني، ولو كرّرت كلّم مدير النظام." };
 }

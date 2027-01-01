@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=prev2";
-import { norm } from "./chat.js?v=prev2";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=prev3";
+import { norm } from "./chat.js?v=prev3";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("../seed/diag/symptoms.json?v=prev2")
+    PTSP = fetch("../seed/diag/symptoms.json?v=prev3")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("../seed/diag/device_name_map.json?v=prev2")
+    MAPP = fetch("../seed/diag/device_name_map.json?v=prev3")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("../seed/diag/kb_index.json?v=prev2")
+    IDXP = fetch("../seed/diag/kb_index.json?v=prev3")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;

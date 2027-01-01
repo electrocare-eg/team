@@ -1,6 +1,6 @@
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=prev2";
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=prev2";
-import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=prev2";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=prev3";
+import { el, toast, arNum, openSheet, emptyState, loadingState, describeReadError } from "./ui.js?v=prev3";
+import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=prev3";
 
 export const DEFAULTS = {
   inspectionFee: 250,
@@ -24,12 +24,17 @@ export async function saveSettings(patch, user) {
 export async function renderSettings(ME) {
   const page = el("div", { class: "page" }, loadingState());
   const cfg = await getSettings();
-  const users = await listUsers().catch(() => []);
+  /* نفس التفرقة: ممنوع ≠ مفيش اتصال ≠ فشل تحميل */
+  let users = [], usersErr = null;
+  try { users = await listUsers(); }
+  catch (e) { const d = describeReadError(e); console.warn("settings users read failed:", d.log); usersErr = d; }
   const num = (id, label, val, hint) => el("div", { class: "field" },
     el("label", {}, label), el("input", { id: "f_" + id, type: "number", value: val ?? "" }), hint ? el("div", { class: "tiny" }, hint) : null);
 
   page.replaceChildren(
     el("h2", { class: "title" }, "الإعدادات"),
+    usersErr ? el("div", { class: "card", style: "border-color:#f0d0d0;background:#fdf6f6;margin-bottom:10px" },
+      el("div", { class: "tiny", style: "color:#8a2b2b;font-weight:700" }, usersErr.text)) : null,
     el("div", { class: "subtitle" }, "الأسعار والضمان وطرق الدفع — القيم الافتراضية من قرارات إلكتروكير المعتمدة."),
 
     el("div", { class: "card" },
