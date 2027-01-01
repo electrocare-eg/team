@@ -2,7 +2,7 @@
    الشكل: العَرَض → الأسباب المحتملة → خطوات الفحص.
    المحتوى كله من seed/diag/symptoms_guide.json — مفيش أي عَرَض أو سبب متألّف هنا.
    أي جهاز لسه مفيش له صفوف بيقول «لسه مفيش بيانات» بدل ما يختفي أو يتخم. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=540";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=541";
 
 let DATA = null;
 let LOADED = false;
@@ -11,7 +11,7 @@ async function load() {
   if (LOADED) return DATA;
   LOADED = true;
   try {
-    const r = await fetch("../seed/diag/symptoms_guide.json?v=540");
+    const r = await fetch("../seed/diag/symptoms_guide.json?v=541");
     DATA = r.ok ? await r.json() : null;
   } catch (e) {
     DATA = null;
@@ -79,7 +79,6 @@ export async function renderSymGuide(deviceArg) {
     const total = devices.reduce((a, x) => a + x.symptoms.length, 0);
     page.replaceChildren(
       appbar("جداول الأعراض", null, { hideBack: true, account: true }),
-      el("div", { class: "t-title", style: "margin:6px 0" }, "جداول الأعراض"),
       el("div", { class: "tree-count", style: "margin:4px 0 10px" }, el("bdi", { dir: "auto", class: "bidi" },
         "للأجهزة اللي مالهاش أكواد — العَرَض، السبب المحتمل، وخطوات الفحص")),
       total === 0
