@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=470";
+import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=471";
 
 const BASE = "./seed/devices/";
-const VER = "?v=470";
+const VER = "?v=471";
 let INDEX = null;
 const files = {};
 
@@ -28,13 +28,16 @@ const QUALITY = {
   manufacturer_service_manual: { label: "دليل خدمة صانع", cls: "q-svc" },
   manufacturer_manual: { label: "دليل مستخدم صانع", cls: "q-man" },
   technician_source: { label: "موقع فنيين", cls: "q-tech" },
-  field_group: { label: "معرفة ميدانية غير موثقة", cls: "q-field" }
+  field_group: { label: "معرفة ميدانية غير موثقة", cls: "q-field" },
+  documented: { label: "موثّق في المستند", cls: "q-man" },
+  no_sentence: { label: "مرجع من غير نص", cls: "q-none" }
 };
 const qualityPill = (q) => {
   const m = QUALITY[q];
   if (!m) return el("span", { class: "pill q-none" }, "مصدر غير محدد");
   return el("span", { class: "pill " + m.cls }, m.label);
 };
+const itemCount = (d) => Number(d.items || d.codes || 0);
 const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
 
 const card = (title, sub, href) => el("button", {
@@ -47,10 +50,10 @@ const card = (title, sub, href) => el("button", {
 const itemBlock = (it) => {
   const head = it.kind === "protocol" ? (it.title || "بروتوكول فحص")
     : it.kind === "measure" ? (it.component || "قياس مكوّن")
-    : (it.code || "كود");
+    : (it.code || it.component || "بند غير مسمّى");
   const rows = [];
   if (it.meaning) rows.push(it.meaning);
-  if (it.value) rows.push("القيمة: " + it.value + (it.unit ? " " + it.unit : "") + (it.tolerance ? " ± " + it.tolerance : ""));
+  if (it.value) rows.push("القيمة: " + it.value + (it.unit && !String(it.value).includes(it.unit) ? " " + it.unit : "") + (it.tolerance ? " ± " + it.tolerance : ""));
   if (it.method) rows.push(it.method);
   if (it.causes && it.causes.length) rows.push("الأسباب: " + it.causes.join(" · "));
   if (it.exit) rows.push("الخروج: " + it.exit);
@@ -68,15 +71,15 @@ export async function renderDevices() {
   const page = el("div", { class: "page" }, loadingState());
   try {
     const idx = await devicesIndex();
-    const devices = (idx.devices || []).filter((d) => d.codes > 0);
-    const total = devices.reduce((s, d) => s + d.codes, 0);
+    const devices = (idx.devices || []).filter((d) => itemCount(d) > 0);
+    const total = devices.reduce((s, d) => s + itemCount(d), 0);
     page.replaceChildren(
       el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, "الأجهزة"),
       el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" },
         arNum(total) + " كود وبروتوكول · " + arNum(devices.length) + " جهاز فيه بيانات"),
       ...devices.map((d) => card(d.device,
-        arNum(d.codes) + " بند · " + arNum(d.brands.length) + " ماركة · " + arNum(d.brands.reduce((s, b) => s + b.models, 0)) + " موديل",
+        arNum(itemCount(d)) + " بند · " + arNum(d.brands.length) + " ماركة · " + arNum(d.brands.reduce((s, b) => s + b.models, 0)) + " موديل",
         "#/devices/" + d.id)),
       el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" },
         "الأجهزة اللي مالهاش بيانات مش بتظهر هنا بكود ملفّق — بتظهر جوه شاشة المخزن والتشخيص كـ«لسه مفيش بيانات»."));
@@ -95,8 +98,8 @@ export async function renderDevice(devSlug) {
     page.replaceChildren(
       el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, d.device),
-      el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" }, arNum(d.codes) + " بند · " + arNum(d.brands.length) + " ماركة"),
-      ...d.brands.map((b) => card(b.brand, arNum(b.codes) + " بند · " + arNum(b.models) + " موديل",
+      el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" }, arNum(itemCount(d)) + " بند · " + arNum(d.brands.length) + " ماركة"),
+      ...d.brands.map((b) => card(b.brand, arNum(b.items || 0) + " بند · " + arNum(b.models) + " موديل",
         "#/devices/" + d.id + "/" + (b.file || "").replace(/\.json$/, ""))));
   } catch (e) {
     page.replaceChildren(emptyState(describeReadError(e).text));
