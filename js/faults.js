@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=446";
-import { norm } from "./chat.js?v=446";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=447";
+import { norm } from "./chat.js?v=447";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=446")
+    PTSP = fetch("./seed/diag/symptoms.json?v=447")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=446")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=447")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=446")
+    IDXP = fetch("./seed/diag/kb_index.json?v=447")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -235,7 +235,13 @@ export async function renderDiagFaults(deviceArg, brandArg) {
 
   const drawChips = () => {
     /* اسم الشريحة قصير: أطول اسم بيتقطع عند 22 حرف */
-    const short = (n) => { const t = String(n || ""); return t.length > 22 ? t.slice(0, 21).trim() + "…" : t; };
+    /* اسم الشريحة يفضل كامل المعنى: نقطع عند القوس لو طويل، وبعدين عند 24 حرف */
+    const short = (n) => {
+      const t = String(n || "").trim();
+      const cut = t.indexOf(" (");
+      if (cut >= 6) return t.slice(0, cut).trim();
+      return t.length > 24 ? t.slice(0, 23).trim() + "…" : t;
+    };
     chips.replaceChildren(...[["", "كل الأجهزة"], ...devices.map((d) => [d, short(devLabel(d))])].map(([k, name]) => el("button", {
       class: "tree-chip" + (k === device ? " on" : ""),
       onclick: () => { device = k; drawChips(); draw(); },
