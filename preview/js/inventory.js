@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev19";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev19";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev19";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev19";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev19";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev20";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev20";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev20";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev20";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev20";
 
 let PARTS = [];
 let TAB = "part";
@@ -140,7 +140,11 @@ export function buildSearchKeys(d) {
     if (!v) continue;
     for (const w of String(v).split(/\s+/)) {
       const n = normWord(w);
-      if (n && n.length >= 2 && !STOP_WORDS.has(n)) set.add(n);
+      if (!n || n.length < 2 || STOP_WORDS.has(n)) continue;
+      set.add(n);
+      /* الكلمة من غير «ال» كمان، عشان «كومبروسر» تلاقي «الكومبروسر» */
+      const bare = n.replace(/^ال/, "");
+      if (bare.length >= 2 && !STOP_WORDS.has(bare)) set.add(bare);
     }
   }
   return [...set].slice(0, 60);
