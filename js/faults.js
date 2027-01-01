@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=532";
-import { norm } from "./chat.js?v=532";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=533";
+import { norm } from "./chat.js?v=533";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=532")
+    PTSP = fetch("./seed/diag/symptoms.json?v=533")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=532")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=533")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("./seed/brand_registry.json?v=532")
+    REGP = fetch("./seed/brand_registry.json?v=533")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=532")
+    IDXP = fetch("./seed/diag/kb_index.json?v=533")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -160,6 +160,14 @@ const oneLine = (t, n = 62) => {
   return s.slice(0, cut > 24 ? cut : n).trim() + "…";
 };
 
+/* الموديل من غير اسم الماركة لو مكتوب جواه (Danfoss AK-CC55 → AK-CC55) */
+const shortModel = (row) => {
+  const b = String(row.brand || "").trim();
+  let m = String(row.model || "").trim();
+  if (m && b && m.toLowerCase().startsWith(b.toLowerCase())) m = m.slice(b.length).trim().replace(/^[-·]\s*/, "");
+  return m;
+};
+
 const card = (row, likely) => {
   const more = el("div", { class: "cc-more", hidden: true },
     row.how ? el("div", { class: "cc-l" }, el("bdi", { dir: "auto", class: "bidi" }, row.how)) : null,
@@ -180,7 +188,7 @@ const card = (row, likely) => {
   const cardEl = el("div", { class: "chat-card code-card tap", role: "button", tabindex: "0", onclick: toggle },
     el("div", { class: "code-big" + (String(row.code || "").length > 12 ? " long" : "") }, el("bdi", { dir: "auto", class: "bidi" }, row.code)),
     el("div", { class: "cc-t" }, el("bdi", { dir: "auto", class: "bidi" }, oneLine(row.meaning) || "غير موثق")),
-    el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.brand + (String(row.model || "").trim() ? " · " + row.model : " · الموديل مش مذكور"))),
+    el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.brand + (shortModel(row) ? " · " + shortModel(row) : " · الموديل مش مذكور"))),
     btn, more);
   cardEl.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
   return cardEl;
@@ -261,8 +269,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   /* في كروت الماركة (ثرموستات ديجيتال) المجموعة بتتكتب ماركة + موديل */
   const modelLabel = (r) => {
     const b = String(r.brand || "").trim();
-    let m = String(r.model || "").trim();
-    if (m && b && m.toLowerCase().startsWith(b.toLowerCase())) m = m.slice(b.length).trim().replace(/^[-·]\s*/, "");
+    const m = shortModel(r);
     return m ? b + " " + m : b + " — موديل غير مذكور";
   };
   const groupOf = (dev, r) => (BRAND_CARDS[dev] ? modelLabel(r) : String(r.brand || "").trim() || "غير محدد");

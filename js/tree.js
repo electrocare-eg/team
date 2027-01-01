@@ -1,12 +1,12 @@
 /* شجرة الأعراض — كلها من ملف الباندل المحلي (seed/diag/symptoms.json). مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=532";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=533";
 
 let TR = null, TRP = null, EX = null, EXP = null;
 
 function kbTree() {
   if (TR) return Promise.resolve(TR);
   if (!TRP) {
-    TRP = fetch("./seed/diag/symptoms.json?v=532")
+    TRP = fetch("./seed/diag/symptoms.json?v=533")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => { TR = j; return j; })
       .catch(() => { TRP = null; return null; });
@@ -17,7 +17,7 @@ function kbTree() {
 function kbNames() {
   if (EX) return Promise.resolve(EX);
   if (!EXP) {
-    EXP = fetch("./seed/diag/kb_extra.json?v=532")
+    EXP = fetch("./seed/diag/kb_extra.json?v=533")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
