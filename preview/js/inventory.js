@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=prev9";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev9";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev9";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev9";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev9";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer } from "./fb.js?v=prev10";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev10";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev10";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev10";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev10";
 
 let PARTS = [];
 let TAB = "part";
@@ -47,6 +47,20 @@ function summarize(parts, moves) {
     available++;
   }
   return { total: parts.length, notCounted, zero, depleted, below, available };
+}
+
+/* عدّ لحظي من Firestore — قراءة واحدة لكل 1,000 مستند، من غير أي كتابة ولا مستند مشترك.
+   بيرجع: الإجمالي · متسجل صفر · متاح (أكبر من صفر) · من غير كمية = الإجمالي ناقص الاتنين.
+   «تحت الحد الأدنى» مش ممكن بالعدّ (محتاج مقارنة حقلين)، و«نافد» محتاج تاريخ الحركات. */
+export async function inventoryCounts() {
+  const P = () => collection(db, "parts");
+  const one = (q) => getCountFromServer(q).then((s) => s.data().count);
+  const [total, zero, positive] = await Promise.all([
+    one(query(P())),
+    one(query(P(), where("qty", "==", 0))),
+    one(query(P(), where("qty", ">", 0))),
+  ]);
+  return { total, zero, positive, notCounted: Math.max(0, total - zero - positive), at: Date.now() };
 }
 
 export async function inventorySummary(force = false) {
@@ -117,6 +131,12 @@ export async function renderInventory(ME) {
       return [p.name, p.alt, p.code, p.group, p.brand, p.oem].filter(Boolean).join(" ").toLowerCase().includes(q);
     });
     const noQty = tabList.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
+    const belowCount = tabList.filter((p) => {
+      const q = p.qty; if (q === null || q === undefined || q === "") return false;
+      const r = (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
+      if (r === null || r === undefined || r === "") return false;
+      return Number(q) > 0 && Number(q) <= Number(r);
+    }).length;
     const devCount = DEVICE_FILTER ? list.length : 0;
     /* أي حساب مخزون لازم يقول على أي أساس: لو مفيش كميات مسجلة، الأرقام كلها صفر */
     const noQtyNote = tabList.length && noQty === tabList.length
@@ -138,6 +158,8 @@ export async function renderInventory(ME) {
         el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; SHOWN = 20; draw(); } },
           el("option", { value: "" }, "كل الأجهزة"),
           DEVICES.map((d) => el("option", { value: d, selected: d === DEVICE_FILTER }, d)))),
+      belowCount ? el("div", { class: "t-meta", style: "margin:0 0 10px;color:#8a6200" },
+        el("bdi", { dir: "auto", class: "bidi" }, arNum(belowCount) + " صنف تحت الحد الأدنى")) : null,
       noQtyNote,
       el("div", { class: "search" }, el("input", { value: TEXT_FILTER, placeholder: "دوّر بالاسم أو المرادف أو الكود (SP-00001)", oninput: (e) => { TEXT_FILTER = e.target.value; SHOWN = 20; draw(); } })),
       (listNode = el("div", {}, list.slice(0, SHOWN).map((p) => partCard(p, ME, draw)))),
