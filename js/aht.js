@@ -1,6 +1,6 @@
 /* فريزر عرض AHT — بيانات المصنع + الوحدة المصوّرة + الضاغطات + الكنترولر + الأعطال.
    null يعني غير مؤكد/غير موجود في مصدر موثوق — بيتعرض «—»، مفيش تخمين. */
-import { el, arNum, loadingState, emptyState } from "./ui.js?v=530";
+import { el, arNum, loadingState, emptyState } from "./ui.js?v=531";
 
 let DATA = null;
 const nz = (v) => (v === null || v === undefined || v === "" ? "—" : v);
@@ -32,7 +32,7 @@ const tidy = (k, v) => {
 
 async function load() {
   if (DATA) return DATA;
-  DATA = await fetch("./seed/display_freezer.json?v=530").then((r) => r.json()).catch(() => null);
+  DATA = await fetch("./seed/display_freezer.json?v=531").then((r) => r.json()).catch(() => null);
   return DATA;
 }
 

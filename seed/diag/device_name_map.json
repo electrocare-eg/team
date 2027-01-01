@@ -107,6 +107,11 @@
    "id": "fridge_inverter",
    "label_ar": "كارتة إنفرتر تلاجة",
    "codes": 12
+  },
+  {
+   "id": "thermostat",
+   "label_ar": "ثرموستات ديجيتال",
+   "codes": 311
   }
  ],
  "variants": [
@@ -586,6 +591,438 @@
     "LG"
    ],
    "why_ar": "أكواد ورمشات كارتة الإنفرتر — بتظهر جوه كارت الجهاز نفسه (تكييف/غسالة/تلاجة) تحت الماركة."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Carel easy (PJEZ)",
+   "codes": 13,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Carel easy (PJEZ)",
+   "device_key_26": "thermostat",
+   "brands": [
+    "CAREL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Danfoss AK-CC55",
+   "codes": 31,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Danfoss AK-CC55",
+   "device_key_26": "thermostat",
+   "brands": [
+    "DANFOSS"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Danfoss EKC 204A",
+   "codes": 13,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Danfoss EKC 204A",
+   "device_key_26": "thermostat",
+   "brands": [
+    "DANFOSS"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Dixell XR40C/XR60C",
+   "codes": 7,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Dixell XR40C/XR60C",
+   "device_key_26": "thermostat",
+   "brands": [
+    "DIXELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell ECHO (لوحة عرض)",
+   "codes": 1,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell ECHO (لوحة عرض)",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EM300 (LX)",
+   "codes": 4,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EM300 (LX)",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWCM 400 (لوحة تبريد)",
+   "codes": 11,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWCM 400 (لوحة تبريد)",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWCM 800/900 (لوحة تبريد)",
+   "codes": 16,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWCM 800/900 (لوحة تبريد)",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWDR 902/905",
+   "codes": 2,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWDR 902/905",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWDR 981/983/984/985",
+   "codes": 13,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWDR 981/983/984/985",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWFC1000 / EWFC1005",
+   "codes": 5,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWFC1000 / EWFC1005",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWLP120 (مسجل بيانات)",
+   "codes": 12,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWLP120 (مسجل بيانات)",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWPC1000 / EWTB1000",
+   "codes": 4,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWPC1000 / EWTB1000",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWPlus 961/971/974/978",
+   "codes": 11,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWPlus 961/971/974/978",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWRC 300/500/5000 NT",
+   "codes": 17,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWRC 300/500/5000 NT",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWRC 5010/5030",
+   "codes": 8,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWRC 5010/5030",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWTL 300/310",
+   "codes": 2,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWTL 300/310",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell EWTQ 915/985/905/995 · EWTN 970/980",
+   "codes": 13,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell EWTQ 915/985/905/995 · EWTN 970/980",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IC 912/915/917/974/961",
+   "codes": 9,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IC 912/915/917/974/961",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell ICPlus 902",
+   "codes": 3,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell ICPlus 902",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell ICPlus 915",
+   "codes": 4,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell ICPlus 915",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell ID 961/970/971/974",
+   "codes": 7,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell ID 961/970/971/974",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell ID 985 (LX) / ID985 E",
+   "codes": 13,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell ID 985 (LX) / ID985 E",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IDNext 902/961/971/974/978",
+   "codes": 13,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IDNext 902/961/971/974/978",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IDPlus 902/961/971/974",
+   "codes": 15,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IDPlus 902/961/971/974",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IE123LX",
+   "codes": 2,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IE123LX",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IWC 720/730/740/750",
+   "codes": 12,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IWC 720/730/740/750",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IWC 750 TWIN",
+   "codes": 11,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IWC 750 TWIN",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IWK (كيبورد)",
+   "codes": 2,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IWK (كيبورد)",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IWP 740/750/760/985",
+   "codes": 13,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell IWP 740/750/760/985",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell PRINTWELL1200",
+   "codes": 4,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell PRINTWELL1200",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell R001/R002/R003/EW01-03/ID400",
+   "codes": 3,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell R001/R002/R003/EW01-03/ID400",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell UNICold / UNIChill / UNIFreeze",
+   "codes": 6,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell UNICold / UNIChill / UNIFreeze",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell WM901 / WM961",
+   "codes": 1,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Eliwell WM901 / WM961",
+   "device_key_26": "thermostat",
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - Full Gauge MT-512E",
+   "codes": 1,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "Full Gauge MT-512E",
+   "device_key_26": "thermostat",
+   "brands": [
+    "FULL GAUGE"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "ثرموستات ديجيتال - LAE AT1-5",
+   "codes": 9,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "LAE AT1-5",
+   "device_key_26": "thermostat",
+   "brands": [
+    "LAE"
+   ],
+   "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
   }
  ],
  "unsure": [],
@@ -598,8 +1035,8 @@
   "names_in_index": 27,
   "mapped": 27,
   "unsure": 0,
-  "canonical_devices": 19,
-  "codes_total": 1620,
+  "canonical_devices": 20,
+  "codes_total": 1931,
   "codes_mapped": 1325
  },
  "verification": {

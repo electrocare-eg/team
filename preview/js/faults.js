@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=530";
-import { norm } from "./chat.js?v=530";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=531";
+import { norm } from "./chat.js?v=531";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("../seed/diag/symptoms.json?v=530")
+    PTSP = fetch("../seed/diag/symptoms.json?v=531")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("../seed/diag/device_name_map.json?v=530")
+    MAPP = fetch("../seed/diag/device_name_map.json?v=531")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("../seed/brand_registry.json?v=530")
+    REGP = fetch("../seed/brand_registry.json?v=531")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("../seed/diag/kb_index.json?v=530")
+    IDXP = fetch("../seed/diag/kb_index.json?v=531")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -261,7 +261,8 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   /* في كروت الماركة (ثرموستات ديجيتال) المجموعة بتتكتب ماركة + موديل */
   const modelLabel = (r) => {
     const b = String(r.brand || "").trim();
-    const m = String(r.model || "").trim();
+    let m = String(r.model || "").trim();
+    if (m && b && m.toLowerCase().startsWith(b.toLowerCase())) m = m.slice(b.length).trim().replace(/^[-·]\s*/, "");
     return m ? b + " " + m : b + " — موديل غير مذكور";
   };
   const groupOf = (dev, r) => (BRAND_CARDS[dev] ? modelLabel(r) : String(r.brand || "").trim() || "غير محدد");
@@ -269,7 +270,14 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const rowsFor = (dev) => {
     if (BRAND_CARDS[dev]) {
       const want = BRAND_CARDS[dev].brands.map((b) => b.toUpperCase());
-      return all.filter((r) => want.includes(String(r.brand || "").trim().toUpperCase()));
+      const byBrand = all.filter((r) => want.includes(String(r.brand || "").trim().toUpperCase()));
+      const byDevice = all.filter((r) => canonOf(r) === "thermostat");
+      const seen = new Set();
+      return [...byDevice, ...byBrand].filter((r) => {
+        const k = String(r.brand || "").trim().toUpperCase() + "|" + String(r.code || "").trim().toUpperCase() + "|" + String(r.model || "").trim().toUpperCase();
+        if (seen.has(k)) return false;
+        seen.add(k); return true;
+      });
     }
     return all.filter((r) => !dev || canonSet(dev).includes(canonOf(r)));
   };
