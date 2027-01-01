@@ -1,31 +1,31 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=453";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=453";
-import { renderInventory, loadParts } from "./inventory.js?v=453";
-import { renderCustomers, renderCustomer } from "./crm.js?v=453";
-import { renderSyncSettings } from "./sync.js?v=453";
-import { renderAudit } from "./audit.js?v=453";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=453";
-import { renderSettings } from "./settings.js?v=453";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=453";
-import { renderTeam as renderTeamScreen } from "./team.js?v=453";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=453";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=453";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=453";
-import { renderRefrig, renderBoards } from "./eref.js?v=453";
-import { renderQuality } from "./quality.js?v=453";
-import { renderTraining } from "./training.js?v=453";
-import { renderCompressors } from "./compressors.js?v=453";
-import { renderRefs } from "./refs.js?v=453";
-import { renderTechGuide } from "./techguide.js?v=453";
-import { offlineRow } from "./offline.js?v=453";
-import { renderDiagTree } from "./tree.js?v=453";
-import { renderDiagFaults } from "./faults.js?v=453";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=453";
-import { renderAHT } from "./aht.js?v=453";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=453";
-import { importSheetBookings } from "./store.js?v=453";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=454";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=454";
+import { renderInventory, loadParts } from "./inventory.js?v=454";
+import { renderCustomers, renderCustomer } from "./crm.js?v=454";
+import { renderSyncSettings } from "./sync.js?v=454";
+import { renderAudit } from "./audit.js?v=454";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=454";
+import { renderSettings } from "./settings.js?v=454";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=454";
+import { renderTeam as renderTeamScreen } from "./team.js?v=454";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=454";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=454";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=454";
+import { renderRefrig, renderBoards } from "./eref.js?v=454";
+import { renderQuality } from "./quality.js?v=454";
+import { renderTraining } from "./training.js?v=454";
+import { renderCompressors } from "./compressors.js?v=454";
+import { renderRefs } from "./refs.js?v=454";
+import { renderTechGuide } from "./techguide.js?v=454";
+import { offlineRow } from "./offline.js?v=454";
+import { renderDiagTree } from "./tree.js?v=454";
+import { renderDiagFaults } from "./faults.js?v=454";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=454";
+import { renderAHT } from "./aht.js?v=454";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=454";
+import { importSheetBookings } from "./store.js?v=454";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=453";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=454";
 
 const root = $("#root");
 let ME = null;
@@ -205,8 +205,8 @@ window.addEventListener("hashchange", render);
 const invTotalOf = (inv) => Math.max(0, Math.round((Number(inv.inspectionFee || 0) + Number(inv.repairCost || 0) + Number(inv.partsCost || 0) - Number(inv.discount || 0)) * 100) / 100);
 const homeBig = (label, value, sub, href, hint) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:12px", onclick: () => { location.hash = href; } },
   el("div", { class: "t-meta", style: "font-weight:600" }, label),
-  el("div", { style: "font-size:30px;font-weight:700;line-height:1.25;margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, value)),
-  sub ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, sub)) : null,
+  el("div", { style: "font-size:30px;font-weight:700;line-height:1.25;margin-top:2px" }, value),
+  sub ? el("div", { class: "t-meta", style: "margin-top:2px" }, sub) : null,
   hint ? el("div", { class: "t-meta", style: "margin-top:6px;color:var(--mut)" }, hint) : null);
 const homeRow = (title, sub, href, tone) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px", onclick: () => { location.hash = href; } },
   el("div", { class: "m-tx" },
@@ -799,5 +799,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=453").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=454").catch(() => {}));
 }
