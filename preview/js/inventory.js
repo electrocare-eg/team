@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt } from "./fb.js?v=prev17";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev17";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev17";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev17";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev17";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev18";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev18";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev18";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev18";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev18";
 
 let PARTS = [];
 let TAB = "part";
@@ -252,6 +252,25 @@ async function nextCode() {
   return "SP-" + String(max + 1).padStart(5, "0");
 }
 
+/* إنشاء صنف بكود ذرّي: عدّاد counters/part بيتقرا ويزود جوه نفس الترانساكشن اللي بيكتب الصنف.
+   لو اتنين ضغطوا في نفس اللحظة، Firestore بينفّذ واحد ويعيد التاني — فالتاني بياخد الرقم اللي بعده. */
+export async function createPartAtomic(data, ME) {
+  const counterRef = doc(db, "counters", "part");
+  const partRef = doc(collection(db, "parts"));
+  const res = await runTransaction(db, async (tx) => {
+    const cs = await tx.get(counterRef);
+    if (!cs.exists()) throw new Error("عدّاد الأصناف مش مضبوط");
+    const seq = Number(cs.data().seq || 0) + 1;
+    tx.set(counterRef, { seq, updatedAt: serverTimestamp() }, { merge: true });
+    tx.set(partRef, {
+      ...data, serial: seq, code: "SP-" + String(seq).padStart(5, "0"),
+      createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
+    });
+    return { id: partRef.id, seq };
+  });
+  return res;
+}
+
 /* استيراد قاموس قطع الغيار من seed/parts.json */
 async function importCatalog(ME, redraw) {
   if (!confirm("استيراد قاموس قطع الغيار كامل؟ (بيستخدم مرة واحدة لو المخزن فاضي)")) return;
@@ -330,18 +349,17 @@ export function openAddPart(ME, kind, redraw) {
       e.target.disabled = true;
       try {
         const data = {
-          code: await nextCode(), device: g("device") || "غير محدد", deviceAlt: "", group: g("group"),
+          device: g("device") || "غير محدد", deviceAlt: "", group: g("group"),
           name, alt: g("alt"), oem: g("oem"), altCode: g("altCode"), brand: g("brand"), model: g("model"),
           origin: g("origin"), unit: g("unit") || "قطعة", reorderPoint: num(g("reorder")),
           qty: num(g("qty")), location: g("location"), cost: num(g("cost")), price: num(g("price")),
-          supplier: g("supplier"), invNotes: g("invNotes"), kind, serial: await nextSerial(), source: "manual",
-          active: true, createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
+          supplier: g("supplier"), invNotes: g("invNotes"), kind, source: "manual", active: true
         };
         sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {}
-        const ref = await addDoc(collection(db, "parts"), data);
-        PARTS.push({ id: ref.id, ...data });
-        await logActivity(ME, kind === "equipment" ? "إضافة معدة" : "إضافة قطعة", name, data.code);
-        toast("اتحفظ: " + data.code);
+        const made = await createPartAtomic(data, ME);
+        PARTS.push({ id: made.id, ...data, serial: made.seq, code: "SP-" + String(made.seq).padStart(5, "0") });
+        await logActivity(ME, kind === "equipment" ? "إضافة معدة" : "إضافة قطعة", name, "SP-" + String(made.seq).padStart(5, "0"));
+        toast("اتحفظ: " + "SP-" + String(made.seq).padStart(5, "0"));
         ["name", "alt", "oem", "altCode", "brand", "model", "qty", "reorder", "location", "cost", "price", "supplier", "invNotes"].forEach((id) => { const n = document.getElementById("f_" + id); if (n) n.value = ""; });
         e.target.disabled = false;
         redraw();
