@@ -13,6 +13,11 @@
  ],
  "canonical_devices": [
   {
+   "id": "display_freezer",
+   "label_ar": "فرزرة عرض",
+   "codes": 56
+  },
+  {
    "id": "washer_front",
    "label_ar": "غسالة فول أوتوماتيك",
    "codes": 468
@@ -472,6 +477,23 @@
   {
    "name": "فرن كهربائي",
    "canonical_id": "oven"
+  },
+  {
+   "name": "فرزرة عرض تجارية",
+   "codes": 56,
+   "canonical_id": "display_freezer",
+   "device_family": "display_freezer",
+   "type_hint": "فرزرة عرض",
+   "device_key_26": "display",
+   "brands": [
+    "CAREL",
+    "DANFOSS",
+    "DIXELL",
+    "ELIWELL",
+    "True",
+    "Turbo Air"
+   ],
+   "why_ar": "جهاز مستقل عن التلاجات — أكواد كروت التحكم اللي الفني بيشوفها على شاشة الفرزرة."
   }
  ],
  "unsure": [],
@@ -484,8 +506,8 @@
   "names_in_index": 27,
   "mapped": 27,
   "unsure": 0,
-  "canonical_devices": 13,
-  "codes_total": 1433,
+  "canonical_devices": 14,
+  "codes_total": 1489,
   "codes_mapped": 1325
  },
  "verification": {

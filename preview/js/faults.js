@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=516";
-import { norm } from "./chat.js?v=516";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=517";
+import { norm } from "./chat.js?v=517";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("../seed/diag/symptoms.json?v=516")
+    PTSP = fetch("../seed/diag/symptoms.json?v=517")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("../seed/diag/device_name_map.json?v=516")
+    MAPP = fetch("../seed/diag/device_name_map.json?v=517")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("../seed/brand_registry.json?v=516")
+    REGP = fetch("../seed/brand_registry.json?v=517")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("../seed/diag/kb_index.json?v=516")
+    IDXP = fetch("../seed/diag/kb_index.json?v=517")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -309,6 +309,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     "تكييف": "M4 7h16v6H4zM7 17c1.5 0 1.5 2 3 2M14 17c1.5 0 1.5 2 3 2",
     "ثلاجة": "M7 3h10v18H7zM7 10h10M10 6h1M10 13h1",
     "فريزر": "M7 3h10v18H7zM7 10h10M10 6h1",
+    "فرزرة": "M4 4h16v13H4zM4 8h16M8 20h8M12 17v3",
     "غسالة": "M5 3h14v18H5zM8 8a2 2 0 100 4 2 2 0 000-4zM12 16h4",
     "غسالة أطباق": "M5 3h14v18H5zM5 8h14M9 13h6M9 16h6",
     "سخان": "M12 3v4M8 7h8v10a4 4 0 01-8 0zM12 11v3",
