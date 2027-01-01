@@ -150,6 +150,8 @@ async function renderList(){
   document.querySelectorAll(".mcard").forEach(c=>c.onclick=()=>{CURMODEL=c.dataset.c;location.hash=CURBRAND+"/"+CURMODEL;renderModel();});
 }
 
+const SRC_AR={document_title:"من عنوان الوثيقة",model_pattern:"من نمط كود الموديل",doc_vote:"ترجيح الوثائق",parts_catalog:"من كتالوج القطع",unresolved:"غير محدد"};
+const srcAr=s=>SRC_AR[String(s||"").toLowerCase()]||"غير محدد";
 async function renderModel(){
   const d=await loadBrand(CURBRAND);
   const m=d.models.find(x=>x.code===CURMODEL);
@@ -185,7 +187,7 @@ async function renderModel(){
   el("#view").innerHTML=`<div class="panel">
     <button class="back" id="back">← رجوع</button>
     <h2 style="margin-top:10px;direction:ltr;text-align:right;unicode-bidi:plaintext">${esc(m.code)}</h2>
-    <div class="meta srcline">${esc(m.category)} · ${m.kind==="exact"?"موديل محدد":m.kind==="family"?"عائلة/سلسلة":"مستوى وثيقة"} · مصدر التصنيف: ${esc(m.category_source)}</div>
+    <div class="meta srcline">${esc(m.category)} · ${m.kind==="exact"?"موديل محدد":m.kind==="family"?"عائلة/سلسلة":"مستوى وثيقة"} · مصدر التصنيف: ${srcAr(m.category_source)}</div>
     <div class="badges" style="margin:8px 0 4px">
       ${m.counts.official?badge("official",m.counts.official):""}
       ${m.counts.partial?badge("partial",m.counts.partial):""}
