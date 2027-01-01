@@ -1,31 +1,31 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=463";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=463";
-import { renderInventory, loadParts } from "./inventory.js?v=463";
-import { renderCustomers, renderCustomer } from "./crm.js?v=463";
-import { renderSyncSettings } from "./sync.js?v=463";
-import { renderAudit } from "./audit.js?v=463";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=463";
-import { renderSettings } from "./settings.js?v=463";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=463";
-import { renderTeam as renderTeamScreen } from "./team.js?v=463";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=463";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=463";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=463";
-import { renderRefrig, renderBoards } from "./eref.js?v=463";
-import { renderQuality } from "./quality.js?v=463";
-import { renderTraining } from "./training.js?v=463";
-import { renderCompressors } from "./compressors.js?v=463";
-import { renderRefs } from "./refs.js?v=463";
-import { renderTechGuide } from "./techguide.js?v=463";
-import { offlineRow } from "./offline.js?v=463";
-import { renderDiagTree } from "./tree.js?v=463";
-import { renderDiagFaults } from "./faults.js?v=463";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=463";
-import { renderAHT } from "./aht.js?v=463";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=463";
-import { importSheetBookings } from "./store.js?v=463";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=464";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=464";
+import { renderInventory, loadParts } from "./inventory.js?v=464";
+import { renderCustomers, renderCustomer } from "./crm.js?v=464";
+import { renderSyncSettings } from "./sync.js?v=464";
+import { renderAudit } from "./audit.js?v=464";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=464";
+import { renderSettings } from "./settings.js?v=464";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=464";
+import { renderTeam as renderTeamScreen } from "./team.js?v=464";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=464";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=464";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=464";
+import { renderRefrig, renderBoards } from "./eref.js?v=464";
+import { renderQuality } from "./quality.js?v=464";
+import { renderTraining } from "./training.js?v=464";
+import { renderCompressors } from "./compressors.js?v=464";
+import { renderRefs } from "./refs.js?v=464";
+import { renderTechGuide } from "./techguide.js?v=464";
+import { offlineRow } from "./offline.js?v=464";
+import { renderDiagTree } from "./tree.js?v=464";
+import { renderDiagFaults } from "./faults.js?v=464";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=464";
+import { renderAHT } from "./aht.js?v=464";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=464";
+import { importSheetBookings } from "./store.js?v=464";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=463";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=464";
 
 const root = $("#root");
 let ME = null;
@@ -268,15 +268,18 @@ async function renderHome() {
 
   page.replaceChildren(
     appbar("الرئيسية", null, { hideBack: true, hideSearch: true }),
-    homeBig("إيراد اليوم", money(paidToday), "مستحق على العملاء: " + money(dueTotal) + " · " + arNum(dueRows.length) + " فاتورة", "#/invoices", dueRows.length ? "اضغط تشوف الفواتير والتحصيل" : null),
+    /* الفلوس مش شغل الفني — بتظهر بس للي معاه صلاحية قراءة الفواتير */
+    can(ME, "invoices.read")
+      ? homeBig("إيراد اليوم", money(paidToday), "مستحق على العملاء: " + money(dueTotal) + " · " + arNum(dueRows.length) + " فاتورة", "#/invoices", dueRows.length ? "اضغط تشوف الفواتير والتحصيل" : null)
+      : null,
     homeBig("حجوزات النهاردة", arNum(todayBookings.length), todayBookings.length ? "آخرها: " + (todayBookings[0].name || "—") : "مفيش حجز جديد النهاردة", "#/bookings", "اضغط تفتح الحجوزات"),
     homeBig("أوامر شغل مفتوحة", arNum(openWo.length), (lateWo.length ? "منها " + arNum(lateWo.length) + " متأخرة أكتر من 3 أيام" : "مفيش أوامر متأخرة") + (testWoCount ? " · +" + arNum(testWoCount) + " أمر اختبار مش محسوب" : ""), "#/wo", "اضغط تفتح أوامر الشغل"),
-    (lowStock || custodyItems || dueRows.length)
+    (lowStock || custodyItems || (dueRows.length && can(ME, "invoices.read")))
       ? el("div", {},
         el("div", { class: "t-section", style: "margin:6px 0 8px" }, "تنبيهات"),
         lowStock ? homeRow("مخزون تحت الحد", arNum(lowStock) + " صنف وصل للحد الأدنى", "#/inventory", "#8a6200") : null,
         custodyItems ? homeRow("قطع في عهدة الفنيين", arNum(custodyItems) + " صنف في العهدة", "#/custody", "#8a6200") : null,
-        dueRows.length ? homeRow("فواتير متأخرة", money(dueTotal) + " على " + arNum(dueRows.length) + " فاتورة", "#/invoices", "#8a6200") : null)
+        (dueRows.length && can(ME, "invoices.read")) ? homeRow("فواتير متأخرة", money(dueTotal) + " على " + arNum(dueRows.length) + " فاتورة", "#/invoices", "#8a6200") : null)
       : null,
     lastThree.length
       ? el("div", {},
@@ -810,5 +813,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=463").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=464").catch(() => {}));
 }
