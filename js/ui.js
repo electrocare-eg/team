@@ -111,6 +111,7 @@ export function arError(e) {
   if (code === "permission-denied") return "مش مسموح لك بالعملية دي. كلّم مدير النظام.";
   if (code === "unauthenticated") return "الجلسة انتهت. سجّل دخول تاني.";
   if (code === "unavailable" || code === "network-request-failed" || code === "deadline-exceeded") return "مفيش اتصال بالبيانات دلوقتي. اتأكد من النت وجرّب تاني.";
+  if (code === "data-missing") return "البيانات مش متاحة دلوقتي — اتأكد من النت وافتح الشاشة تاني.";
   if (code === "not-found") return "العنصر المطلوب مش موجود — يمكن اتشال.";
   if (code === "already-exists") return "العنصر موجود بالفعل.";
   if (code === "resource-exhausted") return "الخدمة مشغولة دلوقتي. جرّب بعد شوية.";
@@ -176,7 +177,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("../seed/brand_registry.json?v=501");
+    const r = await fetch("./seed/brand_registry.json?v=502");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];

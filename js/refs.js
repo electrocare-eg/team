@@ -1,11 +1,12 @@
 /* المراجع الفنية — ترموستات، حاسبة كابيلاري، أداة المكثف، أعطال التكييف، رموز الإلكترونيات، الومضات، والصفحات.
    كل الأرقام من الداتا المستخرجة؛ واللي مش في الداتا بيتقال إنه غير موثق. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=501";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=502";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("../seed/refs.json?v=501");
+  const r = await fetch("./seed/refs.json?v=502");
+  if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   DATA = await r.json();
   return DATA;
 }

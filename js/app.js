@@ -1,66 +1,66 @@
-import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit, where } from "./fb.js?v=501";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=501";
-import { renderInventory, inventoryCounts } from "./inventory.js?v=501";
-import { navFor } from "./nav.js?v=501";
-import { dayAt } from "./cache.js?v=501";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=501";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=501";
-import { offlineRow } from "./offline.js?v=501";
-import { importSheetBookings } from "./store.js?v=501";
+import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit, where } from "./fb.js?v=502";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=502";
+import { renderInventory, inventoryCounts } from "./inventory.js?v=502";
+import { navFor } from "./nav.js?v=502";
+import { dayAt } from "./cache.js?v=502";
+import { renderInvoices, renderInvoice, listInvoices, listPayments, openInvoiceForWorkOrder } from "./money.js?v=502";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=502";
+import { offlineRow } from "./offline.js?v=502";
+import { importSheetBookings } from "./store.js?v=502";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
 
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=501";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=502";
 
 /* الشاشات بتتحمّل عند فتحها — الرئيسية مش بتحمّل الـ25 موديول كلهم */
 const _modCache = new Map();
 const mod = (p) => { if (!_modCache.has(p)) _modCache.set(p, import(p)); return _modCache.get(p); };
 const lazyFn = (p, name) => async (...a) => (await mod(p))[name](...a);
-const renderRequests = lazyFn("./requests.js?v=501", "renderRequests");
-const renderDevices = lazyFn("./devices.js?v=501", "renderDevices");
-const renderDevice = lazyFn("./devices.js?v=501", "renderDevice");
-const renderDeviceBrand = lazyFn("./devices.js?v=501", "renderDeviceBrand");
-const renderCustomers = lazyFn("./crm.js?v=501", "renderCustomers");
-const renderCustomer = lazyFn("./crm.js?v=501", "renderCustomer");
-const renderSyncSettings = lazyFn("./sync.js?v=501", "renderSyncSettings");
-const renderAudit = lazyFn("./audit.js?v=501", "renderAudit");
-const renderCatalog = lazyFn("./admin.js?v=501", "renderCatalog");
-const renderImport = lazyFn("./admin.js?v=501", "renderImport");
-const renderRenumber = lazyFn("./admin.js?v=501", "renderRenumber");
-const renderSettings = lazyFn("./settings.js?v=501", "renderSettings");
-const renderTeamScreen = lazyFn("./team.js?v=501", "renderTeam");
-const renderDxLibrary = lazyFn("./dx.js?v=501", "renderDxLibrary");
-const renderDxDevice = lazyFn("./dx.js?v=501", "renderDxDevice");
-const renderDxBrand = lazyFn("./dx.js?v=501", "renderDxBrand");
-const renderModelRef = lazyFn("./models.js?v=501", "renderModelRef");
-const renderCoverage = lazyFn("./models.js?v=501", "renderCoverage");
-const renderSearch = lazyFn("./models.js?v=501", "renderSearch");
-const renderRefrig = lazyFn("./eref.js?v=501", "renderRefrig");
-const renderBoards = lazyFn("./eref.js?v=501", "renderBoards");
-const renderQuality = lazyFn("./quality.js?v=501", "renderQuality");
-const renderReconcile = lazyFn("./reconcile.js?v=501", "renderReconcile");
-const renderTraining = lazyFn("./training.js?v=501", "renderTraining");
-const renderCompressors = lazyFn("./compressors.js?v=501", "renderCompressors");
-const renderRefs = lazyFn("./refs.js?v=501", "renderRefs");
-const renderTechGuide = lazyFn("./techguide.js?v=501", "renderTechGuide");
-const renderDiagTree = lazyFn("./tree.js?v=501", "renderDiagTree");
-const renderDiagFaults = lazyFn("./faults.js?v=501", "renderDiagFaults");
-const renderDiagnose = lazyFn("./diagnose.js?v=501", "renderDiagnose");
-const renderDiagSymptoms = lazyFn("./diagnose.js?v=501", "renderDiagSymptoms");
-const renderDiagRun = lazyFn("./diagnose.js?v=501", "renderDiagRun");
-const renderDiagCode = lazyFn("./diagnose.js?v=501", "renderDiagCode");
-const renderDiagLights = lazyFn("./diagnose.js?v=501", "renderDiagLights");
-const renderDiagTestMode = lazyFn("./diagnose.js?v=501", "renderDiagTestMode");
-const renderDiagComponents = lazyFn("./diagnose.js?v=501", "renderDiagComponents");
-const renderDiagTables = lazyFn("./diagnose.js?v=501", "renderDiagTables");
-const renderDiagTable = lazyFn("./diagnose.js?v=501", "renderDiagTable");
-const renderDiagSchools = lazyFn("./diagnose.js?v=501", "renderDiagSchools");
-const renderDiagCooling = lazyFn("./diagnose.js?v=501", "renderDiagCooling");
-const renderDiagChat = lazyFn("./diagnose.js?v=501", "renderDiagChat");
-const renderDiagChatPicker = lazyFn("./diagnose.js?v=501", "renderDiagChatPicker");
-const renderAHT = lazyFn("./aht.js?v=501", "renderAHT");
-const renderPlateSearch = lazyFn("./plate.js?v=501", "renderPlateSearch");
-const renderPlateReview = lazyFn("./plate.js?v=501", "renderPlateReview");
-const renderModelsByDevice = lazyFn("./plate.js?v=501", "renderModelsByDevice");
+const renderRequests = lazyFn("./requests.js?v=502", "renderRequests");
+const renderDevices = lazyFn("./devices.js?v=502", "renderDevices");
+const renderDevice = lazyFn("./devices.js?v=502", "renderDevice");
+const renderDeviceBrand = lazyFn("./devices.js?v=502", "renderDeviceBrand");
+const renderCustomers = lazyFn("./crm.js?v=502", "renderCustomers");
+const renderCustomer = lazyFn("./crm.js?v=502", "renderCustomer");
+const renderSyncSettings = lazyFn("./sync.js?v=502", "renderSyncSettings");
+const renderAudit = lazyFn("./audit.js?v=502", "renderAudit");
+const renderCatalog = lazyFn("./admin.js?v=502", "renderCatalog");
+const renderImport = lazyFn("./admin.js?v=502", "renderImport");
+const renderRenumber = lazyFn("./admin.js?v=502", "renderRenumber");
+const renderSettings = lazyFn("./settings.js?v=502", "renderSettings");
+const renderTeamScreen = lazyFn("./team.js?v=502", "renderTeam");
+const renderDxLibrary = lazyFn("./dx.js?v=502", "renderDxLibrary");
+const renderDxDevice = lazyFn("./dx.js?v=502", "renderDxDevice");
+const renderDxBrand = lazyFn("./dx.js?v=502", "renderDxBrand");
+const renderModelRef = lazyFn("./models.js?v=502", "renderModelRef");
+const renderCoverage = lazyFn("./models.js?v=502", "renderCoverage");
+const renderSearch = lazyFn("./models.js?v=502", "renderSearch");
+const renderRefrig = lazyFn("./eref.js?v=502", "renderRefrig");
+const renderBoards = lazyFn("./eref.js?v=502", "renderBoards");
+const renderQuality = lazyFn("./quality.js?v=502", "renderQuality");
+const renderReconcile = lazyFn("./reconcile.js?v=502", "renderReconcile");
+const renderTraining = lazyFn("./training.js?v=502", "renderTraining");
+const renderCompressors = lazyFn("./compressors.js?v=502", "renderCompressors");
+const renderRefs = lazyFn("./refs.js?v=502", "renderRefs");
+const renderTechGuide = lazyFn("./techguide.js?v=502", "renderTechGuide");
+const renderDiagTree = lazyFn("./tree.js?v=502", "renderDiagTree");
+const renderDiagFaults = lazyFn("./faults.js?v=502", "renderDiagFaults");
+const renderDiagnose = lazyFn("./diagnose.js?v=502", "renderDiagnose");
+const renderDiagSymptoms = lazyFn("./diagnose.js?v=502", "renderDiagSymptoms");
+const renderDiagRun = lazyFn("./diagnose.js?v=502", "renderDiagRun");
+const renderDiagCode = lazyFn("./diagnose.js?v=502", "renderDiagCode");
+const renderDiagLights = lazyFn("./diagnose.js?v=502", "renderDiagLights");
+const renderDiagTestMode = lazyFn("./diagnose.js?v=502", "renderDiagTestMode");
+const renderDiagComponents = lazyFn("./diagnose.js?v=502", "renderDiagComponents");
+const renderDiagTables = lazyFn("./diagnose.js?v=502", "renderDiagTables");
+const renderDiagTable = lazyFn("./diagnose.js?v=502", "renderDiagTable");
+const renderDiagSchools = lazyFn("./diagnose.js?v=502", "renderDiagSchools");
+const renderDiagCooling = lazyFn("./diagnose.js?v=502", "renderDiagCooling");
+const renderDiagChat = lazyFn("./diagnose.js?v=502", "renderDiagChat");
+const renderDiagChatPicker = lazyFn("./diagnose.js?v=502", "renderDiagChatPicker");
+const renderAHT = lazyFn("./aht.js?v=502", "renderAHT");
+const renderPlateSearch = lazyFn("./plate.js?v=502", "renderPlateSearch");
+const renderPlateReview = lazyFn("./plate.js?v=502", "renderPlateReview");
+const renderModelsByDevice = lazyFn("./plate.js?v=502", "renderModelsByDevice");
 /*end lazy*/
 
 const root = $("#root");
@@ -330,7 +330,10 @@ async function render() {
     location.hash = "#/home";
   } catch (e) {
     console.error(e);
-    setRoot(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + arError(e)))));
+    /* شاشة خطأ واضحة على نفس التاب + زرار «جرّب تاني» — مش رسالة عامة ولا وقفة على «جاري التحميل» */
+    setRoot(shell(null, el("div", { class: "page" },
+      emptyState(arError(e)),
+      el("button", { class: "btn primary block", style: "margin-top:10px", onclick: () => render() }, "جرّب تاني"))));
   } finally {
     busy(false);
   }
@@ -672,7 +675,7 @@ async function renderWorkOrder(id) {
   if (!snap.exists()) { root.replaceChildren(shell("wo", el("div", { class: "page" }, emptyState("أمر الشغل مش موجود.")))); return; }
   const w = { id: snap.id, ...snap.data() };
   const d = w.diagnostics || {}, r = w.repair || {};
-  const { APPLIANCE_MAP, openDiagnosisForWorkOrder } = await mod("./dx.js?v=501");
+  const { APPLIANCE_MAP, openDiagnosisForWorkOrder } = await mod("./dx.js?v=502");
   root.replaceChildren(shell("wo",
     el("div", { class: "page" },
       el("button", { class: "back", onclick: () => location.hash = "#/wo" }, "→ رجوع لأوامر الشغل"),
@@ -731,8 +734,9 @@ async function renderWorkOrder(id) {
             toast("الحالة: " + s); render();
 
           } }, s === w.status ? "✓ " + s : s)))) : null,
-      can(ME, "wo.assign") ? el("div", { class: "actions" },
-        el("button", { class: "btn ghost", onclick: () => openAssign(w) }, w.technicianName ? "إعادة توزيع" : "تعيين فني")) : null
+      (can(ME, "wo.assign") || can(ME, "invoices.write")) ? el("div", { class: "actions" },
+        can(ME, "invoices.write") ? el("button", { class: "btn primary", onclick: () => openInvoiceForWorkOrder(ME, w) }, "فاتورة") : null,
+        can(ME, "wo.assign") ? el("button", { class: "btn ghost", onclick: () => openAssign(w) }, w.technicianName ? "إعادة توزيع" : "تعيين فني") : null) : null
     )));
 }
 
@@ -886,6 +890,7 @@ async function renderMore() {
     row("log", "الفواتير والتحصيل", "#/invoices"),
     el("div", { class: "t-section" }, "الإدارة"),
     row("users", "الفريق والصلاحيات", "#/team"),
+    can(ME, "users.manage") ? row("log", "النسخ الاحتياطي والمزامنة", "#/sync") : null,
     offlineRow(),
     row("gear", "الإعدادات", "#/settings"),
     row("log", "مطابقة المخزون", "#/reconcile"),

@@ -1,8 +1,8 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=501";
-import { dayGet, dayDrop } from "./cache.js?v=501";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill, arError } from "./ui.js?v=501";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=501";
-import { getSettings } from "./settings.js?v=501";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=502";
+import { dayGet, dayDrop } from "./cache.js?v=502";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill, arError } from "./ui.js?v=502";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=502";
+import { getSettings } from "./settings.js?v=502";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -146,7 +146,7 @@ export async function renderInvoice(ME, id) {
   return page;
 }
 
-function openNewInvoice(ME) {
+function openNewInvoice(ME, presetWo) {
   openSheet("فاتورة جديدة", "بتترقم INV-سنة-تسلسل مستقلة عن كود الطلب", (close) => {
     const body = el("div", {},
       el("div", { class: "field" }, el("label", {}, "أمر الشغل"), el("select", { id: "i_wo" }, el("option", { value: "" }, "بدون أمر شغل"))),
@@ -157,9 +157,17 @@ function openNewInvoice(ME) {
       el("div", { class: "field" }, el("label", {}, "خصم"), el("input", { id: "i_disc", type: "number" })),
       el("button", { class: "btn primary block", id: "i_save" }, "حفظ")
     );
+    /* لو الفاتورة جاية من أمر شغل: الأمر مختار والاسم متعبّي قبل أي تحميل (بيشتغل أوفلاين كمان) */
+    if (presetWo) {
+      const sel0 = body.querySelector("#i_wo");
+      sel0.append(el("option", { value: presetWo.id }, `${presetWo.woCode || ""} — ${presetWo.customerName || ""}`));
+      sel0.value = presetWo.id;
+      body.querySelector("#i_name").value = presetWo.customerName || "";
+    }
     listWorkOrders(ME, 100).then((wos) => {
       const sel = body.querySelector("#i_wo");
-      wos.forEach((w) => sel.append(el("option", { value: w.id }, `${w.woCode || ""} — ${w.customerName || ""}`)));
+      wos.filter((w) => !presetWo || w.id !== presetWo.id).forEach((w) => sel.append(el("option", { value: w.id }, `${w.woCode || ""} — ${w.customerName || ""}`)));
+      if (presetWo) sel.value = presetWo.id;
       sel.onchange = () => {
         const w = wos.find((x) => x.id === sel.value);
         if (w) body.querySelector("#i_name").value = w.customerName || "";
@@ -246,7 +254,7 @@ async function openPayment(ME, inv, remaining) {
         });
         /* تحديث المتبقي على الفاتورة نفسها (المصدر اللي الرئيسية بتقرا منه) */
         try {
-          const { updateDoc } = await import("./fb.js?v=501");
+          const { updateDoc } = await import("./fb.js?v=502");
           const curTotal = Number(inv.total != null ? inv.total : (Number(inv.inspectionFee||0)+Number(inv.repairCost||0)+Number(inv.partsCost||0)-Number(inv.discount||0)));
           const curPaid = Number(inv.paidAmount || 0) + amount;
           const curDue = Math.max(0, curTotal - curPaid);
@@ -256,4 +264,9 @@ async function openPayment(ME, inv, remaining) {
         close(); toast("الدفعة اتسجلت"); location.reload();
       } catch (err) { toast("مقدرتش أسجل: " + arError(err), true); e.target.disabled = false; }
     } }, "تسجيل")));
+}
+
+/* من شاشة أمر الشغل: نفس فورم الفاتورة بس الأمر مختار والعميل متعبّي */
+export function openInvoiceForWorkOrder(ME, wo) {
+  openNewInvoice(ME, wo || null);
 }

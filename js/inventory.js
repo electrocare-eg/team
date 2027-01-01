@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=501";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime, arError } from "./ui.js?v=501";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=501";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=501";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=501";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=502";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime, arError } from "./ui.js?v=502";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=502";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=502";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=502";
 
 let PARTS = [];
 let TAB = "part";
@@ -309,7 +309,7 @@ export async function createPartAtomic(data, ME) {
 /* استيراد قاموس قطع الغيار من seed/parts.json — بيمشي على نفس عدّاد الأصناف */
 async function importCatalog(ME, redraw) {
   if (!confirm("استيراد قاموس قطع الغيار كامل؟ (بيستخدم مرة واحدة لو المخزن فاضي)")) return;
-  const res = await fetch("../seed/parts.json?v=" + Date.now());
+  const res = await fetch("./seed/parts.json?v=" + Date.now());
   const rows = await res.json();
   const counterRef = doc(db, "counters", "part");
   /* بنحجز بلوك أرقام مرة واحدة في ترانساكشن — مفيش كود مكرر مع أي إضافة متزامنة */
