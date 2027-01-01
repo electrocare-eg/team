@@ -1,17 +1,17 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet, isToday } from "./ui.js?v=439";
-import { listBookings } from "./store.js?v=439";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=439";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=439";
-import { buildIndex, matchComplaint, parseRange, judge, matchDevice, matchOption, splitBubbles } from "./chat.js?v=439";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet, isToday } from "./ui.js?v=440";
+import { listBookings } from "./store.js?v=440";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=440";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=440";
+import { buildIndex, matchComplaint, parseRange, judge, matchDevice, matchOption, splitBubbles } from "./chat.js?v=440";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=439", { cache: "no-store" })
+    DEV.set(key, fetch("./seed/diag/diag/" + encodeURIComponent(key) + ".json?v=440", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -24,7 +24,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=439", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("./seed/diag/kb_codes.json?v=440", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -34,7 +34,7 @@ function kbCodes() {
 let TIERS = null, TIERS_PROMISE = null;
 function kbTiers() {
   if (TIERS) return Promise.resolve(TIERS);
-  if (!TIERS_PROMISE) TIERS_PROMISE = fetch("./seed/diag/kb_tiers.json?v=439")
+  if (!TIERS_PROMISE) TIERS_PROMISE = fetch("./seed/diag/kb_tiers.json?v=440")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { TIERS = j; return j; })
     .catch(() => { TIERS_PROMISE = null; return null; });
@@ -59,7 +59,7 @@ const modelLabel = (mm) => {
 let LI = null, LI_PROMISE = null;
 function kbLibIndex() {
   if (LI) return Promise.resolve(LI);
-  if (!LI_PROMISE) LI_PROMISE = fetch("./seed/diag/lib_index.json?v=439")
+  if (!LI_PROMISE) LI_PROMISE = fetch("./seed/diag/lib_index.json?v=440")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { LI = j; return j; })
     .catch(() => { LI_PROMISE = null; return null; });
@@ -69,7 +69,7 @@ const VCACHE = new Map();
 function loadValues(fkey) {
   if (!fkey) return Promise.resolve([]);
   if (VCACHE.has(fkey)) return Promise.resolve(VCACHE.get(fkey));
-  const p = fetch("./seed/diag/values/" + encodeURIComponent(fkey) + ".json?v=439")
+  const p = fetch("./seed/diag/values/" + encodeURIComponent(fkey) + ".json?v=440")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { const c = (j && j.components) || []; VCACHE.set(fkey, c); return c; })
     .catch(() => { VCACHE.delete(fkey); return []; });
@@ -81,7 +81,7 @@ function loadValues(fkey) {
 let KG = null, KG_PROMISE = null;
 function kbGroups() {
   if (KG) return Promise.resolve(KG);
-  if (!KG_PROMISE) KG_PROMISE = fetch("./seed/diag/kb_groups.json?v=439")
+  if (!KG_PROMISE) KG_PROMISE = fetch("./seed/diag/kb_groups.json?v=440")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { KG = j; return j; })
     .catch(() => { KG_PROMISE = null; return null; });
@@ -91,7 +91,7 @@ function kbGroups() {
 let KS = null, KS_PROMISE = null;
 function kbSensors() {
   if (KS) return Promise.resolve(KS);
-  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=439", { cache: "no-store" })
+  if (!KS_PROMISE) KS_PROMISE = fetch("./seed/diag/kb_sensors.json?v=440", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KS = j; return j; })
     .catch(() => { KS_PROMISE = null; return null; });
   return KS_PROMISE;
@@ -101,7 +101,7 @@ function kbSensors() {
 let KV = null, KV_PROMISE = null;
 function kbCurves() {
   if (KV) return Promise.resolve(KV);
-  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=439", { cache: "no-store" })
+  if (!KV_PROMISE) KV_PROMISE = fetch("./seed/diag/kb_curves.json?v=440", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KV = j; return j; })
     .catch(() => { KV_PROMISE = null; return null; });
   return KV_PROMISE;
@@ -111,7 +111,7 @@ function kbCurves() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=439", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("./seed/diag/kb_measure.json?v=440", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -121,7 +121,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=439", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("./seed/diag/kb_index.json?v=440", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -150,7 +150,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=439", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("./seed/diag/kb_extra.json?v=440", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -166,7 +166,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("./seed/diag/kb_test_modes.json?v=439", { cache: "no-store" })
+        return fetch("./seed/diag/kb_test_modes.json?v=440", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -222,7 +222,7 @@ export async function renderDiagnose() {
   const devices = Object.keys(k.devices || {}).map((key) => ({ key, name: S(k.devices[key].name) }));
   let syms = [];
   try {
-    const r = await fetch("./seed/diag/symptoms.json?v=439");
+    const r = await fetch("./seed/diag/symptoms.json?v=440");
     if (r.ok) { const j = await r.json(); syms = j.symptoms || []; }
   } catch (_) {}
 
@@ -935,6 +935,19 @@ export async function renderDiagComponents(devKey) {
   return page;
 }
 
+/* سطر فيه عربي ولاتيني/أرقام: كل مقطع لاتيني بيتعزل لوحده عشان الترتيب ما يتقلبش */
+const mixedLine = (text, cls) => {
+  const raw = String(text || "");
+  const parts = raw.split(/([A-Za-z0-9][A-Za-z0-9\s→\-–−.()·+,/]*[A-Za-z0-9)°]|[A-Za-z0-9])/g);
+  const span = el("span", { class: cls || "t-meta" });
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^[A-Za-z0-9]/.test(part)) span.append(el("bdi", { dir: "ltr", class: "bidi" }, part));
+    else span.append(document.createTextNode(part));
+  }
+  return span;
+};
+
 /* عائلات الترموستات: شرح الكود + تحذير إن موديلات العيلة مش بدايل لبعض */
 function openThermostatFamilies(fams) {
   openSheet("عائلات الترموستات", "شرح للكود — مش قيمة قياس لموديل", () => el("div", {},
@@ -942,14 +955,14 @@ function openThermostatFamilies(fams) {
       el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, f.family || "")),
       el("div", { class: "t-meta", style: "margin-top:8px;color:#8a6200;background:#fff7e6;padding:10px;border-radius:10px;font-weight:700" },
         el("bdi", { dir: "auto", class: "bidi" }, "موديلات العيلة مش بدايل لبعض — الفرق في نقطة الفصل، والتركيب الغلط عطل مش بديل.")),
-      ...(f.rules_ar || []).map((r) => el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, r))),
+      ...(f.rules_ar || []).map((r) => el("div", { style: "margin-top:8px;color:var(--mut)" }, mixedLine(r))),
       ...Object.entries(f.letter_meaning || {}).map(([k, v]) => el("div", { class: "t-meta", style: "margin-top:6px" },
         el("b", {}, el("bdi", { dir: "ltr", class: "bidi" }, k)), " — ", el("bdi", { dir: "auto", class: "bidi" }, String(v)))),
-      f.number_meaning ? el("div", { class: "t-meta", style: "margin-top:8px" }, el("bdi", { dir: "auto", class: "bidi" }, f.number_meaning)) : null,
-      f.suffix_meaning ? el("div", { class: "t-meta", style: "margin-top:6px" }, el("bdi", { dir: "auto", class: "bidi" }, f.suffix_meaning)) : null,
-      f.switch_point_ar ? el("div", { class: "t-meta", style: "margin-top:6px" }, el("bdi", { dir: "auto", class: "bidi" }, "نقطة التوصيل: " + f.switch_point_ar)) : null,
-      f.terminals_ar ? el("div", { class: "t-meta", style: "margin-top:6px" }, el("bdi", { dir: "auto", class: "bidi" }, f.terminals_ar)) : null,
-      f.contact_rating_ar ? el("div", { class: "t-meta", style: "margin-top:6px" }, el("bdi", { dir: "auto", class: "bidi" }, f.contact_rating_ar)) : null,
+      f.number_meaning ? el("div", { style: "margin-top:8px" }, mixedLine(f.number_meaning)) : null,
+      f.suffix_meaning ? el("div", { style: "margin-top:6px" }, mixedLine(f.suffix_meaning)) : null,
+      f.switch_point_ar ? el("div", { style: "margin-top:6px" }, mixedLine("نقطة التوصيل: " + f.switch_point_ar)) : null,
+      f.terminals_ar ? el("div", { style: "margin-top:6px" }, mixedLine(f.terminals_ar)) : null,
+      f.contact_rating_ar ? el("div", { style: "margin-top:6px" }, mixedLine(f.contact_rating_ar)) : null,
       ...Object.entries(f.ranges || {}).map(([k, v]) => el("div", { class: "t-meta", style: "margin-top:6px" },
         el("bdi", { dir: "ltr", class: "bidi" }, k), " — ", el("bdi", { dir: "auto", class: "bidi" }, String(v)))),
       f.source ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "المصدر: " + f.source)) : null))));
