@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev33";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime, arError } from "./ui.js?v=prev33";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev33";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev33";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev33";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev34";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime, arError } from "./ui.js?v=prev34";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev34";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev34";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev34";
 
 let PARTS = [];
 let TAB = "part";

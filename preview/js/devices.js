@@ -1,13 +1,14 @@
 /* شجرة الأجهزة — كل كود هنا جاي من تصدير قاعدة المعرفة (export_handoff) ومصدره مذكور معاه.
    مفيش كود مخترع: اللي مش موجود في المصدر بيظهر «لسه مفيش بيانات». */
-import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=prev33";
+import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=prev34";
 
 const BASE = "./seed/devices/";
+const VER = "?v=prev34";   // كسر كاش الـ404 القديم
 let INDEX = null;
 const cache = {};
 
 async function getJson(path) {
-  const r = await fetch(path, { cache: "force-cache" });
+  const r = await fetch(path + VER, { cache: "default" });
   if (!r.ok) throw new Error("read");
   return await r.json();
 }
