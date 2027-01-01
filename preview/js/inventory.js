@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt } from "./fb.js?v=prev16";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev16";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev16";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev16";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev16";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt } from "./fb.js?v=prev17";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev17";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev17";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev17";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev17";
 
 let PARTS = [];
 let TAB = "part";
@@ -117,7 +117,7 @@ async function loadPartsRaw() {
 
 /* ---------------- تحميل بالصفحات + بحث على السيرفر ---------------- */
 const PAGE_SIZE = 20;
-let LAST_DOC = null, MORE = false;
+let LAST_DOC = null, MORE = false, LOADED_AT = null;
 
 function searchVariants(term) {
   const t = String(term || "").trim();
@@ -147,6 +147,7 @@ export async function loadPartsPage({ reset = false } = {}) {
     ? query(base, orderBy("name"), startAfter(LAST_DOC), limit(PAGE_SIZE))
     : query(base, orderBy("name"), limit(PAGE_SIZE));
   const res = await getDocs(q);
+  LOADED_AT = new Date();
   PARTS = PARTS.concat(res.docs.map((d) => ({ id: d.id, ...d.data() })));
   LAST_DOC = res.docs[res.docs.length - 1] || LAST_DOC;
   MORE = res.size === PAGE_SIZE;
@@ -211,7 +212,7 @@ export async function renderInventory(ME) {
       el("div", { class: "t-meta", style: "margin:-4px 0 10px;color:var(--mut)" },
         TEXT_FILTER.trim()
           ? "البحث بالاسم بيطابق أول الاسم بس، ومش بيتعامل مع اختلاف رسم الحروف (ة/ه · أ/ا)."
-          : "بيعرض " + arNum(PARTS.length) + " صنف — اضغط «عرض المزيد» لتحميل اللي بعده."),
+          : "بيعرض " + arNum(PARTS.length) + " صنف" + (LOADED_AT ? " · آخر تحديث " + fmtDateTime(LOADED_AT) : "") + " — اضغط «عرض المزيد» لتحميل اللي بعده."),
       (listNode = el("div", {}, list.map((p) => partCard(p, ME, draw)))),
       (MORE && !TEXT_FILTER) ? el("button", { class: "btn ghost", style: "width:100%;margin-top:12px", onclick: async (e) => {
         e.target.disabled = true; e.target.textContent = "بيحمّل…";
