@@ -1,8 +1,8 @@
-import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=prev15";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=prev16";
 /* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
 function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev15";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev16";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -100,7 +100,6 @@ export async function adjustStock(part, newQty, reason, user, opId) {
   const key = opId || ((user?.uid || "anon") + "-" + part.id + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8));
   const moveRef = doc(db, "inventory_movements", key);
   const partRef = doc(db, "parts", part.id);
-  const sumRef = doc(db, "stats", "inventory");
 
   const res = await runTransaction(db, async (tx) => {
     const mv = await tx.get(moveRef);
@@ -111,25 +110,12 @@ export async function adjustStock(part, newQty, reason, user, opId) {
     const cur = pd.qty;
     const before = (cur === null || cur === undefined || cur === "") ? 0 : Number(cur);
     if (after - before === 0) return { dup: false, noop: true, before, after };
-    const ss = await tx.get(sumRef);
-    const reorder = (pd.reorder !== null && pd.reorder !== undefined && pd.reorder !== "") ? pd.reorder : pd.reorderPoint;
-    const from = bucketOf(cur, reorder);
-    const to = bucketOf(after, reorder);
     tx.set(moveRef, {
       partId: part.id, partName: part.name || "", serial: String(part.serial || ""),
       type: "تسوية", qty: after - before, beforeQty: before, afterQty: after, reason: reason || "",
       userId: user?.uid || null, userName: user?.name || "", opId: key, createdAt: serverTimestamp()
     });
     tx.update(partRef, { qty: after, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
-    if (ss.exists() && from !== to) {
-      const d = ss.data() || {};
-      const next = { notCounted: d.notCounted || 0, zero: d.zero || 0, below: d.below || 0, available: d.available || 0 };
-      if (next[from] !== undefined) next[from] = Math.max(0, next[from] - 1);
-      if (next[to] !== undefined) next[to] = next[to] + 1;
-      next.at = Date.now();
-      next.day = new Date().toDateString();
-      tx.set(sumRef, next, { merge: true });
-    }
     return { dup: false, before, after };
   });
 
