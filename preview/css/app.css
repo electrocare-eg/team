@@ -361,3 +361,10 @@ body.busy::before{content:"";position:fixed;inset-inline:0;top:0;height:3px;z-in
   display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(8,15,27,.08);cursor:pointer}
 .acct-btn svg{width:22px;height:22px;stroke:#41556b;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .acct-btn:active{transform:scale(.96)}
+
+/* درجات جودة المصدر — الكود من دليل صانع ما يبانش زي كود من موقع فنيين */
+.pill.q-svc{background:#e7f8f0;color:#137a52}
+.pill.q-man{background:#e6f6ff;color:#1372a6}
+.pill.q-tech{background:#fff5e2;color:#9a6200}
+.pill.q-field{background:#fdecec;color:#b13232;font-weight:700}
+.pill.q-none{background:#eef3f7;color:#41556b}
