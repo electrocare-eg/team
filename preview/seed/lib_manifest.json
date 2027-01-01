@@ -1,0 +1,469 @@
+{
+ "files": [
+  {
+   "path": "./seed/archive.json",
+   "bytes": 1180072
+  },
+  {
+   "path": "./seed/archive_full.json",
+   "bytes": 2524446
+  },
+  {
+   "path": "./seed/archive_ocr.json",
+   "bytes": 427451
+  },
+  {
+   "path": "./seed/bookings.json",
+   "bytes": 3461
+  },
+  {
+   "path": "./seed/brands.json",
+   "bytes": 162229
+  },
+  {
+   "path": "./seed/compressors.json",
+   "bytes": 2230618
+  },
+  {
+   "path": "./seed/control_boards_ref.json",
+   "bytes": 7303
+  },
+  {
+   "path": "./seed/diag/kb.json",
+   "bytes": 1455194
+  },
+  {
+   "path": "./seed/diagnosis.json",
+   "bytes": 4587728
+  },
+  {
+   "path": "./seed/display_freezer.json",
+   "bytes": 56820
+  },
+  {
+   "path": "./seed/electrical_ref.json",
+   "bytes": 34791
+  },
+  {
+   "path": "./seed/extract.json",
+   "bytes": 176372
+  },
+  {
+   "path": "./seed/extract_verified.json",
+   "bytes": 6103
+  },
+  {
+   "path": "./seed/lib_manifest.json",
+   "bytes": 1775
+  },
+  {
+   "path": "./seed/library_extra.json",
+   "bytes": 269475
+  },
+  {
+   "path": "./seed/model_index.json",
+   "bytes": 1210356
+  },
+  {
+   "path": "./seed/models.json",
+   "bytes": 7056
+  },
+  {
+   "path": "./seed/parts.json",
+   "bytes": 712644
+  },
+  {
+   "path": "./seed/questions.json",
+   "bytes": 1644610
+  },
+  {
+   "path": "./seed/refrigeration_ref.json",
+   "bytes": 11168
+  },
+  {
+   "path": "./seed/refs.json",
+   "bytes": 91716
+  },
+  {
+   "path": "./seed/system_taxonomy.json",
+   "bytes": 211480
+  },
+  {
+   "path": "./seed/taxonomy.json",
+   "bytes": 225725
+  },
+  {
+   "path": "./seed/testmode.json",
+   "bytes": 361476
+  },
+  {
+   "path": "./vendor/ocr/eng.traineddata.gz",
+   "bytes": 10923060
+  },
+  {
+   "path": "./vendor/ocr/tesseract-core-lstm.wasm.js",
+   "bytes": 3938276
+  },
+  {
+   "path": "./vendor/ocr/tesseract-core-simd-lstm.wasm.js",
+   "bytes": 3938656
+  },
+  {
+   "path": "./vendor/ocr/tesseract-core-simd.wasm.js",
+   "bytes": 4735152
+  },
+  {
+   "path": "./vendor/ocr/tesseract.min.js",
+   "bytes": 66695
+  },
+  {
+   "path": "./vendor/ocr/worker.min.js",
+   "bytes": 123724
+  },
+  {
+   "path": "./seed/diag/symptoms.json",
+   "bytes": 3852601
+  },
+  {
+   "path": "./seed/diag/device_name_map.json",
+   "bytes": 13868
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723782
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 723986
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 752568
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 752568
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 752568
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 752568
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  },
+  {
+   "path": "./seed/diag/diag/ac.json",
+   "bytes": 24196
+  },
+  {
+   "path": "./seed/diag/diag/ch.json",
+   "bytes": 22780
+  },
+  {
+   "path": "./seed/diag/diag/coffee.json",
+   "bytes": 24443
+  },
+  {
+   "path": "./seed/diag/diag/cooker_gas.json",
+   "bytes": 31093
+  },
+  {
+   "path": "./seed/diag/diag/oven_electric.json",
+   "bytes": 23124
+  },
+  {
+   "path": "./seed/diag/diag/oven_builtin.json",
+   "bytes": 19246
+  },
+  {
+   "path": "./seed/diag/diag/hob.json",
+   "bytes": 27148
+  },
+  {
+   "path": "./seed/diag/diag/dw.json",
+   "bytes": 25104
+  },
+  {
+   "path": "./seed/diag/diag/dr.json",
+   "bytes": 4843
+  },
+  {
+   "path": "./seed/diag/diag/home.json",
+   "bytes": 73553
+  },
+  {
+   "path": "./seed/diag/diag/display.json",
+   "bytes": 68907
+  },
+  {
+   "path": "./seed/diag/diag/chest_freezer.json",
+   "bytes": 65972
+  },
+  {
+   "path": "./seed/diag/diag/upright_freezer.json",
+   "bytes": 68884
+  },
+  {
+   "path": "./seed/diag/diag/minibar.json",
+   "bytes": 68872
+  },
+  {
+   "path": "./seed/diag/diag/wh_gas.json",
+   "bytes": 27906
+  },
+  {
+   "path": "./seed/diag/diag/wh_electric.json",
+   "bytes": 25179
+  },
+  {
+   "path": "./seed/diag/diag/hb.json",
+   "bytes": 27362
+  },
+  {
+   "path": "./seed/diag/diag/hd.json",
+   "bytes": 16199
+  },
+  {
+   "path": "./seed/diag/diag/kn.json",
+   "bytes": 19699
+  },
+  {
+   "path": "./seed/diag/diag/mw.json",
+   "bytes": 23478
+  },
+  {
+   "path": "./seed/diag/diag/tv.json",
+   "bytes": 21349
+  },
+  {
+   "path": "./seed/diag/diag/vc.json",
+   "bytes": 10907
+  },
+  {
+   "path": "./seed/diag/diag/front.json",
+   "bytes": 182713
+  },
+  {
+   "path": "./seed/diag/diag/top.json",
+   "bytes": 174385
+  },
+  {
+   "path": "./seed/diag/diag/twin.json",
+   "bytes": 165410
+  },
+  {
+   "path": "./seed/diag/diag/wc.json",
+   "bytes": 25411
+  },
+  {
+   "path": "./seed/diag/kb_causes.json",
+   "bytes": 12967
+  },
+  {
+   "path": "./seed/diag/kb_measure.json",
+   "bytes": 1839425
+  },
+  {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 912936
+  }
+ ],
+ "total_bytes": 88658376
+}
