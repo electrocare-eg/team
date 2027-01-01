@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev20";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev20";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev20";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev20";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev20";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev21";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev21";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev21";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev21";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev21";
 
 let PARTS = [];
 let TAB = "part";
@@ -286,15 +286,6 @@ export async function nextSerial() {
   return nums.length ? Math.max(...nums) + 1 : 1;
 }
 
-async function nextCode() {
-  const top = String((await maxField("code")) || "");
-  const m = /^SP-(\d+)$/.exec(top);
-  if (m) return "SP-" + String(Number(m[1]) + 1).padStart(5, "0");
-  const nums = PARTS.map((p) => /^SP-(\d+)$/.test(p.code || "") ? Number(p.code.slice(3)) : 0);
-  const max = nums.length ? Math.max(...nums) : 0;
-  return "SP-" + String(max + 1).padStart(5, "0");
-}
-
 /* إنشاء صنف بكود ذرّي: عدّاد counters/part بيتقرا ويزود جوه نفس الترانساكشن اللي بيكتب الصنف.
    لو اتنين ضغطوا في نفس اللحظة، Firestore بينفّذ واحد ويعيد التاني — فالتاني بياخد الرقم اللي بعده. */
 export async function createPartAtomic(data, ME) {
@@ -315,23 +306,41 @@ export async function createPartAtomic(data, ME) {
   return res;
 }
 
-/* استيراد قاموس قطع الغيار من seed/parts.json */
+/* استيراد قاموس قطع الغيار من seed/parts.json — بيمشي على نفس عدّاد الأصناف */
 async function importCatalog(ME, redraw) {
   if (!confirm("استيراد قاموس قطع الغيار كامل؟ (بيستخدم مرة واحدة لو المخزن فاضي)")) return;
   const res = await fetch("../seed/parts.json?v=" + Date.now());
   const rows = await res.json();
+  const counterRef = doc(db, "counters", "part");
+  /* بنحجز بلوك أرقام مرة واحدة في ترانساكشن — مفيش كود مكرر مع أي إضافة متزامنة */
+  const startSeq = await runTransaction(db, async (tx) => {
+    const cs = await tx.get(counterRef);
+    const base = cs.exists() ? Number(cs.data().seq || 0) : 0;
+    tx.set(counterRef, { seq: base + rows.length, updatedAt: serverTimestamp() }, { merge: true });
+    return base;
+  });
   let added = 0;
   for (let i = 0; i < rows.length; i += 300) {
     const batch = writeBatch(db);
     for (const r of rows.slice(i, i + 300)) {
+      const seq = startSeq + added + 1;
+      const code = "SP-" + String(seq).padStart(5, "0");
       batch.set(doc(collection(db, "parts")), {
-        ...r, serial: added + 1, active: true,
-        createdAt: serverTimestamp(), createdBy: ME.uid
+        ...r, serial: seq, code, searchKeys: buildSearchKeys({ ...r, code }),
+        active: true, createdAt: serverTimestamp(), createdBy: ME.uid
       });
       added++;
     }
     await batch.commit();
   }
+  /* لو حصل فشل في النص، بنرجّع العدّاد لآخر رقم اتكتب فعلًا — مفيش أرقام محجوزة وضايعة */
+  await runTransaction(db, async (tx) => {
+    const cs = await tx.get(counterRef);
+    const cur = cs.exists() ? Number(cs.data().seq || 0) : 0;
+    const should = startSeq + added;
+    if (cur !== should) tx.set(counterRef, { seq: should, updatedAt: serverTimestamp() }, { merge: true });
+    return should;
+  });
   await logActivity(ME, "استيراد الكتالوج", String(added), "");
   toast("اتستورد " + added + " قطعة");
   await loadPartsPage({ reset: true });

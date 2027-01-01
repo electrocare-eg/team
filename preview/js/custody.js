@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "./fb.js?v=prev20";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, describeReadError } from "./ui.js?v=prev20";
-import { can, logActivity, listUsers, listWorkOrders } from "./store.js?v=prev20";
+import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "./fb.js?v=prev21";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, describeReadError } from "./ui.js?v=prev21";
+import { can, logActivity, listUsers, listWorkOrders } from "./store.js?v=prev21";
 
 export const CUSTODY_TYPES = { in: "صرف للفني", use: "استهلاك", back: "إرجاع" };
 
