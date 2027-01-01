@@ -14,5 +14,6 @@ export function decideEnv(isPreview, prodCfg, testCfg) {
     }
     return { ok: true, cfg: testCfg, env: "test" };
   }
-  return { ok: true, cfg: prodCfg, env: "prod-fallback" };
+  /* fail-closed: معاينة من غير إعدادات اختبار = ما تشتغلش، مش ترجع للإنتاج */
+  return { ok: false, reason: "preview-test-config-missing" };
 }
