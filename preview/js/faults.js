@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=535";
-import { norm } from "./chat.js?v=535";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=536";
+import { norm } from "./chat.js?v=536";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("../seed/diag/symptoms.json?v=535")
+    PTSP = fetch("../seed/diag/symptoms.json?v=536")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("../seed/diag/device_name_map.json?v=535")
+    MAPP = fetch("../seed/diag/device_name_map.json?v=536")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("../seed/brand_registry.json?v=535")
+    REGP = fetch("../seed/brand_registry.json?v=536")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("../seed/diag/kb_index.json?v=535")
+    IDXP = fetch("../seed/diag/kb_index.json?v=536")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -281,7 +281,8 @@ export async function renderDiagFaults(deviceArg, brandArg) {
       const byDevice = all.filter((r) => canonOf(r) === "thermostat");
       const seen = new Set();
       return [...byDevice, ...byBrand].filter((r) => {
-        const k = String(r.brand || "").trim().toUpperCase() + "|" + String(r.code || "").trim().toUpperCase() + "|" + String(r.model || "").trim().toUpperCase();
+        /* الكود بيتفرّق بحروفه زي ما هو: a02 مش A02 — المعنى مختلف */
+        const k = String(r.brand || "").trim().toUpperCase() + "|" + String(r.code || "").trim() + "|" + String(r.model || "").trim().toUpperCase();
         if (seen.has(k)) return false;
         seen.add(k); return true;
       });
