@@ -361,6 +361,14 @@ json.dump({"v": 1, "families": fams}, open(os.path.join(ROOT, "seed/diag/kb_sens
 written.append(("seed/diag/kb_sensors.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_sensors.json"))))
 print("kb_sensors.json: %d عائلة" % len(fams))
 
+def _clean_doc(t):
+    """ممنوع اسم ملف خام في الواجهة: نشيل أي اسم ملف بينزّل بامتداد .pdf أو .docx ونلمّ الجملة."""
+    import re as _re
+    t = _re.sub(r"[:\s]*[\w\-./]+\.(pdf|docx|xlsx|doc)", "", t)
+    t = t.replace("  ", " ").strip()
+    t = _re.sub(r"[:\s]+$", "", t)
+    return t if t else "دليل الصانع بيسمّي الموديلات دي مع بعض."
+
 # ---------- مجموعات الموديلات (modelGroup): عرض وتنقّل بس، ممنوع تسريب قيمة ----------
 mg = k.get("modelGroup") or {}
 groups = mg.get("groups") or []
@@ -375,8 +383,8 @@ for g in groups:
         "share": bool(g.get("value_sharing")),
         "brand": g.get("brand") or "",
         "models": ms,
-        "basis": g.get("basis_ar") or "",
-        "note": g.get("note_ar") or "",
+        "basis": _clean_doc(g.get("basis_ar") or ""),
+        "note": _clean_doc(g.get("note_ar") or ""),
     })
 json.dump({"v": 1, "rule_ar": mg.get("display_rule_ar") or "",
            "title_ar": "موديلات اتذكرت في نفس الدليل",
