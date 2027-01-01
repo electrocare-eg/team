@@ -491,7 +491,7 @@
   },
   {
    "name": "فرزرة عرض تجارية",
-   "codes": 68,
+   "codes": 11,
    "canonical_id": "display_freezer",
    "device_family": "display_freezer",
    "type_hint": "فرزرة عرض",
@@ -505,6 +505,34 @@
     "Turbo Air"
    ],
    "why_ar": "جهاز مستقل عن التلاجات العادية — كارت «تلاجات العرض» فيه أكواد كروت التحكم ورمشات اللمبات اللي الفني بيشوفها على شاشة العرض."
+  },
+  {
+   "name": "تلاجة عرض (تبريد)",
+   "codes": 32,
+   "canonical_id": "display_fridge",
+   "device_family": "display",
+   "type_hint": "تلاجات العرض",
+   "device_key_26": "display",
+   "brands": [
+    "ELIWELL",
+    "Metalfrio"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "كارتة تحكم (تلاجة وفرزرة عرض)",
+   "codes": 57,
+   "canonical_id": "display_shared",
+   "device_family": "display",
+   "type_hint": "كارتة تحكم (تلاجة وفرزرة عرض)",
+   "device_key_26": "display",
+   "brands": [
+    "CAREL",
+    "DANFOSS",
+    "DIXELL",
+    "ELIWELL"
+   ],
+   "why_ar": null
   }
  ],
  "unsure": [],
