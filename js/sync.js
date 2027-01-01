@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=493";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, arError } from "./ui.js?v=493";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=493";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=494";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, arError } from "./ui.js?v=494";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=494";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -162,7 +162,8 @@ export async function renderSyncSettings(ME) {
     el("div", { class: "card" },
       el("h3", {}, "النسخ الاحتياطي"),
       el("div", { class: "muted", style: "margin-top:6px" }, "نزّل نسخة كاملة من البيانات (JSON) على جهازك. اعملها كل يوم قبل ما تقفل — آخر ١٤ نسخة تحتفظ بيهم على درايف."),
-      el("div", { class: "tiny", style: "margin-top:6px" }, "آخر نسخة: " + (logs.docs.find((d) => d.data().type === "backup") ? fmtDateTime(logs.docs.find((d) => d.data().type === "backup").data().at) : "لسه ما اتعملتش"))),
+      el("div", { class: "tiny", style: "margin-top:6px" }, "آخر نسخة: " + (logs.docs.find((d) => d.data().type === "backup") ? fmtDateTime(logs.docs.find((d) => d.data().type === "backup").data().at) : "لسه ما اتعملتش")),
+      can(ME, "users.manage") ? el("button", { class: "btn ghost block", style: "margin-top:8px", onclick: () => openRestore(ME) }, "استعادة من نسخة") : null),
     el("div", { class: "section-title" }, "آخر عمليات المزامنة"),
     ...(logs.docs.length ? logs.docs.map((d) => {
       const x = d.data();
@@ -210,7 +211,7 @@ export async function pushBookingToSheet(booking, user, opts = {}) {
   try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت — جرّب تاني"); }
   if (!data || data.ok !== true) throw new Error((data && data.error) || "السكربت رفض الحجز");
 
-  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=493");
+  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=494");
   await ud(d(db, "bookings", booking.id), {
     orderCode: data.orderCode || booking.orderCode || "",
     customerCode: data.customerCode || booking.customerCode || "",
@@ -239,8 +240,9 @@ const BACKUP_COLLECTIONS = ["users","customers","bookings","work_orders","parts"
 
 /** ينزّل نسخة كاملة من بيانات Firestore كملف JSON على الجهاز */
 export async function downloadBackup(ME) {
-  const { getDocs: gd, collection: cl } = await import("./fb.js?v=493");
-  const dump = { exportedAt: new Date().toISOString(), project: "electrocare-app-32457", collections: {} };
+  const { getDocs: gd, collection: cl } = await import("./fb.js?v=494");
+  const proj = (db && db.app && db.app.options && db.app.options.projectId) || "غير معروف";
+  const dump = { exportedAt: new Date().toISOString(), project: proj, collections: {} };
   let total = 0;
   for (const c of BACKUP_COLLECTIONS) {
     try {
@@ -257,7 +259,7 @@ export async function downloadBackup(ME) {
   a.download = `electrocare-team-firestore-${stamp}.json`;
   document.body.append(a); a.click(); a.remove();
   try {
-    const { addDoc: ad } = await import("./fb.js?v=493");
+    const { addDoc: ad } = await import("./fb.js?v=494");
     await ad(collection(db, "sync_logs"), {
       type: "backup", documents: total, fileName: a.download,
       at: serverTimestamp(), by: ME.uid, byName: ME.name || ME.email || ""
@@ -265,4 +267,76 @@ export async function downloadBackup(ME) {
   } catch (e) { /* لو السجل فشل النسخة اتنزلت خلاص */ }
   await logActivity(ME, "تصدير نسخة احتياطية", "firestore", `مستندات ${total}`);
   return total;
+}
+
+/* ---------------- الاستعادة من نسخة احتياطية (مدير فقط) ----------------
+   مفيش حذف تلقائي لأي حاجة. الاستعادة بتكتب/تحدّث المستندات اللي في الملف بس،
+   وبعد معاينة واضحة (كل مجموعة وكام مستند، وكام واحد موجود بالفعل) وتأكيد مكتوب. */
+export async function openRestore(ME) {
+  const body = el("div", {});
+  const info = el("div", { class: "tiny", style: "margin:8px 0" }, "اختار ملف النسخة (JSON) اللي نزّلته من الشاشة دي.");
+  const file = el("input", { type: "file", accept: ".json,application/json", style: "margin:10px 0" });
+  const preview = el("div", {});
+  const confirmWrap = el("div", {});
+  let parsed = null;
+
+  const btn = el("button", { class: "btn primary block", disabled: true, style: "margin-top:10px" }, "ابدأ الاستعادة");
+  btn.onclick = async () => {
+    if (!parsed) return;
+    const typed = (confirmWrap.querySelector("#restoreWord") || {}).value || "";
+    if (typed.trim() !== "استعادة") { toast("اكتب كلمة «استعادة» للتأكيد", true); return; }
+    btn.disabled = true;
+    const progress = el("div", { class: "tiny", style: "margin-top:8px" }, "بنكتب…");
+    confirmWrap.append(progress);
+    let wrote = 0, failed = 0;
+    const { setDoc } = await import("./fb.js?v=494");
+    for (const [coll, rows] of Object.entries(parsed.collections || {})) {
+      if (!Array.isArray(rows)) continue;
+      for (const row of rows) {
+        const { id, ...data } = row || {};
+        if (!id) { failed++; continue; }
+        try { await setDoc(doc(db, coll, id), data, { merge: true }); wrote++; }
+        catch (e) { failed++; }
+      }
+      progress.textContent = `بنكتب… ${arNum(wrote)} مستند (فشل ${arNum(failed)})`;
+    }
+    progress.textContent = `خلصت: اتكتب ${arNum(wrote)} مستند · فشل ${arNum(failed)}`;
+    try { await logActivity(ME, "استعادة نسخة احتياطية", "firestore", `مستندات ${wrote}`); } catch (e) {}
+    toast(`الاستعادة خلصت — ${wrote} مستند`, failed > 0);
+  };
+
+  file.onchange = async () => {
+    preview.replaceChildren(); confirmWrap.replaceChildren(); parsed = null; btn.disabled = true;
+    const f = file.files && file.files[0];
+    if (!f) return;
+    let json = null;
+    try { json = JSON.parse(await f.text()); }
+    catch (e) { preview.replaceChildren(el("div", { style: "color:#8a2b2b;font-weight:700" }, "الملف مش JSON صالح.")); return; }
+    if (!json || !json.collections) { preview.replaceChildren(el("div", { style: "color:#8a2b2b;font-weight:700" }, "الملف مش نسخة احتياطية من إلكتروكير.")); return; }
+    parsed = json;
+    /* المعاينة: كل مجموعة وكام مستند، وكام واحد موجود بالفعل */
+    const { getCountFromServer } = await import("./fb.js?v=494");
+    const rows = [];
+    for (const [coll, list] of Object.entries(json.collections)) {
+      if (!Array.isArray(list)) { rows.push([coll, "—", "خطأ في النسخة", "متخطّى"]); continue; }
+      let existing = 0;
+      try { const c = await getCountFromServer(collection(db, coll)); existing = c.data().count; } catch (e) { existing = -1; }
+      rows.push([coll, arNum(list.length), existing >= 0 ? arNum(existing) : "؟", list.length ? "هيتكتب" : "فاضي"]);
+    }
+    const table = el("table", { class: "tbl", style: "width:100%;font-size:13px;margin-top:8px" },
+      el("thead", {}, el("tr", {},
+        el("th", { style: "text-align:right" }, "المجموعة"), el("th", {}, "في النسخة"),
+        el("th", {}, "موجود حاليًا"), el("th", {}, "الإجراء"))),
+      el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { style: "padding:6px 4px" }, c))))));
+    const meta = el("div", { class: "tiny", style: "margin-top:6px" },
+      `نسخة بتاريخ ${json.exportedAt ? String(json.exportedAt).slice(0, 16).replace("T", " ") : "غير معروف"} · مشروع ${json.project || "غير معروف"}`);
+    preview.append(meta, table, el("div", { class: "tiny", style: "margin-top:8px;color:#8a6200" },
+      "الاستعادة بتضيف وتحدّث المستندات اللي في الملف بس — مفيش حذف لأي حاجة موجودة عندك."));
+    const word = el("input", { id: "restoreWord", placeholder: "اكتب: استعادة", style: "margin-top:10px" });
+    word.oninput = () => { btn.disabled = word.value.trim() !== "استعادة"; };
+    confirmWrap.append(word);
+  };
+
+  body.append(info, file, preview, confirmWrap, btn);
+  openSheet("استعادة نسخة احتياطية", "للمدير فقط — بمعاينة قبل أي كتابة", body);
 }
