@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=510";
-import { norm } from "./chat.js?v=510";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=511";
+import { norm } from "./chat.js?v=511";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("../seed/diag/symptoms.json?v=510")
+    PTSP = fetch("../seed/diag/symptoms.json?v=511")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("../seed/diag/device_name_map.json?v=510")
+    MAPP = fetch("../seed/diag/device_name_map.json?v=511")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -60,10 +60,55 @@ function kbMap() {
   return MAPP;
 }
 
+let REG = null, REGP = null;
+
+/* سجل الماركات المعروف (310) — بنستخدمه بس لتعليم اللي لسه مفيش له أكواد، مش لتأليف بيانات */
+function kbReg() {
+  if (REG) return Promise.resolve(REG);
+  if (!REGP) {
+    REGP = fetch("../seed/brand_registry.json?v=511")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j) return null;
+        REG = Array.isArray(j.brands) ? j.brands : [];
+        return REG;
+      })
+      .catch(() => { REGP = null; return null; });
+  }
+  return REGP;
+}
+
+/* مقارنة أسماء ماركات: تطابق بعد التنظيف، أو فرق حرفين بحد أقصى في الأسماء الطويلة
+   (السجل بيسمي جورنجي والفهرس جورينيه — نفس الماركة) */
+const arKey = (t) => String(t || "").toLowerCase().replace(/[\u064B-\u0652\u0640\s.\-_&/]/g, "").replace(/ى/g, "ي").replace(/ة/g, "ه");
+const lev = (a, b) => {
+  if (a === b) return 0;
+  if (!a.length || !b.length) return Math.max(a.length, b.length);
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+};
+const skel = (t) => arKey(t).replace(/[اويىه]/g, "");
+const sameBrand = (a, b) => {
+  const x = arKey(a), y = arKey(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  if (Math.min(x.length, y.length) >= 5 && lev(x, y) <= 2) return true;
+  /* نفس الاسم باختلاف حروف العلة والهاء (جورنجي / جورينيه) */
+  const sx = skel(a), sy = skel(b);
+  return sx.length >= 3 && sy.length >= 3 && (sx.startsWith(sy) || sy.startsWith(sx));
+};
+
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("../seed/diag/kb_index.json?v=510")
+    IDXP = fetch("../seed/diag/kb_index.json?v=511")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -175,6 +220,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const all = await kbIdx();
   const map = await kbMap();
+  const reg = await kbReg();
   if (!all) return el("div", { class: "page" }, appbar("الأكواد", null, { hideBack: true, account: true }), emptyState("فهرس الأكواد مش محمّل."));
 
   const rawDevice = deviceArg ? decodeURIComponent(deviceArg) : "";
@@ -281,6 +327,20 @@ export async function renderDiagFaults(deviceArg, brandArg) {
       el("div", { class: "t-meta", style: "margin-top:4px" }, arNum(count != null ? count : (byBrand.get(b) || []).length) + " كود")),
     el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }));
 
+  /* صف ماركة معروفة لكن لسه مفيش لها أكواد — مش قابل للضغط، معلّم بالنص */
+  const brandNoneRow = (b, dev) => el("div", { class: "ds-card block mrow", style: "width:100%;text-align:right;margin-bottom:8px;opacity:.6" },
+    el("span", { class: "m-ic", html: '<svg viewBox="0 0 24 24"><path d="' + iconFor(dev) + '"/></svg>' }),
+    el("div", { class: "m-tx" },
+      el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, b)),
+      el("div", { class: "t-meta", style: "margin-top:4px" }, "لسه مفيش أكواد")),
+    el("span", { class: "m-go" }));
+
+  /* فهرس السجل بيستخدم أسماء أجهزة تانية — بنربط بالبادئة بس، واللي مش معروف مبنخمّنوش */
+  const REG_DEV = {
+    washer: ["washer"], washer_dryer: ["washer"], dryer: ["dryer"], dw: ["dishwasher"],
+    fridge: ["fridge"], fridge_vertical_freezer: ["freezer_upright"], freezer: ["freezer"], oven: ["oven"],
+  };
+
   /* المستوى ٣: أكواد ماركة داخل جهاز */
   const drawBrandCodes = (dev, brand) => {
     buildToken++;
@@ -312,14 +372,41 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     const bset = [...new Set(rows.map((r) => String(r.brand || "").trim() || "غير محدد"))].sort((a, b) => a.localeCompare(b, "ar"));
     const input = el("input", { class: "tree-search", placeholder: "ابحث عن الماركة…", dir: "auto" });
     const list = el("div", {});
+    /* ماركات من السجل ليها نفس الجهاز لكن مفيش لها ولا كود في الفهرس */
+    const prefs = REG_DEV[dev] || [];
+    const noCode = prefs.length && Array.isArray(reg)
+      ? [...new Set(reg.filter((b) => {
+          const dv = b.devices || [];
+          if (!dv.some((x) => prefs.some((p) => String(x).startsWith(p)))) return false;
+          const names = [b.name_en, b.name_ar, ...(b.aliases || [])].filter(Boolean);
+          return !names.some((n) => bset.some((ib) => sameBrand(ib, n)));
+        }).map((b) => b.name_ar || b.name_en).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"))
+        .filter((n, i, arr) => arr.findIndex((m) => sameBrand(m, n)) === i)
+      : [];
+    let noneOpen = false;
     const draw = () => {
       const q = input.value.trim();
       const qn = norm(q);
       const hits = q ? bset.filter((b) => norm(b).includes(qn)) : bset;
       list.replaceChildren();
       list.append(el("div", { class: "tree-count" }, arNum(rows.length) + " كود في " + arNum(bset.length) + " ماركة"));
-      if (!hits.length) { list.append(emptyState("مفيش ماركة بالكلمة دي.")); return; }
-      hits.forEach((b) => list.append(brandRow(b, dev, rows.filter((r) => (String(r.brand || "").trim() || "غير محدد") === b).length)));
+      if (hits.length) hits.forEach((b) => list.append(brandRow(b, dev, rows.filter((r) => (String(r.brand || "").trim() || "غير محدد") === b).length)));
+      else if (!q) list.append(emptyState("مفيش ماركة بالكلمة دي."));
+      if (!noCode.length) { if (!hits.length && q) list.append(emptyState("مفيش ماركة بالكلمة دي.")); return; }
+      if (q) {
+        const nh = noCode.filter((b) => norm(b).includes(qn));
+        if (nh.length) {
+          list.append(el("div", { class: "tree-count", style: "margin-top:10px" }, "لسه مفيش لها أكواد: " + arNum(nh.length)));
+          nh.slice(0, 60).forEach((b) => list.append(brandNoneRow(b, dev)));
+        }
+        return;
+      }
+      const host = el("div", { hidden: !noneOpen });
+      noCode.forEach((b) => host.append(brandNoneRow(b, dev)));
+      const tog = el("button", { class: "ds-card tap block", style: "width:100%;text-align:center;margin:12px 0 8px;font-weight:600",
+        onclick: () => { noneOpen = !noneOpen; host.hidden = !noneOpen; tog.textContent = (noneOpen ? "إخفاء" : "عرض") + " ماركات لسه مفيش لها أكواد (" + arNum(noCode.length) + ")"; } },
+        "عرض ماركات لسه مفيش لها أكواد (" + arNum(noCode.length) + ")");
+      list.append(tog, host);
     };
     input.addEventListener("input", draw);
     page.replaceChildren(
