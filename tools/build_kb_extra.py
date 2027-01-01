@@ -360,3 +360,27 @@ json.dump({"v": 1, "families": fams}, open(os.path.join(ROOT, "seed/diag/kb_sens
           ensure_ascii=False, separators=(",", ":"))
 written.append(("seed/diag/kb_sensors.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_sensors.json"))))
 print("kb_sensors.json: %d عائلة" % len(fams))
+
+# ---------- مجموعات الموديلات (modelGroup): عرض وتنقّل بس، ممنوع تسريب قيمة ----------
+mg = k.get("modelGroup") or {}
+groups = mg.get("groups") or []
+gout = []
+for g in groups:
+    ms = [str(m).strip() for m in (g.get("models") or []) if str(m).strip()]
+    if len(ms) < 2:
+        continue
+    gout.append({
+        "id": g.get("group_id") or "",
+        "type": g.get("group_type") or "",
+        "share": bool(g.get("value_sharing")),
+        "brand": g.get("brand") or "",
+        "models": ms,
+        "basis": g.get("basis_ar") or "",
+        "note": g.get("note_ar") or "",
+    })
+json.dump({"v": 1, "rule_ar": mg.get("display_rule_ar") or "",
+           "title_ar": "موديلات اتذكرت في نفس الدليل",
+           "groups": gout},
+          open(os.path.join(ROOT, "seed/diag/kb_groups.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+print("kb_groups.json:", len(gout), "مجموعة")

@@ -1,31 +1,31 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=431";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=431";
-import { renderInventory } from "./inventory.js?v=431";
-import { renderCustomers, renderCustomer } from "./crm.js?v=431";
-import { renderSyncSettings } from "./sync.js?v=431";
-import { renderAudit } from "./audit.js?v=431";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=431";
-import { renderSettings } from "./settings.js?v=431";
-import { renderInvoices, renderInvoice } from "./money.js?v=431";
-import { renderTeam as renderTeamScreen } from "./team.js?v=431";
-import { renderCustody, renderTechCustody } from "./custody.js?v=431";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=431";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=431";
-import { renderRefrig, renderBoards } from "./eref.js?v=431";
-import { renderQuality } from "./quality.js?v=431";
-import { renderTraining } from "./training.js?v=431";
-import { renderCompressors } from "./compressors.js?v=431";
-import { renderRefs } from "./refs.js?v=431";
-import { renderTechGuide } from "./techguide.js?v=431";
-import { offlineRow } from "./offline.js?v=431";
-import { renderDiagTree } from "./tree.js?v=431";
-import { renderDiagFaults } from "./faults.js?v=431";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=431";
-import { renderAHT } from "./aht.js?v=431";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=431";
-import { importSheetBookings } from "./store.js?v=431";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=432";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=432";
+import { renderInventory } from "./inventory.js?v=432";
+import { renderCustomers, renderCustomer } from "./crm.js?v=432";
+import { renderSyncSettings } from "./sync.js?v=432";
+import { renderAudit } from "./audit.js?v=432";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=432";
+import { renderSettings } from "./settings.js?v=432";
+import { renderInvoices, renderInvoice } from "./money.js?v=432";
+import { renderTeam as renderTeamScreen } from "./team.js?v=432";
+import { renderCustody, renderTechCustody } from "./custody.js?v=432";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=432";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=432";
+import { renderRefrig, renderBoards } from "./eref.js?v=432";
+import { renderQuality } from "./quality.js?v=432";
+import { renderTraining } from "./training.js?v=432";
+import { renderCompressors } from "./compressors.js?v=432";
+import { renderRefs } from "./refs.js?v=432";
+import { renderTechGuide } from "./techguide.js?v=432";
+import { offlineRow } from "./offline.js?v=432";
+import { renderDiagTree } from "./tree.js?v=432";
+import { renderDiagFaults } from "./faults.js?v=432";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=432";
+import { renderAHT } from "./aht.js?v=432";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=432";
+import { importSheetBookings } from "./store.js?v=432";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=431";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=432";
 
 const root = $("#root");
 let ME = null;
@@ -755,5 +755,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=431").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=432").catch(() => {}));
 }
