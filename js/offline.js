@@ -1,12 +1,12 @@
 /* المكتبة أوفلاين: حالة واحدة في أي لحظة (مش متنزّلة / بتنزّل / جاهزة) + تنزيل صريح بالحجم. */
-import { el, arNum, toast, openSheet } from "./ui.js?v=504";
+import { el, arNum, toast, openSheet } from "./ui.js?v=505";
 
 const CACHE = "ec-lib-v2";
 /* مسار مجلد البيانات — في النسخة الأساسية ./seed/ وفي المعاينة ../seed/ (الملف بيتعدل وقت النشر) */
-const SEED_DIR = "./seed/";
-/* مسارات الملفات جوه الفهرس مكتوبة "./seed/x" — بنحوّلها لنفس مجلد البيانات الفعلي */
-const MAN_PREFIX = "." + "/seed/"; /* بادئة المسارات جوه الفهرس — ثابتة في النسختين */
-const fileUrl = (p) => { const s = String(p || ""); return s.indexOf(MAN_PREFIX) === 0 ? SEED_DIR + s.slice(MAN_PREFIX.length) : s; };
+const APP_ROOT = "./";
+const SEED_DIR = APP_ROOT + "seed/";
+/* مسارات الفهرس مكتوبة بالنسبة لجذر التطبيق (./seed/x و ./vendor/ocr/x) — بنحوّلها لجذر النسخة الفعلي */
+const fileUrl = (p) => { const s = String(p || ""); return s.indexOf("./") === 0 ? APP_ROOT + s.slice(2) : s; };
 let MAN = null;
 
 export async function loadManifest() {
