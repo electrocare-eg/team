@@ -1,0 +1,202 @@
+{
+ "generated_at": "2027-01-01T09:59:54+02:00",
+ "totals": {
+  "generated_at": "2027-01-01T09:59:54+02:00",
+  "models_total": 1195,
+  "models_exact": 733,
+  "models_family": 127,
+  "models_unresolved_doc_level": 194,
+  "component_models_catalog": 141,
+  "models_with_official": 640,
+  "models_with_part_numbers": 5,
+  "specs": 18212,
+  "official": 12821,
+  "partial": 2667,
+  "needs_verification": 2724,
+  "missing_slots": 10324,
+  "part_number_records": 108,
+  "distinct_part_numbers": 5,
+  "part_numbers_distributor_records": 1391,
+  "part_numbers_distributor_distinct": 1090,
+  "fault_codes": 142,
+  "test_protocols": 12,
+  "component_reference": 62,
+  "documents_open": 383,
+  "documents_closed": 1003,
+  "models_incomplete_extraction": 74,
+  "rows_rejected_no_source": 4743
+ },
+ "brands": [
+  {
+   "brand": "LG",
+   "brand_ar": "إل جي",
+   "file": "brand_LG.json",
+   "models": 153,
+   "models_all": 237,
+   "official": 4939,
+   "coverage_pct": 86.3
+  },
+  {
+   "brand": "ELECTROLUX",
+   "brand_ar": "إلكترولوكس",
+   "file": "brand_ELECTROLUX.json",
+   "models": 53,
+   "models_all": 273,
+   "official": 2618,
+   "coverage_pct": 98.1
+  },
+  {
+   "brand": "SAMSUNG",
+   "brand_ar": "سامسونج",
+   "file": "brand_SAMSUNG.json",
+   "models": 51,
+   "models_all": 69,
+   "official": 2367,
+   "coverage_pct": 60.8
+  },
+  {
+   "brand": "FRIGIDAIRE",
+   "brand_ar": "فريجيدير",
+   "file": "brand_FRIGIDAIRE.json",
+   "models": 413,
+   "models_all": 443,
+   "official": 2744,
+   "coverage_pct": 100.0
+  },
+  {
+   "brand": "WHIRLPOOL",
+   "brand_ar": "ويرلبول",
+   "file": "brand_WHIRLPOOL.json",
+   "models": 6,
+   "models_all": 83,
+   "official": 26,
+   "coverage_pct": 16.7
+  },
+  {
+   "brand": "BEKO",
+   "brand_ar": "بيكو",
+   "file": "brand_BEKO.json",
+   "models": 11,
+   "models_all": 13,
+   "official": 69,
+   "coverage_pct": 36.4
+  },
+  {
+   "brand": "DAEWOO",
+   "brand_ar": "دايو",
+   "file": "brand_DAEWOO.json",
+   "models": 13,
+   "models_all": 17,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "BOSCH",
+   "brand_ar": "بوش",
+   "file": "brand_BOSCH.json",
+   "models": 6,
+   "models_all": 9,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "MIDEA",
+   "brand_ar": "ميديا",
+   "file": "brand_MIDEA.json",
+   "models": 4,
+   "models_all": 11,
+   "official": 48,
+   "coverage_pct": 100.0
+  },
+  {
+   "brand": "VESTEL",
+   "brand_ar": "فيستل",
+   "file": "brand_VESTEL.json",
+   "models": 2,
+   "models_all": 2,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "ARISTON",
+   "brand_ar": "أريستون",
+   "file": "brand_ARISTON.json",
+   "models": 7,
+   "models_all": 10,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "UNKNOWN",
+   "brand_ar": "غير معروف",
+   "file": "brand_UNKNOWN.json",
+   "models": 2,
+   "models_all": 3,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "MAYTAG",
+   "brand_ar": "مايتاج",
+   "file": "brand_MAYTAG.json",
+   "models": 2,
+   "models_all": 4,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "HAIER",
+   "brand_ar": "هاير",
+   "file": "brand_HAIER.json",
+   "models": 2,
+   "models_all": 2,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "OTHER",
+   "brand_ar": "أخرى",
+   "file": "brand_OTHER.json",
+   "models": 0,
+   "models_all": 6,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "INDESIT",
+   "brand_ar": "إنديزيت",
+   "file": "brand_INDESIT.json",
+   "models": 2,
+   "models_all": 2,
+   "official": 8,
+   "coverage_pct": 100.0
+  },
+  {
+   "brand": "TORNADO",
+   "brand_ar": "تورنيدو",
+   "file": "brand_TORNADO.json",
+   "models": 6,
+   "models_all": 9,
+   "official": 2,
+   "coverage_pct": 16.7
+  },
+  {
+   "brand": "BOSCH/SIEMENS",
+   "brand_ar": "بوش/سيمنز",
+   "file": "brand_BOSCH_SIEMENS.json",
+   "models": 0,
+   "models_all": 1,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "COOKING",
+   "brand_ar": "أجهزة طهي",
+   "file": "brand_COOKING.json",
+   "models": 0,
+   "models_all": 1,
+   "official": 0,
+   "coverage_pct": 0.0
+  }
+ ]
+}

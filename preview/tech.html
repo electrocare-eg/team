@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموسوعة الفنية — إلكتروكير</title>
+<style>
+  :root{
+    --bg:#0f1216; --card:#171b21; --card2:#1e242c; --line:#2a323c;
+    --txt:#e8edf3; --dim:#9aa7b6; --acc:#2f80ed;
+    --official:#1f9d55; --maker:#0e7c86; --partial:#b7791f; --nv:#c05621; --none:#5a6672;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:15px;line-height:1.55}
+  header{position:sticky;top:0;z-index:20;background:#12161b;border-bottom:1px solid var(--line);
+         padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0;font-weight:600}
+  header .sub{color:var(--dim);font-size:12px}
+  input[type=search]{flex:1;min-width:180px;background:var(--card2);border:1px solid var(--line);
+        color:var(--txt);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit}
+  .wrap{padding:14px;max-width:1100px;margin:0 auto}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+        cursor:pointer;font-size:13px;white-space:nowrap}
+  .chip.active{background:var(--acc);border-color:var(--acc);color:#fff}
+  .chip small{color:var(--dim);font-size:11px}
+  .chip.active small{color:#dfe9f7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer}
+  .mcard:hover{border-color:var(--acc)}
+  .mcard .code{font-weight:600;font-size:14px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+  .mcard .meta{color:var(--dim);font-size:12px;margin-top:3px}
+  .badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .b{font-size:11px;border-radius:6px;padding:2px 7px;border:1px solid transparent}
+  .b.official{background:rgba(31,157,85,.16);color:#5fd68f;border-color:rgba(31,157,85,.4)}
+  .b.maker{background:rgba(14,124,134,.16);color:#5ecdd6;border-color:rgba(14,124,134,.4)}
+  .b.partial{background:rgba(183,121,31,.16);color:#e5b567;border-color:rgba(183,121,31,.4)}
+  .b.nv{background:rgba(192,86,33,.16);color:#f0a071;border-color:rgba(192,86,33,.4)}
+  .b.dist{background:rgba(124,58,237,.16);color:#c4a5f7;border-color:rgba(124,58,237,.45);
+          border-style:dashed}
+  .b.inc{background:rgba(214,158,46,.16);color:#f0c674;border-color:rgba(214,158,46,.5);border-style:dashed}
+  .b.none{background:rgba(90,102,114,.18);color:#a8b4c0;border-color:rgba(90,102,114,.45)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .panel h2{font-size:15px;margin:0 0 10px;font-weight:600}
+  .panel h3{font-size:13px;margin:14px 0 6px;color:var(--dim);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:12px}
+  td.v{direction:ltr;text-align:right;unicode-bidi:plaintext;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+  .src{font-size:11px;color:var(--acc);text-decoration:none;direction:ltr;display:inline-block}
+  .srcline{color:var(--dim);font-size:11px}
+  .empty{color:var(--none);font-size:13px;padding:8px 0}
+  .back{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:9px;
+        padding:6px 12px;cursor:pointer;font-family:inherit;font-size:13px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-top:8px}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+  .kpi div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .kpi b{display:block;font-size:18px}
+  .kpi span{font-size:11.5px;color:var(--dim)}
+  .sps{display:flex;flex-direction:column;gap:7px}
+  .sp{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .sp-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .sp-top .val{direction:ltr;unicode-bidi:plaintext;font-family:ui-monospace,Consolas,monospace;
+               font-size:15px;font-weight:600;color:#fff}
+  .sp-top .volt{direction:ltr;font-size:12px;color:var(--dim);font-family:ui-monospace,Consolas,monospace}
+  .sp-sent{font-size:12.5px;color:#c8d2dd;margin-top:5px;line-height:1.45;direction:ltr;text-align:left;unicode-bidi:plaintext}
+  .sp-foot{font-size:11px;color:var(--dim);margin-top:6px}
+  .sp-foot .note{color:#b7791f;margin-top:3px}
+  .warn{background:rgba(192,86,33,.12);border:1px solid rgba(192,86,33,.35);border-radius:10px;
+        padding:9px 11px;font-size:12.5px;color:#f0b08a;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>الموسوعة الفنية — موديل بموديل</h1>
+    <div class="sub">كل معلومة مربوطة بوثيقتها ورقم صفحتها · الناقص يبان</div>
+  </div>
+  <input id="q" type="search" placeholder="اكتب كود موديل أو ماركة… مثال: RF28 أو LG أو WFO-1061">
+</header>
+<div class="wrap">
+  <div class="kpi" id="kpi"></div>
+  <div class="chips" id="brands"></div>
+  <div id="view"></div>
+</div>
+<script>
+const REL={official:"موثقة رسميًا",component_maker:"من مصنع المكوّن",partial:"جزئية",
+           needs_verification:"تحتاج تحققًا",distributor_indicator:"مؤشر موزع — غير مؤكد",unavailable:"غير متاحة"};
+const RELCLS={official:"official",component_maker:"maker",partial:"partial",
+              needs_verification:"nv",distributor_indicator:"dist",unavailable:"none"};
+let IDX=null, CACHE={}, CURBRAND=null, CURMODEL=null;
+const el=s=>document.querySelector(s);
+const esc=s=>(s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function badge(rel,n){return `<span class="b ${RELCLS[rel]||'none'}">${REL[rel]||rel}${n?` · ${n}`:''}</span>`}
+
+async function loadBrand(b){
+  if(CACHE[b]) return CACHE[b];
+  const meta=IDX.brands.find(x=>x.brand===b);
+  const r=await fetch("app/"+meta.file); CACHE[b]=await r.json(); return CACHE[b];
+}
+
+function renderKpi(t){
+  el("#kpi").innerHTML=[
+    ["موديلات مسجّلة",t.models_total],["موديل بكود محدد",t.models_exact],
+    ["فيها مكوّن موثق رسميًا",t.models_with_official],
+    ["معلومات مسجّلة",t.specs],["موثقة رسميًا",t.official],
+    ["تحتاج تحققًا",t.needs_verification],["خانات ناقصة",t.missing_slots]
+  ].map(([k,v])=>`<div><b>${v.toLocaleString("en-US")}</b><span>${k}</span></div>`).join("");
+}
+
+function renderBrands(){
+  el("#brands").innerHTML=IDX.brands.map(b=>
+    `<div class="chip ${CURBRAND===b.brand?'active':''}" data-b="${esc(b.brand)}">
+       ${esc(b.brand_ar||b.brand)} <small>${b.models}</small></div>`).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{CURBRAND=c.dataset.b;CURMODEL=null;renderBrands();renderList();});
+}
+
+async function renderList(){
+  if(!CURBRAND){el("#view").innerHTML=`<div class="panel"><div class="empty">اختر ماركة من فوق.</div></div>`;return;}
+  const d=await loadBrand(CURBRAND);
+  const q=el("#q").value.trim().toLowerCase();
+  let ms=d.models.slice();
+  if(q) ms=ms.filter(m=>m.code.toLowerCase().includes(q));
+  const rank={exact:0,family:1,unresolved:2};
+  ms.sort((a,b)=>(rank[a.kind]-rank[b.kind])||(b.counts.official-a.counts.official)||(b.counts.specs-a.counts.specs));
+  const main=ms.filter(m=>m.kind!=="unresolved");
+  const docl=ms.filter(m=>m.kind==="unresolved");
+  const card=m=>{
+    const label=m.kind==="unresolved"?m.code.replace(/^\(وثيقة\)\s*/,""):m.code;
+    return `<div class="mcard" data-c="${esc(m.code)}">
+        <div class="code">${esc(label.slice(0,60))}</div>
+        <div class="meta">${esc(m.category)} · ${m.counts.specs} معلومة · ${m.counts.components_documented} مكوّن · ${m.counts.docs} وثيقة${m.kind==="unresolved"?' · <span style="color:#b7791f">مستوى وثيقة</span>':''}</div>
+        <div class="badges">
+          ${m.counts.official?badge("official",m.counts.official):""}
+          ${m.counts.partial?badge("partial",m.counts.partial):""}
+          ${m.counts.needs_verification?badge("needs_verification",m.counts.needs_verification):""}
+          ${m.extraction_incomplete?`<span class="b inc">موثق جزئيًا — استخراج غير مكتمل</span>`:""}
+          ${m.counts.part_numbers?`<span class="b official">أرقام قطع رسمية ${m.counts.part_numbers}</span>`:""}
+          ${m.counts.part_numbers_distributor?`<span class="b dist">مؤشر موزع ${m.counts.part_numbers_distributor}</span>`:""}
+          ${(!m.counts.part_numbers&&!m.counts.part_numbers_distributor)?`<span class="b none">أرقام القطع غير متاحة</span>`:""}
+        </div></div>`;
+  };
+  el("#view").innerHTML=`<div class="panel">
+    <h2>${esc(d.brand_ar||d.brand)} — ${main.length} موديل${docl.length?` + ${docl.length} وثيقة على مستوى عائلة`:""}</h2>
+    <div class="legend">${Object.keys(REL).map(k=>badge(k)).join("")}</div>
+    ${d.coverage&&d.coverage.docs_incomplete_extraction?`<div class="warn" style="margin-top:10px">${d.coverage.docs_incomplete_extraction} وثيقة لهذه الماركة معروفة بأنها <b>ناقصة استخراج</b> (مقفولة بأداة تحقق قديمة). الموديلات المتأثرة معلّمة «موثق جزئيًا».</div>`:""}
+    <div class="grid" style="margin-top:12px">
+      ${main.slice(0,400).map(card).join("")||`<div class="empty">مفيش نتائج.</div>`}
+    </div>
+    ${main.length>400?`<div class="srcline" style="margin-top:8px">معروض أول 400 — ضيّق البحث.</div>`:""}
+  </div>
+  ${docl.length?`<details class="panel"><summary style="cursor:pointer;font-weight:600">وثائق تغطي عائلات موديلات كاملة — ${docl.length} (مش موديل محدد، بياناتها لا تنسب لموديل)</summary>
+    <div class="grid" style="margin-top:12px">${docl.map(card).join("")}</div></details>`:""}`;
+  document.querySelectorAll(".mcard").forEach(c=>c.onclick=()=>{CURMODEL=c.dataset.c;location.hash=CURBRAND+"/"+CURMODEL;renderModel();});
+}
+
+const SRC_AR={document_title:"من عنوان الوثيقة",model_pattern:"من نمط كود الموديل",doc_vote:"ترجيح الوثائق",parts_catalog:"من كتالوج القطع",unresolved:"غير محدد"};
+const srcAr=s=>SRC_AR[String(s||"").toLowerCase()]||"غير محدد";
+async function renderModel(){
+  const d=await loadBrand(CURBRAND);
+  const m=d.models.find(x=>x.code===CURMODEL);
+  if(!m) return;
+  const comps=m.components.filter(c=>c.specs&&c.specs.length).map(c=>{
+    const rows=c.specs.map(sp=>`<div class="sp">
+      <div class="sp-top"><span class="val">${esc(sp.value)}</span>
+        ${sp.voltage?`<span class="volt">${esc(sp.voltage)}</span>`:""}
+        ${badge(sp.reliability)}</div>
+      <div class="sp-sent">${esc(sp.sentence||"")}</div>
+      <div class="sp-foot">صفحة <b>${esc(sp.page)}</b>
+        · <a class="src" href="${esc(sp.url)}" target="_blank" rel="noopener">${esc((sp.document_title||"").split("/").pop().slice(0,40))}</a>
+        ${sp.source_note?`<div class="note">${esc(sp.source_note)}</div>`:""}</div>
+    </div>`).join("");
+    return `<h3>${esc(c.label)} <span class="srcline">(${esc(c.raw)}${c.sensor?" · "+esc(c.sensor):""})</span></h3>
+      <div class="sps">${rows}</div>`;
+  }).join("");
+  const pgroup={};
+  (m.parts||[]).forEach(p=>{const k=p.component||"غير مصنف";(pgroup[k]=pgroup[k]||[]).push(p)});
+  const parts=Object.keys(pgroup).length?Object.keys(pgroup).map(k=>`
+      <h3>${esc(k)} <span class="srcline">(${pgroup[k].length} رقم)</span></h3>
+      <div class="sps">${pgroup[k].map(p=>`<div class="sp">
+        <div class="sp-top"><span class="val">${esc(p.part_number)}</span>
+          <span class="volt">${esc(p.page||"")}</span>${badge(p.reliability)}</div>
+        <div class="sp-sent">${esc(p.desc||"")}</div>
+        <div class="sp-foot"><a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">كتالوج القطع</a></div>
+      </div>`).join("")}</div>`).join("")
+    :`<div class="warn">أرقام القطع: <b>مصدر رسمي غير متاح</b> — مفيش كتالوج قطع صادر عن الصانع اتعالج لهذا الموديل. أي أرقام من موزع بتظهر منفصلة وموسومة «مؤشر موزع».</div>`;
+  const fcs=m.fault_codes.length?`<table><thead><tr><th>الكود</th><th>المعنى</th><th>الخروج/الإصلاح</th><th>الموثوقية</th></tr></thead><tbody>
+      ${m.fault_codes.map(f=>`<tr><td class="v">${esc(f.code)}</td><td>${esc(f.meaning_ar)}</td>
+      <td>${esc((f.how_to_exit||"").slice(0,220))}</td><td>${badge(f.reliability)}</td></tr>`).join("")}</tbody></table>`
+      :`<div class="empty">مفيش أكواد أعطال موثقة لهذا الموديل.</div>`;
+  el("#view").innerHTML=`<div class="panel">
+    <button class="back" id="back">← رجوع</button>
+    <h2 style="margin-top:10px;direction:ltr;text-align:right;unicode-bidi:plaintext">${esc(m.code)}</h2>
+    <div class="meta srcline">${esc(m.category)} · ${m.kind==="exact"?"موديل محدد":m.kind==="family"?"عائلة/سلسلة":"مستوى وثيقة"} · مصدر التصنيف: ${srcAr(m.category_source)}</div>
+    <div class="badges" style="margin:8px 0 4px">
+      ${m.counts.official?badge("official",m.counts.official):""}
+      ${m.counts.partial?badge("partial",m.counts.partial):""}
+      ${m.counts.needs_verification?badge("needs_verification",m.counts.needs_verification):""}
+    </div>
+    ${m.extraction_incomplete?`<div class="warn"><b>موثق جزئيًا — استخراج غير مكتمل.</b> القيم اللي تحت متحققة، بس فيه قيم تانية في نفس الوثائق مش مستخرجة (وثائق اتقفلت بأداة تحقق قديمة ماكانتش بتفهم kΩ): ${esc((m.gap_docs||[]).join(" · "))}</div>`:""}
+    ${m.missing.length?`<div class="warn">مكوّنات متوقعة ولسه غير متاحة لهذا الموديل: ${esc(m.missing.join(" · "))}</div>`:""}
+    ${comps||`<div class="empty">مفيش قيم أو قياسات موثقة لهذا الموديل — شوف أرقام القطع تحت.</div>`}
+    <h3 style="margin-top:18px">أرقام القطع (${(m.parts||[]).length})</h3>${parts}
+    <h3>أكواد الأعطال</h3>${fcs}
+  </div>`;
+  el("#back").onclick=()=>{CURMODEL=null;location.hash=CURBRAND;renderList();};
+}
+
+el("#q").addEventListener("input",()=>{ if(CURMODEL){CURMODEL=null;} renderList(); });
+(async()=>{
+  IDX=await (await fetch("app/index.json")).json();
+  renderKpi(IDX.totals);
+  const h=decodeURIComponent(location.hash.replace("#","")).split("/");
+  CURBRAND=(h[0]&&IDX.brands.some(b=>b.brand===h[0]))?h[0]:(IDX.brands[0]?.brand||null);
+  renderBrands();
+  if(h[1]){CURMODEL=h[1];await renderModel();}else{renderList();}
+})();
+</script>
+</body>
+</html>

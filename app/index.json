@@ -1,1 +1,202 @@
-{"generated_at":"2027-01-01T09:02:23+02:00","totals":{"generated_at":"2027-01-01T09:02:23+02:00","models_total":1266,"models_exact":823,"models_family":139,"models_unresolved_doc_level":163,"component_models_catalog":141,"models_with_official":133,"models_with_part_numbers":12,"specs":20907,"official":4497,"partial":5038,"needs_verification":11372,"missing_slots":10425,"part_number_records":1502,"distinct_part_numbers":1098,"fault_codes":142,"test_protocols":12,"component_reference":62,"documents_open":583,"documents_closed":1003,"rows_rejected_no_source":2549},"brands":[{"brand":"AMANA","brand_ar":"أمانا","file":"brand_AMANA.json","models":1,"models_all":1,"official":0,"coverage_pct":0.0},{"brand":"ARISTON","brand_ar":"أريستون","file":"brand_ARISTON.json","models":7,"models_all":10,"official":0,"coverage_pct":0.0},{"brand":"BEKO","brand_ar":"بيكو","file":"brand_BEKO.json","models":11,"models_all":13,"official":67,"coverage_pct":36.4},{"brand":"BOSCH","brand_ar":"بوش","file":"brand_BOSCH.json","models":8,"models_all":17,"official":0,"coverage_pct":0.0},{"brand":"BOSCH/SIEMENS","brand_ar":"بوش/سيمنز","file":"brand_BOSCH_SIEMENS.json","models":0,"models_all":1,"official":0,"coverage_pct":0.0},{"brand":"COOKING","brand_ar":"أجهزة طهي","file":"brand_COOKING.json","models":0,"models_all":1,"official":0,"coverage_pct":0.0},{"brand":"CRYSTAL","brand_ar":"كريستال","file":"brand_CRYSTAL.json","models":2,"models_all":2,"official":0,"coverage_pct":0},{"brand":"DAEWOO","brand_ar":"دايو","file":"brand_DAEWOO.json","models":13,"models_all":17,"official":0,"coverage_pct":0.0},{"brand":"ELECTROLUX","brand_ar":"إلكترولوكس","file":"brand_ELECTROLUX.json","models":55,"models_all":273,"official":1097,"coverage_pct":90.9},{"brand":"FRIGIDAIRE","brand_ar":"فريجيدير","file":"brand_FRIGIDAIRE.json","models":413,"models_all":442,"official":0,"coverage_pct":0.0},{"brand":"HAIER","brand_ar":"هاير","file":"brand_HAIER.json","models":3,"models_all":3,"official":0,"coverage_pct":0.0},{"brand":"INDESIT","brand_ar":"إنديزيت","file":"brand_INDESIT.json","models":2,"models_all":2,"official":5,"coverage_pct":50.0},{"brand":"LG","brand_ar":"إل جي","file":"brand_LG.json","models":219,"models_all":295,"official":1000,"coverage_pct":15.5},{"brand":"MAYTAG","brand_ar":"مايتاج","file":"brand_MAYTAG.json","models":4,"models_all":16,"official":0,"coverage_pct":0.0},{"brand":"MIDEA","brand_ar":"ميديا","file":"brand_MIDEA.json","models":4,"models_all":10,"official":35,"coverage_pct":100.0},{"brand":"OTHER","brand_ar":"أخرى","file":"brand_OTHER.json","models":0,"models_all":1,"official":0,"coverage_pct":0.0},{"brand":"SAMSUNG","brand_ar":"سامسونج","file":"brand_SAMSUNG.json","models":67,"models_all":85,"official":2266,"coverage_pct":47.8},{"brand":"TORNADO","brand_ar":"تورنيدو","file":"brand_TORNADO.json","models":6,"models_all":9,"official":2,"coverage_pct":16.7},{"brand":"UNKNOWN","brand_ar":"غير معروف","file":"brand_UNKNOWN.json","models":2,"models_all":3,"official":0,"coverage_pct":0.0},{"brand":"VESTEL","brand_ar":"فيستل","file":"brand_VESTEL.json","models":2,"models_all":2,"official":0,"coverage_pct":0.0},{"brand":"WHIRLPOOL","brand_ar":"ويرلبول","file":"brand_WHIRLPOOL.json","models":6,"models_all":63,"official":25,"coverage_pct":16.7}]}
+{
+ "generated_at": "2027-01-01T09:59:54+02:00",
+ "totals": {
+  "generated_at": "2027-01-01T09:59:54+02:00",
+  "models_total": 1195,
+  "models_exact": 733,
+  "models_family": 127,
+  "models_unresolved_doc_level": 194,
+  "component_models_catalog": 141,
+  "models_with_official": 640,
+  "models_with_part_numbers": 5,
+  "specs": 18212,
+  "official": 12821,
+  "partial": 2667,
+  "needs_verification": 2724,
+  "missing_slots": 10324,
+  "part_number_records": 108,
+  "distinct_part_numbers": 5,
+  "part_numbers_distributor_records": 1391,
+  "part_numbers_distributor_distinct": 1090,
+  "fault_codes": 142,
+  "test_protocols": 12,
+  "component_reference": 62,
+  "documents_open": 383,
+  "documents_closed": 1003,
+  "models_incomplete_extraction": 74,
+  "rows_rejected_no_source": 4743
+ },
+ "brands": [
+  {
+   "brand": "LG",
+   "brand_ar": "إل جي",
+   "file": "brand_LG.json",
+   "models": 153,
+   "models_all": 237,
+   "official": 4939,
+   "coverage_pct": 86.3
+  },
+  {
+   "brand": "ELECTROLUX",
+   "brand_ar": "إلكترولوكس",
+   "file": "brand_ELECTROLUX.json",
+   "models": 53,
+   "models_all": 273,
+   "official": 2618,
+   "coverage_pct": 98.1
+  },
+  {
+   "brand": "SAMSUNG",
+   "brand_ar": "سامسونج",
+   "file": "brand_SAMSUNG.json",
+   "models": 51,
+   "models_all": 69,
+   "official": 2367,
+   "coverage_pct": 60.8
+  },
+  {
+   "brand": "FRIGIDAIRE",
+   "brand_ar": "فريجيدير",
+   "file": "brand_FRIGIDAIRE.json",
+   "models": 413,
+   "models_all": 443,
+   "official": 2744,
+   "coverage_pct": 100.0
+  },
+  {
+   "brand": "WHIRLPOOL",
+   "brand_ar": "ويرلبول",
+   "file": "brand_WHIRLPOOL.json",
+   "models": 6,
+   "models_all": 83,
+   "official": 26,
+   "coverage_pct": 16.7
+  },
+  {
+   "brand": "BEKO",
+   "brand_ar": "بيكو",
+   "file": "brand_BEKO.json",
+   "models": 11,
+   "models_all": 13,
+   "official": 69,
+   "coverage_pct": 36.4
+  },
+  {
+   "brand": "DAEWOO",
+   "brand_ar": "دايو",
+   "file": "brand_DAEWOO.json",
+   "models": 13,
+   "models_all": 17,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "BOSCH",
+   "brand_ar": "بوش",
+   "file": "brand_BOSCH.json",
+   "models": 6,
+   "models_all": 9,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "MIDEA",
+   "brand_ar": "ميديا",
+   "file": "brand_MIDEA.json",
+   "models": 4,
+   "models_all": 11,
+   "official": 48,
+   "coverage_pct": 100.0
+  },
+  {
+   "brand": "VESTEL",
+   "brand_ar": "فيستل",
+   "file": "brand_VESTEL.json",
+   "models": 2,
+   "models_all": 2,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "ARISTON",
+   "brand_ar": "أريستون",
+   "file": "brand_ARISTON.json",
+   "models": 7,
+   "models_all": 10,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "UNKNOWN",
+   "brand_ar": "غير معروف",
+   "file": "brand_UNKNOWN.json",
+   "models": 2,
+   "models_all": 3,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "MAYTAG",
+   "brand_ar": "مايتاج",
+   "file": "brand_MAYTAG.json",
+   "models": 2,
+   "models_all": 4,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "HAIER",
+   "brand_ar": "هاير",
+   "file": "brand_HAIER.json",
+   "models": 2,
+   "models_all": 2,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "OTHER",
+   "brand_ar": "أخرى",
+   "file": "brand_OTHER.json",
+   "models": 0,
+   "models_all": 6,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "INDESIT",
+   "brand_ar": "إنديزيت",
+   "file": "brand_INDESIT.json",
+   "models": 2,
+   "models_all": 2,
+   "official": 8,
+   "coverage_pct": 100.0
+  },
+  {
+   "brand": "TORNADO",
+   "brand_ar": "تورنيدو",
+   "file": "brand_TORNADO.json",
+   "models": 6,
+   "models_all": 9,
+   "official": 2,
+   "coverage_pct": 16.7
+  },
+  {
+   "brand": "BOSCH/SIEMENS",
+   "brand_ar": "بوش/سيمنز",
+   "file": "brand_BOSCH_SIEMENS.json",
+   "models": 0,
+   "models_all": 1,
+   "official": 0,
+   "coverage_pct": 0.0
+  },
+  {
+   "brand": "COOKING",
+   "brand_ar": "أجهزة طهي",
+   "file": "brand_COOKING.json",
+   "models": 0,
+   "models_all": 1,
+   "official": 0,
+   "coverage_pct": 0.0
+  }
+ ]
+}

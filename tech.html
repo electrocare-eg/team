@@ -37,6 +37,9 @@
   .b.maker{background:rgba(14,124,134,.16);color:#5ecdd6;border-color:rgba(14,124,134,.4)}
   .b.partial{background:rgba(183,121,31,.16);color:#e5b567;border-color:rgba(183,121,31,.4)}
   .b.nv{background:rgba(192,86,33,.16);color:#f0a071;border-color:rgba(192,86,33,.4)}
+  .b.dist{background:rgba(124,58,237,.16);color:#c4a5f7;border-color:rgba(124,58,237,.45);
+          border-style:dashed}
+  .b.inc{background:rgba(214,158,46,.16);color:#f0c674;border-color:rgba(214,158,46,.5);border-style:dashed}
   .b.none{background:rgba(90,102,114,.18);color:#a8b4c0;border-color:rgba(90,102,114,.45)}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
   .panel h2{font-size:15px;margin:0 0 10px;font-weight:600}
@@ -74,7 +77,6 @@
     <h1>الموسوعة الفنية — موديل بموديل</h1>
     <div class="sub">كل معلومة مربوطة بوثيقتها ورقم صفحتها · الناقص يبان</div>
   </div>
-  <a href="./" class="back" style="text-decoration:none;margin-inline-start:auto">رجوع للتطبيق</a>
   <input id="q" type="search" placeholder="اكتب كود موديل أو ماركة… مثال: RF28 أو LG أو WFO-1061">
 </header>
 <div class="wrap">
@@ -84,9 +86,9 @@
 </div>
 <script>
 const REL={official:"موثقة رسميًا",component_maker:"من مصنع المكوّن",partial:"جزئية",
-           needs_verification:"تحتاج تحققًا",unavailable:"غير متاحة"};
+           needs_verification:"تحتاج تحققًا",distributor_indicator:"مؤشر موزع — غير مؤكد",unavailable:"غير متاحة"};
 const RELCLS={official:"official",component_maker:"maker",partial:"partial",
-              needs_verification:"nv",unavailable:"none"};
+              needs_verification:"nv",distributor_indicator:"dist",unavailable:"none"};
 let IDX=null, CACHE={}, CURBRAND=null, CURMODEL=null;
 const el=s=>document.querySelector(s);
 const esc=s=>(s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -123,7 +125,7 @@ async function renderList(){
   if(q) ms=ms.filter(m=>m.code.toLowerCase().includes(q));
   const rank={exact:0,family:1,unresolved:2};
   ms.sort((a,b)=>(rank[a.kind]-rank[b.kind])||(b.counts.official-a.counts.official)||(b.counts.specs-a.counts.specs));
-  const main=ms.filter(m=>m.kind!=="unresolved" && m.kind!=="junk_code");
+  const main=ms.filter(m=>m.kind!=="unresolved");
   const docl=ms.filter(m=>m.kind==="unresolved");
   const card=m=>{
     const label=m.kind==="unresolved"?m.code.replace(/^\(وثيقة\)\s*/,""):m.code;
@@ -134,12 +136,16 @@ async function renderList(){
           ${m.counts.official?badge("official",m.counts.official):""}
           ${m.counts.partial?badge("partial",m.counts.partial):""}
           ${m.counts.needs_verification?badge("needs_verification",m.counts.needs_verification):""}
-          ${m.counts.part_numbers?`<span class="b maker">أرقام قطع ${m.counts.part_numbers}</span>`:`<span class="b none">أرقام القطع غير متاحة</span>`}
+          ${m.extraction_incomplete?`<span class="b inc">موثق جزئيًا — استخراج غير مكتمل</span>`:""}
+          ${m.counts.part_numbers?`<span class="b official">أرقام قطع رسمية ${m.counts.part_numbers}</span>`:""}
+          ${m.counts.part_numbers_distributor?`<span class="b dist">مؤشر موزع ${m.counts.part_numbers_distributor}</span>`:""}
+          ${(!m.counts.part_numbers&&!m.counts.part_numbers_distributor)?`<span class="b none">أرقام القطع غير متاحة</span>`:""}
         </div></div>`;
   };
   el("#view").innerHTML=`<div class="panel">
     <h2>${esc(d.brand_ar||d.brand)} — ${main.length} موديل${docl.length?` + ${docl.length} وثيقة على مستوى عائلة`:""}</h2>
     <div class="legend">${Object.keys(REL).map(k=>badge(k)).join("")}</div>
+    ${d.coverage&&d.coverage.docs_incomplete_extraction?`<div class="warn" style="margin-top:10px">${d.coverage.docs_incomplete_extraction} وثيقة لهذه الماركة معروفة بأنها <b>ناقصة استخراج</b> (مقفولة بأداة تحقق قديمة). الموديلات المتأثرة معلّمة «موثق جزئيًا».</div>`:""}
     <div class="grid" style="margin-top:12px">
       ${main.slice(0,400).map(card).join("")||`<div class="empty">مفيش نتائج.</div>`}
     </div>
@@ -179,7 +185,7 @@ async function renderModel(){
         <div class="sp-sent">${esc(p.desc||"")}</div>
         <div class="sp-foot"><a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">كتالوج القطع</a></div>
       </div>`).join("")}</div>`).join("")
-    :`<div class="warn">أرقام القطع: غير متاحة — مفيش كتالوج قطع اتعالج لهذا الموديل لحد الآن.</div>`;
+    :`<div class="warn">أرقام القطع: <b>مصدر رسمي غير متاح</b> — مفيش كتالوج قطع صادر عن الصانع اتعالج لهذا الموديل. أي أرقام من موزع بتظهر منفصلة وموسومة «مؤشر موزع».</div>`;
   const fcs=m.fault_codes.length?`<table><thead><tr><th>الكود</th><th>المعنى</th><th>الخروج/الإصلاح</th><th>الموثوقية</th></tr></thead><tbody>
       ${m.fault_codes.map(f=>`<tr><td class="v">${esc(f.code)}</td><td>${esc(f.meaning_ar)}</td>
       <td>${esc((f.how_to_exit||"").slice(0,220))}</td><td>${badge(f.reliability)}</td></tr>`).join("")}</tbody></table>`
@@ -193,6 +199,7 @@ async function renderModel(){
       ${m.counts.partial?badge("partial",m.counts.partial):""}
       ${m.counts.needs_verification?badge("needs_verification",m.counts.needs_verification):""}
     </div>
+    ${m.extraction_incomplete?`<div class="warn"><b>موثق جزئيًا — استخراج غير مكتمل.</b> القيم اللي تحت متحققة، بس فيه قيم تانية في نفس الوثائق مش مستخرجة (وثائق اتقفلت بأداة تحقق قديمة ماكانتش بتفهم kΩ): ${esc((m.gap_docs||[]).join(" · "))}</div>`:""}
     ${m.missing.length?`<div class="warn">مكوّنات متوقعة ولسه غير متاحة لهذا الموديل: ${esc(m.missing.join(" · "))}</div>`:""}
     ${comps||`<div class="empty">مفيش قيم أو قياسات موثقة لهذا الموديل — شوف أرقام القطع تحت.</div>`}
     <h3 style="margin-top:18px">أرقام القطع (${(m.parts||[]).length})</h3>${parts}
