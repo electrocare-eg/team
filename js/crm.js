@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=513";
-import { dayGet, dayDrop, sessionDrop } from "./cache.js?v=513";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill, arError } from "./ui.js?v=513";
-import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=513";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=514";
+import { dayGet, dayDrop, sessionDrop } from "./cache.js?v=514";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill, arError } from "./ui.js?v=514";
+import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=514";
 
 export async function listCustomers(max = 400) {
   return dayGet("customers", async () => {
