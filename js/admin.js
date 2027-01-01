@@ -1,13 +1,13 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast, arError } from "./ui.js?v=489";
-import { importSheetBookings, listBookings } from "./store.js?v=489";
-import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=489";
+import { el, arNum, emptyState, loadingState, toast, arError } from "./ui.js?v=490";
+import { importSheetBookings, listBookings } from "./store.js?v=490";
+import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=490";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("../seed/diagnosis.json?v=489").then((r) => r.json()).catch(() => null),
-    fetch("../seed/parts.json?v=489").then((r) => r.json()).catch(() => null)
+    fetch("../seed/diagnosis.json?v=490").then((r) => r.json()).catch(() => null),
+    fetch("../seed/parts.json?v=490").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];

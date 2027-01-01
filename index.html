@@ -40,6 +40,21 @@ window.addEventListener("unhandledrejection", function () {
   if (b && !document.querySelector("#root").children.length) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">مش قادر أحمّل بيانات الشغل.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>'; }
 });
 </script>
-<script type="module" src="js/boot.js?v=489"></script>
+<script>
+/* حارس التحميل: لو التطبيق ما اشتغلش في 14 ثانية، رسالة عربي + زرار إعادة محاولة بدل الدوران للأبد */
+window.__ecWatchdog = setTimeout(function () {
+  var b = document.getElementById("boot"), r = document.getElementById("root");
+  var empty = !r || r.childNodes.length === 0;
+  var spinning = b && !b.hidden;
+  if (empty || spinning) {
+    var host = (r && r.childNodes.length) ? r : (b || document.body);
+    host.hidden = false;
+    host.innerHTML = '<div style="padding:24px;font:15px Alexandria,sans-serif;line-height:1.8;color:#ffb4b4;text-align:center">' +
+      'التطبيق مش راضي يفتح — يمكن الشبكة ضعيفة.<br>' +
+      '<button onclick="location.reload()" style="margin-top:14px;padding:12px 20px;border-radius:12px;border:0;background:#2ED9C3;color:#04231f;font:600 15px Alexandria,sans-serif">جرّب تاني</button></div>';
+  }
+}, 14000);
+</script>
+<script type="module" src="js/boot.js?v=490"></script>
 </body>
 </html>

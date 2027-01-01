@@ -1,8 +1,8 @@
 /* أول رسم فوري — الشريط والهيكل قبل أي تحميل لـFirebase.
    بيقرا آخر دور معروف من localStorage (نفس مفتاح app.js)، وبعدين يحمّل التطبيق. */
-import { el, loadingState } from "./ui.js?v=489";
-import { navFor } from "./nav.js?v=489";
-import { can } from "./roles.js?v=489";
+import { el, loadingState } from "./ui.js?v=490";
+import { navFor } from "./nav.js?v=490";
+import { can } from "./roles.js?v=490";
 
 const root = document.getElementById("root");
 let cached = null;
@@ -23,5 +23,25 @@ if (root && cached && cached.role) {
   if (boot) boot.hidden = true;
 }
 
+/* مش مسجل دخول؟ شاشة الدخول تظهر فورًا مش بعد ما Firebase يرد */
+if (root && !(cached && cached.role)) {
+  const card = el("div", { class: "login" },
+    el("div", { class: "login-card" },
+      el("div", { class: "logo" }, el("img", { src: "icon-192.png", alt: "" }),
+        el("div", {}, el("h1", {}, "إلكتروكير تيم"), el("div", { class: "tiny", style: "color:#2ED9C3" }, "نظام التشغيل الداخلي"))),
+      el("p", { class: "sub" }, "دخول الموظفين — كل موظف بحسابه."),
+      el("label", {}, "الإيميل"),
+      el("input", { id: "email", type: "email", autocomplete: "username", placeholder: "اكتب إيميلك" }),
+      el("label", {}, "كلمة السر"),
+      el("input", { id: "pass", type: "password", autocomplete: "current-password", placeholder: "••••••••" }),
+      el("div", { id: "loginErr", class: "login-err" }, "بنجهّز الدخول…"),
+      el("button", { class: "btn primary block", id: "loginBtn", disabled: true }, "دخول")
+    ));
+  root.replaceChildren(card);
+  root.hidden = false;
+  const bootEl = document.getElementById("boot");
+  if (bootEl) bootEl.hidden = true;
+}
+
 /* التطبيق نفسه (ومعه Firebase) بيتحمّل بعد ما الشريط ظهر */
-import("./app.js?v=489").catch(() => {});
+import("./app.js?v=490").catch(() => {});
