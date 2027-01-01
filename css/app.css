@@ -374,3 +374,11 @@ body.busy::before{content:"";position:fixed;inset-inline:0;top:0;height:3px;z-in
 .code-group-h{display:flex;align-items:center;justify-content:space-between;width:100%;background:#f2f7f5;border:1px solid #d7e6e1;border-radius:12px;padding:10px 12px;font:inherit;color:#0c5a4f;text-align:right;cursor:pointer}
 .cg-t{font-weight:700;font-size:14px}
 .cg-n{font-size:12px;color:#5b6b6b}
+
+/* أكواد الأعطال — كروت الأجهزة (زي تطبيق الدليل الشامل) */
+.dev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 20px}
+.dev-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 10px;font:inherit;color:inherit;cursor:pointer;min-height:124px}
+.dev-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#E6F6F3}
+.dev-ic svg{width:24px;height:24px;fill:none;stroke:#0c6b5e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dev-t{font-size:14px;font-weight:700;text-align:center;line-height:1.35}
+.dev-n{font-size:12px;color:#7c8b9a}

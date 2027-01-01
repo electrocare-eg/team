@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=506";
-import { norm } from "./chat.js?v=506";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=507";
+import { norm } from "./chat.js?v=507";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=506")
+    PTSP = fetch("./seed/diag/symptoms.json?v=507")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=506")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=507")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=506")
+    IDXP = fetch("./seed/diag/kb_index.json?v=507")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -253,16 +253,38 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     setTimeout(step, 0);
   };
 
-  const brandRow = (b) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px",
-    onclick: () => { location.hash = "#/faults/" + encodeURIComponent(b); } },
+  /* أيقونة لكل عائلة جهاز — شكل بسيط بدل ما نلفّق صور مش عندنا */
+  const DEV_ICON = {
+    "تكييف": "M4 7h16v6H4zM7 17c1.5 0 1.5 2 3 2M14 17c1.5 0 1.5 2 3 2",
+    "ثلاجة": "M7 3h10v18H7zM7 10h10M10 6h1M10 13h1",
+    "فريزر": "M7 3h10v18H7zM7 10h10M10 6h1",
+    "غسالة": "M5 3h14v18H5zM8 8a2 2 0 100 4 2 2 0 000-4zM12 16h4",
+    "غسالة أطباق": "M5 3h14v18H5zM5 8h14M9 13h6M9 16h6",
+    "سخان": "M12 3v4M8 7h8v10a4 4 0 01-8 0zM12 11v3",
+    "فرن": "M5 4h14v16H5zM5 9h14M9 13h6M9 16h6",
+    "دراير": "M5 3h14v18H5zM8 8a2 2 0 100 4 2 2 0 000-4zM12 16h4",
+    "ميكروويف": "M3 6h18v12H3zM8 10h8M8 14h5",
+    "بوتاجاز": "M4 4h16v16H4zM8 8h.01M12 8h.01M16 8h.01M8 14h8",
+    "غير محدد": "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8"
+  };
+  const iconFor = (label) => {
+    const t = String(label || "");
+    const key = Object.keys(DEV_ICON).find((k) => t.includes(k));
+    return DEV_ICON[key] || DEV_ICON["غير محدد"];
+  };
+
+  const brandRow = (b, dev) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px",
+    onclick: () => { location.hash = "#/faults/" + encodeURIComponent(dev) + "/" + encodeURIComponent(b); } },
+    el("span", { class: "m-ic", html: '<svg viewBox="0 0 24 24"><path d="' + iconFor(dev) + '"/></svg>' }),
     el("div", { class: "m-tx" },
       el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, b)),
       el("div", { class: "t-meta", style: "margin-top:4px" }, arNum((byBrand.get(b) || []).length) + " كود")),
     el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }));
 
-  const drawBrandCodes = (brand) => {
+  /* المستوى ٣: أكواد ماركة داخل جهاز */
+  const drawBrandCodes = (dev, brand) => {
     buildToken++;
-    const rows = byBrand.get(brand) || [];
+    const rows = (byBrand.get(brand) || []).filter((r) => !dev || canonOf(r) === dev);
     const input = el("input", { class: "tree-search", placeholder: "ابحث برقم العطل أو الوصف…", dir: "auto" });
     const count = el("div", { class: "tree-count" }, arNum(rows.length) + " كود");
     const list = el("div", {});
@@ -277,45 +299,60 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     input.addEventListener("input", draw);
     page.replaceChildren(
       appbar("أكواد الأعطال", null, { hideBack: true, account: true }),
-      el("button", { class: "back", onclick: () => { location.hash = "#/faults"; } }, "→ كل الماركات"),
+      el("button", { class: "back", onclick: () => { location.hash = "#/faults" + (dev ? "/" + encodeURIComponent(dev) : ""); } }, "→ الماركات"),
       el("div", { class: "t-title", style: "margin:6px 0" }, el("bdi", { dir: "auto", class: "bidi" }, brand)),
       input, count, list);
     draw();
   };
 
-  const drawBrandList = () => {
+  /* المستوى ٢: ماركات الجهاز ده ككروت + بحث */
+  const drawBrands = (dev) => {
     buildToken++;
-    const input = el("input", { class: "tree-search", placeholder: "ابحث عن ماركة أو اكتب كود…", dir: "auto" });
+    const rows = all.filter((r) => !dev || canonOf(r) === dev);
+    const bset = [...new Set(rows.map((r) => String(r.brand || "").trim() || "غير محدد"))].sort((a, b) => a.localeCompare(b, "ar"));
+    const input = el("input", { class: "tree-search", placeholder: "ابحث عن ماركة الغسالة…", dir: "auto" });
     const list = el("div", {});
     const draw = () => {
       const q = input.value.trim();
-      list.replaceChildren();
-      if (!q) {
-        list.append(el("div", { class: "tree-count" }, arNum(all.length) + " كود في " + arNum(brands.length) + " ماركة — اختار ماركة أو ابحث بالكود"));
-        brands.forEach((b) => list.append(brandRow(b)));
-        return;
-      }
       const qn = norm(q);
-      const brandHits = brands.filter((b) => norm(b).includes(qn));
-      const hits = searchRows(all, q);
-      if (brandHits.length) {
-        list.append(el("div", { class: "tree-count" }, arNum(brandHits.length) + " ماركة"));
-        brandHits.forEach((b) => list.append(brandRow(b)));
-      }
-      if (hits.length) {
-        list.append(el("div", { class: "tree-count", style: "margin-top:10px" }, arNum(hits.length) + " كود" + (hits.length >= 300 ? " (أول ٣٠٠)" : "")));
-        const host = el("div", {});
-        list.append(host);
-        fillCodes(host, hits);
-      } else if (!brandHits.length) {
-        list.append(emptyState("مفيش نتيجة بالكلمة دي."));
-      }
+      const hits = q ? bset.filter((b) => norm(b).includes(qn)) : bset;
+      list.replaceChildren();
+      list.append(el("div", { class: "tree-count" }, arNum(rows.length) + " كود في " + arNum(bset.length) + " ماركة"));
+      if (!hits.length) { list.append(emptyState("مفيش ماركة بالكلمة دي.")); return; }
+      hits.forEach((b) => list.append(brandRow(b, dev)));
     };
     input.addEventListener("input", draw);
-    page.replaceChildren(appbar("أكواد الأعطال", null, { hideBack: true, account: true }), input, list);
+    page.replaceChildren(
+      appbar("أكواد الأعطال", null, { hideBack: true, account: true }),
+      el("button", { class: "back", onclick: () => { location.hash = "#/faults"; } }, "→ كل الأجهزة"),
+      el("div", { class: "t-title", style: "margin:6px 0" }, el("bdi", { dir: "auto", class: "bidi" }, devLabel(dev) || dev)),
+      input, list);
     draw();
   };
 
-  if (brand0) drawBrandCodes(brand0); else drawBrandList();
+  /* المستوى ١: الأجهزة ككروت */
+  const drawDevices = () => {
+    buildToken++;
+    const counts = new Map();
+    for (const r of all) {
+      const k = canonOf(r) || "";
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    const keys = [...counts.keys()].sort((a, b) => devLabel(a).localeCompare(devLabel(b), "ar"));
+    const grid = el("div", { class: "dev-grid" },
+      ...keys.map((k) => el("button", { class: "dev-card tap", onclick: () => { location.hash = "#/faults/" + encodeURIComponent(k); } },
+        el("span", { class: "dev-ic", html: '<svg viewBox="0 0 24 24"><path d="' + iconFor(devLabel(k)) + '"/></svg>' }),
+        el("span", { class: "dev-t" }, el("bdi", { dir: "auto", class: "bidi" }, devLabel(k) || "غير محدد")),
+        el("span", { class: "dev-n" }, arNum(counts.get(k)) + " كود"))));
+    page.replaceChildren(
+      appbar("أكواد الأعطال", null, { hideBack: true, account: true }),
+      el("div", { class: "tree-count", style: "margin:4px 0 10px" }, arNum(all.length) + " كود في " + arNum(keys.length) + " جهاز — اختار الجهاز"),
+      grid);
+  };
+
+  const dev0 = deviceArg ? decodeURIComponent(deviceArg) : "";
+  if (dev0 && brand0) drawBrandCodes(dev0, brand0);
+  else if (dev0) drawBrands(dev0);
+  else drawDevices();
   return page;
 }
