@@ -48,7 +48,7 @@ a{color:inherit}
 .topbar .sp{flex:1}
 .avatar{width:34px;height:34px;border-radius:50%;background:rgba(46,217,195,.18);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px;border:1px solid rgba(46,217,195,.35)}
 .page{padding:16px 16px 8px;max-width:820px;margin:0 auto}
-.page h2.title{font-size:20px;font-weight:800;margin-bottom:2px}
+.page h2.title{font-size:20px;font-weight:800;margin-bottom:2px;padding-right:56px}
 .page .subtitle{color:var(--mut);font-size:13px;margin-bottom:14px}
 
 /* ---------- cards ---------- */
