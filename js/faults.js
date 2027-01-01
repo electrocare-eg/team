@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=444";
-import { norm } from "./chat.js?v=444";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=445";
+import { norm } from "./chat.js?v=445";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=444")
+    PTSP = fetch("./seed/diag/symptoms.json?v=445")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=444")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=445")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=444")
+    IDXP = fetch("./seed/diag/kb_index.json?v=445")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -230,7 +230,9 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   if (brandArg) input.value = decodeURIComponent(brandArg);
 
   const drawChips = () => {
-    chips.replaceChildren(...[["", "كل الأجهزة"], ...devices.map((d) => [d, devLabel(d)])].map(([k, name]) => el("button", {
+    /* اسم الشريحة قصير: أطول اسم بيتقطع عند 22 حرف */
+    const short = (n) => { const t = String(n || ""); return t.length > 22 ? t.slice(0, 21).trim() + "…" : t; };
+    chips.replaceChildren(...[["", "كل الأجهزة"], ...devices.map((d) => [d, short(devLabel(d))])].map(([k, name]) => el("button", {
       class: "tree-chip" + (k === device ? " on" : ""),
       onclick: () => { device = k; drawChips(); draw(); },
     }, el("bdi", { dir: "auto", class: "bidi" }, name))));
