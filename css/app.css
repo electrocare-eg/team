@@ -317,3 +317,20 @@ body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:
 .sk-line{height:14px;margin-bottom:var(--sp2);border-radius:999px}
 .sk-card{height:88px;margin-bottom:var(--sp3)}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
+
+/* ===== تعميم النظام: انتقال الشاشات + حقول البحث + الكروت ===== */
+.page{animation:pg .2s cubic-bezier(.2,.7,.3,1)}
+@keyframes pg{from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page{animation:none}}
+.search{display:flex;align-items:center;gap:var(--sp2);background:#fff;border:1px solid var(--line);border-radius:var(--r-btn);padding:0 var(--sp3);min-height:48px;margin-bottom:var(--sp3);box-shadow:var(--sh-card)}
+.search input,.tree-search{width:100%;border:0;background:none;font:inherit;font-size:15px;color:var(--navy);min-height:46px;outline:none}
+.tree-search{background:#fff;border:1px solid var(--line);border-radius:var(--r-btn);padding:0 var(--sp3);min-height:48px;box-shadow:var(--sh-card);margin-bottom:var(--sp3)}
+.tree-chip{border-radius:999px;min-height:36px;padding:0 var(--sp3);font-size:13px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--navy)}
+.tree-chip.on{background:var(--navy);color:#fff}
+.tree-chips{display:flex;gap:var(--sp2);flex-wrap:wrap;margin-top:var(--sp3)}
+.pill{background:var(--bg);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+.mrow{display:flex;align-items:center;gap:var(--sp3)}
+.mrow .m-tx{flex:1;min-width:0}
+.m-go{width:20px;height:20px;color:#9AA8B6}
+.m-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty{padding:var(--sp8) var(--sp4);text-align:center;color:var(--mut);font-size:15px}
