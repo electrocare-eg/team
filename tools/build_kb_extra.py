@@ -490,8 +490,11 @@ for _key in _order:
     for _i, _ch in enumerate(_chunks):
         _fkey = "%s-%02d" % (_key, _i)
         _idset = set(_ch["ids"])
+        # التير بيتحط جوه المكوّن نفسه: القيم والتير بيوصلوا مع بعض، ومفيش ملف 892 كيلو بيتحمّل كله
+        _tmap = tiers_out["components"]
         json.dump({"v": 1, "device": _b["label"],
-                   "components": [c for c in _comps if (c.get("component_id") or "") in _idset]},
+                   "components": [dict(c, tier=_tmap.get(c.get("component_id")))
+                                  for c in _comps if (c.get("component_id") or "") in _idset]},
                   open(os.path.join(VDIR, _fkey + ".json"), "w", encoding="utf-8"),
                   ensure_ascii=False, separators=(",", ":"))
         _written[_fkey] = len(_ch["ids"])
@@ -508,6 +511,13 @@ _counts["specs"] = sum(len(c.get("specs") or []) for c in _comps)
 _counts["unique_models"] = len(_global_models)
 _counts["family_models"] = sum(1 for _k in _global_models if _k.startswith("FAM-"))
 _counts["single_models"] = _counts["unique_models"] - _counts["family_models"]
+# خريطة التير بقت جوه ملفات القيم، فملف التير بيبقى خفيف (جهد الموديلات بس)
+tiers_out["components"] = {}
+json.dump(tiers_out, open(os.path.join(ROOT, "seed/diag/kb_tiers.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
+written = [(p_, sz) for (p_, sz) in written if p_ != "seed/diag/kb_tiers.json"]
+written.append(("seed/diag/kb_tiers.json", os.path.getsize(os.path.join(ROOT, "seed/diag/kb_tiers.json"))))
+
 json.dump({"v": 1, "devices": _idx_devices,
            "type_labels": _lib.get("type_labels") or {},
            "types_meta": _lib.get("types_meta") or [],
