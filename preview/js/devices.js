@@ -1,6 +1,6 @@
 /* شجرة الأجهزة — كل كود هنا جاي من تصدير قاعدة المعرفة (export_handoff) ومصدره مذكور معاه.
    مفيش كود مخترع: اللي مش موجود في المصدر بيظهر «لسه مفيش بيانات». */
-import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=prev31";
+import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=prev32";
 
 const BASE = "./seed/devices/";
 let INDEX = null;
@@ -41,7 +41,7 @@ export async function renderDevices() {
         arNum(idx.source_rows) + " كود من قاعدة المعرفة · " + arNum(withData.length) + " ماركة"),
       ...(rows.length ? rows : [emptyState("لسه مفيش بيانات")]));
   } catch (e) {
-    page.replaceChildren(emptyState(describeReadError(e)));
+    page.replaceChildren(emptyState(describeReadError(e).text));
   }
   return page;
 }
@@ -57,7 +57,7 @@ export async function renderDeviceBrand(slug) {
       el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" }, arNum(models.length) + " موديل"),
       ...(models.length ? models.map((x) => card(x.m, arNum(x.n) + " كود", "#/devices/" + slug + "/" + encodeURIComponent(x.m))) : [emptyState("لسه مفيش بيانات")]));
   } catch (e) {
-    page.replaceChildren(emptyState(describeReadError(e)));
+    page.replaceChildren(emptyState(describeReadError(e).text));
   }
   return page;
 }
@@ -81,7 +81,7 @@ export async function renderDeviceModel(slug, model) {
         (d.brand || "") + " · " + arNum(items.length) + " كود"),
       ...(blocks.length ? blocks : [emptyState("لسه مفيش بيانات")]));
   } catch (e) {
-    page.replaceChildren(emptyState(describeReadError(e)));
+    page.replaceChildren(emptyState(describeReadError(e).text));
   }
   return page;
 }
