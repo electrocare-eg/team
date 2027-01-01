@@ -35,7 +35,10 @@ python3 tools/ui_lint.py
 echo "== 4/4 commit + push"
 # الفهرس بيتسمّم أحيانًا وبيخزّن بلوب قديم؛ بنشيل الملفات من الفهرس ونضيفها تاني عشان تتقرا من القرص
 git rm -r --cached -q js css index.html sw.js manifest.webmanifest >/dev/null 2>&1 || true
-git add -A
-git -c user.email=electrocare35@gmail.com -c user.name="ElectroCare" commit -q -m "$1"
+# بنضيف بس الملفات المنشورة + المسارات اللي في الـenv، مش كل شجرة العمل
+git add js css index.html sw.js manifest.webmanifest seed 2>/dev/null || true
+for p in ${EC_DEPLOY_PATHS:-}; do git add "$p"; done
+MSG="${1:-نشر}"
+git -c user.email=electrocare35@gmail.com -c user.name="ElectroCare" commit -q -m "$MSG"
 GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_ec_deploy -o StrictHostKeyChecking=no -o UserKnownHostsFile=$HOME/.ssh/known_hosts" git push git@github.com:electrocare-eg/team.git HEAD:main
 echo "PUSHED"

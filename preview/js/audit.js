@@ -1,7 +1,7 @@
-import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev6";
-import { el, fmtDateTime, emptyState, loadingState } from "./ui.js?v=prev6";
-import { can } from "./store.js?v=prev6";
-import { sessionGet } from "./cache.js?v=prev6";
+import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev7";
+import { el, fmtDateTime, emptyState, loadingState } from "./ui.js?v=prev7";
+import { can } from "./store.js?v=prev7";
+import { dayGet } from "./cache.js?v=prev7";
 
 export async function renderAudit(ME) {
   const page = el("div", { class: "page" }, loadingState());
@@ -9,7 +9,7 @@ export async function renderAudit(ME) {
     page.replaceChildren(emptyState("سجل النشاط للمدير بس."));
     return page;
   }
-  const rows = await sessionGet("activity_logs", async () => {
+  const rows = await dayGet("activity_logs", async () => {
     const res = await getDocs(query(collection(db, "activity_logs"), orderBy("createdAt", "desc"), limit(200))).catch(() => ({ docs: [] }));
     return res.docs.map((d) => ({ id: d.id, ...d.data() }));
   });

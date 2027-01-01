@@ -1,6 +1,8 @@
-import { sessionGet, sessionDrop } from "./cache.js?v=prev6";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=prev7";
+/* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
+function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev6";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev7";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -42,6 +44,7 @@ export function can(user, perm) {
 
 /* ---------------- audit ---------------- */
 export async function logActivity(user, action, target, details = "", changes = null) {
+  dayDrop("activity_logs");
   try {
     await addDoc(collection(db, "activity_logs"), {
       action, target, details,
@@ -72,6 +75,9 @@ export async function editRecord(col, id, before, patch, user, label, fields) {
   const changes = diffOf(before, patch, fields || Object.keys(patch));
   if (!changes.length) return false;
   await updateDoc(doc(db, col, id), { ...patch, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
+  if (col === "parts") dropStock();
+  if (col === "customers") { sessionDrop("customers:400"); dayDrop("customers"); }
+  if (col === "invoices") { dayDrop("invoices"); dayDrop("payments"); }
   await logActivity(user, "تعديل", label || id, changes.map((c) => `${c.field}: ${c.from} ← ${c.to}`).join(" | "), changes);
   return true;
 }
@@ -89,6 +95,7 @@ export async function adjustStock(part, newQty, reason, user) {
     userId: user?.uid || null, userName: user?.name || "", createdAt: serverTimestamp()
   });
   await updateDoc(doc(db, "parts", part.id), { qty: after, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
+  dropStock();
   await logActivity(user, "تسوية مخزون", part.name || part.id, `${before} ← ${after} (${reason || "بدون سبب"})`,
     [{ field: "qty", from: String(before), to: String(after) }]);
   return true;

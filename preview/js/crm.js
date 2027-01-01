@@ -1,10 +1,10 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=prev6";
-import { sessionGet } from "./cache.js?v=prev6";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=prev6";
-import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=prev6";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=prev7";
+import { dayGet, dayDrop, sessionDrop } from "./cache.js?v=prev7";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=prev7";
+import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=prev7";
 
 export async function listCustomers(max = 400) {
-  return sessionGet("customers:" + max, async () => {
+  return dayGet("customers", async () => {
     const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
     return res.docs.map((d) => ({ id: d.id, ...d.data() }));
   });
@@ -123,6 +123,7 @@ function openNewCustomer(ME) {
       e.target.disabled = true;
       try {
         const code = await nextCustomerCode();
+        dayDrop("customers");
         await addDoc(collection(db, "customers"), {
           name, phone, code, city: "", village: document.getElementById("n_village").value.trim(), address: "",
           createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp(), updatedBy: ME.uid

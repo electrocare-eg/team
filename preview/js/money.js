@@ -1,8 +1,8 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=prev6";
-import { sessionGet } from "./cache.js?v=prev6";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=prev6";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=prev6";
-import { getSettings } from "./settings.js?v=prev6";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=prev7";
+import { dayGet, dayDrop } from "./cache.js?v=prev7";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=prev7";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=prev7";
+import { getSettings } from "./settings.js?v=prev7";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -40,12 +40,12 @@ async function readAll(name, orderField) {
 }
 
 export async function listInvoices(max = 0) {
-  const all = await sessionGet("invoices", () => readAll("invoices", "createdAt"));
+  const all = await dayGet("invoices", () => readAll("invoices", "createdAt"));
   return max ? all.slice(0, max) : all;
 }
 
 export async function listPayments(invoiceId = null) {
-  const all = await sessionGet("payments", () => readAll("payments", "createdAt"));
+  const all = await dayGet("payments", () => readAll("payments", "createdAt"));
   return invoiceId ? all.filter((p) => p.invoiceId === invoiceId) : all;
 }
 
@@ -169,6 +169,7 @@ function openNewInvoice(ME) {
         const code = await nextInvoiceCode();
         const woId = document.getElementById("i_wo").value;
         const wo = woId ? (await getDoc(doc(db, "work_orders", woId))).data() : null;
+        dayDrop("invoices");
         const ref = await addDoc(collection(db, "invoices"), {
           invoiceCode: code, workOrderId: woId, woCode: wo?.woCode || "",
           customerName: document.getElementById("i_name").value.trim() || wo?.customerName || "",
@@ -224,6 +225,7 @@ async function openPayment(ME, inv, remaining) {
       if (amount > remaining + 0.001) { toast("المبلغ أكبر من المتبقي (" + money(remaining) + ")", true); return; }
       e.target.disabled = true;
       try {
+        dayDrop("payments");
         await addDoc(collection(db, "payments"), {
           invoiceId: inv.id, invoiceCode: inv.invoiceCode || "", customerName: inv.customerName || "",
           amount, method: document.getElementById("p_method").value,

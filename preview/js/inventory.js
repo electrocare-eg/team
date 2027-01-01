@@ -1,7 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=prev6";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev6";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev6";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev6";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=prev7";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev7";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev7";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev7";
+import { doc as fdoc, getDoc as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev7";
 
 let PARTS = [];
 let TAB = "part";
@@ -19,26 +20,62 @@ export async function loadParts(force = false) {
   return sessionGet("parts", () => loadPartsRaw());
 }
 
-/* ملخّص المخزون: بيتحسب مرة في اليوم من الأصناف وبعدها الرئيسية بتقراه من الكاش (صفر قراءات) */
+/* ملخّص المخزون المشترك: مستند واحد stats/inventory.
+   أول عميل في اليوم يحسبه من الأصناف ويكتبه، والباقي بيقرا مستند واحد.
+   لو القواعد منعت القراءة أو الكتابة، بنرجع للحساب المحلي — الشاشة ما بتقعش. */
+const SUM_REF = () => fdoc(db, "stats", "inventory");
+const today = () => new Date().toDateString();
+
+function summarize(parts) {
+  const reorderOf = (p) => (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
+  let notCounted = 0, zero = 0, below = 0, available = 0;
+  for (const p of parts) {
+    const q = p.qty;
+    const hasQ = !(q === null || q === undefined || q === "");
+    if (!hasQ) { notCounted++; continue; }          /* الغياب ≠ صفر */
+    const n = Number(q);
+    const r = reorderOf(p);
+    const hasR = !(r === null || r === undefined || r === "");
+    if (n === 0) { zero++; continue; }
+    if (hasR && n <= Number(r)) { below++; continue; }
+    available++;
+  }
+  return { total: parts.length, notCounted, zero, below, available };
+}
+
 export async function inventorySummary(force = false) {
   if (force) { try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} sessionDrop("parts"); }
   return dayGet("invsum", async () => {
+    /* 1) المستند المشترك — قراءة واحدة */
+    try {
+      const snap = await fgetDoc(SUM_REF());
+      if (snap.exists()) {
+        const d = snap.data() || {};
+        if (d.day === today() && typeof d.total === "number") {
+          return { total: d.total, notCounted: d.notCounted || 0, zero: d.zero || 0, below: d.below || 0, available: d.available || 0, at: d.at || null };
+        }
+      }
+    } catch (e) { /* مفيش صلاحية قراءة — بنحسب محليًا */ }
+    /* 2) نحسب من الأصناف ونكتب المستند */
     const parts = (await loadParts()).filter((p) => (p.kind || "part") === "part");
-    const reorderOf = (p) => (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
-    let notCounted = 0, zero = 0, below = 0, available = 0;
-    for (const p of parts) {
-      const q = p.qty;
-      const hasQ = !(q === null || q === undefined || q === "");
-      if (!hasQ) { notCounted++; continue; }          // الغياب ≠ صفر
-      const n = Number(q);
-      const r = reorderOf(p);
-      const hasR = !(r === null || r === undefined || r === "");
-      if (n === 0) { zero++; continue; }
-      if (hasR && n <= Number(r)) { below++; continue; }
-      available++;
-    }
-    return { total: parts.length, notCounted, zero, below, available };
+    const sum = summarize(parts);
+    const at = Date.now();
+    try {
+      await fsetDoc(SUM_REF(), { ...sum, day: today(), at }, { merge: true });
+    } catch (e) { /* مفيش صلاحية كتابة — الأرقام بتظهر من الحساب المحلي */ }
+    return { ...sum, at };
   });
+}
+
+/* إعادة حساب الملخص بعد أي كتابة في المخزن (إضافة/صرف/إرجاع/تعديل كمية) */
+export async function recountInventory() {
+  sessionDrop("parts");
+  try { localStorage.removeItem("ec-day:invsum"); } catch (e) {}
+  try {
+    const parts = (await loadParts()).filter((p) => (p.kind || "part") === "part");
+    const sum = summarize(parts);
+    await fsetDoc(SUM_REF(), { ...sum, day: today(), at: Date.now() }, { merge: true });
+  } catch (e) { /* الكتابة ممنوعة — الملخص هيتحسب تاني أول قراءة */ }
 }
 
 async function loadPartsRaw() {
@@ -196,6 +233,7 @@ export function openAddPart(ME, kind, redraw) {
           supplier: g("supplier"), invNotes: g("invNotes"), kind, serial: nextSerial(), source: "manual",
           active: true, createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
         };
+        sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {}
         const ref = await addDoc(collection(db, "parts"), data);
         PARTS.push({ id: ref.id, ...data });
         await logActivity(ME, kind === "equipment" ? "إضافة معدة" : "إضافة قطعة", name, data.code);
