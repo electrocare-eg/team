@@ -1,12 +1,17 @@
 /* المكتبة أوفلاين: حالة واحدة في أي لحظة (مش متنزّلة / بتنزّل / جاهزة) + تنزيل صريح بالحجم. */
-import { el, arNum, toast, openSheet } from "./ui.js?v=503";
+import { el, arNum, toast, openSheet } from "./ui.js?v=504";
 
 const CACHE = "ec-lib-v2";
+/* مسار مجلد البيانات — في النسخة الأساسية ./seed/ وفي المعاينة ../seed/ (الملف بيتعدل وقت النشر) */
+const SEED_DIR = "./seed/";
+/* مسارات الملفات جوه الفهرس مكتوبة "./seed/x" — بنحوّلها لنفس مجلد البيانات الفعلي */
+const MAN_PREFIX = "." + "/seed/"; /* بادئة المسارات جوه الفهرس — ثابتة في النسختين */
+const fileUrl = (p) => { const s = String(p || ""); return s.indexOf(MAN_PREFIX) === 0 ? SEED_DIR + s.slice(MAN_PREFIX.length) : s; };
 let MAN = null;
 
 export async function loadManifest() {
   if (MAN) return MAN;
-  MAN = await fetch("./seed/lib_manifest.json").then((r) => r.json()).catch(() => ({ files: [], total_bytes: 0 }));
+  MAN = await fetch(SEED_DIR + "lib_manifest.json").then((r) => r.json()).catch(() => ({ files: [], total_bytes: 0 }));
   return MAN;
 }
 
@@ -17,7 +22,7 @@ export async function libStatus() {
   let have = 0;
   if ("caches" in window) {
     const c = await caches.open(CACHE);
-    for (const f of man.files) if (await c.match(f.path)) have++;
+    for (const f of man.files) if (await c.match(fileUrl(f.path))) have++;
   }
   let at = 0;
   try { at = Number(localStorage.getItem("ec_lib_at") || 0); } catch (_) {}
@@ -27,16 +32,19 @@ export async function libStatus() {
 async function download(onProgress) {
   const man = await loadManifest();
   const c = await caches.open(CACHE);
-  let done = 0, bytes = 0;
+  let done = 0, bytes = 0, missing = 0;
   for (const f of man.files) {
-    if (await c.match(f.path)) { done++; bytes += f.bytes; onProgress(done, man.files.length, bytes, man.total_bytes); continue; }
-    const res = await fetch(f.path, { cache: "no-store" });
-    if (!res.ok) throw new Error("failed");
-    await c.put(f.path, res.clone());
+    const u = fileUrl(f.path);
+    if (await c.match(u)) { done++; bytes += f.bytes; onProgress(done, man.files.length, bytes, man.total_bytes); continue; }
+    let res;
+    try { res = await fetch(u, { cache: "no-store" }); } catch (e) { throw new Error("net"); }
+    if (!res.ok) { missing++; done++; onProgress(done, man.files.length, bytes, man.total_bytes); continue; }
+    await c.put(u, res.clone());
     done++; bytes += f.bytes;
     onProgress(done, man.files.length, bytes, man.total_bytes);
   }
   try { localStorage.setItem("ec_lib_at", String(Date.now())); } catch (_) {}
+  return { missing, total: man.files.length };
 }
 
 async function clearLib() {
@@ -77,10 +85,18 @@ export async function openOfflineSheet() {
       start.remove();
       box.append(bar, pct);
       try {
-        await download((d, n, b, t) => {
+        const r = await download((d, n, b, t) => {
           bar.firstChild.style.width = Math.round((b / Math.max(1, t)) * 100) + "%";
           pct.textContent = `${arNum(d)} من ${arNum(n)} · ${fmtMB(b)} من ${fmtMB(t)} ميجا`;
         });
+        if (r && r.missing) {
+          box.replaceChildren(
+            el("div", { class: "t-title" }, "المكتبة ناقصة"),
+            el("div", { class: "t-meta", style: "margin-top:6px" }, arNum(r.missing) + " ملف من " + arNum(r.total) + " مش موجود على السيرفر — جرّب تاني بعد شوية."),
+            el("button", { class: "btn primary block", style: "margin-top:12px", onclick: () => { close(); openOfflineSheet(); } }, "جرّب تاني"));
+          toast("المكتبة ناقصة", true);
+          return;
+        }
         box.replaceChildren(
           el("div", { class: "t-title" }, "✓ جاهزة على الجهاز"),
           el("div", { class: "t-meta", style: "margin-top:6px" }, `بتاخد ${fmtMB(s.bytes)} ميجا`));
