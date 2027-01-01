@@ -148,7 +148,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brand_registry.json?v=426");
+    const r = await fetch("./seed/brand_registry.json?v=427");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];
@@ -214,8 +214,11 @@ export function appbar(title, backHash, opts = {}) {
   back.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   const search = el("button", { title: "بحث", onclick: () => { location.hash = "#/search"; } });
   search.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+  const account = el("button", { title: "الحساب", onclick: () => { location.hash = "#/account"; } });
+  account.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>';
+  const right = opts.account ? account : opts.hideSearch ? el("span", { style: "width:36px" }) : search;
   return el("header", { class: "appbar" },
     opts.hideBack ? el("span", { style: "width:36px" }) : back,
     el("div", { class: "ab-title" }, title || ""),
-    opts.hideSearch ? el("span", { style: "width:36px" }) : search);
+    right);
 }

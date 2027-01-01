@@ -1,11 +1,11 @@
 /* جودة البيانات — صورة كاملة في مكان واحد: أرقام + جدول مطابقة الماركات + التعارضات المفتوحة.
    مفيش دمج ولا حذف من هنا — القرار لبلال. */
-import { el, arNum, loadingState } from "./ui.js?v=426";
+import { el, arNum, loadingState } from "./ui.js?v=427";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=426");
+  const r = await fetch("./seed/diagnosis.json?v=427");
   DATA = await r.json();
   return DATA;
 }

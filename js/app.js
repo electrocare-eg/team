@@ -1,31 +1,31 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=426";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=426";
-import { renderInventory } from "./inventory.js?v=426";
-import { renderCustomers, renderCustomer } from "./crm.js?v=426";
-import { renderSyncSettings } from "./sync.js?v=426";
-import { renderAudit } from "./audit.js?v=426";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=426";
-import { renderSettings } from "./settings.js?v=426";
-import { renderInvoices, renderInvoice } from "./money.js?v=426";
-import { renderTeam as renderTeamScreen } from "./team.js?v=426";
-import { renderCustody, renderTechCustody } from "./custody.js?v=426";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=426";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=426";
-import { renderRefrig, renderBoards } from "./eref.js?v=426";
-import { renderQuality } from "./quality.js?v=426";
-import { renderTraining } from "./training.js?v=426";
-import { renderCompressors } from "./compressors.js?v=426";
-import { renderRefs } from "./refs.js?v=426";
-import { renderTechGuide } from "./techguide.js?v=426";
-import { offlineRow } from "./offline.js?v=426";
-import { renderDiagTree } from "./tree.js?v=426";
-import { renderDiagFaults } from "./faults.js?v=426";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=426";
-import { renderAHT } from "./aht.js?v=426";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=426";
-import { importSheetBookings } from "./store.js?v=426";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=427";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=427";
+import { renderInventory } from "./inventory.js?v=427";
+import { renderCustomers, renderCustomer } from "./crm.js?v=427";
+import { renderSyncSettings } from "./sync.js?v=427";
+import { renderAudit } from "./audit.js?v=427";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=427";
+import { renderSettings } from "./settings.js?v=427";
+import { renderInvoices, renderInvoice } from "./money.js?v=427";
+import { renderTeam as renderTeamScreen } from "./team.js?v=427";
+import { renderCustody, renderTechCustody } from "./custody.js?v=427";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=427";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=427";
+import { renderRefrig, renderBoards } from "./eref.js?v=427";
+import { renderQuality } from "./quality.js?v=427";
+import { renderTraining } from "./training.js?v=427";
+import { renderCompressors } from "./compressors.js?v=427";
+import { renderRefs } from "./refs.js?v=427";
+import { renderTechGuide } from "./techguide.js?v=427";
+import { offlineRow } from "./offline.js?v=427";
+import { renderDiagTree } from "./tree.js?v=427";
+import { renderDiagFaults } from "./faults.js?v=427";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=427";
+import { renderAHT } from "./aht.js?v=427";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=427";
+import { importSheetBookings } from "./store.js?v=427";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=426";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=427";
 
 const root = $("#root");
 let ME = null;
@@ -95,11 +95,9 @@ function renderPending() {
 
 /* ---------------- shell ---------------- */
 const NAV = [
-  { key: "home", label: "الرئيسية", icon: "M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5" },
-  { key: "techguide", label: "الأجهزة", icon: "M4 5h16v11H4zM8 20h8M12 16v4" },
-  { key: "search", label: "البحث", icon: "M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.2-4.2" },
-  { key: "bookings", label: "الحجوزات", icon: "M7 4h10v3H7zM5 7h14v13H5zM9 12h6M9 16h4" },
-  { key: "more", label: "المزيد", icon: "M12 6h.01M12 12h.01M12 18h.01" }
+  { key: "diag", label: "شخّص", icon: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8" },
+  { key: "faults", label: "الأكواد", icon: "M4 5h16v14H4zM8 9h8M8 13h5" },
+  { key: "work", label: "الشغل", icon: "M7 4h10v3H7zM5 7h14v13H5zM9 12h6M9 16h4" }
 ];
 
 function shell(active, ...content) {
@@ -128,7 +126,9 @@ async function render() {
   const route = (location.hash || "#/home").replace("#/", "").split("/");
   const page = route[0] || "home";
   try {
-    if (page === "home") return await renderHome();
+    if (page === "home") { location.replace("#/diag"); return; }
+    if (page === "faults") { const v = await renderDiagFaults(route[1], route[2]); return root.replaceChildren(shell("faults", v)); }
+    if (page === "work") { const v = await renderWork(); return root.replaceChildren(shell("work", v)); }
     if (page === "bookings") return route[1] ? await renderBookingDetail(route[1]) : await renderBookings();
     if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
     if (page === "team") return await renderTeam();
@@ -171,7 +171,7 @@ async function render() {
         : route[1] === "tree" ? await renderDiagTree(route[2] ? decodeURIComponent(route[2]) : null)
         : route[1] === "faults" ? await renderDiagFaults(route[2], route[3])
         : await renderDiagnose();
-      return root.replaceChildren(shell("techguide", v));
+      return root.replaceChildren(shell(route[1] === "faults" ? "faults" : "diag", v));
     }
     if (page === "settings") { const v = await renderSettings(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "audit") { const v = await renderAudit(ME); return root.replaceChildren(shell("more", v)); }
@@ -187,6 +187,8 @@ async function render() {
     if (page === "plate-review") { const v = await renderPlateReview(); return root.replaceChildren(shell("more", v)); }
     if (page === "models") { const v = await renderModelsByDevice(decodeURIComponent(route[1] || "")); return root.replaceChildren(shell("techguide", v)); }
     if (page === "about") { const v = await renderAbout(); return root.replaceChildren(shell("more", v)); }
+    if (page === "account") { const v = await renderAccountPage(); return root.replaceChildren(shell(null, v)); }
+    if (page === "codes") { const v = await renderDiagFaults(route[1], route[2]); return root.replaceChildren(shell("faults", v)); }
     if (page === "more") return await renderMore();
     location.hash = "#/home";
   } catch (e) {
@@ -656,6 +658,55 @@ async function renderMore() {
   )));
 }
 
+/* الحساب والإدارة — من أيقونة في الهيدر، مش باب رابع */
+async function renderAccountPage() {
+  const row = (label, sub, href, onclick) => el("button", {
+    class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:10px",
+    onclick: onclick || (() => { location.hash = href; }),
+  },
+    el("div", { class: "m-tx" },
+      el("div", { class: "t-title" }, label),
+      sub ? el("div", { class: "t-meta", style: "margin-top:4px" }, sub) : null),
+    el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }));
+  return el("div", { class: "page" },
+    appbar("الحساب", null, { hideSearch: true }),
+    el("div", { class: "ds-card" },
+      el("div", { class: "t-title" }, ME.name || "—"),
+      el("div", { class: "t-meta", style: "margin-top:4px" }, (ROLES[ME.role] || "") + (ME.email ? " · " + ME.email : ""))),
+    el("div", { class: "t-section" }, "إعدادات"),
+    row("الإعدادات", "الحساب والمزامنة", "#/settings"),
+    offlineRow(),
+    row("سجل النشاط", "", "#/audit"),
+    row("عن التطبيق", "", "#/about"),
+    row("تغيير كلمة السر", "", null, () => openChangePassword()),
+    row("تسجيل خروج", "", null, async () => { await signOut(auth); }));
+}
+
+/* باب الشغل: الحجوزات وأوامر الشغل والعملاء والمخزن والعهدة والفواتير + الإدارة */
+async function renderWork() {
+  const row = (label, sub, href) => el("button", {
+    class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:10px",
+    onclick: () => { location.hash = href; },
+  },
+    el("div", { class: "m-tx" },
+      el("div", { class: "t-title" }, label),
+      sub ? el("div", { class: "t-meta", style: "margin-top:4px" }, sub) : null),
+    el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }));
+  return el("div", { class: "page" },
+    appbar("الشغل", null, { hideBack: true, hideSearch: true }),
+    row("الحجوزات", "حجوزات النهاردة وكل الحجوزات", "#/bookings"),
+    row("أوامر الشغل", "الشغل المفتوح والمكتمل", "#/wo"),
+    row("العملاء والأجهزة", "ملفات العملاء وأجهزتهم", "#/customers"),
+    row("المخزن وقطع الغيار", "القطع والأسعار", "#/parts"),
+    row("عهدة الفنيين", "العهدة اللي مع كل فني", "#/custody"),
+    row("الفواتير والتحصيل", "الفواتير والمبالغ", "#/invoices"),
+    el("div", { class: "t-section" }, "إدارة"),
+    offlineRow(),
+    row("الإعدادات", "الحساب والمزامنة", "#/settings"),
+    row("سجل النشاط", "", "#/audit"),
+    row("عن التطبيق", "", "#/about"));
+}
+
 async function renderAbout() {
   const line = (label, value, href) => el("a", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;text-decoration:none", href },
     el("div", { class: "m-tx" }, el("div", { class: "t-meta" }, label), el("div", { class: "t-title", dir: "ltr", style: "text-align:right" }, value)));
@@ -709,5 +760,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=426").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=427").catch(() => {}));
 }

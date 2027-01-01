@@ -268,3 +268,5 @@ a{color:inherit}
 .cc-warn{background:#fff8ec;border-radius:8px;padding:6px 8px;color:#7a5a1e}
 .comp-card-empty{border-right:4px solid #c98a1a;background:#fffdf6}
 .comp-card .cc-warn{margin-top:6px}
+.diag-box{width:100%;background:#f7f9fa;border:1.5px solid #dbe3e9;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;outline:none}
+.diag-box:focus{border-color:#0c6b5e;background:#fff}

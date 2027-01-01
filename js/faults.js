@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=426";
-import { norm } from "./chat.js?v=426";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=427";
+import { norm } from "./chat.js?v=427";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=426")
+    PTSP = fetch("./seed/diag/symptoms.json?v=427")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=426")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=427")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=426")
+    IDXP = fetch("./seed/diag/kb_index.json?v=427")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -171,11 +171,10 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const page = el("div", { class: "page" }, loadingState("جاري التحميل…"));
   const all = await kbIdx();
   const map = await kbMap();
-  if (!all) return el("div", { class: "page" }, appbar("الأجهزة", "#/diag"), emptyState("فهرس الأكواد مش محمّل."));
+  if (!all) return el("div", { class: "page" }, appbar("الأكواد", null, { hideBack: true, account: true }), emptyState("فهرس الأكواد مش محمّل."));
 
-  /* الجهاز بقى بالمعرف القانوني؛ لو جاله اسم قديم بنحوّله بالخريطة */
   const rawDevice = deviceArg ? decodeURIComponent(deviceArg) : "";
-  const device = rawDevice && map ? (map.labels.has(rawDevice) ? rawDevice : (map.byName.get(rawDevice) || rawDevice)) : rawDevice;
+  const device0 = rawDevice && map ? (map.labels.has(rawDevice) ? rawDevice : (map.byName.get(rawDevice) || rawDevice)) : rawDevice;
   const devLabel = (id) => (map && map.labels.get(id)) || id;
   const canonOf = (row) => (map ? (map.byName.get(row.device) || row.device) : row.device);
   const partsFor = await kbParts();
@@ -187,108 +186,74 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   };
   const likelyFor = (row) => {
     if (!partsFor || !row.symptom) return [];
-    const canon = canonOf(row);
-    const keys = machineKeys(canon);
     const merged = new Map();
-    const take = (mk) => {
-      const b = partsFor.get(mk);
-      if (!b) return;
+    for (const m of machineKeys(canonOf(row))) {
+      const b = partsFor.get(m + "|" + row.symptom);
+      if (!b) continue;
       for (const [name, n] of b) merged.set(name, Math.max(merged.get(name) || 0, n));
-    };
-    for (const m of keys) take(m + "|" + row.symptom);
+    }
     return [...merged.entries()].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n).slice(0, 6);
   };
-  const brand = brandArg ? decodeURIComponent(brandArg) : "";
-  const back = device ? (brand ? "#/diag/faults/" + encodeURIComponent(device) : "#/diag/faults") : "#/diag";
 
-  const body = el("div", {});
-  let q = "";
-  let brandFilter = brand || "";
-
-  const renderBody = () => {
-    /* ١) مستوى الأجهزة + بحث شامل */
-    if (!device) {
-      const devs = [...new Set(all.map(canonOf).filter(Boolean))].sort((a, b) => devLabel(a).localeCompare(devLabel(b), "ar"));
-      const brands = [...new Set(all.map((r) => r.brand))].sort();
-      const chips = el("div", { class: "tree-chips" },
-        ...[["", "كل الماركات"], ...brands.map((b) => [b, b])].map(([k, name]) => el("button", {
-          class: "tree-chip" + (k === brandFilter ? " on" : ""),
-          onclick: (ev) => {
-            brandFilter = k;
-            [...chips.children].forEach((c) => c.classList.remove("on"));
-            ev.currentTarget.classList.add("on");
-            renderBody();
-          },
-        }, el("bdi", { dir: "auto", class: "bidi" }, name))));
-
-      const pool = all.filter((r) => !brandFilter || r.brand === brandFilter);
-      if (q.trim()) {
-        const hits = searchRows(pool, q);
-        body.replaceChildren(
-          el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (hits.length === 60 ? " (أول ٦٠)" : "")),
-          ...(hits.length ? hits.map((r) => card(r, likelyFor(r))) : [emptyState("مفيش كود بالكلمة دي.")]));
-        return;
-      }
-      body.replaceChildren(
-        chips,
-        el("div", { class: "tree-count" }, arNum(devs.length) + " نوع جهاز · " + arNum(pool.length) + " كود"),
-        ...devs.map((d) => {
-          const n = pool.filter((r) => canonOf(r) === d).length;
-          if (!n) return null;
-          return el("button", {
-            class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:10px",
-            onclick: () => { location.hash = "#/diag/faults/" + encodeURIComponent(d); },
-          },
-            el("div", { class: "t-title" }, el("bdi", { dir: "auto", class: "bidi" }, devLabel(d))),
-            el("div", { class: "t-meta" }, arNum(n) + " كود"));
-        }));
-      return;
-    }
-
-    const pool = all.filter((r) => canonOf(r) === device && (!brandFilter || r.brand === brandFilter));
-
-    /* ٢) مستوى الماركات جوه الجهاز */
-    if (!brand) {
-      const brands = [...new Set(pool.map((r) => r.brand))].sort();
-      if (q.trim()) {
-        const hits = searchRows(pool, q);
-        body.replaceChildren(
-          el("div", { class: "tree-count" }, arNum(hits.length) + " كود"),
-          ...(hits.length ? hits.map((r) => card(r, likelyFor(r))) : [emptyState("مفيش كود بالكلمة دي في الجهاز ده.")]));
-        return;
-      }
-      body.replaceChildren(
-        el("div", { class: "tree-count" }, arNum(brands.length) + " ماركة · " + arNum(pool.length) + " كود"),
-        ...brands.map((b) => el("button", {
-          class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:10px",
-          onclick: () => { location.hash = "#/diag/faults/" + encodeURIComponent(device) + "/" + encodeURIComponent(b); },
-        },
-          el("div", { class: "t-title" }, b),
-          el("div", { class: "t-meta" }, arNum(pool.filter((r) => r.brand === b).length) + " كود"))));
-      return;
-    }
-
-    /* ٣) أكواد الماركة — مجمّعة بعائلة العَرَض، والبحث بيقطع المجموعة */
-    const hits = q.trim() ? searchRows(pool, q) : pool;
-    const groups = new Map();
-    for (const r of hits) {
-      const k = r.symptom || "";
-      if (!groups.has(k)) groups.set(k, []);
-      groups.get(k).push(r);
-    }
-    const blocks = [];
-    for (const [k, rows] of [...groups.entries()].sort((a, b) => b[1].length - a[1].length)) {
-      const label = symLabel(k);
-      if (label) blocks.push(el("div", { class: "tree-h", style: "margin:12px 0 6px" }, el("bdi", { dir: "auto", class: "bidi" }, label + " · " + arNum(rows.length))));
-      blocks.push(...rows.map((r) => card(r, likelyFor(r))));
-    }
-    body.replaceChildren(
-      el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (brandFilter ? " · " + brandFilter : "")),
-      ...(hits.length ? blocks : [emptyState("مفيش كود بالكلمة دي.")]));
+  /* البحث: كود لاتيني · ماركة · كلمة عربية من المعنى — كله في خانة واحدة */
+  const matches = (row, q) => {
+    if (!q) return true;
+    const raw = q.trim();
+    const qn = norm(raw);
+    if (!qn) return true;
+    const code = row.code.toLowerCase().replace(/\s+/g, "");
+    if (code.includes(raw.toLowerCase().replace(/\s+/g, ""))) return true;
+    if (norm(row.brand).includes(qn)) return true;
+    return norm([row.meaning, row.note, row.action, row.how].join(" ")).includes(qn);
+  };
+  const searchRows = (rows, q) => {
+    const raw = String(q || "").trim().toLowerCase().replace(/\s+/g, "");
+    const hit = rows.filter((r) => matches(r, q));
+    const rank = (r) => {
+      const c = r.code.toLowerCase().replace(/\s+/g, "");
+      if (c === raw) return 0;
+      if (raw && c.startsWith(raw)) return 1;
+      if (raw && c.includes(raw)) return 2;
+      if (norm(r.brand) === norm(q)) return 3;
+      return 4;
+    };
+    return hit.sort((a, b) => rank(a) - rank(b) || a.code.length - b.code.length).slice(0, 60);
   };
 
-  const search = searchBar((v) => { q = v; renderBody(); });
-  page.replaceChildren(appbar(device ? (brand || devLabel(device)) : "الأجهزة", back), search, body);
-  renderBody();
+  const devices = [...new Set(all.map(canonOf).filter(Boolean))].sort((a, b) => devLabel(a).localeCompare(devLabel(b), "ar"));
+  let device = device0 || "";
+  let q = "";
+
+  const chips = el("div", { class: "tree-chips" });
+  const results = el("div", {});
+  const input = el("input", { class: "tree-search", placeholder: "اكتب كود (E21) أو ماركة (LG) أو كلمة (عصر)…", dir: "auto" });
+  if (brandArg) input.value = decodeURIComponent(brandArg);
+
+  const drawChips = () => {
+    chips.replaceChildren(...[["", "كل الأجهزة"], ...devices.map((d) => [d, devLabel(d)])].map(([k, name]) => el("button", {
+      class: "tree-chip" + (k === device ? " on" : ""),
+      onclick: () => { device = k; drawChips(); draw(); },
+    }, el("bdi", { dir: "auto", class: "bidi" }, name))));
+  };
+
+  const draw = () => {
+    const pool = all.filter((r) => !device || canonOf(r) === device);
+    const text = input.value.trim();
+    if (!text) {
+      results.replaceChildren(
+        el("div", { class: "tree-count" }, arNum(pool.length) + " كود — اكتب كود أو ماركة أو كلمة"),
+        emptyState("مثال: E21 · LG · مش بتصرف"));
+      return;
+    }
+    const hits = searchRows(pool, text);
+    results.replaceChildren(
+      el("div", { class: "tree-count" }, arNum(hits.length) + " كود" + (hits.length === 60 ? " (أول ٦٠)" : "")),
+      ...(hits.length ? hits.map((r) => card(r, likelyFor(r))) : [emptyState("مفيش كود بالكلمة دي.")]));
+  };
+
+  input.addEventListener("input", draw);
+  drawChips();
+  page.replaceChildren(appbar("الأكواد", null, { hideBack: true, account: true }), input, chips, results);
+  draw();
   return page;
 }
