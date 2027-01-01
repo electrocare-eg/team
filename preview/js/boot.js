@@ -1,8 +1,8 @@
 /* أول رسم فوري — الشريط والهيكل قبل أي تحميل لـFirebase.
    بيقرا آخر دور معروف من localStorage (نفس مفتاح app.js)، وبعدين يحمّل التطبيق. */
-import { el, loadingState } from "./ui.js?v=490";
-import { navFor } from "./nav.js?v=490";
-import { can } from "./roles.js?v=490";
+import { el, loadingState } from "./ui.js?v=491";
+import { navFor } from "./nav.js?v=491";
+import { can } from "./roles.js?v=491";
 
 const root = document.getElementById("root");
 let cached = null;
@@ -23,4 +23,4 @@ if (root && cached && cached.role) {
 }
 
 /* التطبيق نفسه (ومعه Firebase) بيتحمّل بعد ما الشريط ظهر */
-import("./app.js?v=490").catch(() => {});
+import("./app.js?v=491").catch(() => {});

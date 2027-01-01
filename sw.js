@@ -86,7 +86,12 @@ const ASSETS = ["./",
   "./seed/diag/diag/vc.json",
   "./seed/diag/diag/wc.json",
   "./seed/diag/diag/wh_electric.json",
-  "./seed/diag/diag/wh_gas.json"];
+  "./seed/diag/diag/wh_gas.json",
+  "./seed/diag/kb_groups.json",
+  "./seed/diag/brand_schools.json",
+  "./seed/diag/device_name_map.json",
+  "./seed/diag/kb_tiers.json",
+  "./seed/diag/lib_index.json"];
 let NETBLOCK = false;
 self.addEventListener("message", (e) => { if (e.data && typeof e.data.netblock === "boolean") NETBLOCK = e.data.netblock; });
 const IMG = /\.(png|jpe?g|webp|gif|svg|avif)$/i;
