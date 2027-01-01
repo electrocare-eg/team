@@ -1,8 +1,9 @@
-import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=475";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=477";
 /* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
 function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
+import { ym } from "./renumber.js?v=477";
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=475";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=477";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {

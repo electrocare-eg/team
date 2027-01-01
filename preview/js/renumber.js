@@ -1,11 +1,11 @@
 /* إعادة ترقيم الحجوزات — قرار بلال: الترقيم يبدأ من ٨٤٧ وعدد «عشوائي» مقصود (ثغرة إعلانية) */
-import { db, collection, doc, getDocs, query, orderBy, limit, updateDoc, setDoc, where, serverTimestamp } from "./fb.js?v=474";
-import { logActivity } from "./store.js?v=474";
+import { db, collection, doc, getDocs, query, orderBy, limit, updateDoc, setDoc, where, serverTimestamp } from "./fb.js?v=477";
+import { logActivity } from "./store.js?v=477";
 
 export const ORDER_SEQ_START = 847;
 
 const pad4 = (n) => String(n).padStart(4, "0");
-const ym = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0"); };
+export const ym = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0"); };
 
 const tsOf = (b) => {
   const c = b && b.createdAt;
