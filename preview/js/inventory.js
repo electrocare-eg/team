@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer } from "./fb.js?v=prev11";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev11";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev11";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev11";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev11";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt } from "./fb.js?v=prev12";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev12";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev12";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev12";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev12";
 
 let PARTS = [];
 let TAB = "part";
@@ -115,12 +115,49 @@ async function loadPartsRaw() {
   return PARTS;
 }
 
-let SHOWN = 20;
+/* ---------------- تحميل بالصفحات + بحث على السيرفر ---------------- */
+const PAGE_SIZE = 20;
+let LAST_DOC = null, MORE = false;
+
+function searchVariants(term) {
+  const t = String(term || "").trim();
+  const norm = (x) => x.replace(/[\u064B-\u0652\u0640]/g, "")
+    .replace(/[أإآا]/g, "ا").replace(/[ىي]/g, "ي").replace(/[ةه]/g, "ه").replace(/\s+/g, " ").trim();
+  const strip = (x) => x.replace(/^ال/, "");
+  return [...new Set([t, norm(t), strip(t), strip(norm(t))])].filter(Boolean);
+}
+
+/* بحث: كود بالظبط + بادئة الاسم بأربع صيغ — كله على السيرفر، مش على الصفحة المحمّلة */
+async function searchParts(term) {
+  const seen = new Map();
+  const add = (docs) => docs.forEach((d) => seen.set(d.id, { id: d.id, ...d.data() }));
+  try { const r = await getDocs(query(collection(db, "parts"), where("code", "==", term.toUpperCase()), limit(PAGE_SIZE))); add(r.docs); } catch (e) { /* مفيش مطابقة */ }
+  for (const v of searchVariants(term)) {
+    try { const r = await getDocs(query(collection(db, "parts"), orderBy("name"), startAt(v), endAt(v + "\uf8ff"), limit(PAGE_SIZE))); add(r.docs); } catch (e) { /* صيغة مش مطابقة */ }
+  }
+  return [...seen.values()];
+}
+
+export async function loadPartsPage({ reset = false } = {}) {
+  const term = TEXT_FILTER.trim();
+  if (reset) { PARTS = []; LAST_DOC = null; MORE = false; }
+  if (term) { PARTS = await searchParts(term); MORE = false; LAST_DOC = null; return PARTS; }
+  const base = collection(db, "parts");
+  const q = LAST_DOC
+    ? query(base, orderBy("name"), startAfter(LAST_DOC), limit(PAGE_SIZE))
+    : query(base, orderBy("name"), limit(PAGE_SIZE));
+  const res = await getDocs(q);
+  PARTS = PARTS.concat(res.docs.map((d) => ({ id: d.id, ...d.data() })));
+  LAST_DOC = res.docs[res.docs.length - 1] || LAST_DOC;
+  MORE = res.size === PAGE_SIZE;
+  return PARTS;
+}
 
 export async function renderInventory(ME) {
   const page = el("div", { class: "page" }, loadingState());
   const wrap = el("div", {}, page);
-  if (!PARTS.length) await loadParts().catch(() => {});
+  const loading = el("div", { class: "t-meta", style: "margin:8px 0;color:var(--mut)" }, "بيحمّل…");
+  if (!PARTS.length) await loadPartsPage({ reset: true }).catch(() => {});
 
   const draw = () => {
     const tabList = PARTS.filter((p) => (p.kind || "part") === TAB);
@@ -132,53 +169,83 @@ export async function renderInventory(ME) {
     });
     const noQty = tabList.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
     const belowCount = tabList.filter((p) => {
-      const q = p.qty; if (q === null || q === undefined || q === "") return false;
+      const v = p.qty; if (v === null || v === undefined || v === "") return false;
       const r = (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
       if (r === null || r === undefined || r === "") return false;
-      return Number(q) > 0 && Number(q) <= Number(r);
+      return Number(v) > 0 && Number(v) <= Number(r);
     }).length;
-    const devCount = DEVICE_FILTER ? list.length : 0;
-    /* أي حساب مخزون لازم يقول على أي أساس: لو مفيش كميات مسجلة، الأرقام كلها صفر */
     const noQtyNote = tabList.length && noQty === tabList.length
       ? el("div", { class: "t-meta", style: "margin:0 0 10px;color:#8a6200;background:#fff7e6;padding:9px 11px;border-radius:10px" },
-        el("bdi", { dir: "auto", class: "bidi" }, "مفيش كميات مسجلة لأي صنف — أي حساب مخزون هنا مبني على صفر كميات، مش على جرد حقيقي."))
+        el("bdi", { dir: "auto", class: "bidi" }, "مفيش كميات مسجلة للأصناف المعروضة — أي حساب مخزون هنا مبني على صفر كميات، مش على جرد حقيقي."))
       : (noQty ? el("div", { class: "t-meta", style: "margin:0 0 10px;color:var(--mut)" },
-        el("bdi", { dir: "auto", class: "bidi" }, arNum(noQty) + " صنف من غير كمية مسجلة — الحسابات عليهم بتتجاهلهم.")) : null);
+        el("bdi", { dir: "auto", class: "bidi" }, arNum(noQty) + " صنف من الأصناف المعروضة من غير كمية مسجلة.")) : null);
 
     page.replaceChildren(
       el("div", { class: "page-head" },
         el("h2", { class: "title" }, "المخزن"),
-        can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, draw) }, "+ إضافة") : null),
-      can(ME, "parts.write") && !PARTS.length ? el("button", { class: "btn ghost block", onclick: () => importCatalog(ME, draw) }, "استيراد الكتالوج") : null,
+        can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, redrawAll) }, "+ إضافة") : null),
+      can(ME, "parts.write") && !PARTS.length && !TEXT_FILTER ? el("button", { class: "btn ghost block", onclick: () => importCatalog(ME, redrawAll) }, "استيراد الكتالوج") : null,
       el("div", { class: "chips" },
         [["part", "قطع غيار"], ["equipment", "معدات"]].map(([k, label]) =>
-          el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; DEVICE_FILTER = ""; SHOWN = 20; draw(); } }, label))),
+          el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; DEVICE_FILTER = ""; redrawAll(); } }, label))),
       el("div", { class: "field" },
         el("label", {}, "الجهاز"),
-        el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; SHOWN = 20; draw(); } },
+        el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; draw(); } },
           el("option", { value: "" }, "كل الأجهزة"),
           DEVICES.map((d) => el("option", { value: d, selected: d === DEVICE_FILTER }, d)))),
       belowCount ? el("div", { class: "t-meta", style: "margin:0 0 10px;color:#8a6200" },
-        el("bdi", { dir: "auto", class: "bidi" }, arNum(belowCount) + " صنف تحت الحد الأدنى")) : null,
+        el("bdi", { dir: "auto", class: "bidi" }, arNum(belowCount) + " صنف تحت الحد الأدنى في الأصناف المعروضة")) : null,
       noQtyNote,
-      el("div", { class: "search" }, el("input", { value: TEXT_FILTER, placeholder: "دوّر بالاسم أو المرادف أو الكود (SP-00001)", oninput: (e) => { TEXT_FILTER = e.target.value; SHOWN = 20; draw(); } })),
-      (listNode = el("div", {}, list.slice(0, SHOWN).map((p) => partCard(p, ME, draw)))),
-      list.length > SHOWN ? el("button", { class: "btn ghost", style: "width:100%;margin-top:12px", onclick: () => { SHOWN += 20; draw(); } },
-        "عرض المزيد (" + arNum(list.length - SHOWN) + " فاضل)") : null
+      el("div", { class: "search" }, el("input", {
+        value: TEXT_FILTER, placeholder: "كود الصنف بالكامل، أو أول الاسم",
+        oninput: (e) => {
+          TEXT_FILTER = e.target.value;
+          clearTimeout(window.__invT);
+          window.__invT = setTimeout(async () => {
+            page.replaceChildren(loading);
+            await loadPartsPage({ reset: true }).catch(() => {});
+            draw();
+          }, 500);
+        }
+      })),
+      el("div", { class: "t-meta", style: "margin:-4px 0 10px;color:var(--mut)" },
+        TEXT_FILTER.trim()
+          ? "البحث بالاسم بيطابق أول الاسم بس، ومش بيتعامل مع اختلاف رسم الحروف (ة/ه · أ/ا)."
+          : "بيعرض " + arNum(PARTS.length) + " صنف — اضغط «عرض المزيد» لتحميل اللي بعده."),
+      (listNode = el("div", {}, list.map((p) => partCard(p, ME, draw)))),
+      (MORE && !TEXT_FILTER) ? el("button", { class: "btn ghost", style: "width:100%;margin-top:12px", onclick: async (e) => {
+        e.target.disabled = true; e.target.textContent = "بيحمّل…";
+        await loadPartsPage().catch(() => {});
+        draw();
+      } }, "عرض المزيد") : null
     );
-    if (!list.length) listNode.replaceChildren(emptyState("مفيش أصناف مطابقة."));
+    if (!list.length) listNode.replaceChildren(emptyState(TEXT_FILTER.trim() ? "مفيش صنف مطابق للبحث." : "مفيش أصناف."));
   };
   let listNode;
+  const redrawAll = async () => { await loadPartsPage({ reset: true }).catch(() => {}); draw(); };
   draw();
   return wrap;
 }
 
-export function nextSerial() {
+/* أعلى قيمة من السيرفر بقراءة واحدة — مش من الصفحة المحمّلة، عشان مفيش كود أو رقم مكرر */
+async function maxField(field) {
+  try {
+    const r = await getDocs(query(collection(db, "parts"), orderBy(field, "desc"), limit(1)));
+    return r.docs.length ? r.docs[0].data()[field] : null;
+  } catch (e) { return null; }
+}
+
+export async function nextSerial() {
+  const top = Number(await maxField("serial"));
+  if (Number.isFinite(top) && top > 0) return top + 1;
   const nums = PARTS.map((p) => Number(p.serial)).filter((n) => Number.isFinite(n) && n > 0);
   return nums.length ? Math.max(...nums) + 1 : 1;
 }
 
-function nextCode() {
+async function nextCode() {
+  const top = String((await maxField("code")) || "");
+  const m = /^SP-(\d+)$/.exec(top);
+  if (m) return "SP-" + String(Number(m[1]) + 1).padStart(5, "0");
   const nums = PARTS.map((p) => /^SP-(\d+)$/.test(p.code || "") ? Number(p.code.slice(3)) : 0);
   const max = nums.length ? Math.max(...nums) : 0;
   return "SP-" + String(max + 1).padStart(5, "0");
@@ -203,7 +270,7 @@ async function importCatalog(ME, redraw) {
   }
   await logActivity(ME, "استيراد الكتالوج", String(added), "");
   toast("اتستورد " + added + " قطعة");
-  await loadParts();
+  await loadPartsPage({ reset: true });
   redraw();
 }
 
@@ -262,11 +329,11 @@ export function openAddPart(ME, kind, redraw) {
       e.target.disabled = true;
       try {
         const data = {
-          code: nextCode(), device: g("device") || "غير محدد", deviceAlt: "", group: g("group"),
+          code: await nextCode(), device: g("device") || "غير محدد", deviceAlt: "", group: g("group"),
           name, alt: g("alt"), oem: g("oem"), altCode: g("altCode"), brand: g("brand"), model: g("model"),
           origin: g("origin"), unit: g("unit") || "قطعة", reorderPoint: num(g("reorder")),
           qty: num(g("qty")), location: g("location"), cost: num(g("cost")), price: num(g("price")),
-          supplier: g("supplier"), invNotes: g("invNotes"), kind, serial: nextSerial(), source: "manual",
+          supplier: g("supplier"), invNotes: g("invNotes"), kind, serial: await nextSerial(), source: "manual",
           active: true, createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
         };
         sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {}
@@ -320,7 +387,7 @@ function openEditPart(p, ME, redraw) {
         if (newQty !== null && newQty !== num(p.qty)) {
           await adjustStock({ ...p, ...patch }, newQty, g("reason") || "تسوية من شاشة المخزن", ME);
         }
-        close(); toast("اتحفظ"); await loadParts(); redraw();
+        close(); toast("اتحفظ"); await loadPartsPage({ reset: true }); redraw();
       } }, "حفظ")
     );
     return body;
