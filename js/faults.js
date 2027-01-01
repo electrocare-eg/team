@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=523";
-import { norm } from "./chat.js?v=523";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=524";
+import { norm } from "./chat.js?v=524";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=523")
+    PTSP = fetch("./seed/diag/symptoms.json?v=524")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=523")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=524")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("./seed/brand_registry.json?v=523")
+    REGP = fetch("./seed/brand_registry.json?v=524")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=523")
+    IDXP = fetch("./seed/diag/kb_index.json?v=524")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -226,7 +226,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
 
   const rawDevice = deviceArg ? decodeURIComponent(deviceArg) : "";
   const device0 = rawDevice && map ? (map.labels.has(rawDevice) ? rawDevice : (map.byName.get(rawDevice) || rawDevice)) : rawDevice;
-  const devLabel = (id) => (map && map.labels.get(id)) || id;
+  const devLabel = (id) => (BRAND_CARDS[id] ? BRAND_CARDS[id].label : ((map && map.labels.get(id)) || id));
   const canonOf = (row) => (map ? (map.byName.get(row.device) || row.device) : row.device);
   const partsFor = await kbParts();
   const machineKeys = (canon) => {
@@ -246,13 +246,22 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     return [...merged.entries()].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n).slice(0, 6);
   };
 
+  /* كروت بتتجمع بالمماركة مش بنوع الجهاز — زي كارت ثرموستات إليويل */
+  const BRAND_CARDS = { thermostat_eliwell: { label: "أكواد ثرموستات الاليلو", brands: ["ELIWELL"] } };
+
   /* غسالة الفول والفوق: التسمية اللي بتقول النوعين مع بعض بتظهر في الكارتين */
   const MERGE = {
     washer_front: ["washer_front", "washer_both"], washer_top: ["washer_top", "washer_both"],
     display_fridge: ["display_fridge", "display_shared"], display_freezer: ["display_freezer", "display_shared"],
   };
   const canonSet = (dev) => (MERGE[dev] ? MERGE[dev] : [dev]);
-  const rowsFor = (dev) => all.filter((r) => !dev || canonSet(dev).includes(canonOf(r)));
+  const rowsFor = (dev) => {
+    if (BRAND_CARDS[dev]) {
+      const want = BRAND_CARDS[dev].brands.map((b) => b.toUpperCase());
+      return all.filter((r) => want.includes(String(r.brand || "").trim().toUpperCase()));
+    }
+    return all.filter((r) => !dev || canonSet(dev).includes(canonOf(r)));
+  };
 
   /* البحث: كود لاتيني · ماركة · كلمة عربية من المعنى — كله في خانة واحدة */
   const matches = (row, q) => {
@@ -354,7 +363,8 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   /* المستوى ٣: أكواد ماركة داخل جهاز */
   const drawBrandCodes = (dev, brand) => {
     buildToken++;
-    const rows = (byBrand.get(brand) || []).filter((r) => !dev || canonSet(dev).includes(canonOf(r)));
+    const scoped = dev ? new Set(rowsFor(dev)) : null;
+    const rows = (byBrand.get(brand) || []).filter((r) => !dev || scoped.has(r));
     const input = el("input", { class: "tree-search", placeholder: "ابحث برقم العطل أو الوصف…", dir: "auto" });
     const count = el("div", { class: "tree-count" }, arNum(rows.length) + " كود");
     const list = el("div", {});
@@ -448,6 +458,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
       if (hidden.has(k)) continue;
       counts.set(k, (counts.get(k) || 0) + 1);
     }
+    for (const id of Object.keys(BRAND_CARDS)) counts.set(id, rowsFor(id).length);
     /* الكارت بيضم أكواد التسميات المدمجة معاه */
     for (const k of Object.keys(MERGE)) if (counts.has(k)) counts.set(k, rowsFor(k).length);
     /* أي كارت فاضي مبيتعرضش */
@@ -465,6 +476,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
 
   const dev0 = deviceArg ? decodeURIComponent(deviceArg) : "";
   if (dev0 && brand0) drawBrandCodes(dev0, brand0);
+  else if (dev0 && BRAND_CARDS[dev0]) drawBrandCodes(dev0, BRAND_CARDS[dev0].brands[0]);
   else if (dev0) drawBrands(dev0);
   else drawDevices();
   return page;
