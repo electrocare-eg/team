@@ -1,8 +1,8 @@
 /* بحث بصورة لوحة الموديل + بحث بالكود المكتوب، على فهرس seed/model_index.json (تحميل lazy).
    مفيش تخمين: ثقة عالية تفتح الموديل، متوسطة «هل تقصد»، وفشل يطلب الكود بالإيد ويسجّل مرشّح. */
-import { el, arNum, appbar, emptyState, loadingState, toast, openSheet } from "./ui.js?v=430";
-import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=430";
-import { openOfflineSheet } from "./offline.js?v=430";
+import { el, arNum, appbar, emptyState, loadingState, toast, openSheet } from "./ui.js?v=431";
+import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=431";
+import { openOfflineSheet } from "./offline.js?v=431";
 
 const NORM = (s) => String(s || "").toUpperCase()
   .replace(/[OQ]/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2")
@@ -21,7 +21,7 @@ export const INDEX_DEVICE_MAP = {
 let IDX = null;
 export async function loadIndex() {
   if (IDX) return IDX;
-  const d = await fetch("./seed/model_index.json?v=430").then((r) => r.json()).catch(() => ({ devices: {} }));
+  const d = await fetch("./seed/model_index.json?v=431").then((r) => r.json()).catch(() => ({ devices: {} }));
   const rows = [];
   for (const [key, dev] of Object.entries(d.devices || {})) {
     for (const [brand, list] of Object.entries((dev && dev.brands) || {})) {
@@ -307,19 +307,45 @@ export async function renderPlateSearch() {
 }
 
 /* موديلات جهاز معيّن من الفهرس */
+/* اسم الماركة بالعربي من سجل الماركات (المصدر الوحيد للأسماء) — اللاتيني بيفضل لو مفيش عربي */
+let BRAND_AR = null;
+async function brandNames() {
+  if (BRAND_AR) return BRAND_AR;
+  const map = new Map();
+  try {
+    const reg = await fetch("./seed/brand_registry.json?v=431").then((r) => r.json());
+    for (const b of reg.brands || []) {
+      if (b.status !== "visible" || !b.name_ar) continue;
+      for (const k of [b.name_en, ...(b.aliases || [])]) {
+        const key = String(k || "").trim().toUpperCase();
+        if (key && !map.has(key)) map.set(key, b.name_ar);
+      }
+    }
+  } catch (e) {}
+  BRAND_AR = map;
+  return map;
+}
+const brandAr = (map, raw) => {
+  const key = String(raw || "").trim().toUpperCase();
+  if (map.has(key)) return map.get(key);
+  const head = key.split("/")[0].trim();
+  return map.get(head) || String(raw || "");
+};
+
 export async function renderModelsByDevice(deviceName) {
   const page = el("div", { class: "page" }, loadingState("جاري تحميل الموديلات…"));
   await loadIndex();
+  const BN = await brandNames();
   const rows = IDX.rows.filter((r) => INDEX_DEVICE_MAP[r.device] === deviceName);
   const groups = new Map();
   for (const r of rows) { const k = r.deviceLabel || r.device; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
   const body = rows.length ? [...groups.entries()].sort((a, b) => b[1].length - a[1].length).map(([label, list]) =>
     el("div", {},
       el("div", { class: "t-section" }, label + " · " + arNum(list.length)),
-      ...list.slice(0, 60).map((r) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => modelSheet(r) },
+      ...list.map((r) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right", onclick: () => modelSheet(r) },
         el("div", { class: "ds-row" },
           el("bdi", { dir: "ltr", class: "t-title", style: "font-weight:800" }, r.code),
-          el("span", { class: "pill" }, r.brand)),
+          el("span", { class: "pill" }, brandAr(BN, r.brand))),
         el("div", { class: "t-meta", dir: "auto" }, [r.attrs && r.attrs.capacity_raw, (r.attrs && (r.attrs.type_tags || []).join(" · ")) || ""].filter(Boolean).join(" · "))))))
     : [emptyState("مفيش موديلات في الفهرس للجهاز ده.")];
   page.replaceChildren(appbar("موديلات " + deviceName, "#/techguide"), el("div", { class: "t-meta", style: "margin:-6px 0 10px" }, arNum(rows.length) + " موديل"), ...body);
