@@ -15,7 +15,7 @@
   {
    "id": "display_freezer",
    "label_ar": "فرزرة عرض",
-   "codes": 56
+   "codes": 68
   },
   {
    "id": "washer_front",
@@ -480,7 +480,7 @@
   },
   {
    "name": "فرزرة عرض تجارية",
-   "codes": 56,
+   "codes": 68,
    "canonical_id": "display_freezer",
    "device_family": "display_freezer",
    "type_hint": "فرزرة عرض",
@@ -507,7 +507,7 @@
   "mapped": 27,
   "unsure": 0,
   "canonical_devices": 14,
-  "codes_total": 1489,
+  "codes_total": 1501,
   "codes_mapped": 1325
  },
  "verification": {
