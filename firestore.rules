@@ -63,11 +63,17 @@ service cloud.firestore {
       allow update, delete: if false;   // الحركة سجل، ما يتعدلش وما يتشالش
     }
     match /part_requests/{id} {
-      allow read: if a();
+      // الفني بيشوف طلباته بس · أمين المخزن والمدير والعمليات بيشوفوا الكل
+      allow read: if a() && (O() || I() || resource.data.requestedBy == self());
       allow create: if T() && request.resource.data.requestedBy == self()
         && request.resource.data.state == 'مطلوب'
-        && request.resource.data.qty is number && request.resource.data.qty > 0;
-      allow update: if I();       // الاعتماد والصرف لأمين المخزن
+        && request.resource.data.qty is number && request.resource.data.qty > 0
+        && request.resource.data.issuedQty == 0;
+      // الاعتماد والصرف لأمين المخزن · الفني يلغي طلبه بس وهو لسه «مطلوب»
+      allow update: if (I() && request.resource.data.state in ['معتمد','مرفوض','مصروف','مصروف جزئي'])
+        || (T() && resource.data.requestedBy == self()
+            && resource.data.state == 'مطلوب'
+            && request.resource.data.state == 'ملغي');
       allow delete: if false;
     }
     // العهدة — جاهزة للامتداد
@@ -139,6 +145,18 @@ service cloud.firestore {
         && request.resource.data.seq is int
         && request.resource.data.seq > resource.data.seq
         && request.resource.data.seq <= resource.data.seq + 500;
+      // عدّاد أرقام طلبات القطع: الفني محتاج ينشئه/يزوّده عشان ياخد رقم طلب.
+      // مسموح بس لهذا العدّاد، وبس لحقل seq+updatedAt، وبزيادة صحيحة (+1 لكل طلب).
+      allow create: if T()
+        && id == 'part_requests'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seq', 'updatedAt'])
+        && request.resource.data.seq is int
+        && request.resource.data.seq == 1;
+      allow update: if T()
+        && id == 'part_requests'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seq', 'updatedAt'])
+        && request.resource.data.seq is int
+        && request.resource.data.seq == resource.data.seq + 1;
     }
   }
 }
