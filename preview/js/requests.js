@@ -2,9 +2,9 @@
    قرارات بلال (1 يناير): الصرف من المخزن الرئيسي مباشرة والعهدة امتداد بعدين ·
    أمين المخزن يقدر يصرف أقل من المطلوب والباقي يفضل على الطلب · الفني يشوف المتاح
    ومكان الصنف بس، ممنوع يشوف تكلفة أو مورد · أمين المخزن هو اللي يعتمد المرتجع. */
-import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, where, limit, serverTimestamp, runTransaction } from "./fb.js?v=508";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, describeReadError, arError } from "./ui.js?v=508";
-import { can, logActivity, listWorkOrders } from "./store.js?v=508";
+import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, where, limit, serverTimestamp, runTransaction } from "./fb.js?v=509";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, describeReadError, arError } from "./ui.js?v=509";
+import { can, logActivity, listWorkOrders } from "./store.js?v=509";
 
 export const REQ_STATE = {
   pending: "مطلوب", approved: "معتمد", rejected: "مرفوض",
@@ -277,7 +277,7 @@ export async function renderRequests(ME) {
       (async () => {
         try {
           const [parts, wos] = await Promise.all([
-            import("./inventory.js?v=508").then((m) => m.loadParts()),
+            import("./inventory.js?v=509").then((m) => m.loadParts()),
             listWorkOrders(ME2, 60)
           ]);
           PARTS = (parts || []).filter((p) => p);
