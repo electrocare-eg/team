@@ -126,7 +126,7 @@
   },
   {
    "path": "./seed/diag/device_name_map.json",
-   "bytes": 36399
+   "bytes": 37604
   },
   {
    "path": "./seed/diag/kb_tiers.json",
@@ -465,5 +465,5 @@
    "bytes": 57477
   }
  ],
- "total_bytes": 69894964
+ "total_bytes": 69896169
 }

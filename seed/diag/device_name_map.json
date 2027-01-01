@@ -49,9 +49,19 @@
    "codes": 48
   },
   {
+   "id": "water_heater_gas",
+   "label_ar": "سخان غاز",
+   "codes": 13
+  },
+  {
    "id": "water_heater",
    "label_ar": "سخان مياه",
-   "codes": 20
+   "codes": 30
+  },
+  {
+   "id": "stand_mixer",
+   "label_ar": "عجان",
+   "codes": 6
   },
   {
    "id": "dw",
@@ -122,6 +132,11 @@
    "id": "display_shared",
    "label_ar": "كارتة تحكم (تلاجة وفرزرة عرض)",
    "codes": 57
+  },
+  {
+   "id": "chopper",
+   "label_ar": "كبة/محضر طعام",
+   "codes": 1
   },
   {
    "id": "coffee_machine",
@@ -1184,6 +1199,54 @@
     "ELIWELL"
    ],
    "why_ar": null
+  },
+  {
+   "name": "سخان غاز",
+   "codes": 13,
+   "canonical_id": "water_heater_gas",
+   "device_family": "water_heater",
+   "type_hint": "غاز",
+   "device_key_26": null,
+   "brands": [
+    "Ariston"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "سخان مياه كهربائي",
+   "codes": 10,
+   "canonical_id": "water_heater",
+   "device_family": "water_heater",
+   "type_hint": "كهربائي",
+   "device_key_26": null,
+   "brands": [
+    "Ariston"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "عجان",
+   "codes": 6,
+   "canonical_id": "stand_mixer",
+   "device_family": "stand_mixer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Bosch"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "كبة/محضر طعام",
+   "codes": 1,
+   "canonical_id": "chopper",
+   "device_family": "chopper",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Moulinex"
+   ],
+   "why_ar": null
   }
  ],
  "unsure": [],
@@ -1193,12 +1256,12 @@
   "note": "كل الماركات الـ30 مكتوبة مرة واحدة بصيغة موحدة، مفيش اسم مكرر بحروف مختلفة. Bosch/Siemens/Neff ماركات مختلفة تحت مجموعة BSH، ومش تكرار."
  },
  "counts": {
-  "names_in_index": 81,
-  "mapped": 81,
+  "names_in_index": 85,
+  "mapped": 85,
   "unsure": 0,
-  "canonical_devices": 26,
-  "codes_total": 2287,
-  "codes_mapped": 2287
+  "canonical_devices": 29,
+  "codes_total": 2317,
+  "codes_mapped": 2317
  },
  "verification": {
   "brands": 30,
