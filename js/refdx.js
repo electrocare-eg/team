@@ -2,14 +2,14 @@
    النطاقات كلها من المرجع الاسترشادي للتبريد (electrocare_refrigeration_guide.md):
    استرشادية على مستوى نوع الفريون، مش موثقة لأي موديل.
    ممنوع أي تأكيد نهائي بدون قيمة مرجعية موثقة للموديل بمصدرها. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=464";
-import { updateWorkOrder } from "./store.js?v=464";
+import { el, openSheet, arNum, toast } from "./ui.js?v=465";
+import { updateWorkOrder } from "./store.js?v=465";
 
 let REF = null;
 
 async function loadRef() {
   if (REF) return REF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=464");
+  const r = await fetch("./seed/refrigeration_ref.json?v=465");
   REF = await r.json();
   return REF;
 }

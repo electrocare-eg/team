@@ -1,31 +1,31 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=464";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=464";
-import { renderInventory, loadParts } from "./inventory.js?v=464";
-import { renderCustomers, renderCustomer } from "./crm.js?v=464";
-import { renderSyncSettings } from "./sync.js?v=464";
-import { renderAudit } from "./audit.js?v=464";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=464";
-import { renderSettings } from "./settings.js?v=464";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=464";
-import { renderTeam as renderTeamScreen } from "./team.js?v=464";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=464";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=464";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=464";
-import { renderRefrig, renderBoards } from "./eref.js?v=464";
-import { renderQuality } from "./quality.js?v=464";
-import { renderTraining } from "./training.js?v=464";
-import { renderCompressors } from "./compressors.js?v=464";
-import { renderRefs } from "./refs.js?v=464";
-import { renderTechGuide } from "./techguide.js?v=464";
-import { offlineRow } from "./offline.js?v=464";
-import { renderDiagTree } from "./tree.js?v=464";
-import { renderDiagFaults } from "./faults.js?v=464";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=464";
-import { renderAHT } from "./aht.js?v=464";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=464";
-import { importSheetBookings } from "./store.js?v=464";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=465";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=465";
+import { renderInventory, loadParts } from "./inventory.js?v=465";
+import { renderCustomers, renderCustomer } from "./crm.js?v=465";
+import { renderSyncSettings } from "./sync.js?v=465";
+import { renderAudit } from "./audit.js?v=465";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=465";
+import { renderSettings } from "./settings.js?v=465";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=465";
+import { renderTeam as renderTeamScreen } from "./team.js?v=465";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=465";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=465";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=465";
+import { renderRefrig, renderBoards } from "./eref.js?v=465";
+import { renderQuality } from "./quality.js?v=465";
+import { renderTraining } from "./training.js?v=465";
+import { renderCompressors } from "./compressors.js?v=465";
+import { renderRefs } from "./refs.js?v=465";
+import { renderTechGuide } from "./techguide.js?v=465";
+import { offlineRow } from "./offline.js?v=465";
+import { renderDiagTree } from "./tree.js?v=465";
+import { renderDiagFaults } from "./faults.js?v=465";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=465";
+import { renderAHT } from "./aht.js?v=465";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=465";
+import { importSheetBookings } from "./store.js?v=465";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=464";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=465";
 
 const root = $("#root");
 let ME = null;
@@ -190,7 +190,8 @@ async function render() {
     if (page === "models") { const v = await renderModelsByDevice(decodeURIComponent(route[1] || "")); return root.replaceChildren(shell("techguide", v)); }
     if (page === "about") { const v = await renderAbout(); return root.replaceChildren(shell("more", v)); }
     if (page === "account") { const v = await renderAccountPage(); return root.replaceChildren(shell(null, v)); }
-    if (page === "codes") { const v = await renderDiagFaults(route[1], route[2]); return root.replaceChildren(shell("faults", v)); }
+    /* #/codes كان مسار مكرر لـ#/faults — بنحوّل بدل ما نشيله جامد */
+    if (page === "codes") { location.replace("#/faults" + (route[1] ? "/" + route[1] : "") + (route[2] ? "/" + route[2] : "")); return; }
     if (page === "more") return await renderMore();
     location.hash = "#/home";
   } catch (e) {
@@ -731,11 +732,9 @@ async function renderAccountPage() {
     el("div", { class: "ds-card" },
       el("div", { class: "t-title" }, ME.name || "—"),
       el("div", { class: "t-meta", style: "margin-top:4px" }, (ROLES[ME.role] || "") + (ME.email ? " · " + ME.email : ""))),
-    el("div", { class: "t-section" }, "إعدادات"),
+    /* إعدادات/سجل/عن التطبيق موجودين في «المزيد» — مفيش تكرار هنا */
+    el("div", { class: "t-section" }, "الحساب"),
     row("الإعدادات", "الحساب والمزامنة", "#/settings"),
-    offlineRow(),
-    row("سجل النشاط", "", "#/audit"),
-    row("عن التطبيق", "", "#/about"),
     row("تغيير كلمة السر", "", null, () => openChangePassword()),
     row("تسجيل خروج", "", null, async () => { await signOut(auth); }));
 }
@@ -813,5 +812,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=464").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=465").catch(() => {}));
 }
