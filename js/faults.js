@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=445";
-import { norm } from "./chat.js?v=445";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=446";
+import { norm } from "./chat.js?v=446";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=445")
+    PTSP = fetch("./seed/diag/symptoms.json?v=446")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=445")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=446")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -63,7 +63,7 @@ function kbMap() {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=445")
+    IDXP = fetch("./seed/diag/kb_index.json?v=446")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -127,12 +127,16 @@ const card = (row, likely) => {
           el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, "لازم تتأكد بالقياس وبالموديل قبل ما تطلب قطعة.")))
       : el("div", { class: "cc-s cc-parts" }, el("bdi", { dir: "auto", class: "bidi" }, "القطع مش مربوطة بالكود ده لسه")),
     row.device ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.device)) : null);
-  const btn = el("button", { class: "cc-btn", onclick: () => { more.hidden = !more.hidden; btn.textContent = more.hidden ? "تفاصيل" : "إخفاء"; } }, "تفاصيل");
-  return el("div", { class: "chat-card code-card" },
+  /* الكارت كله هو مساحة اللمس — الزرار الصغير مش هدف */
+  const toggle = () => { more.hidden = !more.hidden; btn.textContent = more.hidden ? "تفاصيل" : "إخفاء"; };
+  const btn = el("span", { class: "cc-btn", role: "button" }, "تفاصيل");
+  const cardEl = el("div", { class: "chat-card code-card tap", role: "button", tabindex: "0", onclick: toggle },
     el("div", { class: "code-big" }, row.code),
     el("div", { class: "cc-t" }, el("bdi", { dir: "auto", class: "bidi" }, oneLine(row.meaning) || "غير موثق")),
     el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.brand)),
     btn, more);
+  cardEl.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
+  return cardEl;
 };
 
 const searchBar = (onInput, initial = "") => {

@@ -334,3 +334,12 @@ body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:
 .m-go{width:20px;height:20px;color:#9AA8B6}
 .m-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .empty{padding:var(--sp8) var(--sp4);text-align:center;color:var(--mut);font-size:15px}
+
+/* ===== إصلاحات: شرائح بتلتف بدل ما تتقص + الكارت كله مساحة لمس ===== */
+.tree-chips,.chips{display:flex;flex-wrap:wrap;overflow:visible;gap:var(--sp2);padding:0 0 var(--sp3)}
+.tree-chips .tree-chip,.chips .chip{flex:0 1 auto;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code-card.tap{cursor:pointer;transition:background .2s cubic-bezier(.2,.7,.3,1)}
+.code-card.tap:active{background:#F2F6F8}
+.cc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 var(--sp3);border-radius:var(--r-btn);border:1px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:600}
+.tabs button{font-weight:400}
+.tabs button.on{font-weight:700}
