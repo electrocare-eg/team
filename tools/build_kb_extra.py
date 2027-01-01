@@ -70,6 +70,7 @@ extra["reference_tables"] = k.get("reference_tables") or []
 extra["code_display_behavior"] = k.get("code_display_behavior") or []
 extra["test_modes"] = k.get("test_modes") or []
 extra["measurements"] = k.get("measurements") or []
+extra["thermostat_families"] = k.get("thermostat_families") or []
 
 json.dump(extra, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("kb_extra.json: %d components · %d tables" % (len(extra["component_reference"]), len(extra["reference_tables"])))
