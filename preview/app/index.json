@@ -1,18 +1,18 @@
 {
- "generated_at": "2027-01-01T09:59:54+02:00",
+ "generated_at": "2027-01-02T00:50:14+02:00",
  "totals": {
-  "generated_at": "2027-01-01T09:59:54+02:00",
+  "generated_at": "2027-01-02T00:50:14+02:00",
   "models_total": 1195,
   "models_exact": 733,
   "models_family": 127,
   "models_unresolved_doc_level": 194,
   "component_models_catalog": 141,
-  "models_with_official": 640,
+  "models_with_official": 659,
   "models_with_part_numbers": 5,
   "specs": 18212,
-  "official": 12821,
-  "partial": 2667,
-  "needs_verification": 2724,
+  "official": 12928,
+  "partial": 2726,
+  "needs_verification": 2558,
   "missing_slots": 10324,
   "part_number_records": 108,
   "distinct_part_numbers": 5,
@@ -33,8 +33,8 @@
    "file": "brand_LG.json",
    "models": 153,
    "models_all": 237,
-   "official": 4939,
-   "coverage_pct": 86.3
+   "official": 5012,
+   "coverage_pct": 96.7
   },
   {
    "brand": "ELECTROLUX",
@@ -42,7 +42,7 @@
    "file": "brand_ELECTROLUX.json",
    "models": 53,
    "models_all": 273,
-   "official": 2618,
+   "official": 2624,
    "coverage_pct": 98.1
   },
   {
@@ -60,7 +60,7 @@
    "file": "brand_FRIGIDAIRE.json",
    "models": 413,
    "models_all": 443,
-   "official": 2744,
+   "official": 2748,
    "coverage_pct": 100.0
   },
   {
@@ -87,8 +87,8 @@
    "file": "brand_DAEWOO.json",
    "models": 13,
    "models_all": 17,
-   "official": 0,
-   "coverage_pct": 0.0
+   "official": 24,
+   "coverage_pct": 23.1
   },
   {
    "brand": "BOSCH",
