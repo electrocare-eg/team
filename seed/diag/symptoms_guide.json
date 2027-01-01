@@ -1,0 +1,42 @@
+{
+ "schema": "ELECTROCARE_SymptomsGuide_v1",
+ "note": "جداول أعراض للأجهزة اللي مالهاش تكويد. كل صف: العَرَض → الأسباب المحتملة → خطوات الفحص. المحتوى بيتنسخ من المصادر الرسمية زي ما هو، ومفيش صف بيتكتب من غير مصدر.",
+ "built_at": "2027-01-01T23:20:00",
+ "devices": [
+  {
+   "id": "hood",
+   "label_ar": "شفاط",
+   "symptoms": []
+  },
+  {
+   "id": "cooker",
+   "label_ar": "بوتاجاز",
+   "symptoms": []
+  },
+  {
+   "id": "gas_hob",
+   "label_ar": "مسطح غاز",
+   "symptoms": []
+  },
+  {
+   "id": "air_cooler",
+   "label_ar": "مبرد هوا",
+   "symptoms": []
+  },
+  {
+   "id": "water_cooler",
+   "label_ar": "كولر مياه",
+   "symptoms": []
+  },
+  {
+   "id": "tv",
+   "label_ar": "تليفزيون",
+   "symptoms": []
+  },
+  {
+   "id": "twin_tub",
+   "label_ar": "غسالة حوضين",
+   "symptoms": []
+  }
+ ]
+}
