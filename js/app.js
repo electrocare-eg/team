@@ -62,6 +62,10 @@ const renderModelsByDevice = lazyFn("./plate.js?v=484", "renderModelsByDevice");
   listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=484";
 
 const root = $("#root");
+/* إشارة «أول أرقام ظهرت» — الـservice worker بيستنى عليها قبل ما يحمّل ملفات الأوفلاين */
+let _firstDataDone = false; const _firstDataWaiters = [];
+function markFirstData() { if (_firstDataDone) return; _firstDataDone = true; _firstDataWaiters.splice(0).forEach((f) => { try { f(); } catch (e) {} }); }
+function afterFirstData(fn) { if (_firstDataDone) { try { fn(); } catch (e) {} } else _firstDataWaiters.push(fn); }
 let ME = null;
 let CACHE = { bookings: [], wos: [], techs: [] };
 
@@ -435,6 +439,7 @@ async function renderHome() {
     nothingToday ? emptyState("مفيش شغل النهاردة — أول حجز جديد أو أمر شغل هيظهر هنا.") : null,
     can(ME, "bookings.write") ? el("button", { class: "btn primary block", style: "margin-top:6px", onclick: () => openNewBooking() }, "+ حجز جديد") : null
   );
+  markFirstData();
   return page;
 }
 
@@ -968,7 +973,15 @@ function openChangePassword() {
   });
 }
 
-/* PWA */
+/* PWA — التسجيل بعد أول أرقام (أو بعد 9 ثواني كحد أقصى) عشان تحميل الأوفلاين ما يزاحمش طلبات البيانات */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=484").catch(() => {}));
+  let _swStarted = false;
+  const startSW = () => {
+    if (_swStarted) return; _swStarted = true;
+    setTimeout(() => {
+      const go = () => navigator.serviceWorker.register("./sw.js?v=484").catch(() => {});
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 5000 }); else setTimeout(go, 1500);
+    }, 1200);
+  };
+  window.addEventListener("load", () => { afterFirstData(startSW); setTimeout(startSW, 9000); });
 }
