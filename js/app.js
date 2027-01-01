@@ -1,31 +1,31 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=452";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=452";
-import { renderInventory } from "./inventory.js?v=452";
-import { renderCustomers, renderCustomer } from "./crm.js?v=452";
-import { renderSyncSettings } from "./sync.js?v=452";
-import { renderAudit } from "./audit.js?v=452";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=452";
-import { renderSettings } from "./settings.js?v=452";
-import { renderInvoices, renderInvoice } from "./money.js?v=452";
-import { renderTeam as renderTeamScreen } from "./team.js?v=452";
-import { renderCustody, renderTechCustody } from "./custody.js?v=452";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=452";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=452";
-import { renderRefrig, renderBoards } from "./eref.js?v=452";
-import { renderQuality } from "./quality.js?v=452";
-import { renderTraining } from "./training.js?v=452";
-import { renderCompressors } from "./compressors.js?v=452";
-import { renderRefs } from "./refs.js?v=452";
-import { renderTechGuide } from "./techguide.js?v=452";
-import { offlineRow } from "./offline.js?v=452";
-import { renderDiagTree } from "./tree.js?v=452";
-import { renderDiagFaults } from "./faults.js?v=452";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=452";
-import { renderAHT } from "./aht.js?v=452";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=452";
-import { importSheetBookings } from "./store.js?v=452";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=453";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=453";
+import { renderInventory, loadParts } from "./inventory.js?v=453";
+import { renderCustomers, renderCustomer } from "./crm.js?v=453";
+import { renderSyncSettings } from "./sync.js?v=453";
+import { renderAudit } from "./audit.js?v=453";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=453";
+import { renderSettings } from "./settings.js?v=453";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=453";
+import { renderTeam as renderTeamScreen } from "./team.js?v=453";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=453";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=453";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=453";
+import { renderRefrig, renderBoards } from "./eref.js?v=453";
+import { renderQuality } from "./quality.js?v=453";
+import { renderTraining } from "./training.js?v=453";
+import { renderCompressors } from "./compressors.js?v=453";
+import { renderRefs } from "./refs.js?v=453";
+import { renderTechGuide } from "./techguide.js?v=453";
+import { offlineRow } from "./offline.js?v=453";
+import { renderDiagTree } from "./tree.js?v=453";
+import { renderDiagFaults } from "./faults.js?v=453";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=453";
+import { renderAHT } from "./aht.js?v=453";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=453";
+import { importSheetBookings } from "./store.js?v=453";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=452";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=453";
 
 const root = $("#root");
 let ME = null;
@@ -95,14 +95,16 @@ function renderPending() {
 
 /* ---------------- shell ---------------- */
 const NAV = [
-  { key: "diag", label: "شخّص", icon: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8" },
-  { key: "faults", label: "الأكواد", icon: "M4 5h16v14H4zM8 9h8M8 13h5" },
-  { key: "work", label: "الشغل", icon: "M7 4h10v3H7zM5 7h14v13H5zM9 12h6M9 16h4" }
+  { key: "home", label: "الرئيسية", icon: "M4 11l8-7 8 7v9H4z" },
+  { key: "work", label: "الشغل", icon: "M7 4h10v3H7zM5 7h14v13H5zM9 12h6M9 16h4" },
+  { key: "diag", label: "التشخيص", icon: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8" }
 ];
 
 function shell(active, ...content) {
+  /* الأكواد بقت جوه باب التشخيص، فالباب النشط يفضل «التشخيص» */
+  const activeKey = active === "faults" ? "diag" : active;
   const nav = el("nav", { class: "tabs" },
-    NAV.map((n) => el("button", { class: n.key === active ? "on" : "", onclick: () => { location.hash = "#/" + n.key; } },
+    NAV.map((n) => el("button", { class: n.key === activeKey ? "on" : "", onclick: () => { location.hash = "#/" + n.key; } },
       el("span", { html: `<svg viewBox="0 0 24 24"><path d="${n.icon}"/></svg>` }), n.label))
   );
   return el("div", {}, ...content, nav);
@@ -126,7 +128,7 @@ async function render() {
   const route = (location.hash || "#/home").replace("#/", "").split("/");
   const page = route[0] || "home";
   try {
-    if (page === "home") { location.replace("#/diag"); return; }
+    if (page === "home") { const v = await renderHome(); return root.replaceChildren(shell("home", v)); }
     if (page === "faults") { const v = await renderDiagFaults(route[1], route[2]); return root.replaceChildren(shell("faults", v)); }
     if (page === "work") { const v = await renderWork(); return root.replaceChildren(shell("work", v)); }
     if (page === "bookings") return route[1] ? await renderBookingDetail(route[1]) : await renderBookings();
@@ -199,42 +201,84 @@ async function render() {
 window.addEventListener("hashchange", render);
 
 /* ---------------- home ---------------- */
+/* لوحة إدارة اليوم: الرقم اللي يهم صاحب الشغل كبير، والتفصيل تحته صغير، وكل كارت بيفتح شاشته */
+const invTotalOf = (inv) => Math.max(0, Math.round((Number(inv.inspectionFee || 0) + Number(inv.repairCost || 0) + Number(inv.partsCost || 0) - Number(inv.discount || 0)) * 100) / 100);
+const homeBig = (label, value, sub, href, hint) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:12px", onclick: () => { location.hash = href; } },
+  el("div", { class: "t-meta", style: "font-weight:600" }, label),
+  el("div", { style: "font-size:30px;font-weight:700;line-height:1.25;margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, value)),
+  sub ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, sub)) : null,
+  hint ? el("div", { class: "t-meta", style: "margin-top:6px;color:var(--mut)" }, hint) : null);
+const homeRow = (title, sub, href, tone) => el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px", onclick: () => { location.hash = href; } },
+  el("div", { class: "m-tx" },
+    el("div", { class: "t-title", style: "font-size:14.5px;color:" + (tone || "inherit") }, el("bdi", { dir: "auto", class: "bidi" }, title)),
+    sub ? el("div", { class: "t-meta", style: "margin-top:3px" }, el("bdi", { dir: "auto", class: "bidi" }, sub)) : null),
+  el("span", { class: "m-go", html: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>' }));
+
 async function renderHome() {
-  root.replaceChildren(shell("home", el("div", { class: "page" }, loadingState())));
-  const s = await dashboardStats(ME);
-  CACHE.wos = s.wos;
-  let todayBookings = [];
-  try {
-    const all = await listBookings(300);
-    CACHE.bookings = all;
-    todayBookings = all.filter((b) => !/اختبار|يتشال/.test(String(b.name || "")) && isToday(b.createdAt));
-  } catch (_) {}
-  const isTech = ME.role === "tech";
+  const page = el("div", { class: "page" }, loadingState());
+  const s = await dashboardStats(ME).catch(() => ({ wos: [] }));
+  CACHE.wos = s.wos || [];
+  let bookings = [];
+  try { bookings = await listBookings(300); CACHE.bookings = bookings; } catch (_) { bookings = CACHE.bookings || []; }
+  const isTest = (b) => /اختبار|يتشال/.test(String(b.name || ""));
+  const realBookings = bookings.filter((b) => !isTest(b));
+  const todayBookings = realBookings.filter((b) => isToday(b.createdAt));
   const isTestWo = (w) => /اختبار|يتشال/.test(JSON.stringify(w));
-  const open = s.wos.filter((w) => !isTestWo(w) && !/مكتمل|مسلّم|ملغي/.test(String(w.status || "")));
-  root.replaceChildren(shell("home",
-    el("div", { class: "page" },
-      appbar("الرئيسية", null, { hideBack: true, hideSearch: true }),
-      can(ME, "bookings.write")
-        ? el("button", { class: "btn primary block", onclick: () => openNewBooking() }, "+ حجز جديد")
-        : el("button", { class: "btn primary block", onclick: () => { location.hash = "#/bookings"; } }, "الحجوزات"),
-      el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/chat"; } },
-        el("div", { class: "t-title" }, "اسأل المساعد"),
-        el("div", { class: "t-meta" }, "اكتب الشكوى بكلامك — المساعد يسأل ويقيس معاك")),
-      el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/tree"; } },
-        el("div", { class: "t-title" }, "شجرة الأعراض"),
-        el("div", { class: "t-meta" }, "اختار العَرَض، جاوب سؤالين، ووصل للسبب وخطوات الفحص")),
-      el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag/faults"; } },
-        el("div", { class: "t-title" }, "الأكواد والأعطال"),
-        el("div", { class: "t-meta" }, "جهاز ← ماركة ← أكواد، أو اكتب الكود على طول")),
-      el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-top:12px", onclick: () => { location.hash = "#/diag"; } },
-        el("div", { class: "t-title" }, "مساعد التشخيص"),
-        el("div", { class: "t-meta" }, "عندي عَرَض أو عندي كود — أسباب ممكنة وخطوات فحص")),
-      el("div", { class: "t-section" }, isTech ? "شغلي المفتوح" : "شغل مفتوح"),
-      open.length ? open.slice(0, 5).map(woCard) : emptyState("مفيش شغل مفتوح دلوقتي."),
-      el("div", { class: "t-section" }, "حجوزات النهاردة"),
-      todayBookings.length ? todayBookings.slice(0, 4).map(bookingCard) : emptyState("مفيش حجوزات النهاردة.")
-    )));
+  const closedWo = (w) => /تم إغلاق الطلب|مسلّم|مكتمل|ملغي/.test(String(w.status || ""));
+  const openWo = (s.wos || []).filter((w) => !isTestWo(w) && !closedWo(w));
+  const lateWo = openWo.filter((w) => {
+    const t = w.createdAt?.toDate ? w.createdAt.toDate() : null;
+    return t && (Date.now() - t.getTime()) > 3 * 86400000;
+  });
+
+  let invs = [], pays = [];
+  try { [invs, pays] = await Promise.all([listInvoices(), listPayments()]); } catch (_) {}
+  const paidBy = {};
+  pays.forEach((p) => { paidBy[p.invoiceId] = (paidBy[p.invoiceId] || 0) + Number(p.amount || 0); });
+  const paidToday = pays.filter((p) => isToday(p.createdAt)).reduce((a, p) => a + Number(p.amount || 0), 0);
+  const dueRows = invs.filter((inv) => invTotalOf(inv) - (paidBy[inv.id] || 0) > 0.5);
+  const dueTotal = dueRows.reduce((a, inv) => a + (invTotalOf(inv) - (paidBy[inv.id] || 0)), 0);
+
+  let lowStock = 0;
+  try {
+    const parts = await loadParts();
+    lowStock = parts.filter((p) => p.reorder !== null && p.reorder !== undefined && p.reorder !== "" && p.qty !== null && p.qty !== undefined && p.qty !== "" && Number(p.qty) <= Number(p.reorder)).length;
+  } catch (_) {}
+  let custodyItems = 0;
+  try { custodyItems = custodyBalances(await listCustodyMovements()).length; } catch (_) {}
+
+  const moves = [];
+  realBookings.slice(0, 6).forEach((b) => moves.push({ at: b.createdAt, kind: "حجز", title: b.name || "بدون اسم", sub: [b.orderCode, b.device].filter(Boolean).join(" · "), href: "#/bookings/" + b.id }));
+  (s.wos || []).filter((w) => !isTestWo(w)).slice(0, 6).forEach((w) => moves.push({ at: w.createdAt, kind: "أمر شغل", title: w.customerName || "—", sub: [w.woCode, w.status].filter(Boolean).join(" · "), href: "#/wo/" + w.id }));
+  moves.sort((a, b) => {
+    const ta = a.at?.toDate ? a.at.toDate().getTime() : 0, tb = b.at?.toDate ? b.at.toDate().getTime() : 0;
+    return tb - ta;
+  });
+  const lastThree = moves.slice(0, 3);
+
+  const nothingToday = !todayBookings.length && !openWo.length && !paidToday && !dueTotal && !lowStock && !custodyItems;
+
+  page.replaceChildren(
+    appbar("الرئيسية", null, { hideBack: true, hideSearch: true }),
+    homeBig("إيراد اليوم", money(paidToday), "مستحق على العملاء: " + money(dueTotal) + " · " + arNum(dueRows.length) + " فاتورة", "#/invoices", dueRows.length ? "اضغط تشوف الفواتير والتحصيل" : null),
+    homeBig("حجوزات النهاردة", arNum(todayBookings.length), todayBookings.length ? "آخرها: " + (todayBookings[0].name || "—") : "مفيش حجز جديد النهاردة", "#/bookings", "اضغط تفتح الحجوزات"),
+    homeBig("أوامر شغل مفتوحة", arNum(openWo.length), lateWo.length ? "منها " + arNum(lateWo.length) + " متأخرة أكتر من 3 أيام" : "مفيش أوامر متأخرة", "#/wo", "اضغط تفتح أوامر الشغل"),
+    (lowStock || custodyItems || dueRows.length)
+      ? el("div", {},
+        el("div", { class: "t-section", style: "margin:6px 0 8px" }, "تنبيهات"),
+        lowStock ? homeRow("مخزون تحت الحد", arNum(lowStock) + " صنف وصل للحد الأدنى", "#/inventory", "#8a6200") : null,
+        custodyItems ? homeRow("قطع في عهدة الفنيين", arNum(custodyItems) + " صنف في العهدة", "#/custody", "#8a6200") : null,
+        dueRows.length ? homeRow("فواتير متأخرة", money(dueTotal) + " على " + arNum(dueRows.length) + " فاتورة", "#/invoices", "#8a6200") : null)
+      : null,
+    lastThree.length
+      ? el("div", {},
+        el("div", { class: "t-section", style: "margin:14px 0 8px" }, "آخر حركة"),
+        ...lastThree.map((m) => homeRow(m.kind + " — " + m.title, m.sub + " · " + fmtDate(m.at), m.href)))
+      : null,
+    nothingToday ? emptyState("مفيش شغل النهاردة — أول حجز جديد أو أمر شغل هيظهر هنا.") : null,
+    can(ME, "bookings.write") ? el("button", { class: "btn primary block", style: "margin-top:6px", onclick: () => openNewBooking() }, "+ حجز جديد") : null
+  );
+  return page;
 }
 
 /* ---------------- bookings ---------------- */
@@ -755,5 +799,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=452").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=453").catch(() => {}));
 }
