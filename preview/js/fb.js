@@ -64,7 +64,7 @@ const onSnapshotM = (ref, ...rest) => {
 };
 
 export {
-  EmailAuthProvider, reauthenticateWithCredential, updatePassword,
+  getDocM,  EmailAuthProvider, reauthenticateWithCredential, updatePassword,
   signInWithEmailAndPassword, signOut, onAuthStateChanged,
   collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
   query, where, orderBy, limit, startAfter, serverTimestamp, runTransaction, writeBatch,
