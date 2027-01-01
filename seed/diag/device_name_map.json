@@ -14,54 +14,14 @@
  ],
  "canonical_devices": [
   {
+   "id": "ac",
+   "label_ar": "تكييف",
+   "codes": 162
+  },
+  {
    "id": "display_fridge",
    "label_ar": "تلاجات العرض",
    "codes": 32
-  },
-  {
-   "id": "display_shared",
-   "label_ar": "كارتة تحكم (تلاجة وفرزرة عرض)",
-   "codes": 57
-  },
-  {
-   "id": "display_freezer",
-   "label_ar": "فرزرات العرض",
-   "codes": 11
-  },
-  {
-   "id": "washer_front",
-   "label_ar": "غسالة فول أوتوماتيك",
-   "codes": 468
-  },
-  {
-   "id": "washer_top",
-   "label_ar": "غسالة فوق أوتوماتيك",
-   "codes": 121
-  },
-  {
-   "id": "washer",
-   "label_ar": "غسالة ملابس — النوع مش محدد",
-   "codes": 0
-  },
-  {
-   "id": "washer_both",
-   "label_ar": "غسالة ملابس (فول وفوق)",
-   "codes": 358
-  },
-  {
-   "id": "washer_dryer",
-   "label_ar": "غسالة بمجفف (كومبو)",
-   "codes": 13
-  },
-  {
-   "id": "dryer",
-   "label_ar": "دراير (نشافة)",
-   "codes": 25
-  },
-  {
-   "id": "dw",
-   "label_ar": "غسالة أطباق",
-   "codes": 57
   },
   {
    "id": "fridge",
@@ -69,24 +29,9 @@
    "codes": 180
   },
   {
-   "id": "freezer",
-   "label_ar": "فريزر",
-   "codes": 4
-  },
-  {
-   "id": "ac",
-   "label_ar": "تكييف",
-   "codes": 162
-  },
-  {
-   "id": "water_heater",
-   "label_ar": "سخان مياه",
-   "codes": 20
-  },
-  {
-   "id": "oven",
-   "label_ar": "فرن",
-   "codes": 14
+   "id": "thermostat",
+   "label_ar": "ثرموستات ديجيتال",
+   "codes": 334
   },
   {
    "id": "fridge_vertical_freezer",
@@ -94,14 +39,74 @@
    "codes": 11
   },
   {
+   "id": "fridge_freezer",
+   "label_ar": "ثلاجة/ديب فريزر",
+   "codes": 39
+  },
+  {
+   "id": "dryer",
+   "label_ar": "دراير (نشافة)",
+   "codes": 48
+  },
+  {
+   "id": "water_heater",
+   "label_ar": "سخان مياه",
+   "codes": 20
+  },
+  {
+   "id": "dw",
+   "label_ar": "غسالة أطباق",
+   "codes": 122
+  },
+  {
+   "id": "washer_dryer",
+   "label_ar": "غسالة بمجفف (كومبو)",
+   "codes": 13
+  },
+  {
+   "id": "washer_top",
+   "label_ar": "غسالة فوق أوتوماتيك",
+   "codes": 121
+  },
+  {
+   "id": "washer_front",
+   "label_ar": "غسالة فول أوتوماتيك",
+   "codes": 468
+  },
+  {
+   "id": "washer_both",
+   "label_ar": "غسالة ملابس (فول وفوق)",
+   "codes": 358
+  },
+  {
+   "id": "washer",
+   "label_ar": "غسالة ملابس — النوع مش محدد",
+   "codes": 0
+  },
+  {
+   "id": "display_freezer",
+   "label_ar": "فرزرات العرض",
+   "codes": 11
+  },
+  {
+   "id": "oven",
+   "label_ar": "فرن",
+   "codes": 62
+  },
+  {
+   "id": "freezer",
+   "label_ar": "فريزر",
+   "codes": 4
+  },
+  {
+   "id": "air_fryer",
+   "label_ar": "قلاية هوائية",
+   "codes": 15
+  },
+  {
    "id": "ac_inverter",
    "label_ar": "كارتة إنفرتر تكييف",
    "codes": 50
-  },
-  {
-   "id": "washer_inverter",
-   "label_ar": "كارتة إنفرتر غسالة",
-   "codes": 25
   },
   {
    "id": "fridge_inverter",
@@ -109,9 +114,34 @@
    "codes": 12
   },
   {
-   "id": "thermostat",
-   "label_ar": "ثرموستات ديجيتال",
-   "codes": 330
+   "id": "washer_inverter",
+   "label_ar": "كارتة إنفرتر غسالة",
+   "codes": 25
+  },
+  {
+   "id": "display_shared",
+   "label_ar": "كارتة تحكم (تلاجة وفرزرة عرض)",
+   "codes": 57
+  },
+  {
+   "id": "coffee_machine",
+   "label_ar": "ماكينة قهوة",
+   "codes": 32
+  },
+  {
+   "id": "hob",
+   "label_ar": "مسطح سيراميك/إندكشن",
+   "codes": 33
+  },
+  {
+   "id": "robot_vacuum",
+   "label_ar": "مكنسة روبوت",
+   "codes": 50
+  },
+  {
+   "id": "microwave",
+   "label_ar": "ميكروويف",
+   "codes": 38
   }
  ],
  "variants": [
@@ -1047,6 +1077,113 @@
     "EVCO"
    ],
    "why_ar": "ثرموستات ديجيتال — الموديل في اسم الجهاز."
+  },
+  {
+   "name": "مكنسة روبوت",
+   "codes": 50,
+   "canonical_id": "robot_vacuum",
+   "device_family": "robot_vacuum",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "iRobot"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "ميكروويف",
+   "codes": 38,
+   "canonical_id": "microwave",
+   "device_family": "microwave",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "LG",
+    "Panasonic",
+    "SAMSUNG"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "مسطح سيراميك/إندكشن",
+   "codes": 33,
+   "canonical_id": "hob",
+   "device_family": "hob",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Bosch / Neff / Siemens",
+    "جورينيه"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "فرن (بلت إن / كهربائي)",
+   "codes": 26,
+   "canonical_id": "oven",
+   "device_family": "oven",
+   "type_hint": "كهربائي",
+   "device_key_26": null,
+   "brands": [
+    "Bosch / Neff / Siemens",
+    "سميج"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "ماكينة قهوة",
+   "codes": 32,
+   "canonical_id": "coffee_machine",
+   "device_family": "coffee_machine",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Nespresso",
+    "Philips",
+    "Saeco",
+    "ديلونجي"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "قلاية هوائية",
+   "codes": 15,
+   "canonical_id": "air_fryer",
+   "device_family": "air_fryer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "فيليبس",
+    "كوسوري",
+    "نينجا"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "ثلاجة/ديب فريزر",
+   "codes": 39,
+   "canonical_id": "fridge_freezer",
+   "device_family": "fridge_freezer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "جورينيه",
+    "فريجيدير",
+    "ميلي"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "ثرموستات ديجيتال - Eliwell IC 901",
+   "codes": 1,
+   "canonical_id": "thermostat",
+   "device_family": "thermostat",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "ELIWELL"
+   ],
+   "why_ar": null
   }
  ],
  "unsure": [],
@@ -1056,12 +1193,12 @@
   "note": "كل الماركات الـ30 مكتوبة مرة واحدة بصيغة موحدة، مفيش اسم مكرر بحروف مختلفة. Bosch/Siemens/Neff ماركات مختلفة تحت مجموعة BSH، ومش تكرار."
  },
  "counts": {
-  "names_in_index": 27,
-  "mapped": 27,
+  "names_in_index": 81,
+  "mapped": 81,
   "unsure": 0,
-  "canonical_devices": 20,
-  "codes_total": 1950,
-  "codes_mapped": 1325
+  "canonical_devices": 26,
+  "codes_total": 2297,
+  "codes_mapped": 2297
  },
  "verification": {
   "brands": 30,

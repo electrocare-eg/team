@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=533";
-import { norm } from "./chat.js?v=533";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=534";
+import { norm } from "./chat.js?v=534";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=533")
+    PTSP = fetch("./seed/diag/symptoms.json?v=534")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=533")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=534")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("./seed/brand_registry.json?v=533")
+    REGP = fetch("./seed/brand_registry.json?v=534")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=533")
+    IDXP = fetch("./seed/diag/kb_index.json?v=534")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -356,6 +356,10 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     "دراير": "M5 3h14v18H5zM8 8a2 2 0 100 4 2 2 0 000-4zM12 16h4",
     "ميكروويف": "M3 6h18v12H3zM8 10h8M8 14h5",
     "بوتاجاز": "M4 4h16v16H4zM8 8h.01M12 8h.01M16 8h.01M8 14h8",
+    "مسطح": "M4 4h16v16H4zM8 8h.01M12 8h.01M16 8h.01M8 15h8",
+    "مكنسة": "M12 4a8 8 0 100 16 8 8 0 000-16zM12 11a2 2 0 100 4 2 2 0 000-4z",
+    "قهوة": "M6 9h11v4a5 5 0 01-5 5H11a5 5 0 01-5-5zM17 10h2a2 2 0 010 4h-2M5 21h13",
+    "قلاية": "M6 8h12l-1 11H7zM9 8V5h6v3M9 12v4M15 12v4",
     "غير محدد": "M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v8M8 12h8"
   };
   const iconFor = (label) => {
@@ -478,7 +482,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const drawDevices = () => {
     buildToken++;
     /* «فول وفوق» مش كارت لوحده — أكواده بتظهر جوه كارتي الفول والفوق */
-    const hidden = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter"]);
+    const hidden = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat"]);
     const counts = new Map();
     for (const r of all) {
       const k = canonOf(r) || "";
