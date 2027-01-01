@@ -2,7 +2,7 @@
    الشكل: العَرَض → الأسباب المحتملة → خطوات الفحص.
    المحتوى كله من seed/diag/symptoms_guide.json — مفيش أي عَرَض أو سبب متألّف هنا.
    أي جهاز لسه مفيش له صفوف بيقول «لسه مفيش بيانات» بدل ما يختفي أو يتخم. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=547";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=548";
 
 let DATA = null;
 let LOADED = false;
@@ -11,7 +11,7 @@ async function load() {
   if (LOADED) return DATA;
   LOADED = true;
   try {
-    const r = await fetch("../seed/diag/symptoms_guide.json?v=547");
+    const r = await fetch("../seed/diag/symptoms_guide.json?v=548");
     DATA = r.ok ? await r.json() : null;
   } catch (e) {
     DATA = null;
@@ -80,7 +80,7 @@ export async function renderSymGuide(deviceArg) {
     page.replaceChildren(
       appbar("جداول الأعراض", null, { hideBack: true, account: true }),
       el("div", { class: "tree-count", style: "margin:4px 0 10px" }, el("bdi", { dir: "auto", class: "bidi" },
-        "للأجهزة اللي مالهاش أكواد — العَرَض، السبب المحتمل، وخطوات الفحص")),
+        "العَرَض ← السبب المحتمل ← خطوات الفحص — لكل الأجهزة")),
       total === 0
         ? el("div", { class: "ds-card block", style: "text-align:center" },
             el("div", { class: "t-meta" }, el("bdi", { dir: "auto", class: "bidi" }, "القسم بيتجهّز — الجداول لسه بتتجمع ومش منشورة.")))
