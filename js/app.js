@@ -1,31 +1,31 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=466";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=466";
-import { renderInventory, loadParts } from "./inventory.js?v=466";
-import { renderCustomers, renderCustomer } from "./crm.js?v=466";
-import { renderSyncSettings } from "./sync.js?v=466";
-import { renderAudit } from "./audit.js?v=466";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=466";
-import { renderSettings } from "./settings.js?v=466";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=466";
-import { renderTeam as renderTeamScreen } from "./team.js?v=466";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=466";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=466";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=466";
-import { renderRefrig, renderBoards } from "./eref.js?v=466";
-import { renderQuality } from "./quality.js?v=466";
-import { renderTraining } from "./training.js?v=466";
-import { renderCompressors } from "./compressors.js?v=466";
-import { renderRefs } from "./refs.js?v=466";
-import { renderTechGuide } from "./techguide.js?v=466";
-import { offlineRow } from "./offline.js?v=466";
-import { renderDiagTree } from "./tree.js?v=466";
-import { renderDiagFaults } from "./faults.js?v=466";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=466";
-import { renderAHT } from "./aht.js?v=466";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=466";
-import { importSheetBookings } from "./store.js?v=466";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=467";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=467";
+import { renderInventory, loadParts } from "./inventory.js?v=467";
+import { renderCustomers, renderCustomer } from "./crm.js?v=467";
+import { renderSyncSettings } from "./sync.js?v=467";
+import { renderAudit } from "./audit.js?v=467";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=467";
+import { renderSettings } from "./settings.js?v=467";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=467";
+import { renderTeam as renderTeamScreen } from "./team.js?v=467";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=467";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=467";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=467";
+import { renderRefrig, renderBoards } from "./eref.js?v=467";
+import { renderQuality } from "./quality.js?v=467";
+import { renderTraining } from "./training.js?v=467";
+import { renderCompressors } from "./compressors.js?v=467";
+import { renderRefs } from "./refs.js?v=467";
+import { renderTechGuide } from "./techguide.js?v=467";
+import { offlineRow } from "./offline.js?v=467";
+import { renderDiagTree } from "./tree.js?v=467";
+import { renderDiagFaults } from "./faults.js?v=467";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=467";
+import { renderAHT } from "./aht.js?v=467";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=467";
+import { importSheetBookings } from "./store.js?v=467";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=466";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=467";
 
 const root = $("#root");
 let ME = null;
@@ -245,15 +245,20 @@ async function renderHome() {
   const dueRows = invs.filter((inv) => invTotalOf(inv) - (paidBy[inv.id] || 0) > 0.5);
   const dueTotal = dueRows.reduce((a, inv) => a + (invTotalOf(inv) - (paidBy[inv.id] || 0)), 0);
 
-  let lowStock = 0;
+  let lowStock = 0, outOfStock = 0, noThreshold = 0, noQty = 0;
   try {
     const parts = await loadParts();
     /* الأصناف القديمة متسجلة بـreorder والجديدة بـreorderPoint — بنقرا الاتنين */
     const reorderOf = (p) => (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
-    lowStock = parts.filter((p) => {
+    const stockParts = parts.filter((p) => (p.kind || "part") === "part");
+    /* نافد فعلًا = الكمية صفر. تحت الحد = في حد أدنى متسجل والكمية وصلته. مفيش تخمين. */
+    outOfStock = stockParts.filter((p) => p.qty !== null && p.qty !== undefined && p.qty !== "" && Number(p.qty) === 0).length;
+    lowStock = stockParts.filter((p) => {
       const r = reorderOf(p), q = p.qty;
       return r !== null && r !== undefined && r !== "" && q !== null && q !== undefined && q !== "" && Number(q) <= Number(r);
     }).length;
+    noThreshold = stockParts.filter((p) => { const r = reorderOf(p); return r === null || r === undefined || r === ""; }).length;
+    noQty = stockParts.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
   } catch (e) { fails.push("المخزون"); }
   let custodyItems = 0;
   try { custodyItems = custodyBalances(await listCustodyMovements()).length; } catch (e) { fails.push("عهدة الفنيين"); }
@@ -272,7 +277,7 @@ async function renderHome() {
   });
   const lastThree = moves.slice(0, 3);
 
-  const nothingToday = !todayBookings.length && !openWo.length && !paidToday && !dueTotal && !lowStock && !custodyItems;
+  const nothingToday = !todayBookings.length && !openWo.length && !paidToday && !dueTotal && !lowStock && !outOfStock && !custodyItems;
 
   page.replaceChildren(
     appbar("الرئيسية", null, { hideBack: true, hideSearch: true }),
@@ -287,10 +292,13 @@ async function renderHome() {
       : null,
     homeBig("حجوزات النهاردة", arNum(todayBookings.length), todayBookings.length ? "آخرها: " + (todayBookings[0].name || "—") : "مفيش حجز جديد النهاردة", "#/bookings", "اضغط تفتح الحجوزات"),
     homeBig("أوامر شغل مفتوحة", arNum(openWo.length), (lateWo.length ? "منها " + arNum(lateWo.length) + " متأخرة أكتر من 3 أيام" : "مفيش أوامر متأخرة") + (testWoCount ? " · +" + arNum(testWoCount) + " أمر اختبار مش محسوب" : ""), "#/wo", "اضغط تفتح أوامر الشغل"),
-    (lowStock || custodyItems || (dueRows.length && can(ME, "invoices.read")))
+    (lowStock || outOfStock || custodyItems || (dueRows.length && can(ME, "invoices.read")) || noThreshold || noQty)
       ? el("div", {},
         el("div", { class: "t-section", style: "margin:6px 0 8px" }, "تنبيهات"),
-        lowStock ? homeRow("مخزون تحت الحد", arNum(lowStock) + " صنف وصل للحد الأدنى", "#/inventory", "#8a6200") : null,
+        outOfStock ? homeRow("مخزون نافد", arNum(outOfStock) + " صنف كميته صفر", "#/parts", "#8a2b2b") : null,
+        lowStock ? homeRow("مخزون تحت الحد", arNum(lowStock) + " صنف وصل للحد الأدنى", "#/parts", "#8a6200") : null,
+        noQty ? homeRow("مفيش كمية متسجلة", arNum(noQty) + " صنف من غير كمية في المخزن", "#/parts", "var(--mut)") : null,
+        noThreshold ? homeRow("مفيش حد أدنى متسجل", arNum(noThreshold) + " صنف من غير حد أدنى — سجّله من شاشة الصنف", "#/parts", "var(--mut)") : null,
         custodyItems ? homeRow("قطع في عهدة الفنيين", arNum(custodyItems) + " صنف في العهدة", "#/custody", "#8a6200") : null,
         (dueRows.length && can(ME, "invoices.read")) ? homeRow("فواتير متأخرة", money(dueTotal) + " على " + arNum(dueRows.length) + " فاتورة", "#/invoices", "#8a6200") : null)
       : null,
@@ -824,5 +832,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=466").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=467").catch(() => {}));
 }

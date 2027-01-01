@@ -1,0 +1,214 @@
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=466";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=466";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=466";
+
+let PARTS = [];
+let TAB = "part";
+let GROUPS = [];
+let DEVICE_FILTER = "";
+let TEXT_FILTER = "";
+
+const num = (v) => (v === null || v === undefined || v === "") ? null : Number(v);
+const hasQty = (p) => !(p.qty === null || p.qty === undefined || p.qty === "");
+const fmtNum = (v) => hasQty({ qty: v }) ? arNum(v) : "";
+
+export async function loadParts() {
+  /* من غير orderBy: الأصناف القديمة (المعدات) ملهاش كود، وorderBy بيستبعد أي مستند ناقص الحقل */
+  const res = await getDocs(query(collection(db, "parts"), limit(2000)));
+  PARTS = res.docs.map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => String(a.code || "").localeCompare(String(b.code || "")) || Number(a.serial || 0) - Number(b.serial || 0));
+  GROUPS = [...new Set(PARTS.map((p) => p.group).filter(Boolean))].sort();
+  return PARTS;
+}
+
+export async function renderInventory(ME) {
+  const page = el("div", { class: "page" }, loadingState());
+  const wrap = el("div", {}, page);
+  if (!PARTS.length) await loadParts().catch(() => {});
+
+  const draw = () => {
+    const tabList = PARTS.filter((p) => (p.kind || "part") === TAB);
+    const q = TEXT_FILTER.trim().toLowerCase();
+    const list = tabList.filter((p) => {
+      if (DEVICE_FILTER && p.device !== DEVICE_FILTER && p.deviceAlt !== DEVICE_FILTER) return false;
+      if (!q) return true;
+      return [p.name, p.alt, p.code, p.group, p.brand, p.oem].filter(Boolean).join(" ").toLowerCase().includes(q);
+    });
+    const noQty = tabList.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
+    const devCount = DEVICE_FILTER ? list.length : 0;
+
+    page.replaceChildren(
+      el("div", { class: "page-head" },
+        el("h2", { class: "title" }, "المخزن"),
+        can(ME, "parts.write") ? el("button", { class: "btn primary sm", onclick: () => openAddPart(ME, TAB, draw) }, "+ إضافة") : null),
+      can(ME, "parts.write") && !PARTS.length ? el("button", { class: "btn ghost block", onclick: () => importCatalog(ME, draw) }, "استيراد الكتالوج") : null,
+      el("div", { class: "chips" },
+        [["part", "قطع غيار"], ["equipment", "معدات"]].map(([k, label]) =>
+          el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; DEVICE_FILTER = ""; draw(); } }, label))),
+      el("div", { class: "field" },
+        el("label", {}, "الجهاز"),
+        el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; draw(); } },
+          el("option", { value: "" }, "كل الأجهزة"),
+          DEVICES.map((d) => el("option", { value: d, selected: d === DEVICE_FILTER }, d)))),
+      el("div", { class: "search" }, el("input", { value: TEXT_FILTER, placeholder: "دوّر بالاسم أو المرادف أو الكود (SP-00001)", oninput: (e) => { TEXT_FILTER = e.target.value; draw(); } })),
+      (listNode = el("div", {}, list.map((p) => partCard(p, ME, draw))))
+    );
+    if (!list.length) listNode.replaceChildren(emptyState("مفيش أصناف مطابقة."));
+  };
+  let listNode;
+  draw();
+  return wrap;
+}
+
+export function nextSerial() {
+  const nums = PARTS.map((p) => Number(p.serial)).filter((n) => Number.isFinite(n) && n > 0);
+  return nums.length ? Math.max(...nums) + 1 : 1;
+}
+
+function nextCode() {
+  const nums = PARTS.map((p) => /^SP-(\d+)$/.test(p.code || "") ? Number(p.code.slice(3)) : 0);
+  const max = nums.length ? Math.max(...nums) : 0;
+  return "SP-" + String(max + 1).padStart(5, "0");
+}
+
+/* استيراد قاموس قطع الغيار من seed/parts.json */
+async function importCatalog(ME, redraw) {
+  if (!confirm("استيراد قاموس قطع الغيار كامل؟ (بيستخدم مرة واحدة لو المخزن فاضي)")) return;
+  const res = await fetch("./seed/parts.json?v=" + Date.now());
+  const rows = await res.json();
+  let added = 0;
+  for (let i = 0; i < rows.length; i += 300) {
+    const batch = writeBatch(db);
+    for (const r of rows.slice(i, i + 300)) {
+      batch.set(doc(collection(db, "parts")), {
+        ...r, serial: added + 1, active: true,
+        createdAt: serverTimestamp(), createdBy: ME.uid
+      });
+      added++;
+    }
+    await batch.commit();
+  }
+  await logActivity(ME, "استيراد الكتالوج", String(added), "");
+  toast("اتستورد " + added + " قطعة");
+  await loadParts();
+  redraw();
+}
+
+function partCard(p, ME, redraw) {
+  return el("div", { class: "card" },
+    el("div", { class: "row between" },
+      el("div", {},
+        el("h3", {}, p.name || "—"),
+        el("div", { class: "muted" }, [p.group, p.device].filter(Boolean).join(" · ")),
+        el("div", { class: "tiny" }, [p.code, p.alt].filter(Boolean).join(" · "))),
+      hasQty(p) ? el("span", { class: "pill " + (Number(p.qty) > 0 ? "done" : "late") }, arNum(p.qty)) : null),
+    el("div", { class: "row between", style: "margin-top:8px" },
+      el("span", { class: "tiny" }, [p.brand, p.model].filter(Boolean).join(" · ") || (p.nature || "")),
+      can(ME, "parts.write") ? el("button", { class: "btn sm ghost", onclick: () => openEditPart(p, ME, redraw) }, "تعديل") : null));
+}
+
+function selectOrText(id, label, options, value = "") {
+  return el("div", { class: "field" }, el("label", {}, label),
+    el("input", { id: "f_" + id, list: "l_" + id, value: value || "", autocomplete: "off" }),
+    el("datalist", { id: "l_" + id }, options.map((o) => el("option", { value: o }))));
+}
+
+export function openAddPart(ME, kind, redraw) {
+  openSheet(kind === "equipment" ? "إضافة معدة" : "إضافة قطعة غيار", "الكود بيتحدد تلقائيًا", (close) => {
+    const body = el("div", {},
+      selectOrText("device", "الجهاز", DEVICES, ""),
+      el("div", { class: "field" }, el("label", {}, "المجموعة"), el("input", { id: "f_group", list: "l_group" }),
+        el("datalist", { id: "l_group" }, GROUPS.map((g) => el("option", { value: g })))),
+      el("div", { class: "field" }, el("label", {}, "اسم القطعة"), el("input", { id: "f_name" })),
+      el("div", { class: "field" }, el("label", {}, "تسمية بديلة / مرادف"), el("input", { id: "f_alt" })),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "رقم OEM"), el("input", { id: "f_oem", dir: "ltr" })),
+        el("div", { class: "field" }, el("label", {}, "بديل / رقم مكافئ"), el("input", { id: "f_altCode", dir: "ltr" }))),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "الماركة المتوافقة"), el("input", { id: "f_brand" })),
+        el("div", { class: "field" }, el("label", {}, "الموديل المتوافق"), el("input", { id: "f_model", dir: "ltr" }))),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "أصلي أم بديل"), el("input", { id: "f_origin", list: "l_origin" }),
+          el("datalist", { id: "l_origin" }, ["أصلي", "بديل"].map((o) => el("option", { value: o })))),
+        el("div", { class: "field" }, el("label", {}, "وحدة القياس"), el("input", { id: "f_unit", value: "قطعة" }))),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "حد إعادة الطلب"), el("input", { id: "f_reorder", type: "number" })),
+        el("div", { class: "field" }, el("label", {}, "الكمية الحالية"), el("input", { id: "f_qty", type: "number" }))),
+      el("div", { class: "field" }, el("label", {}, "موقع التخزين"), el("input", { id: "f_location" })),
+      el("div", { class: "grid2" },
+        el("div", { class: "field" }, el("label", {}, "سعر الشراء"), el("input", { id: "f_cost", type: "number", inputmode: "decimal" })),
+        el("div", { class: "field" }, el("label", {}, "سعر البيع"), el("input", { id: "f_price", type: "number", inputmode: "decimal" }))),
+      el("div", { class: "field" }, el("label", {}, "المورد"), el("input", { id: "f_supplier" })),
+      el("div", { class: "field" }, el("label", {}, "ملاحظات"), el("input", { id: "f_invNotes" })),
+      el("button", { class: "btn primary block", id: "savePart" }, "حفظ وإضافة تانية")
+    );
+    const g = (id) => document.getElementById("f_" + id).value.trim();
+    body.querySelector("#savePart").onclick = async (e) => {
+      const name = g("name");
+      if (!name) { toast("اكتب اسم القطعة", true); return; }
+      e.target.disabled = true;
+      try {
+        const data = {
+          code: nextCode(), device: g("device") || "غير محدد", deviceAlt: "", group: g("group"),
+          name, alt: g("alt"), oem: g("oem"), altCode: g("altCode"), brand: g("brand"), model: g("model"),
+          origin: g("origin"), unit: g("unit") || "قطعة", reorderPoint: num(g("reorder")),
+          qty: num(g("qty")), location: g("location"), cost: num(g("cost")), price: num(g("price")),
+          supplier: g("supplier"), invNotes: g("invNotes"), kind, serial: nextSerial(), source: "manual",
+          active: true, createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
+        };
+        const ref = await addDoc(collection(db, "parts"), data);
+        PARTS.push({ id: ref.id, ...data });
+        await logActivity(ME, kind === "equipment" ? "إضافة معدة" : "إضافة قطعة", name, data.code);
+        toast("اتحفظ: " + data.code);
+        ["name", "alt", "oem", "altCode", "brand", "model", "qty", "reorder", "location", "cost", "price", "supplier", "invNotes"].forEach((id) => { const n = document.getElementById("f_" + id); if (n) n.value = ""; });
+        e.target.disabled = false;
+        redraw();
+      } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + (err.message || err), true); e.target.disabled = false; }
+    };
+    return body;
+  });
+}
+
+function openEditPart(p, ME, redraw) {
+  openSheet("تعديل " + (p.name || ""), p.code || "بدون كود", (close) => {
+    const f = (label, id, value, type = "text") => el("div", { class: "field" },
+      el("label", {}, label), el("input", { id: "f_e_" + id, type, value: value ?? "", dir: ["oem", "altCode", "model"].includes(id) ? "ltr" : "rtl" }));
+    const body = el("div", {},
+      f("اسم القطعة", "name", p.name),
+      f("تسمية بديلة / مرادف", "alt", p.alt),
+      selectOrText("e_group", "المجموعة", GROUPS, p.group || ""),
+      selectOrText("e_device", "الجهاز", DEVICES, p.device || ""),
+      f("رقم OEM", "oem", p.oem),
+      f("بديل / رقم مكافئ", "altCode", p.altCode),
+      f("الماركة المتوافقة", "brand", p.brand),
+      f("الموديل المتوافق", "model", p.model),
+      f("أصلي أم بديل", "origin", p.origin),
+      f("وحدة القياس", "unit", p.unit || "قطعة"),
+      f("الحد الأدنى للتنبيه — لو الكمية وصلته يظهر تنبيه في الرئيسية (اختياري)", "reorder", p.reorderPoint, "number"),
+      f("الكمية الحالية (بتتسجل كتسوية)", "qty", p.qty, "number"),
+      f("سبب التسوية", "reason", ""),
+      f("موقع التخزين", "location", p.location),
+      f("سعر الشراء", "cost", p.cost, "number"),
+      f("سعر البيع", "price", p.price, "number"),
+      f("المورد", "supplier", p.supplier),
+      f("ملاحظات", "invNotes", p.invNotes),
+      el("button", { class: "btn primary block", onclick: async () => {
+        const g = (id) => document.getElementById("f_e_" + id).value.trim();
+        const before = { ...p };
+        const patch = {
+          name: g("name") || p.name, alt: g("alt"), group: g("e_group"), device: g("e_device") || p.device,
+          oem: g("oem"), altCode: g("altCode"), brand: g("brand"), model: g("model"), origin: g("origin"),
+          unit: g("unit") || "قطعة", reorderPoint: num(g("reorder")), location: g("location"),
+          cost: num(g("cost")), price: num(g("price")), supplier: g("supplier"), invNotes: g("invNotes")
+        };
+        await editRecord("parts", p.id, before, patch, ME, p.name || p.id, Object.keys(patch));
+        const newQty = num(g("qty"));
+        if (newQty !== null && newQty !== num(p.qty)) {
+          await adjustStock({ ...p, ...patch }, newQty, g("reason") || "تسوية من شاشة المخزن", ME);
+        }
+        close(); toast("اتحفظ"); await loadParts(); redraw();
+      } }, "حفظ")
+    );
+    return body;
+  });
+}

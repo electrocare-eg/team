@@ -1,6 +1,6 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=466";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=466";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=466";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=467";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=467";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=467";
 
 let PARTS = [];
 let TAB = "part";
@@ -184,7 +184,7 @@ function openEditPart(p, ME, redraw) {
       f("الموديل المتوافق", "model", p.model),
       f("أصلي أم بديل", "origin", p.origin),
       f("وحدة القياس", "unit", p.unit || "قطعة"),
-      f("حد إعادة الطلب", "reorder", p.reorderPoint, "number"),
+      f("الحد الأدنى للتنبيه — لو الكمية وصلته يظهر تنبيه في الرئيسية (اختياري)", "reorder", p.reorderPoint, "number"),
       f("الكمية الحالية (بتتسجل كتسوية)", "qty", p.qty, "number"),
       f("سبب التسوية", "reason", ""),
       f("موقع التخزين", "location", p.location),
