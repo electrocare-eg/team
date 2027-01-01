@@ -1,7 +1,7 @@
-import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=488";
-import { el, fmtDateTime, emptyState, loadingState } from "./ui.js?v=488";
-import { can } from "./store.js?v=488";
-import { dayGet } from "./cache.js?v=488";
+import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=489";
+import { el, fmtDateTime, emptyState, loadingState } from "./ui.js?v=489";
+import { can } from "./store.js?v=489";
+import { dayGet } from "./cache.js?v=489";
 
 export async function renderAudit(ME) {
   const page = el("div", { class: "page" }, loadingState());
