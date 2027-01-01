@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=518";
-import { norm } from "./chat.js?v=518";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=519";
+import { norm } from "./chat.js?v=519";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=518")
+    PTSP = fetch("./seed/diag/symptoms.json?v=519")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=518")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=519")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("./seed/brand_registry.json?v=518")
+    REGP = fetch("./seed/brand_registry.json?v=519")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=518")
+    IDXP = fetch("./seed/diag/kb_index.json?v=519")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -177,7 +177,7 @@ const card = (row, likely) => {
   const toggle = () => { more.hidden = !more.hidden; btn.textContent = more.hidden ? "تفاصيل" : "إخفاء"; };
   const btn = el("span", { class: "cc-btn", role: "button" }, "تفاصيل");
   const cardEl = el("div", { class: "chat-card code-card tap", role: "button", tabindex: "0", onclick: toggle },
-    el("div", { class: "code-big" }, row.code),
+    el("div", { class: "code-big" + (String(row.code || "").length > 12 ? " long" : "") }, el("bdi", { dir: "auto", class: "bidi" }, row.code)),
     el("div", { class: "cc-t" }, el("bdi", { dir: "auto", class: "bidi" }, oneLine(row.meaning) || "غير موثق")),
     el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, row.brand)),
     btn, more);
