@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=524";
-import { norm } from "./chat.js?v=524";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=525";
+import { norm } from "./chat.js?v=525";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=524")
+    PTSP = fetch("./seed/diag/symptoms.json?v=525")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=524")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=525")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("./seed/brand_registry.json?v=524")
+    REGP = fetch("./seed/brand_registry.json?v=525")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=524")
+    IDXP = fetch("./seed/diag/kb_index.json?v=525")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -247,7 +247,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   };
 
   /* كروت بتتجمع بالمماركة مش بنوع الجهاز — زي كارت ثرموستات إليويل */
-  const BRAND_CARDS = { thermostat_eliwell: { label: "أكواد ثرموستات الاليلو", brands: ["ELIWELL"] } };
+  const BRAND_CARDS = { thermostat_eliwell: { label: "ثرموستات ديجيتال", brands: ["ELIWELL"] } };
 
   /* غسالة الفول والفوق: التسمية اللي بتقول النوعين مع بعض بتظهر في الكارتين */
   const MERGE = {
