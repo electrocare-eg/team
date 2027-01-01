@@ -1,6 +1,6 @@
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=prev23";
-import { el, toast, arNum, openSheet, emptyState, loadingState, describeReadError } from "./ui.js?v=prev23";
-import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=prev23";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=prev24";
+import { el, toast, arNum, openSheet, emptyState, loadingState, describeReadError, arError } from "./ui.js?v=prev24";
+import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=prev24";
 
 export const DEFAULTS = {
   inspectionFee: 250,
@@ -63,7 +63,7 @@ export async function renderSettings(ME) {
               paymentMethods: document.getElementById("f_methods").value.split("\n").map((s) => s.trim()).filter(Boolean)
             }, ME);
             toast("الإعدادات اتحفظت");
-          } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); }
+          } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); }
           e.target.disabled = false;
         } }, "حفظ الإعدادات")
       : el("div", { class: "tiny" }, "تعديل الإعدادات للمدير بس."),
@@ -80,7 +80,7 @@ export async function renderSettings(ME) {
               try {
                 await editRecord("users", u.id, u, { active: u.active === false }, ME, u.email || u.id, ["active"]);
                 toast(u.active === false ? "اتفعّل" : "اتوقف"); location.reload();
-              } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
+              } catch (err) { toast("مقدرتش: " + arError(err), true); }
             } }, u.active === false ? "تفعيل" : "إيقاف"))
         : null))
       : [emptyState("مفيش مستخدمين.")]),
@@ -104,7 +104,7 @@ function openEditUser(ME, u) {
         try {
           await editRecord("users", u.id, u, { name: document.getElementById("u_name").value.trim(), role: document.getElementById("u_role").value }, ME, u.email || u.id, ["name", "role"]);
           close(); toast("اتحفظ"); location.reload();
-        } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+        } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
       } }, "حفظ")
     );
     return body;

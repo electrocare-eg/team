@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "./fb.js?v=prev23";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, describeReadError } from "./ui.js?v=prev23";
-import { can, logActivity, listUsers, listWorkOrders } from "./store.js?v=prev23";
+import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "./fb.js?v=prev24";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, describeReadError, arError } from "./ui.js?v=prev24";
+import { can, logActivity, listUsers, listWorkOrders } from "./store.js?v=prev24";
 
 export const CUSTODY_TYPES = { in: "صرف للفني", use: "استهلاك", back: "إرجاع" };
 
@@ -153,7 +153,7 @@ async function openMove(ME, tech, kind) {
             adjustWarehouse: kind !== "use"
           });
           close(); toast("اتسجل"); location.reload();
-        } catch (err) { toast(err.message || String(err), true); e.target.disabled = false; }
+        } catch (err) { toast(arError(err), true); e.target.disabled = false; }
       } }, "تسجيل"));
     return body;
   });

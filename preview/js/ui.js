@@ -95,6 +95,25 @@ export function statusPill(status) {
   return el("span", { class: "pill " + (map[status] || "") }, status || "—");
 }
 
+/* كل خطأ Firebase يتحول لنص عربي مفهوم — الكود الداخلي يتسجل في اللوج بس ومش بيظهر للمستخدم */
+export function arError(e) {
+  const code = (e && (e.code || (e.error && e.error.code))) || "";
+  try { if (e) console.warn("[err]", code || (e.message || String(e))); } catch (_) {}
+  if (code === "permission-denied") return "مش مسموح لك بالعملية دي. كلّم مدير النظام.";
+  if (code === "unauthenticated") return "الجلسة انتهت. سجّل دخول تاني.";
+  if (code === "unavailable" || code === "network-request-failed" || code === "deadline-exceeded") return "مفيش اتصال بالبيانات دلوقتي. اتأكد من النت وجرّب تاني.";
+  if (code === "not-found") return "العنصر المطلوب مش موجود — يمكن اتشال.";
+  if (code === "already-exists") return "العنصر موجود بالفعل.";
+  if (code === "resource-exhausted") return "الخدمة مشغولة دلوقتي. جرّب بعد شوية.";
+  if (code === "aborted" || code === "failed-precondition") return "العملية ما اكتملتش. جرّب تاني.";
+  if (code === "invalid-argument") return "البيانات اللي اتكتبت مش مظبوطة. راجعها وجرّب تاني.";
+  if (code === "auth/user-disabled") return "الحساب ده موقوف. كلّم مدير النظام.";
+  if (code === "auth/invalid-credential" || code === "auth/wrong-password") return "الإيميل أو كلمة السر غلط.";
+  if (code === "auth/too-many-requests") return "محاولات كتير — استنى شوية وجرّب تاني.";
+  if (code === "auth/requires-recent-login") return "لازم تسجل دخول تاني قبل التغيير ده.";
+  return "حصلت مشكلة وما اكتملتش العملية. جرّب تاني، ولو كرّرت كلّم مدير النظام.";
+}
+
 export function emptyState(text) { return el("div", { class: "empty" }, text); }
 export function loadingState(text = "جاري التحميل…") { return el("div", { class: "loading" }, text); }
 const UNITS = {
@@ -148,7 +167,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("../seed/brand_registry.json?v=prev23");
+    const r = await fetch("../seed/brand_registry.json?v=prev24");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];

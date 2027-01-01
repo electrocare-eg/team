@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev23";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev23";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev23";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev23";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev23";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev24";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime, arError } from "./ui.js?v=prev24";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev24";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev24";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev24";
 
 let PARTS = [];
 let TAB = "part";
@@ -416,7 +416,7 @@ export function openAddPart(ME, kind, redraw) {
         ["name", "alt", "oem", "altCode", "brand", "model", "qty", "reorder", "location", "cost", "price", "supplier", "invNotes"].forEach((id) => { const n = document.getElementById("f_" + id); if (n) n.value = ""; });
         e.target.disabled = false;
         redraw();
-      } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + (err.message || err), true); e.target.disabled = false; }
+      } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     };
     return body;
   });

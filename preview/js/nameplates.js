@@ -1,11 +1,11 @@
 /* أرشيف لوحات المواصفات (صور) — الصور بتتخزن في درايف، واللينك بيتخزن مع بيانات الموديل.
    قاعدة التخزين: Firestore ← settings/np_<Model_ID> (قواعد المشروع بتسمح بالكتابة على settings).
    ممنوع الكتابة فوق لوحة قديمة — كل لوحة سطر مستقل. القيم الفاضية بتظهر «غير موثقة». */
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=prev23";
-import { el, toast, arNum, openSheet } from "./ui.js?v=prev23";
-import { logActivity } from "./store.js?v=prev23";
-import { ocrImage, shrink } from "./ocr.js?v=prev23";
-import { DEFAULT_ENDPOINT } from "./sync.js?v=prev23";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=prev24";
+import { el, toast, arNum, openSheet, arError } from "./ui.js?v=prev24";
+import { logActivity } from "./store.js?v=prev24";
+import { ocrImage, shrink } from "./ocr.js?v=prev24";
+import { DEFAULT_ENDPOINT } from "./sync.js?v=prev24";
 
 const EMPTY = "غير موثقة";
 
@@ -170,7 +170,7 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
         if (!state.text) state.err = "الصورة مرفوعة، بس مفيش نص مقروء — صوّر اللوحة أقرب وبإضاءة أحسن، أو اكتب الخانات بإيدك.";
         else if (!filled.length) state.err = "الصورة مرفوعة، والنص اتقرأ بس مفيش قيمة اتطابقت — اكتب الخانات بإيدك.";
       } catch (err) {
-        state.err = "الرفع فشل: " + (err && err.message ? err.message : "خطأ");
+        state.err = arError(err);
       } finally {
         uploading = false;
         e.target.value = "";
@@ -217,7 +217,7 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
             toast("اللوحة اتسجلت");
             close();
             if (onDone) onDone();
-          } catch (e) { ev.target.disabled = false; toast("الحفظ فشل: " + (e && e.message ? e.message : "خطأ")); }
+          } catch (e) { ev.target.disabled = false; toast("الحفظ فشل: " + arError(e)); }
         } }, "حفظ اللوحة"),
         cam
       );

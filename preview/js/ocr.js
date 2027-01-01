@@ -1,12 +1,12 @@
 /* البحث بالصورة — تصوير ملصق الجهاز وقراءة رقم الموديل
    OCR: Tesseract.js (مفتوح المصدر، يشتغل في المتصفح، من غير مفتاح API ومن غير سيرفر مدفوع)
    ممنوع أي تعرّف على الجهاز من شكله — لازم نص على الملصق. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=prev23";
+import { el, openSheet, arNum, toast, arError } from "./ui.js?v=prev24";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("../seed/diagnosis.json?v=prev23");
+  const r = await fetch("../seed/diagnosis.json?v=prev24");
   DATA = await r.json();
   return DATA;
 }
@@ -129,7 +129,7 @@ export async function openScanSheet(ctx) {
           if (!state.text) state.err = "الصورة مفيهاش نص مقروء — صوّر الملصق أقرب وبإضاءة أحسن.";
           else if (!state.hits.length) state.err = "مش لاقي الموديل في القاعدة — اكتب رقم الموديل أو اختاره يدوي.";
         } catch (err) {
-          state.err = "القراءة فشلت: " + (err && err.message ? err.message : "خطأ في تحميل محرك القراءة");
+          state.err = arError(err);
         }
         state.busy = false;
         draw();
@@ -182,12 +182,12 @@ export async function openScanSheet(ctx) {
         if (ctx && ctx.wo) {
           kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=prev23");
+              const { updateWorkOrder } = await import("./store.js?v=prev24");
               const dx = Object.assign({}, ctx.wo.diagnostics || {});
               dx.scan = { modelId: m.Model_ID, modelNumber: m.Model_Number, brand: m.Brand_Name_EN, ocrText: state.text.slice(0, 1500), photo: state.photo && state.photo.length < 400000 ? state.photo : "", at: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" };
               await updateWorkOrder(ctx.wo.id, { diagnostics: dx }, ctx.ME, "تسجيل ملصق بالصورة");
               toast("اتحفظت صورة الملصق مع أمر الشغل");
-            } catch (e) { toast("مش اتسجلت: " + (e && e.message ? e.message : "خطأ")); }
+            } catch (e) { toast("مش اتسجلت: " + arError(e)); }
           } }, "احفظ الملصق وبيانات الموديل في أمر الشغل"));
         } else {
           kids.push(el("div", { class: "tiny", style: "margin-top:8px" }, "افتح البحث من أمر شغل عشان الصورة تتسجل معاه."));

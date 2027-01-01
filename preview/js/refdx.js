@@ -2,14 +2,14 @@
    النطاقات كلها من المرجع الاسترشادي للتبريد (electrocare_refrigeration_guide.md):
    استرشادية على مستوى نوع الفريون، مش موثقة لأي موديل.
    ممنوع أي تأكيد نهائي بدون قيمة مرجعية موثقة للموديل بمصدرها. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=prev23";
-import { updateWorkOrder } from "./store.js?v=prev23";
+import { el, openSheet, arNum, toast, arError } from "./ui.js?v=prev24";
+import { updateWorkOrder } from "./store.js?v=prev24";
 
 let REF = null;
 
 async function loadRef() {
   if (REF) return REF;
-  const r = await fetch("../seed/refrigeration_ref.json?v=prev23");
+  const r = await fetch("../seed/refrigeration_ref.json?v=prev24");
   REF = await r.json();
   return REF;
 }
@@ -159,7 +159,7 @@ export async function openRefFlow(flow, ctx) {
                 await updateWorkOrder(ctx.wo.id, { diagnostics: dx }, ctx.ME, "تسجيل ملصق الجهاز");
                 state.saved = "اتحفظ ملصق الجهاز في أمر الشغل";
                 draw();
-              } catch (e) { toast("مش اتسجل: " + (e && e.message ? e.message : "خطأ")); }
+              } catch (e) { toast("مش اتسجل: " + arError(e)); }
             } }, "احفظ الملصق في أمر الشغل")
           : el("div", { class: "tiny", style: "margin-top:6px" }, "افتح المسار من أمر شغل عشان الملصق يتسجل في بياناته."),
         state.saved ? el("div", { class: "tiny", style: "margin-top:6px;font-weight:700;color:#137a52" }, state.saved) : null));

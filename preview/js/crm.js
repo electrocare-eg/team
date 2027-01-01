@@ -1,7 +1,7 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=prev23";
-import { dayGet, dayDrop, sessionDrop } from "./cache.js?v=prev23";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=prev23";
-import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=prev23";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=prev24";
+import { dayGet, dayDrop, sessionDrop } from "./cache.js?v=prev24";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill, arError } from "./ui.js?v=prev24";
+import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=prev24";
 
 export async function listCustomers(max = 400) {
   return dayGet("customers", async () => {
@@ -106,7 +106,7 @@ function openEditCustomer(ME, c) {
       try {
         await editRecord("customers", c.id, c, patch, ME, c.name || c.id, ["name", "phone", "city", "village", "address"]);
         close(); toast("اتحفظ"); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }
@@ -130,7 +130,7 @@ function openNewCustomer(ME) {
         });
         await logActivity(ME, "إضافة عميل", code, name);
         close(); toast("اتسجل " + code); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }
@@ -158,7 +158,7 @@ function openAddDevice(ME, c) {
         await editRecord("customers", c.id, { devices: c.devices || [] }, { devices: list }, ME, c.name || c.id, ["devices"]);
         await logActivity(ME, "إضافة جهاز", c.name || c.id, dev.device);
         close(); toast("اتسجل"); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }
@@ -183,7 +183,7 @@ function openEditDevice(ME, d) {
       try {
         await editRecord("customers", owner.id, { devices: owner.devices || [] }, { devices: list }, ME, owner.name || owner.id, ["devices"]);
         close(); toast("اتحفظ"); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }
