@@ -1,35 +1,35 @@
-import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev29";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=prev29";
-import { renderInventory, inventoryCounts } from "./inventory.js?v=prev29";
-import { navFor } from "./nav.js?v=prev29";
-import { renderRequests } from "./requests.js?v=prev29";
-import { dayAt } from "./cache.js?v=prev29";
-import { renderCustomers, renderCustomer } from "./crm.js?v=prev29";
-import { renderSyncSettings } from "./sync.js?v=prev29";
-import { renderAudit } from "./audit.js?v=prev29";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev29";
-import { renderSettings } from "./settings.js?v=prev29";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev29";
-import { renderTeam as renderTeamScreen } from "./team.js?v=prev29";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev29";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev29";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev29";
-import { renderRefrig, renderBoards } from "./eref.js?v=prev29";
-import { renderQuality } from "./quality.js?v=prev29";
-import { renderReconcile } from "./reconcile.js?v=prev29";
-import { renderTraining } from "./training.js?v=prev29";
-import { renderCompressors } from "./compressors.js?v=prev29";
-import { renderRefs } from "./refs.js?v=prev29";
-import { renderTechGuide } from "./techguide.js?v=prev29";
-import { offlineRow } from "./offline.js?v=prev29";
-import { renderDiagTree } from "./tree.js?v=prev29";
-import { renderDiagFaults } from "./faults.js?v=prev29";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev29";
-import { renderAHT } from "./aht.js?v=prev29";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev29";
-import { importSheetBookings } from "./store.js?v=prev29";
+import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev30";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=prev30";
+import { renderInventory, inventoryCounts } from "./inventory.js?v=prev30";
+import { navFor } from "./nav.js?v=prev30";
+import { renderRequests } from "./requests.js?v=prev30";
+import { dayAt } from "./cache.js?v=prev30";
+import { renderCustomers, renderCustomer } from "./crm.js?v=prev30";
+import { renderSyncSettings } from "./sync.js?v=prev30";
+import { renderAudit } from "./audit.js?v=prev30";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev30";
+import { renderSettings } from "./settings.js?v=prev30";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev30";
+import { renderTeam as renderTeamScreen } from "./team.js?v=prev30";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev30";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev30";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev30";
+import { renderRefrig, renderBoards } from "./eref.js?v=prev30";
+import { renderQuality } from "./quality.js?v=prev30";
+import { renderReconcile } from "./reconcile.js?v=prev30";
+import { renderTraining } from "./training.js?v=prev30";
+import { renderCompressors } from "./compressors.js?v=prev30";
+import { renderRefs } from "./refs.js?v=prev30";
+import { renderTechGuide } from "./techguide.js?v=prev30";
+import { offlineRow } from "./offline.js?v=prev30";
+import { renderDiagTree } from "./tree.js?v=prev30";
+import { renderDiagFaults } from "./faults.js?v=prev30";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev30";
+import { renderAHT } from "./aht.js?v=prev30";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev30";
+import { importSheetBookings } from "./store.js?v=prev30";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev29";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev30";
 
 const root = $("#root");
 let ME = null;
@@ -131,7 +131,7 @@ function renderPending() {
 /* صلاحية كل مسار — حارس على مستوى الراوتر، مش بس إخفاء الزرار */
 const ROUTE_PERMS = {
   work: "bookings.read",
-  wo: "wo.read.own",
+  wo: "bookings.read",
   parts: "parts.read",
   requests: "parts.read",
   invoices: "invoices.read",
@@ -150,7 +150,7 @@ function shell(active, ...content) {
   /* الأكواد بقت جوه باب التشخيص، فالباب النشط يفضل «التشخيص» */
   const activeKey = active === "faults" ? "diag" : active;
   /* القائمة حسب صلاحيات الدور — الشاشة اللي مش من حقه ما تظهرش */
-  const items = navFor((perm) => can(ME, perm), 6);
+  const items = navFor((perm) => can(ME, perm), 5);
   const nav = el("nav", { class: "tabs" },
     items.map((n) => el("button", { class: n.key === activeKey ? "on" : "", onclick: () => { location.hash = "#/" + n.key; } },
       el("span", { html: `<svg viewBox="0 0 24 24"><path d="${n.icon}"/></svg>` }), n.label))
@@ -911,5 +911,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev29").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev30").catch(() => {}));
 }
