@@ -1,6 +1,6 @@
-import { db, collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "./fb.js?v=545";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, arError } from "./ui.js?v=545";
-import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=545";
+import { db, collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "./fb.js?v=546";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, arError } from "./ui.js?v=546";
+import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=546";
 
 export async function renderTeam(ME) {
   const page = el("div", { class: "page" }, loadingState());

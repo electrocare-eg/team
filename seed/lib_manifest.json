@@ -378,7 +378,7 @@
   },
   {
    "path": "./seed/diag/symptoms_guide.json",
-   "bytes": 15062
+   "bytes": 16729
   },
   {
    "path": "./seed/diagnosis.json",
@@ -402,7 +402,7 @@
   },
   {
    "path": "./seed/lib_manifest.json",
-   "bytes": 7991
+   "bytes": 7993
   },
   {
    "path": "./seed/library_extra.json",
@@ -469,5 +469,5 @@
    "bytes": 123724
   }
  ],
- "total_bytes": 69911302
+ "total_bytes": 69912971
 }

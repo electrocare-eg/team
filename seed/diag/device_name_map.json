@@ -101,7 +101,7 @@
   {
    "id": "oven",
    "label_ar": "فرن",
-   "codes": 62
+   "codes": 64
   },
   {
    "id": "freezer",
@@ -156,7 +156,7 @@
   {
    "id": "microwave",
    "label_ar": "ميكروويف",
-   "codes": 38
+   "codes": 48
   }
  ],
  "variants": [
@@ -1260,8 +1260,8 @@
   "mapped": 85,
   "unsure": 0,
   "canonical_devices": 29,
-  "codes_total": 2317,
-  "codes_mapped": 2317
+  "codes_total": 2329,
+  "codes_mapped": 2329
  },
  "verification": {
   "brands": 30,
