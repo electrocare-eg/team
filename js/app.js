@@ -8,6 +8,9 @@ import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances
 import { offlineRow } from "./offline.js?v=484";
 import { importSheetBookings } from "./store.js?v=484";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
+
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=484";
+
 /* الشاشات بتتحمّل عند فتحها — الرئيسية مش بتحمّل الـ25 موديول كلهم */
 const _modCache = new Map();
 const mod = (p) => { if (!_modCache.has(p)) _modCache.set(p, import(p)); return _modCache.get(p); };
@@ -59,7 +62,6 @@ const renderPlateSearch = lazyFn("./plate.js?v=484", "renderPlateSearch");
 const renderPlateReview = lazyFn("./plate.js?v=484", "renderPlateReview");
 const renderModelsByDevice = lazyFn("./plate.js?v=484", "renderModelsByDevice");
 /*end lazy*/
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=484";
 
 const root = $("#root");
 /* إشارة «أول أرقام ظهرت» — الـservice worker بيستنى عليها قبل ما يحمّل ملفات الأوفلاين */
