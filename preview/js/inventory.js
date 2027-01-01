@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev18";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev18";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev18";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev18";
-import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev18";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch, where, getCountFromServer, startAfter, startAt, endAt, runTransaction } from "./fb.js?v=prev19";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES, fmtDateTime } from "./ui.js?v=prev19";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev19";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev19";
+import { doc as fdoc, getDocM as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev19";
 
 let PARTS = [];
 let TAB = "part";
@@ -119,23 +119,62 @@ async function loadPartsRaw() {
 const PAGE_SIZE = 20;
 let LAST_DOC = null, MORE = false, LOADED_AT = null;
 
-function searchVariants(term) {
-  const t = String(term || "").trim();
-  const norm = (x) => x.replace(/[\u064B-\u0652\u0640]/g, "")
-    .replace(/[أإآا]/g, "ا").replace(/[ىي]/g, "ي").replace(/[ةه]/g, "ه").replace(/\s+/g, " ").trim();
-  const strip = (x) => x.replace(/^ال/, "");
-  return [...new Set([t, norm(t), strip(t), strip(norm(t))])].filter(Boolean);
+/* تطبيع الكلمة: شيل التشكيل والتطويل، توحيد الألف والياء والهاء والتاء المربوطة، وحروف صغيرة */
+export function normWord(w) {
+  return String(w || "")
+    .replace(/[\u064B-\u0652\u0640\u0670]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ئ/g, "ي").replace(/ؤ/g, "و").replace(/ة/g, "ه")
+    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
-/* بحث: كود بالظبط + بادئة الاسم بأربع صيغ — كله على السيرفر، مش على الصفحة المحمّلة */
+const STOP_WORDS = new Set(["يلزم", "مطابقه", "الموديل", "ورقم", "القطعه", "والابعاد", "والتوصيلات", "قبل", "الطلب",
+  "من", "في", "على", "مع", "او", "و", "الى", "عن", "هذا", "هذه", "كل", "بعد", "حسب", "حتى", "ال"]);
+
+const KEY_FIELDS = ["name", "alt", "altCode", "oem", "brand", "model", "group", "device", "matchNote", "invNotes", "code"];
+
+/* مفتاح البحث: كل كلمة مطبّعة من الاسم والمرادفات والماركة والجهاز… */
+export function buildSearchKeys(d) {
+  const set = new Set();
+  for (const f of KEY_FIELDS) {
+    const v = d[f];
+    if (!v) continue;
+    for (const w of String(v).split(/\s+/)) {
+      const n = normWord(w);
+      if (n && n.length >= 2 && !STOP_WORDS.has(n)) set.add(n);
+    }
+  }
+  return [...set].slice(0, 60);
+}
+
+function searchVariants(term) {
+  const t = String(term || "").trim();
+  const strip = (x) => x.replace(/^ال/, "");
+  return [...new Set([t, normWord(t), strip(t), strip(normWord(t))])].filter(Boolean);
+}
+
+/* بحث: كود بالظبط + أي كلمة في المفتاح المطبّع + بادئة الاسم — كله على السيرفر */
 async function searchParts(term) {
   const seen = new Map();
   const add = (docs) => docs.forEach((d) => seen.set(d.id, { id: d.id, ...d.data() }));
-  try { const r = await getDocs(query(collection(db, "parts"), where("code", "==", term.toUpperCase()), limit(PAGE_SIZE))); add(r.docs); } catch (e) { /* مفيش مطابقة */ }
+  const words = [...new Set(String(term).split(/\s+/).map(normWord).filter((w) => w.length >= 2))];
+  try { const r = await getDocs(query(collection(db, "parts"), where("code", "==", term.toUpperCase()), limit(PAGE_SIZE))); add(r.docs); } catch (e) { /* مفيش مطابقة كود */ }
+  if (words.length) {
+    try {
+      const r = await getDocs(query(collection(db, "parts"), where("searchKeys", "array-contains-any", words.slice(0, 10)), limit(60)));
+      add(r.docs);
+    } catch (e) { /* المفتاح مش موجود لسه */ }
+  }
   for (const v of searchVariants(term)) {
     try { const r = await getDocs(query(collection(db, "parts"), orderBy("name"), startAt(v), endAt(v + "\uf8ff"), limit(PAGE_SIZE))); add(r.docs); } catch (e) { /* صيغة مش مطابقة */ }
   }
-  return [...seen.values()];
+  const list = [...seen.values()];
+  /* اللي فيه كل كلمات البحث الأول */
+  if (words.length > 1) list.sort((a, b) => {
+    const ca = words.filter((w) => (a.searchKeys || []).includes(w)).length;
+    const cb = words.filter((w) => (b.searchKeys || []).includes(w)).length;
+    return cb - ca;
+  });
+  return list.slice(0, 60);
 }
 
 export async function loadPartsPage({ reset = false } = {}) {
@@ -264,6 +303,7 @@ export async function createPartAtomic(data, ME) {
     tx.set(counterRef, { seq, updatedAt: serverTimestamp() }, { merge: true });
     tx.set(partRef, {
       ...data, serial: seq, code: "SP-" + String(seq).padStart(5, "0"),
+      searchKeys: buildSearchKeys({ ...data, code: "SP-" + String(seq).padStart(5, "0") }),
       createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
     });
     return { id: partRef.id, seq };
