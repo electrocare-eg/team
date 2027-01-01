@@ -1,8 +1,8 @@
 /* بحث بصورة لوحة الموديل + بحث بالكود المكتوب، على فهرس seed/model_index.json (تحميل lazy).
    مفيش تخمين: ثقة عالية تفتح الموديل، متوسطة «هل تقصد»، وفشل يطلب الكود بالإيد ويسجّل مرشّح. */
-import { el, arNum, appbar, emptyState, loadingState, toast, openSheet, arError } from "./ui.js?v=477";
-import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=477";
-import { openOfflineSheet } from "./offline.js?v=477";
+import { el, arNum, appbar, emptyState, loadingState, toast, openSheet, arError } from "./ui.js?v=478";
+import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=478";
+import { openOfflineSheet } from "./offline.js?v=478";
 
 const NORM = (s) => String(s || "").toUpperCase()
   .replace(/[OQ]/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2")
@@ -21,7 +21,7 @@ export const INDEX_DEVICE_MAP = {
 let IDX = null;
 export async function loadIndex() {
   if (IDX) return IDX;
-  const d = await fetch("../seed/model_index.json?v=477").then((r) => r.json()).catch(() => ({ devices: {} }));
+  const d = await fetch("../seed/model_index.json?v=478").then((r) => r.json()).catch(() => ({ devices: {} }));
   const rows = [];
   for (const [key, dev] of Object.entries(d.devices || {})) {
     for (const [brand, list] of Object.entries((dev && dev.brands) || {})) {
@@ -313,7 +313,7 @@ async function brandNames() {
   if (BRAND_AR) return BRAND_AR;
   const map = new Map();
   try {
-    const reg = await fetch("../seed/brand_registry.json?v=477").then((r) => r.json());
+    const reg = await fetch("../seed/brand_registry.json?v=478").then((r) => r.json());
     for (const b of reg.brands || []) {
       if (b.status !== "visible" || !b.name_ar) continue;
       for (const k of [b.name_en, ...(b.aliases || [])]) {
