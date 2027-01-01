@@ -26,7 +26,7 @@
   {
    "id": "fridge",
    "label_ar": "تلاجة",
-   "codes": 180
+   "codes": 172
   },
   {
    "id": "thermostat",
@@ -66,12 +66,12 @@
   {
    "id": "washer_top",
    "label_ar": "غسالة فوق أوتوماتيك",
-   "codes": 121
+   "codes": 120
   },
   {
    "id": "washer_front",
    "label_ar": "غسالة فول أوتوماتيك",
-   "codes": 468
+   "codes": 467
   },
   {
    "id": "washer_both",
@@ -1197,8 +1197,8 @@
   "mapped": 81,
   "unsure": 0,
   "canonical_devices": 26,
-  "codes_total": 2297,
-  "codes_mapped": 2297
+  "codes_total": 2287,
+  "codes_mapped": 2287
  },
  "verification": {
   "brands": 30,

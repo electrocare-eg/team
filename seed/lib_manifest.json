@@ -54,7 +54,7 @@
   },
   {
    "path": "./seed/lib_manifest.json",
-   "bytes": 6521
+   "bytes": 7920
   },
   {
    "path": "./seed/library_extra.json",
@@ -465,5 +465,5 @@
    "bytes": 57477
   }
  ],
- "total_bytes": 69893565
+ "total_bytes": 69894964
 }
