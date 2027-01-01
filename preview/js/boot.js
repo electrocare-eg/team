@@ -1,0 +1,26 @@
+/* أول رسم فوري — الشريط والهيكل قبل أي تحميل لـFirebase.
+   بيقرا آخر دور معروف من localStorage (نفس مفتاح app.js)، وبعدين يحمّل التطبيق. */
+import { el, loadingState } from "./ui.js?v=482";
+import { navFor } from "./nav.js?v=482";
+import { can } from "./roles.js?v=482";
+
+const root = document.getElementById("root");
+let cached = null;
+try { cached = JSON.parse(localStorage.getItem("ec-last-me") || "null"); } catch (e) { cached = null; }
+
+if (root && cached && cached.role) {
+  const acct = el("button", { class: "acct-btn", title: "الحساب", onclick: () => { location.hash = "#/account"; } },
+    el("span", { html: '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>' }));
+  const items = navFor((perm) => can(cached, perm), 5);
+  const nav = el("nav", { class: "tabs" },
+    items.map((n) => el("button", { class: n.key === "home" ? "on" : "", onclick: () => { location.hash = "#/" + n.key; } },
+      el("span", { html: `<svg viewBox="0 0 24 24"><path d="${n.icon}"/></svg>` }), n.label))
+  );
+  root.replaceChildren(el("div", {}, acct, el("div", { class: "page" }, loadingState()), nav));
+  root.hidden = false;
+  const boot = document.getElementById("boot");
+  if (boot) boot.hidden = true;
+}
+
+/* التطبيق نفسه (ومعه Firebase) بيتحمّل بعد ما الشريط ظهر */
+import("./app.js?v=482").catch(() => {});

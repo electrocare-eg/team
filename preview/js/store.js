@@ -1,9 +1,9 @@
-import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=481";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=482";
 /* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
 function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
-import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=481";
+import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=482";
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=481";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=482";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -20,28 +20,9 @@ export async function currentIdentity() {
 }
 
 /* ---------------- roles & permissions ---------------- */
-export const ROLES = {
-  admin: "مدير النظام",
-  ops: "المشرف",
-  tech: "فني الصيانة",
-  accountant: "المحاسب",
-  inventory: "أمين المخزن"
-};
-
-const PERM = {
-  admin:       ["bookings.read", "bookings.write", "wo.read.all", "wo.assign", "wo.write", "diag.write", "repair.write",
-                "parts.read", "parts.write", "parts.approve", "invoices.read", "invoices.write", "payments.write",
-                "warranty.read", "warranty.write", "reports.read", "users.manage", "settings.manage", "audit.read"],
-  ops:         ["bookings.read", "bookings.write", "wo.read.all", "wo.assign", "wo.write", "reports.read", "warranty.read"],
-  tech:        ["bookings.read.own", "wo.read.own", "wo.status", "diag.write", "repair.write", "parts.read", "parts.request"],
-  accountant:  ["bookings.read", "wo.read.all", "invoices.read", "invoices.write", "payments.write", "reports.read", "warranty.read"],
-  inventory:   ["parts.read", "parts.write", "parts.approve", "reports.read"]
-};
-
-export function can(user, perm) {
-  if (!user || !user.role) return false;
-  return (PERM[user.role] || []).includes(perm);
-}
+/* اتنقلت لوحدة مستقلة (roles.js) عشان الشريط يرسم قبل تحميل Firebase — نفس المنطق حرفيًا */
+import { ROLES, can } from "./roles.js?v=482";
+export { ROLES, can };
 
 /* ---------------- audit ---------------- */
 export async function logActivity(user, action, target, details = "", changes = null) {

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/app.css?v=481"/>
 <style>body{padding-top:26px!important}</style></head>
 <body>
+<div id="prevbadge" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#8a6200;color:#fff;font:12px/1.6 Alexandria,sans-serif;text-align:center;padding:2px 6px">نسخة معاينة للاختبار — مش التطبيق الأساسي</div>
 <div id="boot" class="boot"><div class="spinner"></div><p>جاري التحميل…</p></div>
 <main id="root" hidden></main>
 <div id="toast" class="toast" hidden></div>
@@ -28,6 +29,8 @@ window.addEventListener("error", function (ev) {
   var envErr = ev && ev.error && ev.error.envMismatch;
   if (envErr) {
     /* حارس البيئة قفل التطبيق — رسالة مختلفة عن أي خطأ تاني */
+    var r0 = document.getElementById("root");
+    if (r0) { r0.hidden = true; r0.replaceChildren(); }
     b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">إعدادات البيئة مش مطابقة.<br>التطبيق مش هيشتغل على المشروع الغلط.<br>كلّم مدير النظام في إلكتروكير.</div>';
     return;
   }
@@ -38,7 +41,6 @@ window.addEventListener("unhandledrejection", function () {
   if (b && !document.querySelector("#root").children.length) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">مش قادر أحمّل بيانات الشغل.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>'; }
 });
 </script>
-<div id="prevbadge" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#8a6200;color:#fff;font:12px/1.6 Alexandria,sans-serif;text-align:center;padding:2px 6px">نسخة معاينة للاختبار — مش التطبيق الأساسي</div>
-<script type="module" src="js/app.js?v=481"></script>
+<script type="module" src="js/boot.js?v=482"></script>
 </body>
 </html>
