@@ -1,8 +1,8 @@
 /* مطابقة المخزون — للمدير بس. مفيش أي كتابة ولا تعديل:
    بتقارن العدّ اللحظي (getCountFromServer) بمسح كامل للأصناف، وبتطلع الفرق لو فيه.
    «نافد» بيتحسب هنا من حركات المخزون، لأنه مش ممكن بالعدّ. */
-import { db, collection, getDocs, query, limit, where, getCountFromServer } from "./fb.js?v=486";
-import { el, arNum, loadingState, fmtDateTime, emptyState } from "./ui.js?v=486";
+import { db, collection, getDocs, query, limit, where, getCountFromServer } from "./fb.js?v=487";
+import { el, arNum, loadingState, fmtDateTime, emptyState } from "./ui.js?v=487";
 
 let LAST = null;
 
