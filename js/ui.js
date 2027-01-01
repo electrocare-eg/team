@@ -190,7 +190,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brand_registry.json?v=520");
+    const r = await fetch("./seed/brand_registry.json?v=521");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];
