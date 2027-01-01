@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=499";
+import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=500";
 
 const BASE = "./seed/devices/";
-const VER = "?v=499";
+const VER = "?v=500";
 let INDEX = null;
 const files = {};
 
