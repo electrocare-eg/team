@@ -1,9 +1,9 @@
-import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=510";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=512";
 /* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
 function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
-import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=510";
+import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=512";
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=510";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=512";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -21,7 +21,7 @@ export async function currentIdentity() {
 
 /* ---------------- roles & permissions ---------------- */
 /* اتنقلت لوحدة مستقلة (roles.js) عشان الشريط يرسم قبل تحميل Firebase — نفس المنطق حرفيًا */
-import { ROLES, can } from "./roles.js?v=510";
+import { ROLES, can } from "./roles.js?v=512";
 export { ROLES, can };
 
 /* ---------------- audit ---------------- */
@@ -60,7 +60,7 @@ export async function editRecord(col, id, before, patch, user, label, fields) {
   if (col === "parts") dropStock();
   if (col === "customers") { sessionDrop("customers:400"); dayDrop("customers"); }
   if (col === "invoices") { dayDrop("invoices"); dayDrop("payments"); }
-  await logActivity(user, "تعديل", label || id, changes.map((c) => `${c.field}: ${c.from} ← ${c.to}`).join(" | "), changes);
+  await logActivity(user, "تعديل", label || "مستند", changes.map((c) => `${c.field}: ${c.from} ← ${c.to}`).join(" | "), changes);
   return true;
 }
 
