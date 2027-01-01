@@ -148,7 +148,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brand_registry.json?v=442");
+    const r = await fetch("./seed/brand_registry.json?v=443");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];
@@ -217,8 +217,18 @@ export function appbar(title, backHash, opts = {}) {
   const account = el("button", { title: "الحساب", onclick: () => { location.hash = "#/account"; } });
   account.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/></svg>';
   const right = opts.account ? account : opts.hideSearch ? el("span", { style: "width:36px" }) : search;
-  return el("header", { class: "appbar" },
-    opts.hideBack ? el("span", { style: "width:36px" }) : back,
+  const head = el("header", { class: "appbar" },
+    opts.hideBack ? el("span", { style: "width:44px" }) : back,
     el("div", { class: "ab-title" }, title || ""),
     right);
+  /* الفاصل بيظهر لما تتمرجح */
+  if (!appbar._bound) {
+    appbar._bound = true;
+    window.addEventListener("scroll", () => {
+      const h = document.querySelector(".appbar");
+      if (h) h.classList.toggle("scrolled", window.scrollY > 4);
+    }, { passive: true });
+  }
+  if (window.scrollY > 4) head.classList.add("scrolled");
+  return head;
 }
