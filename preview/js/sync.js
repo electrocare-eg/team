@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=521";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, arError } from "./ui.js?v=521";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=521";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=522";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, arError } from "./ui.js?v=522";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=522";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -211,7 +211,7 @@ export async function pushBookingToSheet(booking, user, opts = {}) {
   try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت — جرّب تاني"); }
   if (!data || data.ok !== true) throw new Error((data && data.error) || "السكربت رفض الحجز");
 
-  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=521");
+  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=522");
   await ud(d(db, "bookings", booking.id), {
     orderCode: data.orderCode || booking.orderCode || "",
     customerCode: data.customerCode || booking.customerCode || "",
@@ -240,7 +240,7 @@ const BACKUP_COLLECTIONS = ["users","customers","bookings","work_orders","parts"
 
 /** ينزّل نسخة كاملة من بيانات Firestore كملف JSON على الجهاز */
 export async function downloadBackup(ME) {
-  const { getDocs: gd, collection: cl } = await import("./fb.js?v=521");
+  const { getDocs: gd, collection: cl } = await import("./fb.js?v=522");
   const proj = (db && db.app && db.app.options && db.app.options.projectId) || "غير معروف";
   const dump = { exportedAt: new Date().toISOString(), project: proj, collections: {} };
   let total = 0;
@@ -259,7 +259,7 @@ export async function downloadBackup(ME) {
   a.download = `electrocare-team-firestore-${stamp}.json`;
   document.body.append(a); a.click(); a.remove();
   try {
-    const { addDoc: ad } = await import("./fb.js?v=521");
+    const { addDoc: ad } = await import("./fb.js?v=522");
     await ad(collection(db, "sync_logs"), {
       type: "backup", documents: total, fileName: a.download,
       at: serverTimestamp(), by: ME.uid, byName: ME.name || ME.email || ""
@@ -289,7 +289,7 @@ export async function openRestore(ME) {
     const progress = el("div", { class: "tiny", style: "margin-top:8px" }, "بنكتب…");
     confirmWrap.append(progress);
     let wrote = 0, failed = 0;
-    const { setDoc } = await import("./fb.js?v=521");
+    const { setDoc } = await import("./fb.js?v=522");
     for (const [coll, rows] of Object.entries(parsed.collections || {})) {
       if (!Array.isArray(rows)) continue;
       for (const row of rows) {
@@ -315,7 +315,7 @@ export async function openRestore(ME) {
     if (!json || !json.collections) { preview.replaceChildren(el("div", { style: "color:#8a2b2b;font-weight:700" }, "الملف مش نسخة احتياطية من إلكتروكير.")); return; }
     parsed = json;
     /* المعاينة: كل مجموعة وكام مستند، وكام واحد موجود بالفعل */
-    const { getCountFromServer } = await import("./fb.js?v=521");
+    const { getCountFromServer } = await import("./fb.js?v=522");
     const rows = [];
     for (const [coll, list] of Object.entries(json.collections)) {
       if (!Array.isArray(list)) { rows.push([coll, "—", "خطأ في النسخة", "متخطّى"]); continue; }
