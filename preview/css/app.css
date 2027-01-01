@@ -343,3 +343,9 @@ body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:
 .cc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 var(--sp3);border-radius:var(--r-btn);border:1px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:600}
 .tabs button{font-weight:400}
 .tabs button.on{font-weight:700}
+
+/* شريط تقدم رفيع وقت التنقل أو البحث — بدل الشاشة البيضا */
+body.busy::before{content:"";position:fixed;inset-inline:0;top:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,rgba(19,114,166,0),#1372a6,rgba(19,114,166,0));
+  background-size:200% 100%;animation:busybar .9s linear infinite}
+@keyframes busybar{0%{background-position:200% 0}100%{background-position:-200% 0}}

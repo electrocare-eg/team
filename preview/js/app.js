@@ -1,35 +1,35 @@
-import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev26";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=prev26";
-import { renderInventory, inventoryCounts } from "./inventory.js?v=prev26";
-import { navFor } from "./nav.js?v=prev26";
-import { renderRequests } from "./requests.js?v=prev26";
-import { dayAt } from "./cache.js?v=prev26";
-import { renderCustomers, renderCustomer } from "./crm.js?v=prev26";
-import { renderSyncSettings } from "./sync.js?v=prev26";
-import { renderAudit } from "./audit.js?v=prev26";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev26";
-import { renderSettings } from "./settings.js?v=prev26";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev26";
-import { renderTeam as renderTeamScreen } from "./team.js?v=prev26";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev26";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev26";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev26";
-import { renderRefrig, renderBoards } from "./eref.js?v=prev26";
-import { renderQuality } from "./quality.js?v=prev26";
-import { renderReconcile } from "./reconcile.js?v=prev26";
-import { renderTraining } from "./training.js?v=prev26";
-import { renderCompressors } from "./compressors.js?v=prev26";
-import { renderRefs } from "./refs.js?v=prev26";
-import { renderTechGuide } from "./techguide.js?v=prev26";
-import { offlineRow } from "./offline.js?v=prev26";
-import { renderDiagTree } from "./tree.js?v=prev26";
-import { renderDiagFaults } from "./faults.js?v=prev26";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev26";
-import { renderAHT } from "./aht.js?v=prev26";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev26";
-import { importSheetBookings } from "./store.js?v=prev26";
+import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev27";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=prev27";
+import { renderInventory, inventoryCounts } from "./inventory.js?v=prev27";
+import { navFor } from "./nav.js?v=prev27";
+import { renderRequests } from "./requests.js?v=prev27";
+import { dayAt } from "./cache.js?v=prev27";
+import { renderCustomers, renderCustomer } from "./crm.js?v=prev27";
+import { renderSyncSettings } from "./sync.js?v=prev27";
+import { renderAudit } from "./audit.js?v=prev27";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev27";
+import { renderSettings } from "./settings.js?v=prev27";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev27";
+import { renderTeam as renderTeamScreen } from "./team.js?v=prev27";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev27";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev27";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev27";
+import { renderRefrig, renderBoards } from "./eref.js?v=prev27";
+import { renderQuality } from "./quality.js?v=prev27";
+import { renderReconcile } from "./reconcile.js?v=prev27";
+import { renderTraining } from "./training.js?v=prev27";
+import { renderCompressors } from "./compressors.js?v=prev27";
+import { renderRefs } from "./refs.js?v=prev27";
+import { renderTechGuide } from "./techguide.js?v=prev27";
+import { offlineRow } from "./offline.js?v=prev27";
+import { renderDiagTree } from "./tree.js?v=prev27";
+import { renderDiagFaults } from "./faults.js?v=prev27";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev27";
+import { renderAHT } from "./aht.js?v=prev27";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev27";
+import { importSheetBookings } from "./store.js?v=prev27";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev26";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev27";
 
 const root = $("#root");
 let ME = null;
@@ -170,11 +170,19 @@ function renderAccount() {
   ));
 }
 
+/* شريط تقدم رفيع بدل الشاشة البيضا وقت أي تنقل أو بحث */
+let BUSY_T = 0;
+function busy(on) {
+  document.body.classList.toggle("busy", !!on);
+  if (on) { clearTimeout(BUSY_T); BUSY_T = setTimeout(() => document.body.classList.remove("busy"), 8000); }
+}
+
 /* ---------------- router ---------------- */
 async function render() {
   if (!ME) return;
   const route = (location.hash || "#/home").replace("#/", "").split("/");
   const page = route[0] || "home";
+  busy(true);
   /* حارس المسارات: لو الدور مش من حقه الصفحة، ما يفتحهاش أصلًا */
   const need = ROUTE_PERMS[page];
   if (need && !can(ME, need)) {
@@ -256,6 +264,8 @@ async function render() {
   } catch (e) {
     console.error(e);
     root.replaceChildren(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + arError(e)))));
+  } finally {
+    busy(false);
   }
 }
 window.addEventListener("hashchange", render);
@@ -378,7 +388,7 @@ const bookCount = (n) => (n === 1 ? "حجز واحد مسجّل" : n === 2 ? "ح
 let bookingFilter = "الكل", bookingQuery = "";
 
 async function renderBookings() {
-  root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
   let all = [];
   let staleAt = 0;
   try {
@@ -439,7 +449,7 @@ function bookingCard(b) {
 }
 
 async function renderBookingDetail(id) {
-  root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
   const snap = await getDoc(doc(db, "bookings", id));
   if (!snap.exists()) { root.replaceChildren(shell("bookings", el("div", { class: "page" }, emptyState("الحجز مش موجود.")))); return; }
   const b = { id: snap.id, ...snap.data() };
@@ -569,7 +579,7 @@ function woCard(w) {
 }
 
 async function renderWorkOrders() {
-  root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
   const wos = await listWorkOrders(ME, 300);
   CACHE.wos = wos;
   const open = wos.filter((w) => !["تم إغلاق الطلب", "ملغي"].includes(w.status));
@@ -582,7 +592,7 @@ async function renderWorkOrders() {
 }
 
 async function renderWorkOrder(id) {
-  root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
   const snap = await getDoc(doc(db, "work_orders", id));
   if (!snap.exists()) { root.replaceChildren(shell("wo", el("div", { class: "page" }, emptyState("أمر الشغل مش موجود.")))); return; }
   const w = { id: snap.id, ...snap.data() };
@@ -800,6 +810,7 @@ async function renderMore() {
     row("users", "الفريق والصلاحيات", "#/team"),
     offlineRow(),
     row("gear", "الإعدادات", "#/settings"),
+    row("log", "مطابقة المخزون", "#/reconcile"),
     row("log", "سجل النشاط", "#/audit"),
     row("info", "عن التطبيق", "#/about")
   )));
@@ -900,5 +911,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev26").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev27").catch(() => {}));
 }
