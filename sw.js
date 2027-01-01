@@ -1,4 +1,4 @@
-const CACHE = "ec-team-v487";
+const CACHE = "ec-team-v488";
 const ASSETS = ["./",
   "./index.html",
   "./css/app.css",
@@ -98,12 +98,20 @@ self.addEventListener("activate", (e) => {
     .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith("ec-lib-")).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+/* بحث في الكاش بثلاث محاولات: نفس الطلب، ثم تجاهل الـquery، ثم المسار وحده */
+function cacheFind(req) {
+  const u = new URL(req.url);
+  const bare = u.origin + u.pathname;
+  return caches.match(req)
+    .then((r) => r || caches.match(req, { ignoreSearch: true }))
+    .then((r) => r || caches.match(bare));
+}
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   if (NETBLOCK) {
     // وضع اختبار «مفيش شبكة»: الكاش بس، أي طلب شبكة يفشل
-    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || new Response("offline", { status: 504 })));
+    e.respondWith(cacheFind(e.request).then((r) => r || new Response("offline", { status: 504 })));
     return;
   }
   const isImg = IMG.test(url.pathname);
@@ -119,6 +127,6 @@ self.addEventListener("fetch", (e) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
       return res;
-    }).catch(() => caches.match(e.request).then((r) => r || caches.match("./index.html")))
+    }).catch(() => cacheFind(e.request).then((r) => r || caches.match("./index.html")))
   );
 });
