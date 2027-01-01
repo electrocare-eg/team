@@ -1,9 +1,9 @@
-import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=495";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=496";
 /* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
 function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
-import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=495";
+import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=496";
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=495";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=496";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -21,7 +21,7 @@ export async function currentIdentity() {
 
 /* ---------------- roles & permissions ---------------- */
 /* اتنقلت لوحدة مستقلة (roles.js) عشان الشريط يرسم قبل تحميل Firebase — نفس المنطق حرفيًا */
-import { ROLES, can } from "./roles.js?v=495";
+import { ROLES, can } from "./roles.js?v=496";
 export { ROLES, can };
 
 /* ---------------- audit ---------------- */
@@ -298,7 +298,8 @@ export async function dashboardStats(user) {
     const bookings = await listBookings(300);
     totalBookings = bookings.length; newBookings = bookings.filter((b) => b.status === "جديد").length;
   }
-  const wos = await listWorkOrders(user, 300);
+  /* لوحة الرئيسية: 120 أمر شغل بيكفّوا للأرقام (كان 300) */
+  const wos = await listWorkOrders(user, 120);
   const today = wos.filter((w) => {
     const t = w.createdAt?.toDate ? w.createdAt.toDate() : null;
     if (!t) return false;
