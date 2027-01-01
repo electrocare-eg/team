@@ -1,6 +1,6 @@
 /* شجرة الأجهزة — كل كود هنا جاي من تصدير قاعدة المعرفة (export_handoff) ومصدره مذكور معاه.
    مفيش كود مخترع: اللي مش موجود في المصدر بيظهر «لسه مفيش بيانات». */
-import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=prev32";
+import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=prev33";
 
 const BASE = "./seed/devices/";
 let INDEX = null;
@@ -36,6 +36,7 @@ export async function renderDevices() {
     const withData = idx.brands.filter((b) => b.codes > 0);
     const rows = withData.map((b) => card(b.brand, arNum(b.codes) + " كود · " + arNum(b.models.length) + " موديل", "#/devices/" + b.slug));
     page.replaceChildren(
+      el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, "الأجهزة"),
       el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" },
         arNum(idx.source_rows) + " كود من قاعدة المعرفة · " + arNum(withData.length) + " ماركة"),
@@ -53,6 +54,7 @@ export async function renderDeviceBrand(slug) {
     const models = Object.entries(d.models).map(([m, items]) => ({ m, n: items.length }));
     models.sort((a, b) => b.n - a.n);
     page.replaceChildren(
+      el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, d.brand || "—"),
       el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" }, arNum(models.length) + " موديل"),
       ...(models.length ? models.map((x) => card(x.m, arNum(x.n) + " كود", "#/devices/" + slug + "/" + encodeURIComponent(x.m))) : [emptyState("لسه مفيش بيانات")]));
@@ -76,6 +78,7 @@ export async function renderDeviceModel(slug, model) {
         + (it.page ? " · صفحة " + it.page : "")),
       it.url ? el("a", { href: it.url, target: "_blank", rel: "noopener", style: "display:inline-block;margin-top:6px;font-size:12.5px" }, "فتح المصدر") : null));
     page.replaceChildren(
+      el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, el("bdi", { dir: "auto", class: "bidi" }, model || "—")),
       el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" },
         (d.brand || "") + " · " + arNum(items.length) + " كود"),
