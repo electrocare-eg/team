@@ -392,3 +392,90 @@ json.dump({"v": 1, "rule_ar": mg.get("display_rule_ar") or "",
           open(os.path.join(ROOT, "seed/diag/kb_groups.json"), "w", encoding="utf-8"),
           ensure_ascii=False, separators=(",", ":"))
 print("kb_groups.json:", len(gout), "مجموعة")
+
+# ---------- تقسيم مكتبة المكوّنات: core خفيف + ملف قيم لكل جهاز ----------
+import hashlib as _hl
+_lib = (k.get("component_library") or {})
+_comps = _lib.get("components") or []
+_rows = _lib.get("device_components") or []
+_byid = {}
+for _c in _comps:
+    _cid = _c.get("component_id") or ""
+    if _cid:
+        _byid[_cid] = _c
+def _devkey(label):
+    return "d" + _hl.sha1(str(label or "غير محدد").encode("utf-8")).hexdigest()[:8]
+_buckets = {}
+_order = []
+_seen_ids = set()
+for _r in _rows:
+    _label = _r.get("device") or "مستوى الدليل (من غير جهاز)"
+    _key = _devkey(_label)
+    if _key not in _buckets:
+        _buckets[_key] = {"key": _key, "label": _label, "models": [], "ids": []}
+        _order.append(_key)
+    _b = _buckets[_key]
+    _ids = [i for i in (_r.get("component_ids") or []) if i in _byid]
+    _b["models"].append({"m": _r.get("model") or "", "n": len(_ids), "ids": _ids})
+    _b["ids"].extend(_ids)
+    _seen_ids.update(_ids)
+_orphans = [c for c in _comps if (c.get("component_id") or "") not in _seen_ids]
+if _orphans:
+    _key = _devkey("مستوى الدليل (من غير جهاز)")
+    if _key not in _buckets:
+        _buckets[_key] = {"key": _key, "label": "مستوى الدليل (من غير جهاز)", "models": [], "ids": []}
+        _order.append(_key)
+    _buckets[_key]["ids"].extend([c.get("component_id") for c in _orphans if c.get("component_id")])
+    _orphans_by_model = {}
+    for _c in _orphans:
+        for _m in (_c.get("found_in") or [_c.get("model")]):
+            _m = str(_m or "").strip()
+            if _m:
+                _orphans_by_model.setdefault(_m, []).append(_c.get("component_id"))
+    for _m, _ids in _orphans_by_model.items():
+        _buckets[_key]["models"].append({"m": _m, "n": len(_ids), "ids": _ids})
+
+VDIR = os.path.join(ROOT, "seed/diag/values")
+os.makedirs(VDIR, exist_ok=True)
+for _old in os.listdir(VDIR):
+    if _old.endswith(".json"):
+        os.remove(os.path.join(VDIR, _old))
+CHUNK = 220
+_idx_devices = []
+_written = {}
+for _key in _order:
+    _b = _buckets[_key]
+    _chunks = []
+    _cur = {"ids": [], "models": []}
+    for _mm in _b["models"]:
+        _ids = [i for i in _mm["ids"] if i in _byid]
+        if _cur["ids"] and len(_cur["ids"]) + len(_ids) > CHUNK:
+            _chunks.append(_cur)
+            _cur = {"ids": [], "models": []}
+        _cur["ids"].extend(_ids)
+        _cur["models"].append(_mm["m"])
+        _mm["f"] = None
+    if _cur["ids"]:
+        _chunks.append(_cur)
+    for _i, _ch in enumerate(_chunks):
+        _fkey = "%s-%02d" % (_key, _i)
+        _idset = set(_ch["ids"])
+        json.dump({"v": 1, "device": _b["label"],
+                   "components": [c for c in _comps if (c.get("component_id") or "") in _idset]},
+                  open(os.path.join(VDIR, _fkey + ".json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, separators=(",", ":"))
+        _written[_fkey] = len(_ch["ids"])
+        for _mm in _b["models"]:
+            if _mm["m"] in _ch["models"] and _mm.get("f") is None:
+                _mm["f"] = _fkey
+    _idx_devices.append({"key": _key, "label": _b["label"], "models": _b["models"]})
+print("lib_index.json: %d جهاز · %d موديل · %d ملف قيم (أكبر %d KB)"
+      % (len(_idx_devices), sum(len(d["models"]) for d in _idx_devices), len(_written),
+         max([os.path.getsize(os.path.join(VDIR, f + ".json")) for f in _written] or [0]) // 1024))
+
+# core: نشيل المكوّنات الثقيلة من kb_extra
+_lib_core = {kk: vv for kk, vv in _lib.items() if kk not in ("components", "device_components")}
+_ex = json.load(open(OUT, encoding="utf-8"))
+_ex["component_library"] = _lib_core
+json.dump(_ex, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print("kb_extra.json (core): %d KB" % (os.path.getsize(OUT) // 1024))
