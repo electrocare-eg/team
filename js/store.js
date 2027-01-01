@@ -1,8 +1,8 @@
-import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=469";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=470";
 /* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
 function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=469";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=470";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -344,7 +344,7 @@ export async function dashboardStats(user) {
 
 /** استيراد حجوزات الشيت — مفتاح «كود الطلب»، إعادة التشغيل آمنة */
 export async function importSheetBookings(user) {
-  const res = await fetch("./seed/bookings.json?x=" + Date.now());
+  const res = await fetch("../seed/bookings.json?x=" + Date.now());
   const rows = await res.json();
   // منع التكرار بكود الطلب + التليفون مع بعض: الشيت فيه أكواد مكررة لعميلين مختلفين
   const key = (code, phone) => String(code || "") + "|" + String(phone || "").replace(/\D/g, "");

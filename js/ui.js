@@ -51,12 +51,21 @@ export function fmtDate(ts) {
   const p = (x) => String(x).padStart(2, "0");
   return arNum(`${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`);
 }
-export function fmtDateTime(ts) {
+/* الوقت بنظام 12 ساعة وبص/م — زي ما بلال طلب */
+export function fmtTime(ts) {
   if (!ts) return "—";
   const d = ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : new Date(ts));
   if (isNaN(d)) return "—";
   const p = (x) => String(x).padStart(2, "0");
-  return arNum(`${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} - ${p(d.getHours())}:${p(d.getMinutes())}`);
+  const h24 = d.getHours();
+  const h = h24 % 12 === 0 ? 12 : h24 % 12;
+  return arNum(`${p(h)}:${p(d.getMinutes())}`) + " " + (h24 < 12 ? "ص" : "م");
+}
+export function fmtDateTime(ts) {
+  if (!ts) return "—";
+  const d = ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : new Date(ts));
+  if (isNaN(d)) return "—";
+  return fmtDate(d) + " - " + fmtTime(d);
 }
 export function isToday(ts) {
   if (!ts) return false;
@@ -167,7 +176,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brand_registry.json?v=469");
+    const r = await fetch("../seed/brand_registry.json?v=470");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];

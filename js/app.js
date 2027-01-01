@@ -1,33 +1,36 @@
-import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=469";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=469";
-import { renderInventory, inventoryCounts } from "./inventory.js?v=469";
-import { dayAt } from "./cache.js?v=469";
-import { renderCustomers, renderCustomer } from "./crm.js?v=469";
-import { renderSyncSettings } from "./sync.js?v=469";
-import { renderAudit } from "./audit.js?v=469";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=469";
-import { renderSettings } from "./settings.js?v=469";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=469";
-import { renderTeam as renderTeamScreen } from "./team.js?v=469";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=469";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=469";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=469";
-import { renderRefrig, renderBoards } from "./eref.js?v=469";
-import { renderQuality } from "./quality.js?v=469";
-import { renderReconcile } from "./reconcile.js?v=469";
-import { renderTraining } from "./training.js?v=469";
-import { renderCompressors } from "./compressors.js?v=469";
-import { renderRefs } from "./refs.js?v=469";
-import { renderTechGuide } from "./techguide.js?v=469";
-import { offlineRow } from "./offline.js?v=469";
-import { renderDiagTree } from "./tree.js?v=469";
-import { renderDiagFaults } from "./faults.js?v=469";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=469";
-import { renderAHT } from "./aht.js?v=469";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=469";
-import { importSheetBookings } from "./store.js?v=469";
+import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=470";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=470";
+import { renderInventory, inventoryCounts } from "./inventory.js?v=470";
+import { navFor } from "./nav.js?v=470";
+import { renderRequests } from "./requests.js?v=470";
+import { renderDevices, renderDevice, renderDeviceBrand } from "./devices.js?v=470";
+import { dayAt } from "./cache.js?v=470";
+import { renderCustomers, renderCustomer } from "./crm.js?v=470";
+import { renderSyncSettings } from "./sync.js?v=470";
+import { renderAudit } from "./audit.js?v=470";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=470";
+import { renderSettings } from "./settings.js?v=470";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=470";
+import { renderTeam as renderTeamScreen } from "./team.js?v=470";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=470";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=470";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=470";
+import { renderRefrig, renderBoards } from "./eref.js?v=470";
+import { renderQuality } from "./quality.js?v=470";
+import { renderReconcile } from "./reconcile.js?v=470";
+import { renderTraining } from "./training.js?v=470";
+import { renderCompressors } from "./compressors.js?v=470";
+import { renderRefs } from "./refs.js?v=470";
+import { renderTechGuide } from "./techguide.js?v=470";
+import { offlineRow } from "./offline.js?v=470";
+import { renderDiagTree } from "./tree.js?v=470";
+import { renderDiagFaults } from "./faults.js?v=470";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=470";
+import { renderAHT } from "./aht.js?v=470";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=470";
+import { importSheetBookings } from "./store.js?v=470";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=469";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=470";
 
 const root = $("#root");
 let ME = null;
@@ -126,6 +129,18 @@ function renderPending() {
 }
 
 /* ---------------- shell ---------------- */
+/* صلاحية كل مسار — حارس على مستوى الراوتر، مش بس إخفاء الزرار */
+const ROUTE_PERMS = {
+  work: "bookings.read",
+  wo: "bookings.read",
+  parts: "parts.read",
+  requests: "parts.read",
+  invoices: "invoices.read",
+  audit: "audit.read",
+  team: "users.manage",
+  reconcile: null   // محمي جوه الشاشة نفسها (مدير بس)
+};
+
 const NAV = [
   { key: "home", label: "الرئيسية", icon: "M4 11l8-7 8 7v9H4z" },
   { key: "work", label: "الشغل", icon: "M7 4h10v3H7zM5 7h14v13H5zM9 12h6M9 16h4" },
@@ -135,11 +150,18 @@ const NAV = [
 function shell(active, ...content) {
   /* الأكواد بقت جوه باب التشخيص، فالباب النشط يفضل «التشخيص» */
   const activeKey = active === "faults" ? "diag" : active;
+  /* القائمة حسب صلاحيات الدور — الشاشة اللي مش من حقه ما تظهرش */
+  const items = navFor((perm) => can(ME, perm), 5);
   const nav = el("nav", { class: "tabs" },
-    NAV.map((n) => el("button", { class: n.key === activeKey ? "on" : "", onclick: () => { location.hash = "#/" + n.key; } },
+    items.map((n) => el("button", { class: n.key === activeKey ? "on" : "", onclick: () => { location.hash = "#/" + n.key; } },
       el("span", { html: `<svg viewBox="0 0 24 24"><path d="${n.icon}"/></svg>` }), n.label))
   );
-  return el("div", {}, ...content, nav);
+  /* أيقونة الحساب ثابتة فوق في رأس كل شاشة */
+  const acct = el("button", {
+    class: "acct-btn", title: "الحساب",
+    onclick: () => { location.hash = "#/account"; }
+  }, el("span", { html: '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>' }));
+  return el("div", {}, acct, ...content, nav);
 }
 
 function renderAccount() {
@@ -154,11 +176,28 @@ function renderAccount() {
   ));
 }
 
+/* شريط تقدم رفيع بدل الشاشة البيضا وقت أي تنقل أو بحث */
+let BUSY_T = 0;
+function busy(on) {
+  document.body.classList.toggle("busy", !!on);
+  if (on) { clearTimeout(BUSY_T); BUSY_T = setTimeout(() => document.body.classList.remove("busy"), 8000); }
+}
+
 /* ---------------- router ---------------- */
 async function render() {
   if (!ME) return;
   const route = (location.hash || "#/home").replace("#/", "").split("/");
   const page = route[0] || "home";
+  busy(true);
+  /* حارس المسارات: لو الدور مش من حقه الصفحة، ما يفتحهاش أصلًا */
+  const need = ROUTE_PERMS[page];
+  if (need && !can(ME, need)) {
+    root.replaceChildren(shell("home", el("div", { class: "page" },
+      el("h2", { class: "title" }, "الصفحة دي مش من صلاحياتك"),
+      el("div", { class: "subtitle" }, "لو محتاجها، كلّم مدير النظام."),
+      el("button", { class: "btn primary block", onclick: () => { location.hash = "#/home"; } }, "رجوع للرئيسية"))));
+    return;
+  }
   try {
     if (page === "home") { const v = await renderHome(); return root.replaceChildren(shell("home", v)); }
     if (page === "faults") { const v = await renderDiagFaults(route[1], route[2]); return root.replaceChildren(shell("faults", v)); }
@@ -167,6 +206,12 @@ async function render() {
     if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
     if (page === "team") return await renderTeam();
     if (page === "parts") return await renderParts();
+    if (page === "requests") { const v = await renderRequests(ME); return root.replaceChildren(shell("requests", v)); }
+    if (page === "devices") {
+      if (route[2]) { const v = await renderDeviceBrand(route[1], route[2]); return root.replaceChildren(shell("devices", v)); }
+      if (route[1]) { const v = await renderDevice(route[1]); return root.replaceChildren(shell("devices", v)); }
+      const v = await renderDevices(); return root.replaceChildren(shell("devices", v));
+    }
     if (page === "dx") {
       if (route[1]) { const v = await renderDxDevice(ME, decodeURIComponent(route[1])); return root.replaceChildren(shell("more", v)); }
       const v = await renderDxLibrary(ME); return root.replaceChildren(shell("more", v));
@@ -230,6 +275,8 @@ async function render() {
   } catch (e) {
     console.error(e);
     root.replaceChildren(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + arError(e)))));
+  } finally {
+    busy(false);
   }
 }
 window.addEventListener("hashchange", render);
@@ -352,7 +399,7 @@ const bookCount = (n) => (n === 1 ? "حجز واحد مسجّل" : n === 2 ? "ح
 let bookingFilter = "الكل", bookingQuery = "";
 
 async function renderBookings() {
-  root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
   let all = [];
   let staleAt = 0;
   try {
@@ -413,7 +460,7 @@ function bookingCard(b) {
 }
 
 async function renderBookingDetail(id) {
-  root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("bookings", el("div", { class: "page" }, loadingState())));
   const snap = await getDoc(doc(db, "bookings", id));
   if (!snap.exists()) { root.replaceChildren(shell("bookings", el("div", { class: "page" }, emptyState("الحجز مش موجود.")))); return; }
   const b = { id: snap.id, ...snap.data() };
@@ -543,7 +590,7 @@ function woCard(w) {
 }
 
 async function renderWorkOrders() {
-  root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
   const wos = await listWorkOrders(ME, 300);
   CACHE.wos = wos;
   const open = wos.filter((w) => !["تم إغلاق الطلب", "ملغي"].includes(w.status));
@@ -556,7 +603,7 @@ async function renderWorkOrders() {
 }
 
 async function renderWorkOrder(id) {
-  root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
+  if (!root.childNodes.length) root.replaceChildren(shell("wo", el("div", { class: "page" }, loadingState())));
   const snap = await getDoc(doc(db, "work_orders", id));
   if (!snap.exists()) { root.replaceChildren(shell("wo", el("div", { class: "page" }, emptyState("أمر الشغل مش موجود.")))); return; }
   const w = { id: snap.id, ...snap.data() };
@@ -774,6 +821,7 @@ async function renderMore() {
     row("users", "الفريق والصلاحيات", "#/team"),
     offlineRow(),
     row("gear", "الإعدادات", "#/settings"),
+    row("log", "مطابقة المخزون", "#/reconcile"),
     row("log", "سجل النشاط", "#/audit"),
     row("info", "عن التطبيق", "#/about")
   )));
@@ -874,5 +922,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=469").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=470").catch(() => {}));
 }

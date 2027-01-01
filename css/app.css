@@ -343,3 +343,28 @@ body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:
 .cc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 var(--sp3);border-radius:var(--r-btn);border:1px solid var(--line);background:#fff;color:var(--navy);font-size:13px;font-weight:600}
 .tabs button{font-weight:400}
 .tabs button.on{font-weight:700}
+
+/* شريط تقدم رفيع وقت التنقل أو البحث — بدل الشاشة البيضا */
+body.busy::before{content:"";position:fixed;inset-inline:0;top:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,rgba(19,114,166,0),#1372a6,rgba(19,114,166,0));
+  background-size:200% 100%;animation:busybar .9s linear infinite}
+@keyframes busybar{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* الشريط السفلي: مسافة كافية تحت النص عشان الحروف ما تتقطعش من تحت */
+.tabs{height:auto!important;min-height:68px;padding:6px 4px calc(9px + env(safe-area-inset-bottom))!important;align-items:end}
+.tabs button{gap:5px!important;padding:4px 2px 4px!important;line-height:1.4!important;font-size:11.5px!important;overflow:visible!important}
+.tabs svg{flex:0 0 auto}
+
+/* أيقونة الحساب في رأس كل شاشة */
+.acct-btn{position:fixed;top:calc(30px + env(safe-area-inset-top));right:10px;z-index:60;
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(8,15,27,.08);cursor:pointer}
+.acct-btn svg{width:22px;height:22px;stroke:#41556b;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acct-btn:active{transform:scale(.96)}
+
+/* درجات جودة المصدر — الكود من دليل صانع ما يبانش زي كود من موقع فنيين */
+.pill.q-svc{background:#e7f8f0;color:#137a52}
+.pill.q-man{background:#e6f6ff;color:#1372a6}
+.pill.q-tech{background:#fff5e2;color:#9a6200}
+.pill.q-field{background:#fdecec;color:#b13232;font-weight:700}
+.pill.q-none{background:#eef3f7;color:#41556b}

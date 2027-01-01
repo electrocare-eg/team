@@ -1,12 +1,12 @@
 /* المكتبة أوفلاين: حالة واحدة في أي لحظة (مش متنزّلة / بتنزّل / جاهزة) + تنزيل صريح بالحجم. */
-import { el, arNum, toast, openSheet } from "./ui.js?v=468";
+import { el, arNum, toast, openSheet } from "./ui.js?v=470";
 
 const CACHE = "ec-lib-v2";
 let MAN = null;
 
 export async function loadManifest() {
   if (MAN) return MAN;
-  MAN = await fetch("./seed/lib_manifest.json").then((r) => r.json()).catch(() => ({ files: [], total_bytes: 0 }));
+  MAN = await fetch("../seed/lib_manifest.json").then((r) => r.json()).catch(() => ({ files: [], total_bytes: 0 }));
   return MAN;
 }
 

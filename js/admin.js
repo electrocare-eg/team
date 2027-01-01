@@ -1,13 +1,13 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast, arError } from "./ui.js?v=469";
-import { importSheetBookings, listBookings } from "./store.js?v=469";
-import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=469";
+import { el, arNum, emptyState, loadingState, toast, arError } from "./ui.js?v=470";
+import { importSheetBookings, listBookings } from "./store.js?v=470";
+import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=470";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("./seed/diagnosis.json?v=469").then((r) => r.json()).catch(() => null),
-    fetch("./seed/parts.json?v=469").then((r) => r.json()).catch(() => null)
+    fetch("../seed/diagnosis.json?v=470").then((r) => r.json()).catch(() => null),
+    fetch("../seed/parts.json?v=470").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];
@@ -43,7 +43,7 @@ export async function renderImport(ME) {
   let seed = null;
   let seedErr = "";
   try {
-    const r = await fetch("./seed/bookings.json?x=" + Date.now());
+    const r = await fetch("../seed/bookings.json?x=" + Date.now());
     if (!r.ok) seedErr = "الملف مش موجود على السيرفر (" + r.status + ")";
     else seed = await r.json();
   } catch (e) { seedErr = "تعذر تحميل الملف"; }
