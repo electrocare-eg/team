@@ -436,6 +436,35 @@ if _orphans:
     for _m, _ids in _orphans_by_model.items():
         _buckets[_key]["models"].append({"m": _m, "b": "", "n": len(_ids), "ids": _ids})
 
+# ---------- توحيد الموديلات: صف واحد لكل موديل ----------
+# نفس الموديل ممكن يظهر في أكتر من صف (مستند/قسم مختلف) وبحروف أو مسافات مختلفة.
+# بندمجه في صف واحد بمجموع مكوناته، من غير حذف أي مكوّن.
+import unicodedata as _ud, re as _re
+def _mkey(_s):
+    _x = _ud.normalize("NFKC", str(_s or "")).strip().upper()
+    return _re.sub(r"\s+", " ", _x)
+_global_models = {}
+for _key in _order:
+    _b = _buckets[_key]
+    _kept = []
+    for _mm in _b["models"]:
+        _k = _mkey(_mm["m"])
+        if not _k:
+            _kept.append(_mm)
+            continue
+        _mm["ids"] = list(dict.fromkeys(_mm["ids"]))
+        if _k in _global_models:
+            _t = _global_models[_k]
+            for _i in _mm["ids"]:
+                if _i not in _t["ids"]:
+                    _t["ids"].append(_i)
+            _t["n"] = len(_t["ids"])
+            continue
+        _global_models[_k] = _mm
+        _kept.append(_mm)
+    _b["models"] = _kept
+print("توحيد الموديلات: %d صف → %d موديل" % (len(_rows), len(_global_models)))
+
 VDIR = os.path.join(ROOT, "seed/diag/values")
 os.makedirs(VDIR, exist_ok=True)
 for _old in os.listdir(VDIR):
@@ -476,8 +505,9 @@ _counts = dict(_lib.get("counts") or {})
 _counts["components"] = len(_comps)
 _counts["device_models"] = len(_rows)
 _counts["specs"] = sum(len(c.get("specs") or []) for c in _comps)
-_counts["family_models"] = sum(1 for _r in _rows if str(_r.get("model") or "").startswith("FAM-"))
-_counts["single_models"] = _counts["device_models"] - _counts["family_models"]
+_counts["unique_models"] = len(_global_models)
+_counts["family_models"] = sum(1 for _k in _global_models if _k.startswith("FAM-"))
+_counts["single_models"] = _counts["unique_models"] - _counts["family_models"]
 json.dump({"v": 1, "devices": _idx_devices,
            "type_labels": _lib.get("type_labels") or {},
            "types_meta": _lib.get("types_meta") or [],
