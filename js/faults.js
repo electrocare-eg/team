@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=515";
-import { norm } from "./chat.js?v=515";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=516";
+import { norm } from "./chat.js?v=516";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("./seed/diag/symptoms.json?v=515")
+    PTSP = fetch("./seed/diag/symptoms.json?v=516")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("./seed/diag/device_name_map.json?v=515")
+    MAPP = fetch("./seed/diag/device_name_map.json?v=516")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("./seed/brand_registry.json?v=515")
+    REGP = fetch("./seed/brand_registry.json?v=516")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("./seed/diag/kb_index.json?v=515")
+    IDXP = fetch("./seed/diag/kb_index.json?v=516")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -435,7 +435,8 @@ export async function renderDiagFaults(deviceArg, brandArg) {
     }
     /* الكارت بيضم أكواد التسميات المدمجة معاه */
     for (const k of Object.keys(MERGE)) if (counts.has(k)) counts.set(k, rowsFor(k).length);
-    const keys = [...counts.keys()].sort((a, b) => devLabel(a).localeCompare(devLabel(b), "ar"));
+    /* أي كارت فاضي مبيتعرضش */
+    const keys = [...counts.keys()].filter((k) => (counts.get(k) || 0) > 0).sort((a, b) => devLabel(a).localeCompare(devLabel(b), "ar"));
     const grid = el("div", { class: "dev-grid" },
       ...keys.map((k) => el("button", { class: "dev-card tap", onclick: () => { location.hash = "#/faults/" + encodeURIComponent(k); } },
         el("span", { class: "dev-ic", html: '<svg viewBox="0 0 24 24"><path d="' + iconFor(devLabel(k)) + '"/></svg>' }),
