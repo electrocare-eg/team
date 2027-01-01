@@ -2,7 +2,7 @@
  "generated": "2026-12-31",
  "note": "المرجع الوحيد لأسماء الماركات. name_ar = الاسم اللي على رف المحل في مصر. name_en_confirmed=false معناها إن مفيش لاتيني مؤكد للماركة.",
  "counts": {
-  "visible": 140,
+  "visible": 154,
   "hidden_pending": 156
  },
  "checks": {
@@ -4647,6 +4647,232 @@
    "models_count": 0,
    "status": "hidden_pending",
    "name_en_confirmed": true
+  },
+  {
+   "brand_id": "sanden",
+   "name_en": "SANDEN",
+   "name_ar": "ساندن",
+   "aliases": [
+    "SANDEN",
+    "ساندن",
+    "سندس",
+    "ساندن إنتركول",
+    "Sanden Intercool"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 33,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "everest",
+   "name_en": "EVEREST",
+   "name_ar": "إيفرست",
+   "aliases": [
+    "EVEREST",
+    "إيفرست",
+    "ايفرست",
+    "ايفيرست",
+    "Everest Egypt"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 17,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "iceberg",
+   "name_en": "ICEBERG / ICE+",
+   "name_ar": "أيسبيرج",
+   "aliases": [
+    "ICEBERG",
+    "ICE+",
+    "أيسبيرج",
+    "ايسبرج",
+    "Iceberg"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 16,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "egyfreeze",
+   "name_en": "EGY FREEZE",
+   "name_ar": "إيجي فريز",
+   "aliases": [
+    "Egy Freeze",
+    "إيجي فريز",
+    "ايجي فريز"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "egy4cool",
+   "name_en": "EGY4COOL",
+   "name_ar": "إيجي كوول",
+   "aliases": [
+    "Egy4Cool",
+    "إيجي كوول",
+    "ايجي كوول"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "target-egypt",
+   "name_en": "TARGET EGYPT",
+   "name_ar": "تارجت إيجيبت",
+   "aliases": [
+    "Target Egypt",
+    "تارجت",
+    "تارجت إيجيبت"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "saba-gival",
+   "name_en": "SABA / GIVAL",
+   "name_ar": "صبا / جيفال",
+   "aliases": [
+    "Saba",
+    "Gival",
+    "صبا",
+    "جيفال"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "ugur",
+   "name_en": "UĞUR",
+   "name_ar": "يوجر",
+   "aliases": [
+    "UĞUR",
+    "Ugur",
+    "يوجر"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": true
+  },
+  {
+   "brand_id": "concord",
+   "name_en": "CONCORD",
+   "name_ar": "كونكورد",
+   "aliases": [
+    "Concord",
+    "كونكورد"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "gold",
+   "name_en": "GOLD",
+   "name_ar": "جولد",
+   "aliases": [
+    "Gold",
+    "جولد"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "royal-plus",
+   "name_en": "ROYAL PLUS",
+   "name_ar": "رويال بلس",
+   "aliases": [
+    "Royal Plus",
+    "رويال بلس"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "eco-fridge",
+   "name_en": "ECO",
+   "name_ar": "إيكو",
+   "aliases": [
+    "Eco",
+    "إيكو",
+    "ايكو"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "trust",
+   "name_en": "TRUST",
+   "name_ar": "تراست",
+   "aliases": [
+    "Trust",
+    "تراست"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": false
+  },
+  {
+   "brand_id": "movie",
+   "name_en": "MOVIE",
+   "name_ar": "موفي",
+   "aliases": [
+    "Movie",
+    "موفي"
+   ],
+   "devices": [
+    "fridge_display"
+   ],
+   "models_count": 0,
+   "status": "visible",
+   "name_en_confirmed": false
   }
  ]
 }
