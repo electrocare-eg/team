@@ -1,5 +1,6 @@
+import { sessionGet, sessionDrop } from "./cache.js?v=prev5";
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev4";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev5";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -185,9 +186,12 @@ export async function createBooking(form, user, source = "manual") {
 }
 
 export async function listBookings(max = 300) {
-  const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"), limit(max));
-  const res = await getDocs(q);
-  return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  /* كاش جلسة: كل الشاشات بتاخد نفس النتيجة، قراءة واحدة بس */
+  return sessionGet("bookings:" + max, async () => {
+    const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"), limit(max));
+    const res = await getDocs(q);
+    return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  });
 }
 
 export async function updateBooking(id, patch, user, note = "") {
@@ -233,6 +237,9 @@ export async function createWorkOrder(booking, user, extra = {}) {
 }
 
 export async function listWorkOrders(user, max = 300) {
+  return sessionGet("work_orders:" + max + ":" + ((user && user.uid) || ""), () => listWorkOrdersRaw(user, max));
+}
+async function listWorkOrdersRaw(user, max = 300) {
   let q;
   if (user?.role === "tech") {
     q = query(collection(db, "work_orders"), where("technicianId", "==", user.uid), orderBy("createdAt", "desc"), limit(max));
@@ -258,6 +265,9 @@ export async function updateWorkOrder(id, patch, user, note = "") {
 
 /* ---------------- technicians / users ---------------- */
 export async function listUsers() {
+  return sessionGet("users", listUsersRaw);
+}
+async function listUsersRaw() {
   const res = await getDocs(collection(db, "users"));
   return res.docs.map((d) => ({ id: d.id, ...d.data() }));
 }

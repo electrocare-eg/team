@@ -1,10 +1,13 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=prev4";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=prev4";
-import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=prev4";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=prev5";
+import { sessionGet } from "./cache.js?v=prev5";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=prev5";
+import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=prev5";
 
 export async function listCustomers(max = 400) {
-  const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
-  return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  return sessionGet("customers:" + max, async () => {
+    const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
+    return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  });
 }
 
 export async function renderCustomers(ME) {

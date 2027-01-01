@@ -1,6 +1,7 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=prev4";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev4";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev4";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=prev5";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev5";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev5";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev5";
 
 let PARTS = [];
 let TAB = "part";
@@ -12,7 +13,35 @@ const num = (v) => (v === null || v === undefined || v === "") ? null : Number(v
 const hasQty = (p) => !(p.qty === null || p.qty === undefined || p.qty === "");
 const fmtNum = (v) => hasQty({ qty: v }) ? arNum(v) : "";
 
-export async function loadParts() {
+export async function loadParts(force = false) {
+  if (!force) return sessionGet("parts", () => loadPartsRaw());
+  sessionDrop("parts");
+  return sessionGet("parts", () => loadPartsRaw());
+}
+
+/* ملخّص المخزون: بيتحسب مرة في اليوم من الأصناف وبعدها الرئيسية بتقراه من الكاش (صفر قراءات) */
+export async function inventorySummary(force = false) {
+  if (force) { try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} sessionDrop("parts"); }
+  return dayGet("invsum", async () => {
+    const parts = (await loadParts()).filter((p) => (p.kind || "part") === "part");
+    const reorderOf = (p) => (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
+    let notCounted = 0, zero = 0, below = 0, available = 0;
+    for (const p of parts) {
+      const q = p.qty;
+      const hasQ = !(q === null || q === undefined || q === "");
+      if (!hasQ) { notCounted++; continue; }          // الغياب ≠ صفر
+      const n = Number(q);
+      const r = reorderOf(p);
+      const hasR = !(r === null || r === undefined || r === "");
+      if (n === 0) { zero++; continue; }
+      if (hasR && n <= Number(r)) { below++; continue; }
+      available++;
+    }
+    return { total: parts.length, notCounted, zero, below, available };
+  });
+}
+
+async function loadPartsRaw() {
   /* من غير orderBy: الأصناف القديمة (المعدات) ملهاش كود، وorderBy بيستبعد أي مستند ناقص الحقل */
   const res = await getDocs(query(collection(db, "parts"), limit(2000)));
   PARTS = res.docs.map((d) => ({ id: d.id, ...d.data() }))
@@ -20,6 +49,8 @@ export async function loadParts() {
   GROUPS = [...new Set(PARTS.map((p) => p.group).filter(Boolean))].sort();
   return PARTS;
 }
+
+let SHOWN = 20;
 
 export async function renderInventory(ME) {
   const page = el("div", { class: "page" }, loadingState());
@@ -50,15 +81,17 @@ export async function renderInventory(ME) {
       can(ME, "parts.write") && !PARTS.length ? el("button", { class: "btn ghost block", onclick: () => importCatalog(ME, draw) }, "استيراد الكتالوج") : null,
       el("div", { class: "chips" },
         [["part", "قطع غيار"], ["equipment", "معدات"]].map(([k, label]) =>
-          el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; DEVICE_FILTER = ""; draw(); } }, label))),
+          el("button", { class: "chip" + (TAB === k ? " on" : ""), onclick: () => { TAB = k; DEVICE_FILTER = ""; SHOWN = 20; draw(); } }, label))),
       el("div", { class: "field" },
         el("label", {}, "الجهاز"),
-        el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; draw(); } },
+        el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; SHOWN = 20; draw(); } },
           el("option", { value: "" }, "كل الأجهزة"),
           DEVICES.map((d) => el("option", { value: d, selected: d === DEVICE_FILTER }, d)))),
       noQtyNote,
-      el("div", { class: "search" }, el("input", { value: TEXT_FILTER, placeholder: "دوّر بالاسم أو المرادف أو الكود (SP-00001)", oninput: (e) => { TEXT_FILTER = e.target.value; draw(); } })),
-      (listNode = el("div", {}, list.map((p) => partCard(p, ME, draw))))
+      el("div", { class: "search" }, el("input", { value: TEXT_FILTER, placeholder: "دوّر بالاسم أو المرادف أو الكود (SP-00001)", oninput: (e) => { TEXT_FILTER = e.target.value; SHOWN = 20; draw(); } })),
+      (listNode = el("div", {}, list.slice(0, SHOWN).map((p) => partCard(p, ME, draw)))),
+      list.length > SHOWN ? el("button", { class: "btn ghost", style: "width:100%;margin-top:12px", onclick: () => { SHOWN += 20; draw(); } },
+        "عرض المزيد (" + arNum(list.length - SHOWN) + " فاضل)") : null
     );
     if (!list.length) listNode.replaceChildren(emptyState("مفيش أصناف مطابقة."));
   };

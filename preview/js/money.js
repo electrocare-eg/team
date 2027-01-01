@@ -1,7 +1,8 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=prev4";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=prev4";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=prev4";
-import { getSettings } from "./settings.js?v=prev4";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=prev5";
+import { sessionGet } from "./cache.js?v=prev5";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=prev5";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=prev5";
+import { getSettings } from "./settings.js?v=prev5";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -39,12 +40,12 @@ async function readAll(name, orderField) {
 }
 
 export async function listInvoices(max = 0) {
-  const all = await readAll("invoices", "createdAt");
+  const all = await sessionGet("invoices", () => readAll("invoices", "createdAt"));
   return max ? all.slice(0, max) : all;
 }
 
 export async function listPayments(invoiceId = null) {
-  const all = await readAll("payments", "createdAt");
+  const all = await sessionGet("payments", () => readAll("payments", "createdAt"));
   return invoiceId ? all.filter((p) => p.invoiceId === invoiceId) : all;
 }
 

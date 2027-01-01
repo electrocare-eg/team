@@ -1,7 +1,7 @@
 /* مسارات إضافية — أشجار التشخيص اللي جاية من تطبيق رموز أعطال غسالات ١.٠.٠.
    دي مسارات على مستوى الماركة، مش مربوطة بموديل، وبتتعرض لوحدها تحت «مسارات إضافية»
    لحد ما بلال يقرر يعتمدها أو يدمجها. ممنوع تتدمج تلقائي مع مسارات قاعدة التشخيص. */
-import { el, arNum, openSheet } from "./ui.js?v=prev4";
+import { el, arNum, openSheet } from "./ui.js?v=prev5";
 
 export function allTrees(data) {
   return ((data && data.symptomTrees && data.symptomTrees.trees) || []);
