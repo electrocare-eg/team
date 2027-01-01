@@ -1,33 +1,33 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev21";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=prev21";
-import { renderInventory, inventoryCounts } from "./inventory.js?v=prev21";
-import { dayAt } from "./cache.js?v=prev21";
-import { renderCustomers, renderCustomer } from "./crm.js?v=prev21";
-import { renderSyncSettings } from "./sync.js?v=prev21";
-import { renderAudit } from "./audit.js?v=prev21";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev21";
-import { renderSettings } from "./settings.js?v=prev21";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev21";
-import { renderTeam as renderTeamScreen } from "./team.js?v=prev21";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev21";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev21";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev21";
-import { renderRefrig, renderBoards } from "./eref.js?v=prev21";
-import { renderQuality } from "./quality.js?v=prev21";
-import { renderReconcile } from "./reconcile.js?v=prev21";
-import { renderTraining } from "./training.js?v=prev21";
-import { renderCompressors } from "./compressors.js?v=prev21";
-import { renderRefs } from "./refs.js?v=prev21";
-import { renderTechGuide } from "./techguide.js?v=prev21";
-import { offlineRow } from "./offline.js?v=prev21";
-import { renderDiagTree } from "./tree.js?v=prev21";
-import { renderDiagFaults } from "./faults.js?v=prev21";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev21";
-import { renderAHT } from "./aht.js?v=prev21";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev21";
-import { importSheetBookings } from "./store.js?v=prev21";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev22";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=prev22";
+import { renderInventory, inventoryCounts } from "./inventory.js?v=prev22";
+import { dayAt } from "./cache.js?v=prev22";
+import { renderCustomers, renderCustomer } from "./crm.js?v=prev22";
+import { renderSyncSettings } from "./sync.js?v=prev22";
+import { renderAudit } from "./audit.js?v=prev22";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev22";
+import { renderSettings } from "./settings.js?v=prev22";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev22";
+import { renderTeam as renderTeamScreen } from "./team.js?v=prev22";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev22";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev22";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev22";
+import { renderRefrig, renderBoards } from "./eref.js?v=prev22";
+import { renderQuality } from "./quality.js?v=prev22";
+import { renderReconcile } from "./reconcile.js?v=prev22";
+import { renderTraining } from "./training.js?v=prev22";
+import { renderCompressors } from "./compressors.js?v=prev22";
+import { renderRefs } from "./refs.js?v=prev22";
+import { renderTechGuide } from "./techguide.js?v=prev22";
+import { offlineRow } from "./offline.js?v=prev22";
+import { renderDiagTree } from "./tree.js?v=prev22";
+import { renderDiagFaults } from "./faults.js?v=prev22";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev22";
+import { renderAHT } from "./aht.js?v=prev22";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev22";
+import { importSheetBookings } from "./store.js?v=prev22";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev21";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev22";
 
 const root = $("#root");
 let ME = null;
@@ -99,8 +99,13 @@ function renderLogin() {
     $("#loginBtn").disabled = true;
     try { await signInWithEmailAndPassword(auth, email, pass); }
     catch (e) {
-      err.textContent = e.code === "auth/invalid-credential" ? "الإيميل أو كلمة السر غلط."
-        : e.code === "auth/too-many-requests" ? "محاولات كتير — استنى شوية." : "مش عارف أدخل: " + (e.message || e.code);
+      err.textContent = e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found"
+        ? "الإيميل أو كلمة السر غلط."
+        : e.code === "auth/too-many-requests" ? "محاولات كتير — استنى شوية وجرّب تاني."
+        : e.code === "auth/user-disabled" ? "الحساب ده موقوف. كلّم مدير النظام."
+        : e.code === "auth/network-request-failed" ? "مفيش اتصال بالنت. اتأكد من الشبكة وجرّب تاني."
+        : e.code === "auth/invalid-email" ? "الإيميل ده مش صحيح."
+        : "مش قادر أدخل دلوقتي. جرّب تاني، ولو كرّرت كلّم مدير النظام.";
       $("#loginBtn").disabled = false;
     }
   };
@@ -865,5 +870,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev21").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev22").catch(() => {}));
 }
