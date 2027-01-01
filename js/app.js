@@ -1,66 +1,66 @@
-import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit, where } from "./fb.js?v=497";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=497";
-import { renderInventory, inventoryCounts } from "./inventory.js?v=497";
-import { navFor } from "./nav.js?v=497";
-import { dayAt } from "./cache.js?v=497";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=497";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=497";
-import { offlineRow } from "./offline.js?v=497";
-import { importSheetBookings } from "./store.js?v=497";
+import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit, where } from "./fb.js?v=498";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=498";
+import { renderInventory, inventoryCounts } from "./inventory.js?v=498";
+import { navFor } from "./nav.js?v=498";
+import { dayAt } from "./cache.js?v=498";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=498";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=498";
+import { offlineRow } from "./offline.js?v=498";
+import { importSheetBookings } from "./store.js?v=498";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
 
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=497";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=498";
 
 /* الشاشات بتتحمّل عند فتحها — الرئيسية مش بتحمّل الـ25 موديول كلهم */
 const _modCache = new Map();
 const mod = (p) => { if (!_modCache.has(p)) _modCache.set(p, import(p)); return _modCache.get(p); };
 const lazyFn = (p, name) => async (...a) => (await mod(p))[name](...a);
-const renderRequests = lazyFn("./requests.js?v=497", "renderRequests");
-const renderDevices = lazyFn("./devices.js?v=497", "renderDevices");
-const renderDevice = lazyFn("./devices.js?v=497", "renderDevice");
-const renderDeviceBrand = lazyFn("./devices.js?v=497", "renderDeviceBrand");
-const renderCustomers = lazyFn("./crm.js?v=497", "renderCustomers");
-const renderCustomer = lazyFn("./crm.js?v=497", "renderCustomer");
-const renderSyncSettings = lazyFn("./sync.js?v=497", "renderSyncSettings");
-const renderAudit = lazyFn("./audit.js?v=497", "renderAudit");
-const renderCatalog = lazyFn("./admin.js?v=497", "renderCatalog");
-const renderImport = lazyFn("./admin.js?v=497", "renderImport");
-const renderRenumber = lazyFn("./admin.js?v=497", "renderRenumber");
-const renderSettings = lazyFn("./settings.js?v=497", "renderSettings");
-const renderTeamScreen = lazyFn("./team.js?v=497", "renderTeamScreen");
-const renderDxLibrary = lazyFn("./dx.js?v=497", "renderDxLibrary");
-const renderDxDevice = lazyFn("./dx.js?v=497", "renderDxDevice");
-const renderDxBrand = lazyFn("./dx.js?v=497", "renderDxBrand");
-const renderModelRef = lazyFn("./models.js?v=497", "renderModelRef");
-const renderCoverage = lazyFn("./models.js?v=497", "renderCoverage");
-const renderSearch = lazyFn("./models.js?v=497", "renderSearch");
-const renderRefrig = lazyFn("./eref.js?v=497", "renderRefrig");
-const renderBoards = lazyFn("./eref.js?v=497", "renderBoards");
-const renderQuality = lazyFn("./quality.js?v=497", "renderQuality");
-const renderReconcile = lazyFn("./reconcile.js?v=497", "renderReconcile");
-const renderTraining = lazyFn("./training.js?v=497", "renderTraining");
-const renderCompressors = lazyFn("./compressors.js?v=497", "renderCompressors");
-const renderRefs = lazyFn("./refs.js?v=497", "renderRefs");
-const renderTechGuide = lazyFn("./techguide.js?v=497", "renderTechGuide");
-const renderDiagTree = lazyFn("./tree.js?v=497", "renderDiagTree");
-const renderDiagFaults = lazyFn("./faults.js?v=497", "renderDiagFaults");
-const renderDiagnose = lazyFn("./diagnose.js?v=497", "renderDiagnose");
-const renderDiagSymptoms = lazyFn("./diagnose.js?v=497", "renderDiagSymptoms");
-const renderDiagRun = lazyFn("./diagnose.js?v=497", "renderDiagRun");
-const renderDiagCode = lazyFn("./diagnose.js?v=497", "renderDiagCode");
-const renderDiagLights = lazyFn("./diagnose.js?v=497", "renderDiagLights");
-const renderDiagTestMode = lazyFn("./diagnose.js?v=497", "renderDiagTestMode");
-const renderDiagComponents = lazyFn("./diagnose.js?v=497", "renderDiagComponents");
-const renderDiagTables = lazyFn("./diagnose.js?v=497", "renderDiagTables");
-const renderDiagTable = lazyFn("./diagnose.js?v=497", "renderDiagTable");
-const renderDiagSchools = lazyFn("./diagnose.js?v=497", "renderDiagSchools");
-const renderDiagCooling = lazyFn("./diagnose.js?v=497", "renderDiagCooling");
-const renderDiagChat = lazyFn("./diagnose.js?v=497", "renderDiagChat");
-const renderDiagChatPicker = lazyFn("./diagnose.js?v=497", "renderDiagChatPicker");
-const renderAHT = lazyFn("./aht.js?v=497", "renderAHT");
-const renderPlateSearch = lazyFn("./plate.js?v=497", "renderPlateSearch");
-const renderPlateReview = lazyFn("./plate.js?v=497", "renderPlateReview");
-const renderModelsByDevice = lazyFn("./plate.js?v=497", "renderModelsByDevice");
+const renderRequests = lazyFn("./requests.js?v=498", "renderRequests");
+const renderDevices = lazyFn("./devices.js?v=498", "renderDevices");
+const renderDevice = lazyFn("./devices.js?v=498", "renderDevice");
+const renderDeviceBrand = lazyFn("./devices.js?v=498", "renderDeviceBrand");
+const renderCustomers = lazyFn("./crm.js?v=498", "renderCustomers");
+const renderCustomer = lazyFn("./crm.js?v=498", "renderCustomer");
+const renderSyncSettings = lazyFn("./sync.js?v=498", "renderSyncSettings");
+const renderAudit = lazyFn("./audit.js?v=498", "renderAudit");
+const renderCatalog = lazyFn("./admin.js?v=498", "renderCatalog");
+const renderImport = lazyFn("./admin.js?v=498", "renderImport");
+const renderRenumber = lazyFn("./admin.js?v=498", "renderRenumber");
+const renderSettings = lazyFn("./settings.js?v=498", "renderSettings");
+const renderTeamScreen = lazyFn("./team.js?v=498", "renderTeamScreen");
+const renderDxLibrary = lazyFn("./dx.js?v=498", "renderDxLibrary");
+const renderDxDevice = lazyFn("./dx.js?v=498", "renderDxDevice");
+const renderDxBrand = lazyFn("./dx.js?v=498", "renderDxBrand");
+const renderModelRef = lazyFn("./models.js?v=498", "renderModelRef");
+const renderCoverage = lazyFn("./models.js?v=498", "renderCoverage");
+const renderSearch = lazyFn("./models.js?v=498", "renderSearch");
+const renderRefrig = lazyFn("./eref.js?v=498", "renderRefrig");
+const renderBoards = lazyFn("./eref.js?v=498", "renderBoards");
+const renderQuality = lazyFn("./quality.js?v=498", "renderQuality");
+const renderReconcile = lazyFn("./reconcile.js?v=498", "renderReconcile");
+const renderTraining = lazyFn("./training.js?v=498", "renderTraining");
+const renderCompressors = lazyFn("./compressors.js?v=498", "renderCompressors");
+const renderRefs = lazyFn("./refs.js?v=498", "renderRefs");
+const renderTechGuide = lazyFn("./techguide.js?v=498", "renderTechGuide");
+const renderDiagTree = lazyFn("./tree.js?v=498", "renderDiagTree");
+const renderDiagFaults = lazyFn("./faults.js?v=498", "renderDiagFaults");
+const renderDiagnose = lazyFn("./diagnose.js?v=498", "renderDiagnose");
+const renderDiagSymptoms = lazyFn("./diagnose.js?v=498", "renderDiagSymptoms");
+const renderDiagRun = lazyFn("./diagnose.js?v=498", "renderDiagRun");
+const renderDiagCode = lazyFn("./diagnose.js?v=498", "renderDiagCode");
+const renderDiagLights = lazyFn("./diagnose.js?v=498", "renderDiagLights");
+const renderDiagTestMode = lazyFn("./diagnose.js?v=498", "renderDiagTestMode");
+const renderDiagComponents = lazyFn("./diagnose.js?v=498", "renderDiagComponents");
+const renderDiagTables = lazyFn("./diagnose.js?v=498", "renderDiagTables");
+const renderDiagTable = lazyFn("./diagnose.js?v=498", "renderDiagTable");
+const renderDiagSchools = lazyFn("./diagnose.js?v=498", "renderDiagSchools");
+const renderDiagCooling = lazyFn("./diagnose.js?v=498", "renderDiagCooling");
+const renderDiagChat = lazyFn("./diagnose.js?v=498", "renderDiagChat");
+const renderDiagChatPicker = lazyFn("./diagnose.js?v=498", "renderDiagChatPicker");
+const renderAHT = lazyFn("./aht.js?v=498", "renderAHT");
+const renderPlateSearch = lazyFn("./plate.js?v=498", "renderPlateSearch");
+const renderPlateReview = lazyFn("./plate.js?v=498", "renderPlateReview");
+const renderModelsByDevice = lazyFn("./plate.js?v=498", "renderModelsByDevice");
 /*end lazy*/
 
 const root = $("#root");
@@ -232,61 +232,66 @@ function busy(on) {
 }
 
 /* ---------------- router ---------------- */
+let RENDER_SEQ = 0;
 async function render() {
   if (!ME) return;
+  /* حارس الترتيب: على شبكة بطيئة ممكن رندر قديم يخلص بعد الجديد ويقلب الشاشة.
+     كل رندر بياخد رقم، واللي رقمه مش الأحدث بيوقف قبل ما يكتب على الشاشة. */
+  const mySeq = ++RENDER_SEQ;
+  const setRoot = (...nodes) => { if (mySeq === RENDER_SEQ) setRoot(...nodes); };
   const route = (location.hash || "#/home").replace("#/", "").split("/");
   const page = route[0] || "home";
   busy(true);
   /* أول رسم فوري: الشريط والهيكل قبل أي قراءة بيانات */
-  if (root.childNodes.length === 0) root.replaceChildren(shell(page, el("div", { class: "page" }, loadingState())));
+  if (root.childNodes.length === 0) setRoot(shell(page, el("div", { class: "page" }, loadingState())));
   /* حارس المسارات: لو الدور مش من حقه الصفحة، ما يفتحهاش أصلًا */
   const need = ROUTE_PERMS[page];
   if (need && !can(ME, need)) {
-    root.replaceChildren(shell("home", el("div", { class: "page" },
+    setRoot(shell("home", el("div", { class: "page" },
       el("h2", { class: "title" }, "الصفحة دي مش من صلاحياتك"),
       el("div", { class: "subtitle" }, "لو محتاجها، كلّم مدير النظام."),
       el("button", { class: "btn primary block", onclick: () => { location.hash = "#/home"; } }, "رجوع للرئيسية"))));
     return;
   }
   try {
-    if (page === "home") { const v = await renderHome(); return root.replaceChildren(shell("home", v)); }
-    if (page === "faults") { const v = await renderDiagFaults(route[1], route[2]); return root.replaceChildren(shell("faults", v)); }
+    if (page === "home") { const v = await renderHome(); return setRoot(shell("home", v)); }
+    if (page === "faults") { const v = await renderDiagFaults(route[1], route[2]); return setRoot(shell("faults", v)); }
     if (page === "mywork") return await renderWorkOrders(true);
-    if (page === "work") { const v = await renderWork(); return root.replaceChildren(shell("work", v)); }
+    if (page === "work") { const v = await renderWork(); return setRoot(shell("work", v)); }
     if (page === "bookings") return route[1] ? await renderBookingDetail(route[1]) : await renderBookings();
     if (page === "wo") return route[1] ? await renderWorkOrder(route[1]) : await renderWorkOrders();
     if (page === "team") return await renderTeam();
     if (page === "parts") return await renderParts();
-    if (page === "requests") { const v = await renderRequests(ME); return root.replaceChildren(shell("requests", v)); }
+    if (page === "requests") { const v = await renderRequests(ME); return setRoot(shell("requests", v)); }
     if (page === "devices") {
-      if (route[2]) { const v = await renderDeviceBrand(route[1], route[2]); return root.replaceChildren(shell("devices", v)); }
-      if (route[1]) { const v = await renderDevice(route[1]); return root.replaceChildren(shell("devices", v)); }
-      const v = await renderDevices(); return root.replaceChildren(shell("devices", v));
+      if (route[2]) { const v = await renderDeviceBrand(route[1], route[2]); return setRoot(shell("devices", v)); }
+      if (route[1]) { const v = await renderDevice(route[1]); return setRoot(shell("devices", v)); }
+      const v = await renderDevices(); return setRoot(shell("devices", v));
     }
     if (page === "dx") {
-      if (route[1]) { const v = await renderDxDevice(ME, decodeURIComponent(route[1])); return root.replaceChildren(shell("more", v)); }
-      const v = await renderDxLibrary(ME); return root.replaceChildren(shell("more", v));
+      if (route[1]) { const v = await renderDxDevice(ME, decodeURIComponent(route[1])); return setRoot(shell("more", v)); }
+      const v = await renderDxLibrary(ME); return setRoot(shell("more", v));
     }
-    if (page === "brand") { const v = await renderDxBrand(ME, decodeURIComponent(route[1] || "")); return root.replaceChildren(shell("more", v)); }
-    if (page === "md") { const v = await renderModelRef(route[1], ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "coverage") { const v = await renderCoverage(); return root.replaceChildren(shell("more", v)); }
-    if (page === "boards") { const v = await renderBoards(); return root.replaceChildren(shell("more", v)); }
-    if (page === "refrig") { const v = await renderRefrig(); return root.replaceChildren(shell("more", v)); }
-    if (page === "search") { const v = await renderSearch(); return root.replaceChildren(shell("search", v)); }
-    if (page === "quality") { const v = await renderQuality(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "reconcile") { const v = await renderReconcile(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "training") { const v = await renderTraining(ME); return root.replaceChildren(shell("training", v)); }
-    if (page === "compressors") { const v = await renderCompressors(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "refs") { const v = await renderRefs(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "techguide") { const v = await renderTechGuide(ME); return root.replaceChildren(shell("techguide", v)); }
-    if (page === "aht") { const v = await renderAHT(); return root.replaceChildren(shell("more", v)); }
+    if (page === "brand") { const v = await renderDxBrand(ME, decodeURIComponent(route[1] || "")); return setRoot(shell("more", v)); }
+    if (page === "md") { const v = await renderModelRef(route[1], ME); return setRoot(shell("more", v)); }
+    if (page === "coverage") { const v = await renderCoverage(); return setRoot(shell("more", v)); }
+    if (page === "boards") { const v = await renderBoards(); return setRoot(shell("more", v)); }
+    if (page === "refrig") { const v = await renderRefrig(); return setRoot(shell("more", v)); }
+    if (page === "search") { const v = await renderSearch(); return setRoot(shell("search", v)); }
+    if (page === "quality") { const v = await renderQuality(ME); return setRoot(shell("more", v)); }
+    if (page === "reconcile") { const v = await renderReconcile(ME); return setRoot(shell("more", v)); }
+    if (page === "training") { const v = await renderTraining(ME); return setRoot(shell("training", v)); }
+    if (page === "compressors") { const v = await renderCompressors(ME); return setRoot(shell("more", v)); }
+    if (page === "refs") { const v = await renderRefs(ME); return setRoot(shell("more", v)); }
+    if (page === "techguide") { const v = await renderTechGuide(ME); return setRoot(shell("techguide", v)); }
+    if (page === "aht") { const v = await renderAHT(); return setRoot(shell("more", v)); }
     if (page === "custody") {
-      if (route[1]) { const v = await renderTechCustody(ME, route[1]); return root.replaceChildren(shell("more", v)); }
-      const v = await renderCustody(ME); return root.replaceChildren(shell("more", v));
+      if (route[1]) { const v = await renderTechCustody(ME, route[1]); return setRoot(shell("more", v)); }
+      const v = await renderCustody(ME); return setRoot(shell("more", v));
     }
     if (page === "invoices") {
-      if (route[1]) { const v = await renderInvoice(ME, route[1]); return root.replaceChildren(shell("more", v)); }
-      const v = await renderInvoices(ME); return root.replaceChildren(shell("more", v));
+      if (route[1]) { const v = await renderInvoice(ME, route[1]); return setRoot(shell("more", v)); }
+      const v = await renderInvoices(ME); return setRoot(shell("more", v));
     }
     if (page === "diag") {
       const v = route[1] === "s" ? await renderDiagSymptoms(route[2])
@@ -302,30 +307,30 @@ async function render() {
         : route[1] === "tree" ? await renderDiagTree(route[2] ? decodeURIComponent(route[2]) : null)
         : route[1] === "faults" ? await renderDiagFaults(route[2], route[3])
         : await renderDiagnose();
-      return root.replaceChildren(shell(route[1] === "faults" ? "faults" : "diag", v));
+      return setRoot(shell(route[1] === "faults" ? "faults" : "diag", v));
     }
-    if (page === "settings") { const v = await renderSettings(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "audit") { const v = await renderAudit(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "catalog") { const v = await renderCatalog(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "import") { const v = await renderImport(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "renumber") { const v = await renderRenumber(ME); return root.replaceChildren(shell("more", v)); }
-    if (page === "sync") { const v = await renderSyncSettings(ME); return root.replaceChildren(shell("more", v)); }
+    if (page === "settings") { const v = await renderSettings(ME); return setRoot(shell("more", v)); }
+    if (page === "audit") { const v = await renderAudit(ME); return setRoot(shell("more", v)); }
+    if (page === "catalog") { const v = await renderCatalog(ME); return setRoot(shell("more", v)); }
+    if (page === "import") { const v = await renderImport(ME); return setRoot(shell("more", v)); }
+    if (page === "renumber") { const v = await renderRenumber(ME); return setRoot(shell("more", v)); }
+    if (page === "sync") { const v = await renderSyncSettings(ME); return setRoot(shell("more", v)); }
     if (page === "customers") {
-      if (route[1]) { const v = await renderCustomer(ME, route[1]); return root.replaceChildren(shell("more", v)); }
-      const v = await renderCustomers(ME); return root.replaceChildren(shell("more", v));
+      if (route[1]) { const v = await renderCustomer(ME, route[1]); return setRoot(shell("more", v)); }
+      const v = await renderCustomers(ME); return setRoot(shell("more", v));
     }
-    if (page === "plate") { const v = await renderPlateSearch(); return root.replaceChildren(shell("search", v)); }
-    if (page === "plate-review") { const v = await renderPlateReview(); return root.replaceChildren(shell("more", v)); }
-    if (page === "models") { const v = await renderModelsByDevice(decodeURIComponent(route[1] || "")); return root.replaceChildren(shell("techguide", v)); }
-    if (page === "about") { const v = await renderAbout(); return root.replaceChildren(shell("more", v)); }
-    if (page === "account") { const v = await renderAccountPage(); return root.replaceChildren(shell(null, v)); }
+    if (page === "plate") { const v = await renderPlateSearch(); return setRoot(shell("search", v)); }
+    if (page === "plate-review") { const v = await renderPlateReview(); return setRoot(shell("more", v)); }
+    if (page === "models") { const v = await renderModelsByDevice(decodeURIComponent(route[1] || "")); return setRoot(shell("techguide", v)); }
+    if (page === "about") { const v = await renderAbout(); return setRoot(shell("more", v)); }
+    if (page === "account") { const v = await renderAccountPage(); return setRoot(shell(null, v)); }
     /* #/codes كان مسار مكرر لـ#/faults — بنحوّل بدل ما نشيله جامد */
     if (page === "codes") { location.replace("#/faults" + (route[1] ? "/" + route[1] : "") + (route[2] ? "/" + route[2] : "")); return; }
     if (page === "more") return await renderMore();
     location.hash = "#/home";
   } catch (e) {
     console.error(e);
-    root.replaceChildren(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + arError(e)))));
+    setRoot(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + arError(e)))));
   } finally {
     busy(false);
   }
@@ -667,7 +672,7 @@ async function renderWorkOrder(id) {
   if (!snap.exists()) { root.replaceChildren(shell("wo", el("div", { class: "page" }, emptyState("أمر الشغل مش موجود.")))); return; }
   const w = { id: snap.id, ...snap.data() };
   const d = w.diagnostics || {}, r = w.repair || {};
-  const { APPLIANCE_MAP, openDiagnosisForWorkOrder } = await mod("./dx.js?v=497");
+  const { APPLIANCE_MAP, openDiagnosisForWorkOrder } = await mod("./dx.js?v=498");
   root.replaceChildren(shell("wo",
     el("div", { class: "page" },
       el("button", { class: "back", onclick: () => location.hash = "#/wo" }, "→ رجوع لأوامر الشغل"),
