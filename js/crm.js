@@ -1,10 +1,13 @@
-import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=468";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill } from "./ui.js?v=468";
-import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=468";
+import { db, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "./fb.js?v=469";
+import { dayGet, dayDrop, sessionDrop } from "./cache.js?v=469";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, DEVICES, statusPill, arError } from "./ui.js?v=469";
+import { can, editRecord, logActivity, nextCustomerCode } from "./store.js?v=469";
 
 export async function listCustomers(max = 400) {
-  const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
-  return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  return dayGet("customers", async () => {
+    const res = await getDocs(query(collection(db, "customers"), orderBy("updatedAt", "desc"), limit(max)));
+    return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  });
 }
 
 export async function renderCustomers(ME) {
@@ -103,7 +106,7 @@ function openEditCustomer(ME, c) {
       try {
         await editRecord("customers", c.id, c, patch, ME, c.name || c.id, ["name", "phone", "city", "village", "address"]);
         close(); toast("اتحفظ"); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }
@@ -120,13 +123,14 @@ function openNewCustomer(ME) {
       e.target.disabled = true;
       try {
         const code = await nextCustomerCode();
+        dayDrop("customers");
         await addDoc(collection(db, "customers"), {
           name, phone, code, city: "", village: document.getElementById("n_village").value.trim(), address: "",
           createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp(), updatedBy: ME.uid
         });
         await logActivity(ME, "إضافة عميل", code, name);
         close(); toast("اتسجل " + code); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }
@@ -154,7 +158,7 @@ function openAddDevice(ME, c) {
         await editRecord("customers", c.id, { devices: c.devices || [] }, { devices: list }, ME, c.name || c.id, ["devices"]);
         await logActivity(ME, "إضافة جهاز", c.name || c.id, dev.device);
         close(); toast("اتسجل"); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }
@@ -179,7 +183,7 @@ function openEditDevice(ME, d) {
       try {
         await editRecord("customers", owner.id, { devices: owner.devices || [] }, { devices: list }, ME, owner.name || owner.id, ["devices"]);
         close(); toast("اتحفظ"); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")
   ));
 }

@@ -1,8 +1,8 @@
 /* بحث بصورة لوحة الموديل + بحث بالكود المكتوب، على فهرس seed/model_index.json (تحميل lazy).
    مفيش تخمين: ثقة عالية تفتح الموديل، متوسطة «هل تقصد»، وفشل يطلب الكود بالإيد ويسجّل مرشّح. */
-import { el, arNum, appbar, emptyState, loadingState, toast, openSheet } from "./ui.js?v=468";
-import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=468";
-import { openOfflineSheet } from "./offline.js?v=468";
+import { el, arNum, appbar, emptyState, loadingState, toast, openSheet, arError } from "./ui.js?v=469";
+import { db, collection, getDocs, addDoc, doc, updateDoc, serverTimestamp } from "./fb.js?v=469";
+import { openOfflineSheet } from "./offline.js?v=469";
 
 const NORM = (s) => String(s || "").toUpperCase()
   .replace(/[OQ]/g, "0").replace(/[IL]/g, "1").replace(/S/g, "5").replace(/B/g, "8").replace(/Z/g, "2")
@@ -21,7 +21,7 @@ export const INDEX_DEVICE_MAP = {
 let IDX = null;
 export async function loadIndex() {
   if (IDX) return IDX;
-  const d = await fetch("./seed/model_index.json?v=468").then((r) => r.json()).catch(() => ({ devices: {} }));
+  const d = await fetch("./seed/model_index.json?v=469").then((r) => r.json()).catch(() => ({ devices: {} }));
   const rows = [];
   for (const [key, dev] of Object.entries(d.devices || {})) {
     for (const [brand, list] of Object.entries((dev && dev.brands) || {})) {
@@ -222,7 +222,7 @@ export async function renderPlateSearch() {
           if (lastCanvas) { const c = document.createElement("canvas"); const sc = Math.min(1, 700 / Math.max(lastCanvas.width, lastCanvas.height)); c.width = lastCanvas.width * sc; c.height = lastCanvas.height * sc; c.getContext("2d").drawImage(lastCanvas, 0, 0, c.width, c.height); photo = c.toDataURL("image/jpeg", 0.6); }
           await addDoc(collection(db, "settings"), { kind: "plate_candidate", code: cd.value.trim(), brand: brand.value.trim(), device: dev.value, deviceLabel: (IDX.devices[dev.value] || {}).label_ar || dev.value, size: size.value.trim(), ocr_text: ocrText.slice(0, 800), photo, status: "pending", createdAt: serverTimestamp() });
           close(); toast("اتسجل — مستني المراجعة");
-        } catch (e) { btn.disabled = false; toast("مقدرتش أحفظ: " + (e.message || e.code), true); }
+        } catch (e) { btn.disabled = false; toast("مقدرتش أحفظ: " + arError(e), true); }
       });
       return el("div", {},
         el("div", { class: "t-meta", style: "margin-bottom:8px" }, "الحقول اللي مش عارفها سيبها فاضية."),
@@ -313,7 +313,7 @@ async function brandNames() {
   if (BRAND_AR) return BRAND_AR;
   const map = new Map();
   try {
-    const reg = await fetch("./seed/brand_registry.json?v=468").then((r) => r.json());
+    const reg = await fetch("./seed/brand_registry.json?v=469").then((r) => r.json());
     for (const b of reg.brands || []) {
       if (b.status !== "visible" || !b.name_ar) continue;
       for (const k of [b.name_en, ...(b.aliases || [])]) {

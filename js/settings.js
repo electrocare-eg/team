@@ -1,6 +1,6 @@
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=468";
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=468";
-import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=468";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=469";
+import { el, toast, arNum, openSheet, emptyState, loadingState, describeReadError, arError } from "./ui.js?v=469";
+import { can, ROLES, listUsers, logActivity, editRecord } from "./store.js?v=469";
 
 export const DEFAULTS = {
   inspectionFee: 250,
@@ -24,12 +24,17 @@ export async function saveSettings(patch, user) {
 export async function renderSettings(ME) {
   const page = el("div", { class: "page" }, loadingState());
   const cfg = await getSettings();
-  const users = await listUsers().catch(() => []);
+  /* نفس التفرقة: ممنوع ≠ مفيش اتصال ≠ فشل تحميل */
+  let users = [], usersErr = null;
+  try { users = await listUsers(); }
+  catch (e) { const d = describeReadError(e); console.warn("settings users read failed:", d.log); usersErr = d; }
   const num = (id, label, val, hint) => el("div", { class: "field" },
     el("label", {}, label), el("input", { id: "f_" + id, type: "number", value: val ?? "" }), hint ? el("div", { class: "tiny" }, hint) : null);
 
   page.replaceChildren(
     el("h2", { class: "title" }, "الإعدادات"),
+    usersErr ? el("div", { class: "card", style: "border-color:#f0d0d0;background:#fdf6f6;margin-bottom:10px" },
+      el("div", { class: "tiny", style: "color:#8a2b2b;font-weight:700" }, usersErr.text)) : null,
     el("div", { class: "subtitle" }, "الأسعار والضمان وطرق الدفع — القيم الافتراضية من قرارات إلكتروكير المعتمدة."),
 
     el("div", { class: "card" },
@@ -58,7 +63,7 @@ export async function renderSettings(ME) {
               paymentMethods: document.getElementById("f_methods").value.split("\n").map((s) => s.trim()).filter(Boolean)
             }, ME);
             toast("الإعدادات اتحفظت");
-          } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); }
+          } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); }
           e.target.disabled = false;
         } }, "حفظ الإعدادات")
       : el("div", { class: "tiny" }, "تعديل الإعدادات للمدير بس."),
@@ -75,7 +80,7 @@ export async function renderSettings(ME) {
               try {
                 await editRecord("users", u.id, u, { active: u.active === false }, ME, u.email || u.id, ["active"]);
                 toast(u.active === false ? "اتفعّل" : "اتوقف"); location.reload();
-              } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
+              } catch (err) { toast("مقدرتش: " + arError(err), true); }
             } }, u.active === false ? "تفعيل" : "إيقاف"))
         : null))
       : [emptyState("مفيش مستخدمين.")]),
@@ -99,7 +104,7 @@ function openEditUser(ME, u) {
         try {
           await editRecord("users", u.id, u, { name: document.getElementById("u_name").value.trim(), role: document.getElementById("u_role").value }, ME, u.email || u.id, ["name", "role"]);
           close(); toast("اتحفظ"); location.reload();
-        } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+        } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
       } }, "حفظ")
     );
     return body;

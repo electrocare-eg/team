@@ -2,12 +2,13 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=468";
-import { openPost } from "./techguide.js?v=468";
-import { splitTitle } from "./textfix.js?v=468";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=468";
-import { logActivity } from "./store.js?v=468";
-import { nameplateBlock } from "./nameplates.js?v=468";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=469";
+import { openPost } from "./techguide.js?v=469";
+import { currentIdentity } from "./store.js?v=469";
+import { splitTitle } from "./textfix.js?v=469";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=469";
+import { logActivity } from "./store.js?v=469";
+import { nameplateBlock } from "./nameplates.js?v=469";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -41,14 +42,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=468");
+  const r = await fetch("./seed/models.json?v=469");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("./seed/diagnosis.json?v=468");
+  const r = await fetch("./seed/diagnosis.json?v=469");
   DB2 = await r.json();
   return DB2;
 }
@@ -280,8 +281,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=468").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=468").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=469").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=469").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
@@ -443,7 +444,7 @@ export function openModelForm(deviceName, existing) {
           if (dup) { await updateDoc(doc(db, MODELS_COL, dup.id), payload); toast("الموديل موجود — تم تحديثه"); }
           else { await setDoc(doc(collection(db, MODELS_COL)), { ...payload, created_at: serverTimestamp() }); toast("تم حفظ الموديل"); }
         }
-        await logActivity(null, existing ? "تعديل موديل" : "إضافة موديل", number, [brandName, deviceName].filter(Boolean).join(" · "));
+        await logActivity(await currentIdentity(), existing ? "تعديل موديل" : "إضافة موديل", number, [brandName, deviceName].filter(Boolean).join(" · "));
         await loadModels(true); close();
         location.hash = "#/dx/" + encodeURIComponent(deviceName);
       } catch (e) { console.error(e); toast("فشل الحفظ: " + e.message, true); }

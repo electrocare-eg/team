@@ -1,11 +1,11 @@
 /* أرشيف لوحات المواصفات (صور) — الصور بتتخزن في درايف، واللينك بيتخزن مع بيانات الموديل.
    قاعدة التخزين: Firestore ← settings/np_<Model_ID> (قواعد المشروع بتسمح بالكتابة على settings).
    ممنوع الكتابة فوق لوحة قديمة — كل لوحة سطر مستقل. القيم الفاضية بتظهر «غير موثقة». */
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=468";
-import { el, toast, arNum, openSheet } from "./ui.js?v=468";
-import { logActivity } from "./store.js?v=468";
-import { ocrImage, shrink } from "./ocr.js?v=468";
-import { DEFAULT_ENDPOINT } from "./sync.js?v=468";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=469";
+import { el, toast, arNum, openSheet, arError } from "./ui.js?v=469";
+import { logActivity } from "./store.js?v=469";
+import { ocrImage, shrink } from "./ocr.js?v=469";
+import { DEFAULT_ENDPOINT } from "./sync.js?v=469";
 
 const EMPTY = "غير موثقة";
 
@@ -170,7 +170,7 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
         if (!state.text) state.err = "الصورة مرفوعة، بس مفيش نص مقروء — صوّر اللوحة أقرب وبإضاءة أحسن، أو اكتب الخانات بإيدك.";
         else if (!filled.length) state.err = "الصورة مرفوعة، والنص اتقرأ بس مفيش قيمة اتطابقت — اكتب الخانات بإيدك.";
       } catch (err) {
-        state.err = "الرفع فشل: " + (err && err.message ? err.message : "خطأ");
+        state.err = arError(err);
       } finally {
         uploading = false;
         e.target.value = "";
@@ -217,7 +217,7 @@ function openAddForm(modelId, modelLabel, ME, onDone) {
             toast("اللوحة اتسجلت");
             close();
             if (onDone) onDone();
-          } catch (e) { ev.target.disabled = false; toast("الحفظ فشل: " + (e && e.message ? e.message : "خطأ")); }
+          } catch (e) { ev.target.disabled = false; toast("الحفظ فشل: " + arError(e)); }
         } }, "حفظ اللوحة"),
         cam
       );

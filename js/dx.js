@@ -1,19 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=468";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=468";
-import { logActivity } from "./store.js?v=468";
-import { modelsTab } from "./models.js?v=468";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=468";
-import { openRefFlow } from "./refdx.js?v=468";
-import { openScanSheet } from "./ocr.js?v=468";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=468";
-import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=468";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=469";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=469";
+import { logActivity, currentIdentity } from "./store.js?v=469";
+import { modelsTab } from "./models.js?v=469";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=469";
+import { openRefFlow } from "./refdx.js?v=469";
+import { openScanSheet } from "./ocr.js?v=469";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=469";
+import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=469";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=468");
+  const r = await fetch("./seed/diagnosis.json?v=469");
   DX = await r.json();
   return DX;
 }
@@ -94,6 +94,7 @@ export async function renderDxLibrary(ME) {
           el("button", { class: "chip" + (mode === k ? " on" : ""), onclick: () => { mode = k; draw(); } }, label)),
         el("button", { class: "chip", onclick: () => location.hash = "#/coverage" }, "التغطية والجودة"),
         el("button", { class: "chip", onclick: () => location.hash = "#/quality" }, "جودة البيانات"),
+        (ME && ME.role === "admin") ? el("button", { class: "chip", onclick: () => location.hash = "#/reconcile" }, "مطابقة المخزون") : null,
         el("button", { class: "chip", onclick: () => location.hash = "#/compressors" }, "دليل الضواغط"),
         el("button", { class: "chip", onclick: () => location.hash = "#/refs" }, "المراجع الفنية"),
         el("button", { class: "chip", onclick: () => location.hash = "#/techguide" }, "دليلك الفني"),
@@ -558,14 +559,17 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=468");
+              const { updateWorkOrder } = await import("./store.js?v=469");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
               if (ctx.onSaved) ctx.onSaved();
             } catch (e) { toast("اتسجل الاختبار بس مش اتحفظ على أمر الشغل", true); }
           }
-          try { await logActivity({ uid: "", name: "فني" }, "اختبار تشخيصي", f.Flow_ID, c.Component_Name_AR + " · " + res.verdict); } catch (e) {}
+          try {
+            const who = ctx.ME || await currentIdentity();
+            if (who) await logActivity(who, "اختبار تشخيصي", f.Flow_ID, c.Component_Name_AR + " · " + res.verdict);
+          } catch (e) { console.warn("سجل الاختبار ما اتسجلش:", e && (e.code || e.message)); }
           render();
           toast(lbl.ar);
         };

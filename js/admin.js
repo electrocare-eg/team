@@ -1,13 +1,13 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast } from "./ui.js?v=468";
-import { importSheetBookings, listBookings } from "./store.js?v=468";
-import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=468";
+import { el, arNum, emptyState, loadingState, toast, arError } from "./ui.js?v=469";
+import { importSheetBookings, listBookings } from "./store.js?v=469";
+import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=469";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("./seed/diagnosis.json?v=468").then((r) => r.json()).catch(() => null),
-    fetch("./seed/parts.json?v=468").then((r) => r.json()).catch(() => null)
+    fetch("./seed/diagnosis.json?v=469").then((r) => r.json()).catch(() => null),
+    fetch("./seed/parts.json?v=469").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];
@@ -77,7 +77,7 @@ export async function renderImport(ME) {
       el("div", { class: "tiny", style: "margin-top:4px" }, [r.device, r.city, r.village].filter(Boolean).join(" · "))))));
     kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
       try { const n = await importSheetBookings(ME); toast("اتضاف " + n + " حجز"); location.hash = "#/bookings"; }
-      catch (e) { toast("الاستيراد فشل: " + (e && e.message ? e.message : "خطأ")); }
+      catch (e) { toast("الاستيراد فشل: " + arError(e)); }
     } }, "استورد " + arNum(fresh.length) + " حجز جديد"));
   }
   page.replaceChildren(...kids);
@@ -108,7 +108,7 @@ export async function renderRenumber(ME) {
       toast("الترقيم خلص — " + r.moved + " حجز");
     } catch (e) {
       btn.disabled = false; armed = false; btn.textContent = "نفّذ إعادة الترقيم"; btn.style.background = "";
-      toast("فشل: " + (e && e.message ? e.message : "خطأ"));
+      toast("فشل: " + arError(e));
     }
   } }, "نفّذ إعادة الترقيم");
 

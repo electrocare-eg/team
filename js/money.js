@@ -1,7 +1,8 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=468";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill } from "./ui.js?v=468";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=468";
-import { getSettings } from "./settings.js?v=468";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=469";
+import { dayGet, dayDrop } from "./cache.js?v=469";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill, arError } from "./ui.js?v=469";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=469";
+import { getSettings } from "./settings.js?v=469";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -39,12 +40,12 @@ async function readAll(name, orderField) {
 }
 
 export async function listInvoices(max = 0) {
-  const all = await readAll("invoices", "createdAt");
+  const all = await dayGet("invoices", () => readAll("invoices", "createdAt"));
   return max ? all.slice(0, max) : all;
 }
 
 export async function listPayments(invoiceId = null) {
-  const all = await readAll("payments", "createdAt");
+  const all = await dayGet("payments", () => readAll("payments", "createdAt"));
   return invoiceId ? all.filter((p) => p.invoiceId === invoiceId) : all;
 }
 
@@ -61,12 +62,14 @@ export async function renderInvoices(ME) {
   const totalAll = invs.reduce((s, i) => s + totalOf(i), 0);
   const paidAll = Object.values(paidBy).reduce((s, v) => s + v, 0);
 
+  const loadedAt = new Date();
   page.replaceChildren(
     el("div", { class: "page-head" },
       el("h2", { class: "title" }, "الفواتير والتحصيل"),
       can(ME, "invoices.write")
         ? el("button", { class: "btn primary sm", onclick: () => openNewInvoice(ME) }, "+ فاتورة")
         : null),
+    el("div", { class: "t-meta", style: "margin:-4px 0 10px;color:var(--mut)" }, "الأرقام دي من آخر تحميل " + fmtDateTime(loadedAt) + " — مش لحظية"),
     ...(invs.length
       ? [el("div", { class: "stats" },
           el("div", { class: "stat" }, el("b", {}, arNum(totalAll.toFixed(0))), el("span", {}, "إجمالي الفواتير")),
@@ -127,7 +130,7 @@ export async function renderInvoice(ME, id) {
                   { discount: Number(inv.discount || 0) + Number(inv.inspectionFee || 0), inspectionDeducted: true },
                   ME, inv.invoiceCode || inv.id, ["discount", "inspectionDeducted"]);
                 toast("اتخصمت المعاينة مرة واحدة"); location.reload();
-              } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
+              } catch (err) { toast("مقدرتش: " + arError(err), true); }
             } }, "خصم المعاينة مرة واحدة")
           : null,
         inv.inspectionDeducted ? el("span", { class: "pill done" }, "المعاينة اتخصمت") : null)),
@@ -168,6 +171,7 @@ function openNewInvoice(ME) {
         const code = await nextInvoiceCode();
         const woId = document.getElementById("i_wo").value;
         const wo = woId ? (await getDoc(doc(db, "work_orders", woId))).data() : null;
+        dayDrop("invoices");
         const ref = await addDoc(collection(db, "invoices"), {
           invoiceCode: code, workOrderId: woId, woCode: wo?.woCode || "",
           customerName: document.getElementById("i_name").value.trim() || wo?.customerName || "",
@@ -181,7 +185,7 @@ function openNewInvoice(ME) {
         });
         await logActivity(ME, "إنشاء فاتورة", code, document.getElementById("i_name").value.trim());
         close(); toast("الفاتورة " + code); location.hash = "#/invoices/" + ref.id;
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     };
     return body;
   });
@@ -204,7 +208,7 @@ function openEditInvoice(ME, inv) {
         };
         await editRecord("invoices", inv.id, inv, patch, ME, inv.invoiceCode || inv.id, ["inspectionFee", "repairCost", "partsCost", "discount"]);
         close(); toast("اتحفظ"); location.reload();
-      } catch (err) { toast("مقدرتش أحفظ: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     } }, "حفظ")));
 }
 
@@ -223,6 +227,7 @@ async function openPayment(ME, inv, remaining) {
       if (amount > remaining + 0.001) { toast("المبلغ أكبر من المتبقي (" + money(remaining) + ")", true); return; }
       e.target.disabled = true;
       try {
+        dayDrop("payments");
         await addDoc(collection(db, "payments"), {
           invoiceId: inv.id, invoiceCode: inv.invoiceCode || "", customerName: inv.customerName || "",
           amount, method: document.getElementById("p_method").value,
@@ -234,6 +239,6 @@ async function openPayment(ME, inv, remaining) {
         });
         await logActivity(ME, "تسجيل دفعة", inv.invoiceCode || inv.id, money(amount));
         close(); toast("الدفعة اتسجلت"); location.reload();
-      } catch (err) { toast("مقدرتش أسجل: " + (err.code || err.message || err), true); e.target.disabled = false; }
+      } catch (err) { toast("مقدرتش أسجل: " + arError(err), true); e.target.disabled = false; }
     } }, "تسجيل")));
 }

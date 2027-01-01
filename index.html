@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <title>إلكتروكير تيم</title>
 <meta name="theme-color" content="#080F1B"/>
-<link rel="manifest" href="manifest.webmanifest"/>
+
 <link rel="icon" href="icon-192.png"/>
 <link rel="apple-touch-icon" href="icon-192.png"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
@@ -13,22 +13,31 @@
 <meta name="robots" content="noindex,nofollow"/>
 <link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="css/app.css?v=468"/>
+<link rel="stylesheet" href="css/app.css?v=469"/>
 </head>
 <body>
 <div id="boot" class="boot"><div class="spinner"></div><p>جاري التحميل…</p></div>
 <main id="root" hidden></main>
 <div id="toast" class="toast" hidden></div>
 <script>
-window.addEventListener("error", function (e) {
+/* رسائل عربي مفهومة — ممنوع نص الخطأ الإنجليزي الخام على الشاشة */
+window.addEventListener("error", function (ev) {
   var b = document.getElementById("boot");
-  if (b) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:14px Alexandria,sans-serif">خطأ في التحميل: ' + (e.message || e.type) + '</div>'; }
+  if (!b) return;
+  b.hidden = false;
+  var envErr = ev && ev.error && ev.error.envMismatch;
+  if (envErr) {
+    /* حارس البيئة قفل التطبيق — رسالة مختلفة عن أي خطأ تاني */
+    b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">إعدادات البيئة مش مطابقة.<br>التطبيق مش هيشتغل على المشروع الغلط.<br>كلّم مدير النظام في إلكتروكير.</div>';
+    return;
+  }
+  b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">حصلت مشكلة في تحميل التطبيق.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>';
 });
-window.addEventListener("unhandledrejection", function (e) {
+window.addEventListener("unhandledrejection", function () {
   var b = document.getElementById("boot");
-  if (b && !document.querySelector("#root").children.length) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:14px Alexandria,sans-serif">خطأ: ' + ((e.reason && (e.reason.message || e.reason.code)) || e.reason) + '</div>'; }
+  if (b && !document.querySelector("#root").children.length) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">مش قادر أحمّل بيانات الشغل.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>'; }
 });
 </script>
-<script type="module" src="js/app.js?v=468"></script>
+<script type="module" src="js/app.js?v=469"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "./fb.js?v=468";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=468";
-import { can, logActivity, listUsers, listWorkOrders } from "./store.js?v=468";
+import { db, collection, doc, getDoc, getDocs, addDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "./fb.js?v=469";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, describeReadError, arError } from "./ui.js?v=469";
+import { can, logActivity, listUsers, listWorkOrders } from "./store.js?v=469";
 
 export const CUSTODY_TYPES = { in: "صرف للفني", use: "استهلاك", back: "إرجاع" };
 
@@ -55,13 +55,30 @@ export async function recordCustodyMove({ type, tech, part, qty, workOrder, reas
 
 export async function renderCustody(ME) {
   const page = el("div", { class: "page" }, loadingState());
-  const [movs, users] = await Promise.all([listCustodyMovements(), listUsers().catch(() => [])]);
+  /* قايمة فاضية ≠ ممنوع ≠ مفيش اتصال — كل واحد ليه رسالة */
+  let movs = [], users = [], readErr = null;
+  try {
+    movs = await listCustodyMovements();
+  } catch (e) {
+    const d = describeReadError(e);
+    console.warn("custody movements read failed:", d.log);
+    readErr = d;
+  }
+  try {
+    users = await listUsers();
+  } catch (e) {
+    const d = describeReadError(e);
+    console.warn("custody users read failed:", d.log);
+    readErr = readErr || d;
+  }
   const techs = users.filter((u) => u.role === "tech");
   const mine = ME.role === "tech" ? techs.filter((t) => t.id === ME.uid) : techs;
   const bals = custodyBalances(movs).filter((b) => mine.some((t) => t.id === b.techId));
 
   page.replaceChildren(
     el("h2", { class: "title" }, "عهدة الفنيين"),
+    readErr ? el("div", { class: "card", style: "border-color:#f0d0d0;background:#fdf6f6;margin-bottom:10px" },
+      el("div", { class: "tiny", style: "color:#8a2b2b;font-weight:700" }, readErr.text)) : null,
     el("div", { class: "subtitle" }, ME.role === "tech" ? "اللي معاك دلوقتي" : "اللي مع كل فني — منفصلة عن رصيد المخزن"),
     ...(mine.length ? mine.map((t) => {
       const items = bals.filter((b) => b.techId === t.id);
@@ -136,7 +153,7 @@ async function openMove(ME, tech, kind) {
             adjustWarehouse: kind !== "use"
           });
           close(); toast("اتسجل"); location.reload();
-        } catch (err) { toast(err.message || String(err), true); e.target.disabled = false; }
+        } catch (err) { toast(arError(err), true); e.target.disabled = false; }
       } }, "تسجيل"));
     return body;
   });

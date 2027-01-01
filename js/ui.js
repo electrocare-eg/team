@@ -95,6 +95,25 @@ export function statusPill(status) {
   return el("span", { class: "pill " + (map[status] || "") }, status || "—");
 }
 
+/* كل خطأ Firebase يتحول لنص عربي مفهوم — الكود الداخلي يتسجل في اللوج بس ومش بيظهر للمستخدم */
+export function arError(e) {
+  const code = (e && (e.code || (e.error && e.error.code))) || "";
+  try { if (e) console.warn("[err]", code || (e.message || String(e))); } catch (_) {}
+  if (code === "permission-denied") return "مش مسموح لك بالعملية دي. كلّم مدير النظام.";
+  if (code === "unauthenticated") return "الجلسة انتهت. سجّل دخول تاني.";
+  if (code === "unavailable" || code === "network-request-failed" || code === "deadline-exceeded") return "مفيش اتصال بالبيانات دلوقتي. اتأكد من النت وجرّب تاني.";
+  if (code === "not-found") return "العنصر المطلوب مش موجود — يمكن اتشال.";
+  if (code === "already-exists") return "العنصر موجود بالفعل.";
+  if (code === "resource-exhausted") return "الخدمة مشغولة دلوقتي. جرّب بعد شوية.";
+  if (code === "aborted" || code === "failed-precondition") return "العملية ما اكتملتش. جرّب تاني.";
+  if (code === "invalid-argument") return "البيانات اللي اتكتبت مش مظبوطة. راجعها وجرّب تاني.";
+  if (code === "auth/user-disabled") return "الحساب ده موقوف. كلّم مدير النظام.";
+  if (code === "auth/invalid-credential" || code === "auth/wrong-password") return "الإيميل أو كلمة السر غلط.";
+  if (code === "auth/too-many-requests") return "محاولات كتير — استنى شوية وجرّب تاني.";
+  if (code === "auth/requires-recent-login") return "لازم تسجل دخول تاني قبل التغيير ده.";
+  return "حصلت مشكلة وما اكتملتش العملية. جرّب تاني، ولو كرّرت كلّم مدير النظام.";
+}
+
 export function emptyState(text) { return el("div", { class: "empty" }, text); }
 export function loadingState(text = "جاري التحميل…") { return el("div", { class: "loading" }, text); }
 const UNITS = {
@@ -148,7 +167,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brand_registry.json?v=468");
+    const r = await fetch("./seed/brand_registry.json?v=469");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];
@@ -231,4 +250,18 @@ export function appbar(title, backHash, opts = {}) {
   }
   if (window.scrollY > 4) head.classList.add("scrolled");
   return head;
+}
+
+/* يفرّق بين أنواع فشل القراءة: ممنوع · مفيش اتصال · فشل تحميل. بيرجع كود مختصر للّوج ونص عربي للمستخدم */
+export function describeReadError(err) {
+  const code = String((err && (err.code || err.name)) || "");
+  const msg = String((err && err.message) || "");
+  const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
+  if (code === "permission-denied" || /insufficient permissions/i.test(msg)) {
+    return { kind: "denied", log: "permission-denied", text: "مش مسموح لك تقرا البيانات دي. كلّم مدير النظام يظبط صلاحياتك." };
+  }
+  if (offline || code === "unavailable" || /network|offline|failed to get|timeout/i.test(msg)) {
+    return { kind: "network", log: offline ? "offline" : (code || "network"), text: "مفيش اتصال بالبيانات دلوقتي. اتأكد من النت وجرّب تاني." };
+  }
+  return { kind: "other", log: code || "unknown", text: "مش قادر أحمل البيانات. جرّب تاني، ولو كرّرت كلّم مدير النظام." };
 }

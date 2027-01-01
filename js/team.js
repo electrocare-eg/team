@@ -1,6 +1,6 @@
-import { db, collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "./fb.js?v=468";
-import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState } from "./ui.js?v=468";
-import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=468";
+import { db, collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from "./fb.js?v=469";
+import { el, toast, arNum, fmtDate, openSheet, emptyState, loadingState, arError } from "./ui.js?v=469";
+import { can, ROLES, listUsers, editRecord, logActivity, nextTechNumber } from "./store.js?v=469";
 
 export async function renderTeam(ME) {
   const page = el("div", { class: "page" }, loadingState());
@@ -22,7 +22,7 @@ export async function renderTeam(ME) {
             try {
               await editRecord("users", u.id, u, { active: u.active === false }, ME, u.email || u.id, ["active"]);
               toast(u.active === false ? "اتفعّل" : "اتوقف"); location.reload();
-            } catch (err) { toast("مقدرتش: " + (err.code || err.message || err), true); }
+            } catch (err) { toast("مقدرتش: " + arError(err), true); }
           } }, u.active === false ? "تفعيل" : "إيقاف"),
           canRemove(u) ? el("button", { class: "btn sm danger", onclick: () => removeUser(ME, u) }, "مسح") : null)
       : null);
@@ -49,7 +49,7 @@ async function removeUser(ME, u) {
   try {
     await deleteDoc(doc(db, "users", u.id));
   } catch (err) {
-    toast("مقدرتش أمسح: " + (err.code || err.message || err), true);
+    toast("مقدرتش أمسح: " + arError(err), true);
     return;
   }
   try { await logActivity(ME, "مسح حساب", u.email || u.id, label); } catch (err) {}
@@ -105,7 +105,7 @@ function openAddTech(ME) {
         close();
         showCredentials(name, email, password, phone);
       } catch (err) {
-        toast("مقدرتش أعمل الحساب: " + (err.code || err.message || err), true);
+        toast("مقدرتش أعمل الحساب: " + arError(err), true);
         e.target.disabled = false;
       }
     };

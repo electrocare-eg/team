@@ -1,5 +1,22 @@
-import { db, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=468";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=469";
+/* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
+function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
+import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=469";
+
+/* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
+export async function currentIdentity() {
+  const u = auth && auth.currentUser;
+  if (!u) return null;
+  try {
+    const d = await getDoc(doc(db, "users", u.uid));
+    if (d.exists()) {
+      const x = d.data();
+      return { uid: u.uid, name: x.name || u.email || "", email: u.email || "", role: x.role || null };
+    }
+  } catch (e) { /* لو المستند مش مقروء، بنسجل الإيميل على الأقل */ }
+  return { uid: u.uid, name: u.email || "", email: u.email || "", role: null };
+}
 
 /* ---------------- roles & permissions ---------------- */
 export const ROLES = {
@@ -27,6 +44,7 @@ export function can(user, perm) {
 
 /* ---------------- audit ---------------- */
 export async function logActivity(user, action, target, details = "", changes = null) {
+  dayDrop("activity_logs");
   try {
     await addDoc(collection(db, "activity_logs"), {
       action, target, details,
@@ -57,34 +75,57 @@ export async function editRecord(col, id, before, patch, user, label, fields) {
   const changes = diffOf(before, patch, fields || Object.keys(patch));
   if (!changes.length) return false;
   await updateDoc(doc(db, col, id), { ...patch, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
+  if (col === "parts") dropStock();
+  if (col === "customers") { sessionDrop("customers:400"); dayDrop("customers"); }
+  if (col === "invoices") { dayDrop("invoices"); dayDrop("payments"); }
   await logActivity(user, "تعديل", label || id, changes.map((c) => `${c.field}: ${c.from} ← ${c.to}`).join(" | "), changes);
   return true;
 }
 
-/** تعديل كمية صنف بحركة مخزون موثقة */
-export async function adjustStock(part, newQty, reason, user) {
-  const before = part.qty === null || part.qty === undefined ? 0 : Number(part.qty);
-  const after = Number(newQty);
-  if (!Number.isFinite(after)) throw new Error("كمية غير صحيحة");
-  const delta = after - before;
-  if (delta === 0) return false;
-  await addDoc(collection(db, "inventory_movements"), {
-    partId: part.id, partName: part.name || "", serial: String(part.serial || ""),
-    type: "تسوية", qty: delta, beforeQty: before, afterQty: after, reason: reason || "",
-    userId: user?.uid || null, userName: user?.name || "", createdAt: serverTimestamp()
-  });
-  await updateDoc(doc(db, "parts", part.id), { qty: after, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
-  await logActivity(user, "تسوية مخزون", part.name || part.id, `${before} ← ${after} (${reason || "بدون سبب"})`,
-    [{ field: "qty", from: String(before), to: String(after) }]);
-  return true;
+/** تعديل كمية صنف بحركة مخزون موثقة — بترانساكشن ومفتاح حركة ثابت (مفيش خصم مكرر) */
+function bucketOf(qty, reorder) {
+  const hasQ = !(qty === null || qty === undefined || qty === "");
+  if (!hasQ) return "notCounted";
+  const n = Number(qty);
+  const hasR = !(reorder === null || reorder === undefined || reorder === "");
+  if (n === 0) return "zero";
+  if (hasR && n <= Number(reorder)) return "below";
+  return "available";
 }
 
-/* ---------------- counters (order / customer codes) ---------------- */
-const pad4 = (n) => String(n).padStart(4, "0");
-const ym = () => { const d = new Date(); return String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0"); };
+export async function adjustStock(part, newQty, reason, user, opId) {
+  const after = Number(newQty);
+  if (!Number.isFinite(after)) throw new Error("كمية غير صحيحة");
+  /* مفتاح ثابت: نفس العملية لو اتبعتت تاني مش بتتخصم مرتين */
+  const key = opId || ((user?.uid || "anon") + "-" + part.id + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8));
+  const moveRef = doc(db, "inventory_movements", key);
+  const partRef = doc(db, "parts", part.id);
 
-/* قرار بلال: الترقيم يبدأ من ٨٤٧ وعدد «عشوائي» مقصود — عشان كده فيه أرضية ثابتة للعداد */
-export const ORDER_SEQ_START = 847;
+  const res = await runTransaction(db, async (tx) => {
+    const mv = await tx.get(moveRef);
+    if (mv.exists()) return { dup: true };
+    const ps = await tx.get(partRef);
+    if (!ps.exists()) throw new Error("الصنف مش موجود");
+    const pd = ps.data() || {};
+    const cur = pd.qty;
+    const before = (cur === null || cur === undefined || cur === "") ? 0 : Number(cur);
+    if (after - before === 0) return { dup: false, noop: true, before, after };
+    tx.set(moveRef, {
+      partId: part.id, partName: part.name || "", serial: String(part.serial || ""),
+      type: "تسوية", qty: after - before, beforeQty: before, afterQty: after, reason: reason || "",
+      userId: user?.uid || null, userName: user?.name || "", opId: key, createdAt: serverTimestamp()
+    });
+    tx.update(partRef, { qty: after, updatedAt: serverTimestamp(), updatedBy: user?.uid || null });
+    return { dup: false, before, after };
+  });
+
+  if (res.dup) return false;
+  if (res.noop) return false;
+  dropStock();
+  await logActivity(user, "تسوية مخزون", part.name || part.id, `${res.before} ← ${after} (${reason || "بدون سبب"})`,
+    [{ field: "qty", from: String(res.before), to: String(after) }]);
+  return true;
+}
 
 export async function nextOrderCode() {
   const ref = doc(db, "counters", "order");
@@ -171,9 +212,12 @@ export async function createBooking(form, user, source = "manual") {
 }
 
 export async function listBookings(max = 300) {
-  const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"), limit(max));
-  const res = await getDocs(q);
-  return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  /* كاش جلسة: كل الشاشات بتاخد نفس النتيجة، قراءة واحدة بس */
+  return sessionGet("bookings:" + max, async () => {
+    const q = query(collection(db, "bookings"), orderBy("createdAt", "desc"), limit(max));
+    const res = await getDocs(q);
+    return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+  });
 }
 
 export async function updateBooking(id, patch, user, note = "") {
@@ -219,6 +263,9 @@ export async function createWorkOrder(booking, user, extra = {}) {
 }
 
 export async function listWorkOrders(user, max = 300) {
+  return sessionGet("work_orders:" + max + ":" + ((user && user.uid) || ""), () => listWorkOrdersRaw(user, max));
+}
+async function listWorkOrdersRaw(user, max = 300) {
   let q;
   if (user?.role === "tech") {
     q = query(collection(db, "work_orders"), where("technicianId", "==", user.uid), orderBy("createdAt", "desc"), limit(max));
@@ -244,6 +291,9 @@ export async function updateWorkOrder(id, patch, user, note = "") {
 
 /* ---------------- technicians / users ---------------- */
 export async function listUsers() {
+  return sessionGet("users", listUsersRaw);
+}
+async function listUsersRaw() {
   const res = await getDocs(collection(db, "users"));
   return res.docs.map((d) => ({ id: d.id, ...d.data() }));
 }

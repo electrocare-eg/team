@@ -1,31 +1,33 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=468";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=468";
-import { renderInventory, loadParts } from "./inventory.js?v=468";
-import { renderCustomers, renderCustomer } from "./crm.js?v=468";
-import { renderSyncSettings } from "./sync.js?v=468";
-import { renderAudit } from "./audit.js?v=468";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=468";
-import { renderSettings } from "./settings.js?v=468";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=468";
-import { renderTeam as renderTeamScreen } from "./team.js?v=468";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=468";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=468";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=468";
-import { renderRefrig, renderBoards } from "./eref.js?v=468";
-import { renderQuality } from "./quality.js?v=468";
-import { renderTraining } from "./training.js?v=468";
-import { renderCompressors } from "./compressors.js?v=468";
-import { renderRefs } from "./refs.js?v=468";
-import { renderTechGuide } from "./techguide.js?v=468";
-import { offlineRow } from "./offline.js?v=468";
-import { renderDiagTree } from "./tree.js?v=468";
-import { renderDiagFaults } from "./faults.js?v=468";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=468";
-import { renderAHT } from "./aht.js?v=468";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=468";
-import { importSheetBookings } from "./store.js?v=468";
+import { auth, db, ENV_NAME, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=469";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar, arError } from "./ui.js?v=469";
+import { renderInventory, inventoryCounts } from "./inventory.js?v=469";
+import { dayAt } from "./cache.js?v=469";
+import { renderCustomers, renderCustomer } from "./crm.js?v=469";
+import { renderSyncSettings } from "./sync.js?v=469";
+import { renderAudit } from "./audit.js?v=469";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=469";
+import { renderSettings } from "./settings.js?v=469";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=469";
+import { renderTeam as renderTeamScreen } from "./team.js?v=469";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=469";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=469";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=469";
+import { renderRefrig, renderBoards } from "./eref.js?v=469";
+import { renderQuality } from "./quality.js?v=469";
+import { renderReconcile } from "./reconcile.js?v=469";
+import { renderTraining } from "./training.js?v=469";
+import { renderCompressors } from "./compressors.js?v=469";
+import { renderRefs } from "./refs.js?v=469";
+import { renderTechGuide } from "./techguide.js?v=469";
+import { offlineRow } from "./offline.js?v=469";
+import { renderDiagTree } from "./tree.js?v=469";
+import { renderDiagFaults } from "./faults.js?v=469";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=469";
+import { renderAHT } from "./aht.js?v=469";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=469";
+import { importSheetBookings } from "./store.js?v=469";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=468";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=469";
 
 const root = $("#root");
 let ME = null;
@@ -36,7 +38,15 @@ onAuthStateChanged(auth, async (user) => {
   $("#boot").hidden = true;
   root.hidden = false;
   if (!user) { ME = null; renderLogin(); return; }
-  const snap = await getDoc(doc(db, "users", user.uid));
+  let snap;
+  try {
+    snap = await getDoc(doc(db, "users", user.uid));
+  } catch (err) {
+    /* الحساب مش مسموح له يقرا حتى مستنده — رسالة عربي مفهومة بدل خطأ إنجليزي */
+    const denied = err && (err.code === "permission-denied" || /insufficient permissions/i.test(String(err.message || "")));
+    renderBootProblem(denied, user.email);
+    return;
+  }
   if (!snap.exists() || snap.data().active === false) {
     ME = { uid: user.uid, email: user.email, name: user.email, role: "", pending: true };
     renderPending(); return;
@@ -44,9 +54,26 @@ onAuthStateChanged(auth, async (user) => {
   const d = snap.data();
   ME = { uid: user.uid, email: user.email, name: d.name || (user.email || "").split("@")[0], ...d };
   await loadBrands();
-  location.hash = location.hash && location.hash !== "#/" ? location.hash : "#/home";
-  render();
+  /* لو المسار هيتغير، hashchange هو اللي هيرندر — مش هنرندر مرتين */
+  const want = location.hash && location.hash !== "#/" ? location.hash : "#/home";
+  if (location.hash === want) render(); else location.hash = want;
 });
+
+/* ---------------- مشكلة في فتح الحساب ---------------- */
+function renderBootProblem(denied, email) {
+  const boot = $("#boot"); if (boot) boot.hidden = true;
+  root.hidden = false;
+  root.replaceChildren(el("div", { class: "login" },
+    el("div", { class: "login-card" },
+      el("div", { class: "logo" }, el("img", { src: "icon-192.png", alt: "" }),
+        el("div", {}, el("h1", {}, "إلكتروكير تيم"), el("div", { class: "tiny", style: "color:#2ED9C3" }, "نظام التشغيل الداخلي"))),
+      el("h2", { style: "margin:14px 0 6px;font-size:17px;font-weight:700" }, denied ? "الحساب ده مش مسموح له يفتح التطبيق" : "مش قادر أفتح بياناتك دلوقتي"),
+      el("p", { class: "sub", style: "margin:0 0 6px" }, denied
+        ? "إنت داخل بحساب " + (email || "") + "، بس صلاحياتك مش بتسمح بقراءة بيانات الشغل. كلّم مدير النظام في إلكتروكير وهو يظبط صلاحياتك."
+        : "في مشكلة في الاتصال ببيانات الشغل. جرّب تحدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير."),
+      el("div", { class: "tiny", style: "color:var(--mut);margin-bottom:12px" }, "مش هتقدر تكمل لحد ما الصلاحية تتظبط."),
+      el("button", { class: "btn ghost block", onclick: async () => { await signOut(auth); } }, "تسجيل خروج"))));
+}
 
 /* ---------------- login ---------------- */
 function renderLogin() {
@@ -57,7 +84,7 @@ function renderLogin() {
         el("div", {}, el("h1", {}, "إلكتروكير تيم"), el("div", { class: "tiny", style: "color:#2ED9C3" }, "نظام التشغيل الداخلي"))),
       el("p", { class: "sub" }, "دخول الموظفين — كل موظف بحسابه."),
       el("label", {}, "الإيميل"),
-      el("input", { id: "email", type: "email", autocomplete: "username", placeholder: "name@electrocare.app" }),
+      el("input", { id: "email", type: "email", autocomplete: "username", placeholder: "اكتب إيميلك" }),
       el("label", {}, "كلمة السر"),
       el("input", { id: "pass", type: "password", autocomplete: "current-password", placeholder: "••••••••" }),
       el("div", { id: "loginErr", class: "login-err" }),
@@ -72,8 +99,13 @@ function renderLogin() {
     $("#loginBtn").disabled = true;
     try { await signInWithEmailAndPassword(auth, email, pass); }
     catch (e) {
-      err.textContent = e.code === "auth/invalid-credential" ? "الإيميل أو كلمة السر غلط."
-        : e.code === "auth/too-many-requests" ? "محاولات كتير — استنى شوية." : "مش عارف أدخل: " + (e.message || e.code);
+      err.textContent = e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found"
+        ? "الإيميل أو كلمة السر غلط."
+        : e.code === "auth/too-many-requests" ? "محاولات كتير — استنى شوية وجرّب تاني."
+        : e.code === "auth/user-disabled" ? "الحساب ده موقوف. كلّم مدير النظام."
+        : e.code === "auth/network-request-failed" ? "مفيش اتصال بالنت. اتأكد من الشبكة وجرّب تاني."
+        : e.code === "auth/invalid-email" ? "الإيميل ده مش صحيح."
+        : "مش قادر أدخل دلوقتي. جرّب تاني، ولو كرّرت كلّم مدير النظام.";
       $("#loginBtn").disabled = false;
     }
   };
@@ -146,6 +178,7 @@ async function render() {
     if (page === "refrig") { const v = await renderRefrig(); return root.replaceChildren(shell("more", v)); }
     if (page === "search") { const v = await renderSearch(); return root.replaceChildren(shell("search", v)); }
     if (page === "quality") { const v = await renderQuality(ME); return root.replaceChildren(shell("more", v)); }
+    if (page === "reconcile") { const v = await renderReconcile(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "training") { const v = await renderTraining(ME); return root.replaceChildren(shell("training", v)); }
     if (page === "compressors") { const v = await renderCompressors(ME); return root.replaceChildren(shell("more", v)); }
     if (page === "refs") { const v = await renderRefs(ME); return root.replaceChildren(shell("more", v)); }
@@ -196,7 +229,7 @@ async function render() {
     location.hash = "#/home";
   } catch (e) {
     console.error(e);
-    root.replaceChildren(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + (e.message || e)))));
+    root.replaceChildren(shell("home", el("div", { class: "page" }, emptyState("حصلت مشكلة في التحميل: " + arError(e)))));
   }
 }
 window.addEventListener("hashchange", render);
@@ -245,21 +278,16 @@ async function renderHome() {
   const dueRows = invs.filter((inv) => invTotalOf(inv) - (paidBy[inv.id] || 0) > 0.5);
   const dueTotal = dueRows.reduce((a, inv) => a + (invTotalOf(inv) - (paidBy[inv.id] || 0)), 0);
 
-  let lowStock = 0, outOfStock = 0, noThreshold = 0, noQty = 0;
+  /* المخزون: عدّ لحظي من Firestore — 3 قراءات بدل 1,225 مستند */
+  let lowStock = 0, outOfStock = 0, depleted = 0, noThreshold = 0, noQty = 0, invAt = null, invTotal = 0, invAvail = 0, invLive = false;
   try {
-    const parts = await loadParts();
-    /* الأصناف القديمة متسجلة بـreorder والجديدة بـreorderPoint — بنقرا الاتنين */
-    const reorderOf = (p) => (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
-    const stockParts = parts.filter((p) => (p.kind || "part") === "part");
-    /* نافد فعلًا = الكمية صفر. تحت الحد = في حد أدنى متسجل والكمية وصلته. مفيش تخمين. */
-    outOfStock = stockParts.filter((p) => p.qty !== null && p.qty !== undefined && p.qty !== "" && Number(p.qty) === 0).length;
-    lowStock = stockParts.filter((p) => {
-      const r = reorderOf(p), q = p.qty;
-      return r !== null && r !== undefined && r !== "" && q !== null && q !== undefined && q !== "" && Number(q) <= Number(r);
-    }).length;
-    noThreshold = stockParts.filter((p) => { const r = reorderOf(p); return r === null || r === undefined || r === ""; }).length;
-    noQty = stockParts.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
-  } catch (e) { fails.push("المخزون"); }
+    const c = await inventoryCounts();
+    outOfStock = c.zero; noQty = c.notCounted; invTotal = c.total; invAvail = c.positive; invAt = new Date(c.at); invLive = true;
+  } catch (e) {
+    /* لو العدّ فشل: منرجعش لقراءة الأصناف — بنقول للمستخدم إن الرقم مش محمّل */
+    fails.push("المخزون");
+  }
+
   let custodyItems = 0;
   try { custodyItems = custodyBalances(await listCustodyMovements()).length; } catch (e) { fails.push("عهدة الفنيين"); }
 
@@ -281,6 +309,10 @@ async function renderHome() {
 
   page.replaceChildren(
     appbar("الرئيسية", null, { hideBack: true, hideSearch: true }),
+    ENV_NAME === "prod-fallback"
+      ? el("div", { class: "t-meta", style: "margin:-4px 0 10px;color:#8a6200;background:#fff7e6;padding:8px 10px;border-radius:10px" },
+        "المعاينة شغالة على مشروع الإنتاج مؤقتًا — لحد ما مشروع الاختبار يجهز.")
+      : null,
     fails.length ? el("div", { class: "ds-card", style: "padding:14px;margin-bottom:12px;border-color:#f0d0d0;background:#fdf6f6" },
       el("div", { class: "t-meta", style: "color:#8a2b2b;font-weight:700" }, "الأرقام دي مش محمّلة دلوقتي: " + fails.join(" · ")),
       el("button", { class: "btn ghost", style: "margin-top:8px", onclick: () => { render(); } }, "جرّب تاني")) : null,
@@ -292,13 +324,15 @@ async function renderHome() {
       : null,
     homeBig("حجوزات النهاردة", arNum(todayBookings.length), todayBookings.length ? "آخرها: " + (todayBookings[0].name || "—") : "مفيش حجز جديد النهاردة", "#/bookings", "اضغط تفتح الحجوزات"),
     homeBig("أوامر شغل مفتوحة", arNum(openWo.length), (lateWo.length ? "منها " + arNum(lateWo.length) + " متأخرة أكتر من 3 أيام" : "مفيش أوامر متأخرة") + (testWoCount ? " · +" + arNum(testWoCount) + " أمر اختبار مش محسوب" : ""), "#/wo", "اضغط تفتح أوامر الشغل"),
-    (lowStock || outOfStock || custodyItems || (dueRows.length && can(ME, "invoices.read")) || noThreshold || noQty)
+    (lowStock || outOfStock || noQty || invLive || custodyItems || (dueRows.length && can(ME, "invoices.read")) || noThreshold || noQty)
       ? el("div", {},
         el("div", { class: "t-section", style: "margin:6px 0 8px" }, "تنبيهات"),
-        outOfStock ? homeRow("مخزون نافد", arNum(outOfStock) + " صنف كميته صفر", "#/parts", "#8a2b2b") : null,
-        lowStock ? homeRow("مخزون تحت الحد", arNum(lowStock) + " صنف وصل للحد الأدنى", "#/parts", "#8a6200") : null,
+        invLive ? el("div", { class: "t-meta", style: "margin:-4px 0 8px;color:var(--mut)" },
+          "المخزون بعدّ لحظي — " + arNum(invTotal) + " صنف · آخر تحديث " + fmtDateTime(invAt)) : null,
+        outOfStock ? homeRow("متسجل صفر", arNum(outOfStock) + " صنف متسجل صفر", "#/parts", "#8a6200") : null,
+        invAvail ? homeRow("متاح في المخزن", arNum(invAvail) + " صنف رصيده أكبر من صفر", "#/parts", "#0f7a5a") : null,
         noQty ? homeRow("مفيش كمية متسجلة", arNum(noQty) + " صنف من غير كمية في المخزن", "#/parts", "var(--mut)") : null,
-        noThreshold ? homeRow("مفيش حد أدنى متسجل", arNum(noThreshold) + " صنف من غير حد أدنى — سجّله من شاشة الصنف", "#/parts", "var(--mut)") : null,
+        invLive ? homeRow("تحت الحد الأدنى والنافد", "بيتحسبوا في شاشة المخزن من الأصناف نفسها", "#/parts", "var(--mut)") : null,
         custodyItems ? homeRow("قطع في عهدة الفنيين", arNum(custodyItems) + " صنف في العهدة", "#/custody", "#8a6200") : null,
         (dueRows.length && can(ME, "invoices.read")) ? homeRow("فواتير متأخرة", money(dueTotal) + " على " + arNum(dueRows.length) + " فاتورة", "#/invoices", "#8a6200") : null)
       : null,
@@ -489,7 +523,7 @@ function openNewBooking() {
         }, ME, "manual");
         close(); toast("الحجز اتسجل — " + b.orderCode);
         location.hash = "#/bookings/" + b.id;
-      } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + (err.message || err), true); e.target.disabled = false; }
+      } catch (err) { console.error(err); toast("مقدرتش أحفظ: " + arError(err), true); e.target.disabled = false; }
     };
     return body;
   });
@@ -552,11 +586,19 @@ async function renderWorkOrder(id) {
         el("div", { class: "actions", style: "margin-top:8px" },
           el("button", { class: "btn primary sm", onclick: () => openDiagnosisForWorkOrder(w, ME, () => render()) }, "ابدأ التشخيص"),
           APPLIANCE_MAP[w.device] ? el("button", { class: "btn ghost sm", onclick: () => location.hash = "#/dx/" + encodeURIComponent(APPLIANCE_MAP[w.device]) }, "المكتبة الفنية") : null),
-        d.confirmed ? el("div", { class: "card", style: "background:#E9FBF8;margin-top:8px" },
-          el("div", { class: "tiny" }, "تشخيص مدعوم بدليل موثق"),
-          el("div", { style: "margin-top:4px" }, d.confirmed.componentName + " · " + (d.confirmed.partRef || "")),
-          el("div", { class: "tiny" }, d.confirmed.evidence || "")) :
-          (d.tests && d.tests.length ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
+        (() => {
+          /* confirmed ممكن يكون كائن أو نص — لازم يظهر صح في الحالتين، ومن غير «undefined» */
+          const cf = d.confirmed;
+          if (!cf) return null;
+          const cfName = typeof cf === "string" ? cf : (cf.componentName || cf.name || "");
+          const cfPart = typeof cf === "string" ? "" : (cf.partRef || "");
+          const cfEv = typeof cf === "string" ? "" : (cf.evidence || "");
+          if (!cfName) return null;
+          return el("div", { class: "card", style: "background:#E9FBF8;margin-top:8px" },
+            el("div", { class: "tiny" }, "تشخيص مدعوم بدليل موثق"),
+            el("div", { style: "margin-top:4px" }, cfName + (cfPart ? " · " + cfPart : "")),
+            cfEv ? el("div", { class: "tiny" }, cfEv) : null);
+        })() || (d.tests && d.tests.length ? el("div", { class: "card", style: "background:#FFF6E5;margin-top:8px" },
             el("div", { class: "tiny" }, "احتمال قائم — محتاج تأكيد"),
             el("div", { class: "tiny", style: "margin-top:4px" }, "آخر اختبار: " + (d.tests[d.tests.length - 1].componentName || "") + " · " + (d.tests[d.tests.length - 1].method || "") + " = " + (d.tests[d.tests.length - 1].value || "") + " " + (d.tests[d.tests.length - 1].unit || "")),
             el("div", { class: "tiny" }, "مفيش قيمة مرجعية موثقة للموديل — فمفيش تأكيد نهائي.")) : null),
@@ -694,7 +736,7 @@ async function renderParts() {
   } catch (e) {
     console.error("inventory", e);
     root.replaceChildren(shell("more", el("div", { class: "page" },
-      emptyState("شاشة المخزن مش جاهزة دلوقتي — " + (e.message || e)))));
+      emptyState("شاشة المخزن مش جاهزة دلوقتي — " + arError(e)))));
   }
 }
 
@@ -822,7 +864,7 @@ function openChangePassword() {
         toast("كلمة السر اتغيرت");
         close();
       } catch (err) {
-        toast(err.code === "auth/wrong-password" || err.code === "auth/invalid-credential" ? "كلمة السر الحالية غلط" : "مقدرتش أغير: " + (err.message || err.code), true);
+        toast(err.code === "auth/wrong-password" || err.code === "auth/invalid-credential" ? "كلمة السر الحالية غلط" : "مقدرتش أغير: " + arError(err), true);
         e.target.disabled = false;
       }
     };
@@ -832,5 +874,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=468").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=469").catch(() => {}));
 }

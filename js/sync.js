@@ -1,6 +1,6 @@
-import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=468";
-import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState } from "./ui.js?v=468";
-import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=468";
+import { db, collection, doc, getDoc, setDoc, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "./fb.js?v=469";
+import { el, toast, arNum, fmtDateTime, openSheet, emptyState, loadingState, arError } from "./ui.js?v=469";
+import { can, logActivity, listBookings, upsertCustomer } from "./store.js?v=469";
 
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvVUxpAIACrZx-EJHG8XtN8PFAfvLeFW02u99NnBwCNvRh8obVp8-Zm1JNmG9AH2Uw/exec";
 
@@ -102,6 +102,7 @@ export async function renderSyncSettings(ME) {
   const page = el("div", { class: "page" }, loadingState());
   const cfg = await getSyncConfig();
   const logs = await getDocs(query(collection(db, "sync_logs"), orderBy("at", "desc"), limit(5))).catch(() => ({ docs: [] }));
+  const statusBox = el("div", { class: "card", hidden: true, style: "margin-bottom:10px;font-size:13.5px" });
   page.replaceChildren(
     el("h2", { class: "title" }, "المزامنة مع الشيت"),
     el("div", { class: "subtitle" }, "الشيت هو مصدر استقبال الحجوزات. المزامنة بتنزل الجديد بس — مفيش تكرار."),
@@ -119,19 +120,27 @@ export async function renderSyncSettings(ME) {
               const r = await testEndpoint(cfg);
               toast("الاتصال شغال — كود اختباري " + (r.orderCode || "OK"));
             } catch (err) {
-              toast("اتحفظ بس الاختبار فشل: " + (err.message || err), true);
+              toast("اتحفظ بس الاختبار فشل: " + arError(err), true);
             }
-          } catch (err) { toast("مقدرتش أحفظ: " + (err.message || err), true); }
+          } catch (err) { toast("مقدرتش أحفظ: " + arError(err), true); }
           e.target.disabled = false;
         } }, "حفظ"),
         el("button", { class: "btn ghost", onclick: async (e) => {
           e.target.disabled = true;
           try {
             const r = await runSync(ME);
-            toast(`جديد ${r.added} · متخطى ${r.skipped}` + (r.logged === false ? " — الحجوزات اتزامنت بس سجل المزامنة ما اتسجلش (صلاحيات)" : ""));
-            renderSyncSettings(ME).then(() => location.reload());
+            /* سطرين منفصلين: نتيجة الحجوزات، وحالة سجل المزامنة — مش رسالة واحدة مدموجة */
+            statusBox.replaceChildren(
+              el("div", { style: "color:#0c6b5e;font-weight:700" }, el("bdi", { dir: "auto", class: "bidi" },
+                "الحجوزات اتزامنت · جديد " + arNum(r.added) + " · متخطى " + arNum(r.skipped))),
+              el("div", { style: "margin-top:4px;color:" + (r.logged === false ? "#8a6200" : "#0c6b5e") }, el("bdi", { dir: "auto", class: "bidi" },
+                r.logged === false ? "سجل المزامنة: ما اتكتبش — القواعد رافضة الكتابة (الصلاحيات)" : "سجل المزامنة: اتكتب")));
+            statusBox.hidden = false;
           }
-          catch (err) { toast(err.message || String(err), true); }
+          catch (err) {
+            statusBox.replaceChildren(el("div", { style: "color:#8a2b2b;font-weight:700" }, el("bdi", { dir: "auto", class: "bidi" }, "المزامنة فشلت: " + arError(err))));
+            statusBox.hidden = false;
+          }
           e.target.disabled = false;
         } }, "مزامنة الآن"),
         el("button", { class: "btn ghost", onclick: async (e) => {
@@ -139,15 +148,16 @@ export async function renderSyncSettings(ME) {
           try {
             const r = await pushPendingBookings(ME);
             toast(r.total === 0 ? "مفيش حجوزات معلقة" : `تم ${r.ok} · فشل ${r.fail}${r.lastErr ? " — " + r.lastErr : ""}`, r.fail > 0);
-          } catch (err) { toast(err.message || String(err), true); }
+          } catch (err) { toast(arError(err), true); }
           e.target.disabled = false;
         } }, "إرسال الحجوزات المعلقة"),
         el("button", { class: "btn ghost", onclick: async (e) => {
           e.target.disabled = true;
           try { const n = await downloadBackup(ME); toast(`اتنزلت نسخة فيها ${n} مستند`); }
-          catch (err) { toast("مقدرتش أصدّر: " + (err.message || err), true); }
+          catch (err) { toast("مقدرتش أصدّر: " + arError(err), true); }
           e.target.disabled = false;
         } }, "نزّل نسخة من البيانات")),
+      statusBox,
       el("div", { class: "tiny", style: "margin-top:8px" }, "المفتاح بيتحفظ في قاعدة البيانات ومش بيظهر في الكود.")),
     el("div", { class: "card" },
       el("h3", {}, "النسخ الاحتياطي"),
@@ -200,7 +210,7 @@ export async function pushBookingToSheet(booking, user, opts = {}) {
   try { data = JSON.parse(txt); } catch { throw new Error("رد غير مفهوم من السكربت — جرّب تاني"); }
   if (!data || data.ok !== true) throw new Error((data && data.error) || "السكربت رفض الحجز");
 
-  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=468");
+  const { doc: d, updateDoc: ud, serverTimestamp: st } = await import("./fb.js?v=469");
   await ud(d(db, "bookings", booking.id), {
     orderCode: data.orderCode || booking.orderCode || "",
     customerCode: data.customerCode || booking.customerCode || "",
@@ -229,7 +239,7 @@ const BACKUP_COLLECTIONS = ["users","customers","bookings","work_orders","parts"
 
 /** ينزّل نسخة كاملة من بيانات Firestore كملف JSON على الجهاز */
 export async function downloadBackup(ME) {
-  const { getDocs: gd, collection: cl } = await import("./fb.js?v=468");
+  const { getDocs: gd, collection: cl } = await import("./fb.js?v=469");
   const dump = { exportedAt: new Date().toISOString(), project: "electrocare-app-32457", collections: {} };
   let total = 0;
   for (const c of BACKUP_COLLECTIONS) {
@@ -247,7 +257,7 @@ export async function downloadBackup(ME) {
   a.download = `electrocare-team-firestore-${stamp}.json`;
   document.body.append(a); a.click(); a.remove();
   try {
-    const { addDoc: ad } = await import("./fb.js?v=468");
+    const { addDoc: ad } = await import("./fb.js?v=469");
     await ad(collection(db, "sync_logs"), {
       type: "backup", documents: total, fileName: a.download,
       at: serverTimestamp(), by: ME.uid, byName: ME.name || ME.email || ""
