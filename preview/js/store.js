@@ -1,6 +1,6 @@
-import { sessionGet, sessionDrop } from "./cache.js?v=prev5";
+import { sessionGet, sessionDrop } from "./cache.js?v=prev6";
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev5";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=prev6";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
