@@ -5,10 +5,10 @@ import { initializeFirestore, getFirestore, persistentLocalCache, persistentMult
   setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, startAt, endAt, getCountFromServer, serverTimestamp, onSnapshot, runTransaction, writeBatch }
   from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
-import { firebaseConfig as PROD_CONFIG } from "./fb.config.prod.js?v=541";
-import { firebaseConfig as TEST_CONFIG } from "./fb.config.test.js?v=541";
+import { firebaseConfig as PROD_CONFIG } from "./fb.config.prod.js?v=542";
+import { firebaseConfig as TEST_CONFIG } from "./fb.config.test.js?v=542";
 
-import { decideEnv } from "./env.js?v=541";
+import { decideEnv } from "./env.js?v=542";
 const IS_PREVIEW = (typeof location !== "undefined") && location.pathname.indexOf("/preview/") >= 0;
 const DECISION = decideEnv(IS_PREVIEW, PROD_CONFIG, TEST_CONFIG);
 if (!DECISION.ok) {

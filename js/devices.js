@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError } from "./ui.js?v=541";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=542";
 
 const BASE = "./seed/devices/";
-const VER = "?v=541";
+const VER = "?v=542";
 let INDEX = null;
 const files = {};
 
@@ -67,22 +67,128 @@ const itemBlock = (it) => {
     it.source_name ? el("div", { class: "t-meta", style: "margin-top:6px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, it.source_name)) : null);
 };
 
+/* ===== تغطية الأجهزة: كل جهاز في التطبيق وإيه اللي متوفّر له =====
+   تلات مصادر: أكواد الأعطال (kb_index) · جداول الأعراض (symptoms_guide) · قاعدة البيانات الفنية (seed/devices).
+   اللي لسه مفيش له حاجة بيظهر «لسه مفيش» — مفيش بيانات ملفّقة ومفيش جهاز مخفي. */
+const HIDDEN_CANON = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat"]);
+/* مجموعات قاعدة البيانات الفنية ← كارت الجهاز اللي بتخصه */
+const TECH_CANON = { d1: "oven", d2: "fridge", d4: "dw", d5: "washer", d6: "dryer", d7: "microwave" };
+const TECH_OWN = { d3: { key: "tech:d3", label: "جهاز غير محدد" } };
+
+let COV = null;
+async function coverageData() {
+  if (COV) return COV;
+  const grab = (u) => fetch(u + VER, { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [kb, map, sym, dev] = await Promise.all([
+    grab("./seed/diag/kb_index.json"),
+    grab("./seed/diag/device_name_map.json"),
+    grab("./seed/diag/symptoms_guide.json"),
+    grab(BASE + "index.json"),
+  ]);
+  COV = { kb, map, sym, dev };
+  return COV;
+}
+
+function buildCoverage(d) {
+  const out = new Map();
+  const put = (key, label, patch) => {
+    const cur = out.get(key) || { key, label, codes: 0, sym: 0, tech: 0, techModels: 0, techDev: "", brands: 0 };
+    Object.assign(cur, patch || {});
+    out.set(key, cur);
+    return cur;
+  };
+  /* أكواد الأعطال */
+  const map = d.map;
+  const vmap = new Map();
+  for (const v of (map && map.variants) || []) vmap.set(v.name, v.canonical_id);
+  const labels = new Map();
+  for (const c of (map && map.canonical_devices) || []) labels.set(c.id, c.label_ar || c.id);
+  const codes = (d.kb && d.kb.codes) || [];
+  const fields = (d.kb && d.kb.fields) || [];
+  const ci = {};
+  fields.forEach((f, i) => { ci[f] = i; });
+  for (const r of codes) {
+    const dev = String(r[ci.device] || "");
+    const canon = vmap.get(dev) || dev;
+    if (!canon || HIDDEN_CANON.has(canon)) continue;
+    const cur = put("code:" + canon, labels.get(canon) || canon);
+    cur.codes += 1;
+  }
+  /* جداول الأعراض */
+  for (const dv of (d.sym && d.sym.devices) || []) {
+    const n = (dv.symptoms || []).filter((s) => String(s.symptom_ar || "").trim()).length;
+    put("sym:" + dv.id, dv.label_ar || dv.id, { sym: n });
+  }
+  /* قاعدة البيانات الفنية */
+  for (const t of (d.dev && d.dev.devices) || []) {
+    const own = TECH_OWN[t.id];
+    const key = own ? own.key : (TECH_CANON[t.id] ? "code:" + TECH_CANON[t.id] : "tech:" + t.id);
+    const label = own ? own.label : (TECH_CANON[t.id] ? (labels.get(TECH_CANON[t.id]) || t.device) : t.device);
+    const cur = put(key, label);
+    cur.tech += Number(t.items || 0);
+    cur.techModels += (t.brands || []).reduce((a, b) => a + Number(b.models || 0), 0);
+    cur.techDev = t.device || "";
+    cur.brands = Math.max(cur.brands, (t.brands || []).length);
+  }
+  return [...out.values()];
+}
+
+const chip = (txt, ok) => el("span", { class: "pill " + (ok ? "q-man" : "q-none"), style: "margin-inline-end:6px" },
+  el("bdi", { dir: "auto", class: "bidi" }, txt));
+
 export async function renderDevices() {
   const page = el("div", { class: "page" }, loadingState());
   try {
-    const idx = await devicesIndex();
-    const devices = (idx.devices || []).filter((d) => itemCount(d) > 0);
-    const total = devices.reduce((s, d) => s + itemCount(d), 0);
+    const d = await coverageData();
+    const rows = buildCoverage(d).sort((a, b) => a.label.localeCompare(b.label, "ar"));
+    const nCodes = rows.filter((r) => r.codes).length;
+    const nSym = rows.filter((r) => r.sym).length;
+    const nTech = rows.filter((r) => r.tech).length;
+    const empty = rows.filter((r) => !r.codes && !r.sym && !r.tech).length;
+
+    const openSources = (r) => {
+      const body = (close) => el("div", {},
+        r.codes ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px",
+          onclick: () => { close(); location.hash = "#/faults/" + encodeURIComponent(r.key.slice(5)); } },
+          el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "أكواد الأعطال"),
+            el("div", { class: "t-meta" }, arNum(r.codes) + " كود"))) : null,
+        r.sym ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px",
+          onclick: () => { close(); location.hash = "#/sym/" + encodeURIComponent(r.key.slice(4)); } },
+          el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "جداول الأعراض"),
+            el("div", { class: "t-meta" }, arNum(r.sym) + " عَرَض"))) : null,
+        r.tech ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px",
+          onclick: () => { close(); location.hash = "#/devices/" + (r.key.startsWith("tech:") ? r.key.slice(5) : (Object.keys(TECH_CANON).find((k) => TECH_CANON[k] === r.key.slice(5)) || "")); } },
+          el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "قاعدة البيانات الفنية"),
+            el("div", { class: "t-meta" }, arNum(r.tech) + " بند · " + arNum(r.techModels) + " موديل"))) : null,
+        (!r.codes && !r.sym && !r.tech) ? el("div", { class: "t-meta" }, "لسه مفيش أي بيانات للجهاز ده.") : null);
+      openSheet(r.label, "اختار اللي عايز تفتحه", body);
+    };
+
+    const card = (r) => el("button", { class: "ds-card tap block", style: "width:100%;text-align:right;margin-bottom:8px",
+      onclick: () => openSources(r) },
+      el("div", { class: "t-title", style: "font-size:15px;font-weight:600" }, el("bdi", { dir: "auto", class: "bidi" }, r.label)),
+      el("div", { style: "margin-top:6px;display:flex;flex-wrap:wrap;gap:4px" },
+        chip(r.codes ? arNum(r.codes) + " كود عطل" : "لسه مفيش أكواد", !!r.codes),
+        chip(r.sym ? arNum(r.sym) + " عَرَض" : "لسه مفيش أعراض", !!r.sym),
+        chip(r.tech ? arNum(r.tech) + " بند فني" : "لسه مفيش بيانات فنية", !!r.tech)));
+
+    const input = el("input", { class: "tree-search", placeholder: "اكتب اسم الجهاز…", dir: "auto" });
+    const host = el("div");
+    const draw = () => {
+      const q = String(input.value || "").trim().toLowerCase();
+      const hit = rows.filter((r) => !q || r.label.toLowerCase().includes(q));
+      host.replaceChildren(...(hit.length ? hit.map(card) : [emptyState("مفيش جهاز بالاسم ده.")]));
+    };
+    input.addEventListener("input", draw);
+
     page.replaceChildren(
-      el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, "الأجهزة"),
       el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" },
-        arNum(total) + " كود وبروتوكول · " + arNum(devices.length) + " جهاز فيه بيانات"),
-      ...devices.map((d) => card(d.device,
-        arNum(itemCount(d)) + " بند · " + arNum(d.brands.length) + " ماركة · " + arNum(d.brands.reduce((s, b) => s + b.models, 0)) + " موديل",
-        "#/devices/" + d.id)),
-      el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" },
-        "الأجهزة اللي مالهاش بيانات مش بتظهر هنا بكود ملفّق — بتظهر جوه شاشة المخزن والتشخيص كـ«لسه مفيش بيانات»."));
+        el("bdi", { dir: "auto", class: "bidi" },
+          arNum(rows.length) + " جهاز — " + arNum(nCodes) + " عندهم أكواد · " + arNum(nSym) + " عندهم جداول أعراض · "
+          + arNum(nTech) + " عندهم قاعدة فنية · " + arNum(empty) + " لسه مفيش لهم بيانات")),
+      input, host);
+    draw();
   } catch (e) {
     page.replaceChildren(emptyState(describeReadError(e).text));
   }
