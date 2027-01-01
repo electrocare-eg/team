@@ -1,0 +1,601 @@
+{
+ "schema": "ELECTROCARE_DeviceNameMap_v1",
+ "note": "خريطة توحيد أسماء الأجهزة في فهرس الأكواد. كل اسم من الـ27 ليه معرف قانوني واحد؛ الأسماء اللي بتوصف نفس الجهاز بتتوحد، واللي بتوصف أجهزة مختلفة بتفضل منفصلة. الأسماء نفسها متغيّرتش في الفهرس — الخريطة بس.",
+ "source_file": "ELECTROCARE_ErrorCodes_v1.42.json",
+ "rules_ar": [
+  "نفس الجهاز = نفس المعرف القانوني، مهما اختلفت التسمية.",
+  "التسمية اللي بتجمع نوعين (أمامية/علوية) بتتوحد على معرف محايد، ونوعها بيتسجل في type_hint مش في المعرف.",
+  "غسالة بمجفف مش غسالة عادية — معرف مستقل.",
+  "دراير ومجفف نفس الجهاز.",
+  "مفيش دمج بالشبه: لو التسمية بتحتمل جهازين، بتفضل زي ما هي مع سبب مكتوب.",
+  "التسمية الملتبسة بتاخد معرف مستقل بلافتة بتقول اسمها بالظبط، ومبتندمجش مع أي جهاز قريب."
+ ],
+ "canonical_devices": [
+  {
+   "id": "washer",
+   "label_ar": "غسالة ملابس",
+   "codes": 839
+  },
+  {
+   "id": "washer_dryer",
+   "label_ar": "غسالة بمجفف (كومبو)",
+   "codes": 13
+  },
+  {
+   "id": "dryer",
+   "label_ar": "دراير (نشافة)",
+   "codes": 25
+  },
+  {
+   "id": "dw",
+   "label_ar": "غسالة أطباق",
+   "codes": 57
+  },
+  {
+   "id": "fridge",
+   "label_ar": "تلاجة",
+   "codes": 180
+  },
+  {
+   "id": "freezer",
+   "label_ar": "فريزر",
+   "codes": 4
+  },
+  {
+   "id": "ac",
+   "label_ar": "تكييف",
+   "codes": 162
+  },
+  {
+   "id": "water_heater",
+   "label_ar": "سخان مياه",
+   "codes": 20
+  },
+  {
+   "id": "oven",
+   "label_ar": "فرن",
+   "codes": 14
+  },
+  {
+   "id": "fridge_vertical_freezer",
+   "label_ar": "ثلاجة بفريزر رأسي (Vertical) — نوعها مش محدد",
+   "codes": 11
+  }
+ ],
+ "variants": [
+  {
+   "name": "غسالة ملابس (واجهة أمامية / علوية)",
+   "codes": 357,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "AEG",
+    "Beko",
+    "Candy",
+    "Electrolux",
+    "Hoover",
+    "Hotpoint",
+    "Indesit",
+    "LG",
+    "Samsung",
+    "Sharp",
+    "Toshiba",
+    "Zanussi"
+   ],
+   "why_ar": "التسمية الأصلية بتحمل النوعين مع بعض — مش هنطابقها بنوع"
+  },
+  {
+   "name": "تكييف",
+   "codes": 162,
+   "canonical_id": "ac",
+   "device_family": "air_cooler_or_ac",
+   "type_hint": "غير محدد",
+   "device_key_26": "ac",
+   "brands": [
+    "Carrier",
+    "Fresh",
+    "Hisense",
+    "Midea",
+    "Panasonic",
+    "Sharp",
+    "Tornado",
+    "Unionaire"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "غسالة أوتوماتيك",
+   "codes": 147,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Daewoo",
+    "Hisense",
+    "Ideal",
+    "Kiriazi",
+    "Midea",
+    "Panasonic",
+    "Sharp",
+    "Tornado",
+    "White Point",
+    "White Whale"
+   ],
+   "why_ar": "«أوتوماتيك» مش نوع تحميل"
+  },
+  {
+   "name": "غسالة ملابس (واجهة أمامية)",
+   "codes": 121,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "أمامية",
+   "device_key_26": "front",
+   "brands": [
+    "Bosch",
+    "Neff",
+    "Siemens",
+    "Tornado"
+   ],
+   "why_ar": "التسمية بتقول أمامية"
+  },
+  {
+   "name": "غسالة توب لود",
+   "codes": 74,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "علوية",
+   "device_key_26": "top",
+   "brands": [
+    "Daewoo",
+    "Fresh",
+    "Hisense",
+    "Kiriazi",
+    "Midea",
+    "Panasonic",
+    "Sharp",
+    "Tornado",
+    "Unionaire"
+   ],
+   "why_ar": "التسمية بتقول توب لود"
+  },
+  {
+   "name": "ثلاجة",
+   "codes": 60,
+   "canonical_id": "fridge",
+   "device_family": "fridge",
+   "type_hint": "غير محدد",
+   "device_key_26": "home",
+   "brands": [
+    "Daewoo",
+    "Fresh",
+    "Hisense",
+    "Kiriazi",
+    "Midea",
+    "Sharp"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "غسالة أطباق",
+   "codes": 57,
+   "canonical_id": "dw",
+   "device_family": "dishwasher",
+   "type_hint": "غير محدد",
+   "device_key_26": "dw",
+   "brands": [
+    "Bosch",
+    "Daewoo",
+    "Hisense",
+    "Midea",
+    "Panasonic",
+    "Sharp",
+    "Tornado"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "ثلاجة (بابين / فرنش دور / عرض / فريزر)",
+   "codes": 51,
+   "canonical_id": "fridge",
+   "device_family": "fridge",
+   "type_hint": "غير محدد",
+   "device_key_26": "home",
+   "brands": [
+    "Bosch",
+    "LG",
+    "Midea",
+    "Samsung",
+    "Sharp",
+    "Toshiba"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "غسالة أوتوماتيك أمامية (تحميل أمامي)",
+   "codes": 36,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "أمامية",
+   "device_key_26": "front",
+   "brands": [
+    "Ariston",
+    "Whirlpool"
+   ],
+   "why_ar": "التسمية بتقول تحميل أمامي"
+  },
+  {
+   "name": "تلاجة منزلية (باب علوي/سفلي/جنب لجنب)",
+   "codes": 35,
+   "canonical_id": "fridge",
+   "device_family": "fridge",
+   "type_hint": "غير محدد",
+   "device_key_26": "home",
+   "brands": [
+    "Electrolux"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "ثلاجة (بابين / أربعة أبواب — Quad Door)",
+   "codes": 34,
+   "canonical_id": "fridge",
+   "device_family": "fridge",
+   "type_hint": "غير محدد",
+   "device_key_26": "home",
+   "brands": [
+    "Haier",
+    "Midea"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "دراير (نشافة ملابس)",
+   "codes": 23,
+   "canonical_id": "dryer",
+   "device_family": "dryer",
+   "type_hint": "غير محدد",
+   "device_key_26": "dr",
+   "brands": [
+    "Ariston",
+    "Tornado"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "سخان مياه كهربائي (مخزون)",
+   "codes": 20,
+   "canonical_id": "water_heater",
+   "device_family": "water_heater",
+   "type_hint": "كهربائي",
+   "device_key_26": "wh_electric",
+   "brands": [
+    "Ariston",
+    "Tornado"
+   ],
+   "why_ar": null
+  },
+  {
+   "name": "غسالة ملابس أوتوماتيك (تركي)",
+   "codes": 19,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Fresh"
+   ],
+   "why_ar": "«تركي» منشأ مش نوع تحميل"
+  },
+  {
+   "name": "غسالة ملابس أوتوماتيك علوية (تورنيدو TLD–TWT · بوردة DDM)",
+   "codes": 17,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "علوية",
+   "device_key_26": "top",
+   "brands": [
+    "Tornado"
+   ],
+   "why_ar": "التسمية بتقول علوية"
+  },
+  {
+   "name": "فرن كهربائي / بلت إن",
+   "codes": 14,
+   "canonical_id": "oven",
+   "device_family": "oven",
+   "type_hint": "كهربائي",
+   "device_key_26": "oven_electric",
+   "brands": [
+    "AEG",
+    "Beko"
+   ],
+   "why_ar": "التسمية بتجمع الحر والبلت إن — نفس الجهاز بتركيب مختلف"
+  },
+  {
+   "name": "غسالة فوق أوتوماتيك",
+   "codes": 14,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "علوية",
+   "device_key_26": "top",
+   "brands": [
+    "Fresh",
+    "Samsung",
+    "Toshiba",
+    "Whirlpool"
+   ],
+   "why_ar": "«فوق أوتوماتيك» = علوية"
+  },
+  {
+   "name": "غسالة ملابس بمجفف (كومبو)",
+   "codes": 13,
+   "canonical_id": "washer_dryer",
+   "device_family": "washer_dryer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Ariston"
+   ],
+   "why_ar": "غسالة بمجفف = جهاز مختلف عن الغسالة العادية، ويفضل منفصل"
+  },
+  {
+   "name": "غسالة ملابس أمريكية (سامسونج WF — موديلات أمريكا)",
+   "codes": 13,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "أمامية",
+   "device_key_26": "front",
+   "brands": [
+    "Samsung"
+   ],
+   "why_ar": "موديلات WF أمريكية معروفة أمامية، والتسمية نفسها بتوصفها كده"
+  },
+  {
+   "name": "غسالة ملابس أوتوماتيك (إيطالي)",
+   "codes": 11,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Fresh"
+   ],
+   "why_ar": "«إيطالي» منشأ مش نوع تحميل"
+  },
+  {
+   "name": "غسالة ملابس توب لودينج 15 كجم",
+   "codes": 11,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "علوية",
+   "device_key_26": "top",
+   "brands": [
+    "Fresh"
+   ],
+   "why_ar": "التسمية بتقول توب لودينج"
+  },
+  {
+   "name": "ثلاجة (فريزر رأسي — Vertical)",
+   "codes": 11,
+   "canonical_id": "fridge_vertical_freezer",
+   "device_family": "fridge_or_freezer_ambiguous",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Haier"
+   ],
+   "why_ar": "قرار الوالد 2026-12-31: تفضل معرف مستقل، مش تندمج مع تلاجة ولا فريزر — 11 كود مش كفاية نحدد بيهم الجهاز، والدمج الغلط بيحط كود فريزر قدام فني شغال في تلاجة."
+  },
+  {
+   "name": "غسالة ملابس أوتوماتيك (7 و8 كجم / 9 و11 كجم facelift / 13 و14 كجم)",
+   "codes": 8,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Fresh"
+   ],
+   "why_ar": "سعات مش نوع تحميل"
+  },
+  {
+   "name": "غسالة ملابس أوتوماتيك (9 و11 كجم)",
+   "codes": 6,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "غير محدد",
+   "device_key_26": null,
+   "brands": [
+    "Fresh"
+   ],
+   "why_ar": "سعة مش نوع تحميل"
+  },
+  {
+   "name": "غسالة ملابس أوتوماتيك علوية (تورنيدو TWT-TLN08LDS)",
+   "codes": 5,
+   "canonical_id": "washer",
+   "device_family": "washer",
+   "type_hint": "علوية",
+   "device_key_26": "top",
+   "brands": [
+    "Tornado"
+   ],
+   "why_ar": "التسمية بتقول علوية"
+  },
+  {
+   "name": "فريزر تاتش (Fresh)",
+   "codes": 4,
+   "canonical_id": "freezer",
+   "device_family": "freezer",
+   "type_hint": "غير محدد",
+   "device_key_26": "upright_freezer",
+   "brands": [
+    "Fresh"
+   ],
+   "why_ar": "فريزر — النوع (رأسي/أرضي) مش مذكور في التسمية"
+  },
+  {
+   "name": "مجفف",
+   "codes": 2,
+   "canonical_id": "dryer",
+   "device_family": "dryer",
+   "type_hint": "غير محدد",
+   "device_key_26": "dr",
+   "brands": [
+    "Midea"
+   ],
+   "why_ar": "نفس الدراير باسم تاني"
+  }
+ ],
+ "unsure": [],
+ "brand_check": {
+  "brands_total": 30,
+  "duplicate_groups": [],
+  "note": "كل الماركات الـ30 مكتوبة مرة واحدة بصيغة موحدة، مفيش اسم مكرر بحروف مختلفة. Bosch/Siemens/Neff ماركات مختلفة تحت مجموعة BSH، ومش تكرار."
+ },
+ "counts": {
+  "names_in_index": 27,
+  "mapped": 27,
+  "unsure": 0,
+  "canonical_devices": 10,
+  "codes_total": 1325,
+  "codes_mapped": 1325
+ },
+ "verification": {
+  "brands": 30,
+  "brands_with_unmapped_names": {
+   "Haier": 11
+  },
+  "per_brand_canonical": {
+   "AEG": {
+    "washer": 32,
+    "oven": 1
+   },
+   "Ariston": {
+    "dryer": 11,
+    "water_heater": 12,
+    "washer": 11,
+    "washer_dryer": 13
+   },
+   "Beko": {
+    "washer": 20,
+    "oven": 13
+   },
+   "Bosch": {
+    "fridge": 3,
+    "dw": 2,
+    "washer": 41
+   },
+   "Candy": {
+    "washer": 17
+   },
+   "Carrier": {
+    "ac": 28
+   },
+   "Daewoo": {
+    "fridge": 7,
+    "dw": 3,
+    "washer": 28
+   },
+   "Electrolux": {
+    "fridge": 35,
+    "washer": 85
+   },
+   "Fresh": {
+    "ac": 19,
+    "fridge": 3,
+    "washer": 65,
+    "freezer": 4
+   },
+   "Haier": {
+    "fridge": 23,
+    "UNMAPPED": 11
+   },
+   "Hisense": {
+    "ac": 30,
+    "fridge": 7,
+    "dw": 7,
+    "washer": 25
+   },
+   "Hoover": {
+    "washer": 7
+   },
+   "Hotpoint": {
+    "washer": 14
+   },
+   "Ideal": {
+    "washer": 34
+   },
+   "Indesit": {
+    "washer": 14
+   },
+   "Kiriazi": {
+    "fridge": 3,
+    "washer": 44
+   },
+   "LG": {
+    "fridge": 14,
+    "washer": 34
+   },
+   "Midea": {
+    "ac": 37,
+    "fridge": 44,
+    "dw": 18,
+    "washer": 11,
+    "dryer": 2
+   },
+   "Neff": {
+    "washer": 25
+   },
+   "Panasonic": {
+    "ac": 32,
+    "dw": 6,
+    "washer": 34
+   },
+   "Samsung": {
+    "fridge": 18,
+    "washer": 102
+   },
+   "Sharp": {
+    "ac": 7,
+    "fridge": 17,
+    "dw": 4,
+    "washer": 22
+   },
+   "Siemens": {
+    "washer": 26
+   },
+   "Tornado": {
+    "ac": 6,
+    "dryer": 12,
+    "water_heater": 8,
+    "dw": 17,
+    "washer": 59
+   },
+   "Toshiba": {
+    "fridge": 6,
+    "washer": 13
+   },
+   "Unionaire": {
+    "ac": 3,
+    "washer": 5
+   },
+   "Whirlpool": {
+    "washer": 29
+   },
+   "White Point": {
+    "washer": 8
+   },
+   "White Whale": {
+    "washer": 7
+   },
+   "Zanussi": {
+    "washer": 27
+   }
+  },
+  "washer_split_check": "الغسالات في الفهرس كانت متفرقة على 14 تسمية؛ بعد الخريطة بقيت معرف واحد «washer» فيه 839 كود"
+ }
+}
