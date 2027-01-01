@@ -2,13 +2,13 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=prev27";
-import { openPost } from "./techguide.js?v=prev27";
-import { currentIdentity } from "./store.js?v=prev27";
-import { splitTitle } from "./textfix.js?v=prev27";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=prev27";
-import { logActivity } from "./store.js?v=prev27";
-import { nameplateBlock } from "./nameplates.js?v=prev27";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=prev28";
+import { openPost } from "./techguide.js?v=prev28";
+import { currentIdentity } from "./store.js?v=prev28";
+import { splitTitle } from "./textfix.js?v=prev28";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=prev28";
+import { logActivity } from "./store.js?v=prev28";
+import { nameplateBlock } from "./nameplates.js?v=prev28";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -42,14 +42,14 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("../seed/models.json?v=prev27");
+  const r = await fetch("../seed/models.json?v=prev28");
   SCHEMA = await r.json();
   return SCHEMA;
 }
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("../seed/diagnosis.json?v=prev27");
+  const r = await fetch("../seed/diagnosis.json?v=prev28");
   DB2 = await r.json();
   return DB2;
 }
@@ -281,8 +281,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("../seed/testmode.json?v=prev27").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("../seed/archive_full.json?v=prev27").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/testmode.json?v=prev28").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/archive_full.json?v=prev28").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
