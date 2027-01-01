@@ -1,7 +1,7 @@
 /* صفحة الأجهزة: جهاز → ماركة → (مجموعة موديل لاحقًا) → أكواد الأعطال.
    كل البيانات من seed/diag/kb_index.json المحلي. مفيش أي طلب شبكة وقت الاستخدام. */
-import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=528";
-import { norm } from "./chat.js?v=528";
+import { el, arNum, appbar, emptyState, loadingState } from "./ui.js?v=529";
+import { norm } from "./chat.js?v=529";
 
 let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 
@@ -9,7 +9,7 @@ let IDX = null, IDXP = null, MAP = null, MAPP = null, PTS = null, PTSP = null;
 function kbParts() {
   if (PTS) return Promise.resolve(PTS);
   if (!PTSP) {
-    PTSP = fetch("../seed/diag/symptoms.json?v=528")
+    PTSP = fetch("../seed/diag/symptoms.json?v=529")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -44,7 +44,7 @@ function kbParts() {
 function kbMap() {
   if (MAP) return Promise.resolve(MAP);
   if (!MAPP) {
-    MAPP = fetch("../seed/diag/device_name_map.json?v=528")
+    MAPP = fetch("../seed/diag/device_name_map.json?v=529")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -66,7 +66,7 @@ let REG = null, REGP = null;
 function kbReg() {
   if (REG) return Promise.resolve(REG);
   if (!REGP) {
-    REGP = fetch("../seed/brand_registry.json?v=528")
+    REGP = fetch("../seed/brand_registry.json?v=529")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -108,7 +108,7 @@ const sameBrand = (a, b) => {
 function kbIdx() {
   if (IDX) return Promise.resolve(IDX);
   if (!IDXP) {
-    IDXP = fetch("../seed/diag/kb_index.json?v=528")
+    IDXP = fetch("../seed/diag/kb_index.json?v=529")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (!j) return null;
@@ -254,6 +254,8 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const MERGE = {
     washer_front: ["washer_front", "washer_both"], washer_top: ["washer_top", "washer_both"],
     display_fridge: ["display_fridge", "display_shared"], display_freezer: ["display_freezer", "display_shared"],
+    ac: ["ac", "ac_inverter"], fridge: ["fridge", "fridge_inverter"],
+    washer_front: ["washer_front", "washer_both", "washer_inverter"], washer_top: ["washer_top", "washer_both", "washer_inverter"],
   };
   const canonSet = (dev) => (MERGE[dev] ? MERGE[dev] : [dev]);
   /* في كروت الماركة (ثرموستات ديجيتال) المجموعة بتتكتب ماركة + موديل */
@@ -461,7 +463,7 @@ export async function renderDiagFaults(deviceArg, brandArg) {
   const drawDevices = () => {
     buildToken++;
     /* «فول وفوق» مش كارت لوحده — أكواده بتظهر جوه كارتي الفول والفوق */
-    const hidden = new Set(["washer_both", "display_shared"]);
+    const hidden = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter"]);
     const counts = new Map();
     for (const r of all) {
       const k = canonOf(r) || "";
