@@ -470,10 +470,18 @@ for _key in _order:
             if _mm["m"] in _ch["models"] and _mm.get("f") is None:
                 _mm["f"] = _fkey
     _idx_devices.append({"key": _key, "label": _b["label"], "models": _b["models"]})
+# الأرقام اللي الشاشة بتعرضها بتتحسب من المصفوفات نفسها، مش من بلوك counts جوه الباندل
+# (بلوك counts طلع فيه 3,291 و16,210 والباندل نفسه فيه 3,289 مكوّن و16,075 spec)
+_counts = dict(_lib.get("counts") or {})
+_counts["components"] = len(_comps)
+_counts["device_models"] = len(_rows)
+_counts["specs"] = sum(len(c.get("specs") or []) for c in _comps)
+_counts["family_models"] = sum(1 for _r in _rows if str(_r.get("model") or "").startswith("FAM-"))
+_counts["single_models"] = _counts["device_models"] - _counts["family_models"]
 json.dump({"v": 1, "devices": _idx_devices,
            "type_labels": _lib.get("type_labels") or {},
            "types_meta": _lib.get("types_meta") or [],
-           "counts": _lib.get("counts") or {},
+           "counts": _counts,
            "note": _lib.get("note") or "",
            "scope_note": _lib.get("scope_note") or "",
            "conflict_rule": _lib.get("conflict_rule") or "",
