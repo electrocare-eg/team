@@ -1,6 +1,6 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=467";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=467";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=467";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=468";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=468";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=468";
 
 let PARTS = [];
 let TAB = "part";
@@ -36,6 +36,12 @@ export async function renderInventory(ME) {
     });
     const noQty = tabList.filter((p) => p.qty === null || p.qty === undefined || p.qty === "").length;
     const devCount = DEVICE_FILTER ? list.length : 0;
+    /* أي حساب مخزون لازم يقول على أي أساس: لو مفيش كميات مسجلة، الأرقام كلها صفر */
+    const noQtyNote = tabList.length && noQty === tabList.length
+      ? el("div", { class: "t-meta", style: "margin:0 0 10px;color:#8a6200;background:#fff7e6;padding:9px 11px;border-radius:10px" },
+        el("bdi", { dir: "auto", class: "bidi" }, "مفيش كميات مسجلة لأي صنف — أي حساب مخزون هنا مبني على صفر كميات، مش على جرد حقيقي."))
+      : (noQty ? el("div", { class: "t-meta", style: "margin:0 0 10px;color:var(--mut)" },
+        el("bdi", { dir: "auto", class: "bidi" }, arNum(noQty) + " صنف من غير كمية مسجلة — الحسابات عليهم بتتجاهلهم.")) : null);
 
     page.replaceChildren(
       el("div", { class: "page-head" },
@@ -50,6 +56,7 @@ export async function renderInventory(ME) {
         el("select", { id: "inv_device", onchange: (e) => { DEVICE_FILTER = e.target.value; draw(); } },
           el("option", { value: "" }, "كل الأجهزة"),
           DEVICES.map((d) => el("option", { value: d, selected: d === DEVICE_FILTER }, d)))),
+      noQtyNote,
       el("div", { class: "search" }, el("input", { value: TEXT_FILTER, placeholder: "دوّر بالاسم أو المرادف أو الكود (SP-00001)", oninput: (e) => { TEXT_FILTER = e.target.value; draw(); } })),
       (listNode = el("div", {}, list.map((p) => partCard(p, ME, draw))))
     );
