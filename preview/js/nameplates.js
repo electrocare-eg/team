@@ -1,11 +1,11 @@
 /* أرشيف لوحات المواصفات (صور) — الصور بتتخزن في درايف، واللينك بيتخزن مع بيانات الموديل.
    قاعدة التخزين: Firestore ← settings/np_<Model_ID> (قواعد المشروع بتسمح بالكتابة على settings).
    ممنوع الكتابة فوق لوحة قديمة — كل لوحة سطر مستقل. القيم الفاضية بتظهر «غير موثقة». */
-import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=479";
-import { el, toast, arNum, openSheet, arError } from "./ui.js?v=479";
-import { logActivity } from "./store.js?v=479";
-import { ocrImage, shrink } from "./ocr.js?v=479";
-import { DEFAULT_ENDPOINT } from "./sync.js?v=479";
+import { db, doc, getDoc, setDoc, serverTimestamp } from "./fb.js?v=480";
+import { el, toast, arNum, openSheet, arError } from "./ui.js?v=480";
+import { logActivity } from "./store.js?v=480";
+import { ocrImage, shrink } from "./ocr.js?v=480";
+import { DEFAULT_ENDPOINT } from "./sync.js?v=480";
 
 const EMPTY = "غير موثقة";
 
