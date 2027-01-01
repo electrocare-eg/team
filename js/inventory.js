@@ -1,6 +1,6 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=427";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=427";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=427";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=428";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=428";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=428";
 
 let PARTS = [];
 let TAB = "part";

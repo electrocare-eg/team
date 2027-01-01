@@ -141,6 +141,10 @@
    "bytes": 307618
   },
   {
+   "path": "./seed/diag/kb_tiers.json",
+   "bytes": 307618
+  },
+  {
    "path": "./seed/diag/diag/ac.json",
    "bytes": 24196
   },
@@ -257,5 +261,5 @@
    "bytes": 307618
   }
  ],
- "total_bytes": 48559060
+ "total_bytes": 48866678
 }
