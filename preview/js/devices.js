@@ -77,7 +77,7 @@ export async function renderDevices() {
         arNum(total) + " كود وبروتوكول · " + arNum(devices.length) + " جهاز فيه بيانات"),
       ...devices.map((d) => card(d.device,
         arNum(d.codes) + " بند · " + arNum(d.brands.length) + " ماركة · " + arNum(d.brands.reduce((s, b) => s + b.models, 0)) + " موديل",
-        "#/devices/" + slug(d.device))),
+        "#/devices/" + d.id)),
       el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" },
         "الأجهزة اللي مالهاش بيانات مش بتظهر هنا بكود ملفّق — بتظهر جوه شاشة المخزن والتشخيص كـ«لسه مفيش بيانات»."));
   } catch (e) {
@@ -90,14 +90,14 @@ export async function renderDevice(devSlug) {
   const page = el("div", { class: "page" }, loadingState());
   try {
     const idx = await devicesIndex();
-    const d = (idx.devices || []).find((x) => slug(x.device) === devSlug);
+    const d = (idx.devices || []).find((x) => x.id === devSlug);
     if (!d) { page.replaceChildren(emptyState("لسه مفيش بيانات للجهاز ده")); return page; }
     page.replaceChildren(
       el("div", { style: "height:40px" }),
       el("h2", { class: "title" }, d.device),
       el("div", { class: "t-meta", style: "margin-bottom:10px;color:var(--mut)" }, arNum(d.codes) + " بند · " + arNum(d.brands.length) + " ماركة"),
       ...d.brands.map((b) => card(b.brand, arNum(b.codes) + " بند · " + arNum(b.models) + " موديل",
-        "#/devices/" + devSlug + "/" + (b.file || "").replace(/\.json$/, ""))));
+        "#/devices/" + d.id + "/" + (b.file || "").replace(/\.json$/, ""))));
   } catch (e) {
     page.replaceChildren(emptyState(describeReadError(e).text));
   }
