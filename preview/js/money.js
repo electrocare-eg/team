@@ -1,8 +1,8 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=496";
-import { dayGet, dayDrop } from "./cache.js?v=496";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill, arError } from "./ui.js?v=496";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=496";
-import { getSettings } from "./settings.js?v=496";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=497";
+import { dayGet, dayDrop } from "./cache.js?v=497";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill, arError } from "./ui.js?v=497";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=497";
+import { getSettings } from "./settings.js?v=497";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -172,6 +172,11 @@ function openNewInvoice(ME) {
         const woId = document.getElementById("i_wo").value;
         const wo = woId ? (await getDoc(doc(db, "work_orders", woId))).data() : null;
         dayDrop("invoices");
+        const _fee = Number(document.getElementById("i_fee").value) || 0;
+        const _rep = Number(document.getElementById("i_repair").value) || 0;
+        const _prt = Number(document.getElementById("i_parts").value) || 0;
+        const _dsc = Number(document.getElementById("i_disc").value) || 0;
+        const _tot = _fee + _rep + _prt - _dsc;
         const ref = await addDoc(collection(db, "invoices"), {
           invoiceCode: code, workOrderId: woId, woCode: wo?.woCode || "",
           customerName: document.getElementById("i_name").value.trim() || wo?.customerName || "",
@@ -179,7 +184,9 @@ function openNewInvoice(ME) {
           inspectionFee: Number(document.getElementById("i_fee").value) || 0,
           repairCost: Number(document.getElementById("i_repair").value) || 0,
           partsCost: Number(document.getElementById("i_parts").value) || 0,
-          discount: Number(document.getElementById("i_disc").value) || 0,
+          discount: _dsc,
+          /* الإجمالي والمتبقي محفوظين على الفاتورة — عشان الرئيسية تقرا المستحق بس مش كل الفواتير */
+          total: _tot, paidAmount: 0, due: _tot > 0 ? _tot : 0,
           status: "مفتوحة",
           createdAt: serverTimestamp(), createdBy: ME.uid, updatedAt: serverTimestamp()
         });
@@ -237,6 +244,14 @@ async function openPayment(ME, inv, remaining) {
           byId: ME.uid, byName: ME.name || ME.email || "",
           createdAt: serverTimestamp()
         });
+        /* تحديث المتبقي على الفاتورة نفسها (المصدر اللي الرئيسية بتقرا منه) */
+        try {
+          const { updateDoc } = await import("./fb.js?v=497");
+          const curTotal = Number(inv.total != null ? inv.total : (Number(inv.inspectionFee||0)+Number(inv.repairCost||0)+Number(inv.partsCost||0)-Number(inv.discount||0)));
+          const curPaid = Number(inv.paidAmount || 0) + amount;
+          const curDue = Math.max(0, curTotal - curPaid);
+          await updateDoc(doc(db, "invoices", inv.id), { total: curTotal, paidAmount: curPaid, due: curDue, updatedAt: serverTimestamp() });
+        } catch (e) { /* الدفعة اتسجلت — تحديث الفاتورة بيتعاد في المزامنة */ }
         await logActivity(ME, "تسجيل دفعة", inv.invoiceCode || inv.id, money(amount));
         close(); toast("الدفعة اتسجلت"); location.reload();
       } catch (err) { toast("مقدرتش أسجل: " + arError(err), true); e.target.disabled = false; }
