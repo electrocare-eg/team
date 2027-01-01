@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "electrocare-app-32457",
+    "prod": "electrocare-app-32457",
+    "test": "electrocare-test"
+  }
+}

@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex,nofollow"/>
 <link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="css/app.css?v=prev22"/>
+<link rel="stylesheet" href="css/app.css?v=prev23"/>
 </head>
 <body>
 <div id="boot" class="boot"><div class="spinner"></div><p>جاري التحميل…</p></div>
@@ -21,9 +21,17 @@
 <div id="toast" class="toast" hidden></div>
 <script>
 /* رسائل عربي مفهومة — ممنوع نص الخطأ الإنجليزي الخام على الشاشة */
-window.addEventListener("error", function () {
+window.addEventListener("error", function (ev) {
   var b = document.getElementById("boot");
-  if (b) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">حصلت مشكلة في تحميل التطبيق.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>'; }
+  if (!b) return;
+  b.hidden = false;
+  var envErr = ev && ev.error && ev.error.envMismatch;
+  if (envErr) {
+    /* حارس البيئة قفل التطبيق — رسالة مختلفة عن أي خطأ تاني */
+    b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">إعدادات البيئة مش مطابقة.<br>التطبيق مش هيشتغل على المشروع الغلط.<br>كلّم مدير النظام في إلكتروكير.</div>';
+    return;
+  }
+  b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">حصلت مشكلة في تحميل التطبيق.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>';
 });
 window.addEventListener("unhandledrejection", function () {
   var b = document.getElementById("boot");
@@ -31,6 +39,6 @@ window.addEventListener("unhandledrejection", function () {
 });
 </script>
 <div id="prevbadge" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#8a6200;color:#fff;font:12px/1.6 Alexandria,sans-serif;text-align:center;padding:2px 6px">نسخة معاينة للاختبار — مش التطبيق الأساسي</div>
-<script type="module" src="js/app.js?v=prev22"></script>
+<script type="module" src="js/app.js?v=prev23"></script>
 </body>
 </html>

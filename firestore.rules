@@ -1,0 +1,144 @@
+rules_version = '2';
+// قواعد إلكتروكير تيم — النسخة الجديدة. **ما اتنشرتش على أي مشروع.**
+// الهدف: أقل صلاحية ممكنة، ومنع التزوير، ومنع الاعتماد على غياب active.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- الدوال ----------
+    function signedIn() { return request.auth != null; }
+    function u() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    // التفعيل لازم يكون صريح: active == true. غياب الحقل = مرفوض.
+    function a() { return signedIn() && u().active == true; }
+    function r() { return a() ? u().role : ''; }
+    function A() { return r() == 'admin'; }
+    function O() { return A() || r() == 'ops'; }
+    function T() { return r() == 'tech'; }
+    function C() { return A() || r() == 'accountant'; }
+    function I() { return A() || r() == 'inventory'; }
+    function self() { return request.auth.uid; }
+
+    // ---------- المستخدمون ----------
+    match /users/{id} {
+      // كل واحد يقرا مستنده هو · الأدوار اللي بتدير الفريق تقرا الكل
+      allow read: if a() && (id == self() || r() in ['admin', 'ops', 'inventory']);
+      // الإنشاء والتعديل للمدير بس، والدور لازم يكون من الخمسة، والتفعيل لازم يكون قيمة صريحة
+      allow create, update: if A()
+        && request.resource.data.role in ['admin', 'ops', 'tech', 'accountant', 'inventory']
+        && request.resource.data.active is bool
+        && request.resource.data.uid == id;
+      allow delete: if false;   // مفيش حذف موظف — يتوقف بـ active:false
+    }
+
+    // ---------- العملاء والحجوزات ----------
+    match /customers/{id} {
+      allow read: if a();
+      allow write: if O();
+    }
+    match /bookings/{id} {
+      allow read: if a();
+      allow create: if O();
+      allow update: if O() || T();
+      allow delete: if A();
+    }
+
+    // ---------- أوامر الشغل ----------
+    match /work_orders/{id} {
+      allow read: if a() && (O() || C() || I() || (T() && resource.data.technicianId == self()));
+      allow create: if O();
+      // الفني يعدّل أمره هو بس، وممنوع يغيّر الفني المسؤول
+      allow update: if O() || (T()
+        && resource.data.technicianId == self()
+        && request.resource.data.technicianId == resource.data.technicianId);
+      allow delete: if A();
+    }
+
+    // ---------- المخزن ----------
+    match /parts/{id} {
+      allow read: if a();
+      allow write: if I();        // الفني ممنوع — الصرف بيمشي على دورة الطلب
+    }
+    match /inventory_movements/{id} {
+      allow read: if a();
+      allow create: if I() || T();
+      allow update, delete: if false;   // الحركة سجل، ما يتعدلش وما يتشالش
+    }
+    match /part_requests/{id} {
+      allow read: if a();
+      allow create: if T() && request.resource.data.requestedBy == self()
+        && request.resource.data.state == 'مطلوب'
+        && request.resource.data.qty is number && request.resource.data.qty > 0;
+      allow update: if I();       // الاعتماد والصرف لأمين المخزن
+      allow delete: if false;
+    }
+    // العهدة — جاهزة للامتداد
+    match /custody_holdings/{id} {
+      allow read: if a();
+      allow write: if I();
+    }
+    match /custody_movements/{id} {
+      allow read: if a();
+      allow create: if I();
+      allow update, delete: if false;
+    }
+
+    // ---------- الفلوس ----------
+    match /invoices/{id} {
+      allow read: if A() || O() || C();   // الفني والمخزن ما يقروش الفواتير
+      allow write: if C();
+    }
+    match /payments/{id} {
+      allow read: if A() || O() || C();
+      allow create: if C();
+      allow update, delete: if false;     // الدفعة ما تتعدلش ولا تتشالش
+    }
+    match /warranties/{id} {
+      allow read: if a();
+      allow write: if O() || C();
+    }
+
+    // ---------- السجلات ----------
+    match /activity_logs/{id} {
+      allow read: if A();
+      allow create: if a() && request.resource.data.userId == self();   // ممنوع تزوير الهوية
+      allow update, delete: if false;    // السجل ما يتعدلش وما يتشالش
+    }
+    match /notifications/{id} {
+      allow read: if a();
+      allow write: if A();               // التطبيق مش بيكتب فيها أصلًا
+    }
+    match /sync_logs/{id} {
+      allow read: if A();
+      allow write: if false;             // الكتابة ممنوعة — التطبيق بيتعامل مع الفشل
+    }
+    match /quizAttempts/{id} {
+      allow read: if A() || (a() && resource.data.userId == self());
+      allow create: if a() && request.resource.data.userId == self()
+        && request.resource.data.score is number
+        && request.resource.data.score >= 0 && request.resource.data.score <= 100;
+      allow update, delete: if false;
+    }
+
+    // ---------- إعدادات ومراجع ----------
+    match /settings/{id} {
+      allow read: if a();
+      allow write: if A();
+    }
+    match /models/{id} {
+      allow read: if a();
+      allow write: if O();
+    }
+
+    // ---------- العدّادات ----------
+    match /counters/{id} {
+      allow read: if a();                 // أرقام تشغيلية، مفيش بيانات حساسة
+      allow write: if O();                // الأدوار الإدارية زي ما كانت
+      // أمين المخزن: عدّاد الأصناف بس، وزيادة صحيحة، ومن غير أي حقل غريب
+      allow update: if I()
+        && id == 'part'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seq', 'updatedAt'])
+        && request.resource.data.seq is int
+        && request.resource.data.seq > resource.data.seq
+        && request.resource.data.seq <= resource.data.seq + 500;
+    }
+  }
+}

@@ -5,14 +5,20 @@ import { initializeFirestore, getFirestore, persistentLocalCache, persistentMult
   setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, limit, startAfter, startAt, endAt, getCountFromServer, serverTimestamp, onSnapshot, runTransaction, writeBatch }
   from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyB2JGEl1fuNhdnO0UGcFMnKt91dWFrOQ8o",
-  authDomain: "electrocare-app-32457.firebaseapp.com",
-  projectId: "electrocare-app-32457",
-  storageBucket: "electrocare-app-32457.firebasestorage.app",
-  messagingSenderId: "803761090590",
-  appId: "1:803761090590:web:0b298c519af90486b43e0f"
-};
+import { firebaseConfig as PROD_CONFIG } from "./fb.config.prod.js?v=prev23";
+import { firebaseConfig as TEST_CONFIG } from "./fb.config.test.js?v=prev23";
+
+import { decideEnv } from "./env.js?v=prev23";
+const IS_PREVIEW = (typeof location !== "undefined") && location.pathname.indexOf("/preview/") >= 0;
+const DECISION = decideEnv(IS_PREVIEW, PROD_CONFIG, TEST_CONFIG);
+if (!DECISION.ok) {
+  /* fail-closed: التطبيق ما بيشتغلش خالص بدل ما يكتب في المشروع الغلط */
+  const err = new Error("ENV_MISMATCH:" + DECISION.reason);
+  err.envMismatch = DECISION.reason;
+  throw err;
+}
+const firebaseConfig = DECISION.cfg;
+export const ENV_NAME = DECISION.env;
 
 /* لو الملف ده اتحمّل مرتين (خلط نسختين وقت النشر) لازم نستخدم نفس التهيئة بدل ما نعمل واحدة تانية */
 export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
