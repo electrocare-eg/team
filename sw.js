@@ -1,4 +1,4 @@
-const CACHE = "ec-team-v176";
+const CACHE = "ec-team-v177";
 const ASSETS = ["./", "./index.html", "./css/app.css", "./fonts/cairo-arabic.woff2", "./fonts/cairo-latin.woff2", "./js/app.js", "./js/ui.js", "./js/fb.js", "./js/store.js",
   "./js/inventory.js", "./js/crm.js", "./js/sync.js", "./js/admin.js", "./js/renumber.js", "./js/nameplates.js", "./js/dx.js", "./js/codes.js", "./js/trees.js", "./js/quality.js", "./js/training.js", "./js/compressors.js", "./js/refs.js", "./js/techguide.js", "./js/models.js", "./js/eref.js", "./js/plate.js", "./js/textfix.js", "./js/measure.js", "./js/chat.js", "./js/offline.js", "./seed/diag/kb_index.json", "./seed/diag/kb_extra.json", "./seed/diag/kb_causes.json", "./seed/diag/kb_codes.json", "./seed/diag/kb_measure.json", "./seed/diag/kb_curves.json", "./seed/diag/kb_sensors.json", "./seed/lib_manifest.json",
   "./seed/diag/diag/ac.json",
