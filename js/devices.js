@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=546";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=547";
 
 const BASE = "./seed/devices/";
-const VER = "?v=546";
+const VER = "?v=547";
 let INDEX = null;
 const files = {};
 
@@ -137,10 +137,14 @@ function buildCoverage(d) {
       if (!seenBrand.has(k)) { seenBrand.add(k); put("code:" + BRAND_CARD.id, BRAND_CARD.label).codes += 1; }
     }
   }
-  /* جداول الأعراض */
+  /* جداول الأعراض — لو اسم الجهاز مطابق بالحرف لاسم جهاز في الأكواد، بيروح على نفس الكارت */
   for (const dv of (d.sym && d.sym.devices) || []) {
     const n = (dv.symptoms || []).filter((s) => String(s.symptom_ar || "").trim()).length;
-    put("sym:" + dv.id, dv.label_ar || dv.id, { sym: n });
+    const label = dv.label_ar || dv.id;
+    const canon = vmap.get(label);
+    const key = (canon && !HIDDEN_CANON.has(canon)) ? "code:" + canon : "sym:" + dv.id;
+    const cur = put(key, (canon && labels.get(canon)) || label, { sym: n });
+    cur.symId = dv.id;
   }
   /* قاعدة البيانات الفنية */
   for (const t of (d.dev && d.dev.devices) || []) {
@@ -176,7 +180,7 @@ export async function renderDevices() {
           el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "أكواد الأعطال"),
             el("div", { class: "t-meta" }, arNum(r.codes) + " كود"))) : null,
         r.sym ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px",
-          onclick: () => { close(); location.hash = "#/sym/" + encodeURIComponent(r.key.slice(4)); } },
+          onclick: () => { close(); location.hash = "#/sym/" + encodeURIComponent(r.symId || r.key.slice(4)); } },
           el("div", { class: "m-tx" }, el("div", { class: "t-title" }, "جداول الأعراض"),
             el("div", { class: "t-meta" }, arNum(r.sym) + " عَرَض"))) : null,
         r.tech ? el("button", { class: "ds-card tap block mrow", style: "width:100%;text-align:right;margin-bottom:8px",

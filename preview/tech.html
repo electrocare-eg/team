@@ -88,6 +88,8 @@
   <div id="view"></div>
 </div>
 <script>
+const SRC_AR={document_title:"من عنوان الوثيقة",model_pattern:"من نمط كود الموديل",doc_vote:"ترجيح الوثائق",parts_catalog:"من كتالوج القطع",unresolved:"غير محدد"};
+const srcAr=s=>SRC_AR[String(s||"").toLowerCase()]||"غير محدد";
 const REL={official:"موثقة رسميًا",component_maker:"من مصنع المكوّن",partial:"جزئية",
            needs_verification:"تحتاج تحققًا",distributor_indicator:"مؤشر موزع — غير مؤكد",unavailable:"غير متاحة"};
 const RELCLS={official:"official",component_maker:"maker",partial:"partial",
@@ -148,6 +150,7 @@ async function renderList(){
   el("#view").innerHTML=`<div class="panel">
     <h2>${esc(d.brand_ar||d.brand)} — ${main.length} موديل${docl.length?` + ${docl.length} وثيقة على مستوى عائلة`:""}</h2>
     <div class="legend">${Object.keys(REL).map(k=>badge(k)).join("")}</div>
+    ${d.coverage&&d.coverage.official===0?`<div class="warn" style="margin-top:10px"><b>مفيش وثيقة صانع منشورة لهذه الماركة.</b> كل اللي تحتها من مصادر فنية ثانوية أو صفحات فنية، وكلها موسومة «تحتاج تحققًا» — مفيش قيمة واحدة متوسمة «رسمي» هنا.</div>`:""}
     ${d.coverage&&d.coverage.docs_incomplete_extraction?`<div class="warn" style="margin-top:10px">${d.coverage.docs_incomplete_extraction} وثيقة لهذه الماركة معروفة بأنها <b>ناقصة استخراج</b> (مقفولة بأداة تحقق قديمة). الموديلات المتأثرة معلّمة «موثق جزئيًا».</div>`:""}
     <div class="grid" style="margin-top:12px">
       ${main.slice(0,400).map(card).join("")||`<div class="empty">مفيش نتائج.</div>`}
@@ -159,8 +162,6 @@ async function renderList(){
   document.querySelectorAll(".mcard").forEach(c=>c.onclick=()=>{CURMODEL=c.dataset.c;location.hash=CURBRAND+"/"+CURMODEL;renderModel();});
 }
 
-const SRC_AR={document_title:"من عنوان الوثيقة",model_pattern:"من نمط كود الموديل",doc_vote:"ترجيح الوثائق",parts_catalog:"من كتالوج القطع",unresolved:"غير محدد"};
-const srcAr=s=>SRC_AR[String(s||"").toLowerCase()]||"غير محدد";
 async function renderModel(){
   const d=await loadBrand(CURBRAND);
   const m=d.models.find(x=>x.code===CURMODEL);
