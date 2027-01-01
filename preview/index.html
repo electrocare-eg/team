@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>إلكتروكير تيم</title>
+<meta name="theme-color" content="#080F1B"/>
+
+<link rel="icon" href="icon-192.png"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="preload" href="fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="css/app.css?v=prev1"/>
+</head>
+<body>
+<div id="boot" class="boot"><div class="spinner"></div><p>جاري التحميل…</p></div>
+<main id="root" hidden></main>
+<div id="toast" class="toast" hidden></div>
+<script>
+/* رسائل عربي مفهومة — ممنوع نص الخطأ الإنجليزي الخام على الشاشة */
+window.addEventListener("error", function () {
+  var b = document.getElementById("boot");
+  if (b) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">حصلت مشكلة في تحميل التطبيق.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>'; }
+});
+window.addEventListener("unhandledrejection", function () {
+  var b = document.getElementById("boot");
+  if (b && !document.querySelector("#root").children.length) { b.hidden = false; b.innerHTML = '<div style="color:#ffb4b4;padding:24px;font:15px Alexandria,sans-serif;line-height:1.7">مش قادر أحمّل بيانات الشغل.<br>حدّث الصفحة، ولو كرّرت كلّم مدير النظام في إلكتروكير.</div>'; }
+});
+</script>
+<div id="prevbadge" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#8a6200;color:#fff;font:12px/1.6 Alexandria,sans-serif;text-align:center;padding:2px 6px">نسخة معاينة للاختبار — مش التطبيق الأساسي</div>
+<script type="module" src="js/app.js?v=prev1"></script>
+</body>
+</html>
