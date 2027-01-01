@@ -1,32 +1,32 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev10";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=prev10";
-import { renderInventory, loadParts, inventorySummary, inventoryCounts } from "./inventory.js?v=prev10";
-import { dayAt } from "./cache.js?v=prev10";
-import { renderCustomers, renderCustomer } from "./crm.js?v=prev10";
-import { renderSyncSettings } from "./sync.js?v=prev10";
-import { renderAudit } from "./audit.js?v=prev10";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev10";
-import { renderSettings } from "./settings.js?v=prev10";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev10";
-import { renderTeam as renderTeamScreen } from "./team.js?v=prev10";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev10";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev10";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev10";
-import { renderRefrig, renderBoards } from "./eref.js?v=prev10";
-import { renderQuality } from "./quality.js?v=prev10";
-import { renderTraining } from "./training.js?v=prev10";
-import { renderCompressors } from "./compressors.js?v=prev10";
-import { renderRefs } from "./refs.js?v=prev10";
-import { renderTechGuide } from "./techguide.js?v=prev10";
-import { offlineRow } from "./offline.js?v=prev10";
-import { renderDiagTree } from "./tree.js?v=prev10";
-import { renderDiagFaults } from "./faults.js?v=prev10";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev10";
-import { renderAHT } from "./aht.js?v=prev10";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev10";
-import { importSheetBookings } from "./store.js?v=prev10";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev11";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=prev11";
+import { renderInventory, loadParts, inventorySummary, inventoryCounts } from "./inventory.js?v=prev11";
+import { dayAt } from "./cache.js?v=prev11";
+import { renderCustomers, renderCustomer } from "./crm.js?v=prev11";
+import { renderSyncSettings } from "./sync.js?v=prev11";
+import { renderAudit } from "./audit.js?v=prev11";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev11";
+import { renderSettings } from "./settings.js?v=prev11";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev11";
+import { renderTeam as renderTeamScreen } from "./team.js?v=prev11";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev11";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev11";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev11";
+import { renderRefrig, renderBoards } from "./eref.js?v=prev11";
+import { renderQuality } from "./quality.js?v=prev11";
+import { renderTraining } from "./training.js?v=prev11";
+import { renderCompressors } from "./compressors.js?v=prev11";
+import { renderRefs } from "./refs.js?v=prev11";
+import { renderTechGuide } from "./techguide.js?v=prev11";
+import { offlineRow } from "./offline.js?v=prev11";
+import { renderDiagTree } from "./tree.js?v=prev11";
+import { renderDiagFaults } from "./faults.js?v=prev11";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev11";
+import { renderAHT } from "./aht.js?v=prev11";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev11";
+import { importSheetBookings } from "./store.js?v=prev11";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev10";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev11";
 
 const root = $("#root");
 let ME = null;
@@ -53,8 +53,9 @@ onAuthStateChanged(auth, async (user) => {
   const d = snap.data();
   ME = { uid: user.uid, email: user.email, name: d.name || (user.email || "").split("@")[0], ...d };
   await loadBrands();
-  location.hash = location.hash && location.hash !== "#/" ? location.hash : "#/home";
-  render();
+  /* لو المسار هيتغير، hashchange هو اللي هيرندر — مش هنرندر مرتين */
+  const want = location.hash && location.hash !== "#/" ? location.hash : "#/home";
+  if (location.hash === want) render(); else location.hash = want;
 });
 
 /* ---------------- مشكلة في فتح الحساب ---------------- */
@@ -862,5 +863,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev10").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev11").catch(() => {}));
 }
