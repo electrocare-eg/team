@@ -416,7 +416,7 @@ for _r in _rows:
         _order.append(_key)
     _b = _buckets[_key]
     _ids = [i for i in (_r.get("component_ids") or []) if i in _byid]
-    _b["models"].append({"m": _r.get("model") or "", "n": len(_ids), "ids": _ids})
+    _b["models"].append({"m": _r.get("model") or "", "b": _r.get("brand") or "", "n": len(_ids), "ids": _ids})
     _b["ids"].extend(_ids)
     _seen_ids.update(_ids)
 _orphans = [c for c in _comps if (c.get("component_id") or "") not in _seen_ids]
@@ -433,7 +433,7 @@ if _orphans:
             if _m:
                 _orphans_by_model.setdefault(_m, []).append(_c.get("component_id"))
     for _m, _ids in _orphans_by_model.items():
-        _buckets[_key]["models"].append({"m": _m, "n": len(_ids), "ids": _ids})
+        _buckets[_key]["models"].append({"m": _m, "b": "", "n": len(_ids), "ids": _ids})
 
 VDIR = os.path.join(ROOT, "seed/diag/values")
 os.makedirs(VDIR, exist_ok=True)
@@ -469,6 +469,18 @@ for _key in _order:
             if _mm["m"] in _ch["models"] and _mm.get("f") is None:
                 _mm["f"] = _fkey
     _idx_devices.append({"key": _key, "label": _b["label"], "models": _b["models"]})
+json.dump({"v": 1, "devices": _idx_devices,
+           "type_labels": _lib.get("type_labels") or {},
+           "types_meta": _lib.get("types_meta") or [],
+           "counts": _lib.get("counts") or {},
+           "note": _lib.get("note") or "",
+           "scope_note": _lib.get("scope_note") or "",
+           "conflict_rule": _lib.get("conflict_rule") or "",
+           "models_without_component_data": _lib.get("models_without_component_data") or [],
+           "device_relabelled": _lib.get("device_relabelled") or [],
+           "curve_policy": _lib.get("curve_policy") or ""},
+          open(os.path.join(ROOT, "seed/diag/lib_index.json"), "w", encoding="utf-8"),
+          ensure_ascii=False, separators=(",", ":"))
 print("lib_index.json: %d جهاز · %d موديل · %d ملف قيم (أكبر %d KB)"
       % (len(_idx_devices), sum(len(d["models"]) for d in _idx_devices), len(_written),
          max([os.path.getsize(os.path.join(VDIR, f + ".json")) for f in _written] or [0]) // 1024))
