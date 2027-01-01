@@ -45,37 +45,50 @@ export function money(n) {
 }
 
 export function fmtDate(ts) {
-  if (!ts) return "—";
-  const d = ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : new Date(ts));
-  if (isNaN(d)) return "—";
+  const d = toDate(ts);
+  if (!d) return "—";
   const p = (x) => String(x).padStart(2, "0");
   return arNum(`${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`);
 }
+/* أي شكل وقت جاي من Firestore أو من الكاش (JSON) → Date صالحة أو null.
+   الكاش بيحوّل الـ Timestamp لكائن {seconds} فمبقاش عنده toDate — لازم نتغطى ده. */
+export function toDate(ts) {
+  if (!ts) return null;
+  if (typeof ts.toDate === "function") return ts.toDate();
+  if (ts instanceof Date) return isNaN(ts) ? null : ts;
+  if (typeof ts === "object") {
+    const sec = ts.seconds != null ? ts.seconds : ts._seconds;
+    if (sec != null) return new Date(Number(sec) * 1000);
+    const ms = ts.ms != null ? ts.ms : ts.milliseconds;
+    if (ms != null) return new Date(Number(ms));
+  }
+  const d = new Date(ts);
+  return isNaN(d) ? null : d;
+}
+
 /* الوقت بنظام 12 ساعة وبص/م — زي ما بلال طلب */
 export function fmtTime(ts) {
-  if (!ts) return "—";
-  const d = ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : new Date(ts));
-  if (isNaN(d)) return "—";
+  const d = toDate(ts);
+  if (!d) return "—";
   const p = (x) => String(x).padStart(2, "0");
   const h24 = d.getHours();
   const h = h24 % 12 === 0 ? 12 : h24 % 12;
   return arNum(`${p(h)}:${p(d.getMinutes())}`) + " " + (h24 < 12 ? "ص" : "م");
 }
 export function fmtDateTime(ts) {
-  if (!ts) return "—";
-  const d = ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : new Date(ts));
-  if (isNaN(d)) return "—";
+  const d = toDate(ts);
+  if (!d) return "—";
   return fmtDate(d) + " - " + fmtTime(d);
 }
 export function isToday(ts) {
-  if (!ts) return false;
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const d = toDate(ts);
+  if (!d) return false;
   const n = new Date();
   return d.getDate() === n.getDate() && d.getMonth() === n.getMonth() && d.getFullYear() === n.getFullYear();
 }
 export function daysAgo(ts) {
-  if (!ts) return 999;
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const d = toDate(ts);
+  if (!d) return 999;
   return Math.floor((Date.now() - d.getTime()) / 86400000);
 }
 
@@ -177,7 +190,7 @@ let BRAND_ALL = [];
 const brandKey = (s) => String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
 export async function loadBrands() {
   try {
-    const r = await fetch("./seed/brand_registry.json?v=510");
+    const r = await fetch("./seed/brand_registry.json?v=513");
     const reg = await r.json();
     const byDev = {};
     BRAND_ALL = [];

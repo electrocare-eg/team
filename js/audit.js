@@ -1,7 +1,7 @@
-import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=512";
-import { el, fmtDateTime, emptyState, loadingState } from "./ui.js?v=512";
-import { can } from "./store.js?v=512";
-import { dayGet } from "./cache.js?v=512";
+import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=513";
+import { el, fmtDateTime, toDate, emptyState, loadingState } from "./ui.js?v=513";
+import { can } from "./store.js?v=513";
+import { dayGet } from "./cache.js?v=513";
 
 /* معرّفات المستندات الداخلية ممنوع تظهر في الواجهة — بنستبدلها بكلمة مفهومة */
 const looksId = (t) => {
@@ -21,7 +21,13 @@ export async function renderAudit(ME) {
   }
   const rows = await dayGet("activity_logs", async () => {
     const res = await getDocs(query(collection(db, "activity_logs"), orderBy("createdAt", "desc"), limit(200))).catch(() => ({ docs: [] }));
-    return res.docs.map((d) => ({ id: d.id, ...d.data() }));
+    /* الوقت بيتحوّل لأرقام قبل ما يدخل الكاش — الكاش JSON وبيفقد شكل الـ Timestamp */
+    return res.docs.map((d) => {
+      const o = { id: d.id, ...d.data() };
+      const t = toDate(o.createdAt);
+      o.createdAt = t ? t.getTime() : null;
+      return o;
+    });
   });
   const PAGE = 20;
   let shown = PAGE;
