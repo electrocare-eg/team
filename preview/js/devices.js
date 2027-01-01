@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=542";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=543";
 
 const BASE = "../seed/devices/";
-const VER = "?v=542";
+const VER = "?v=543";
 let INDEX = null;
 const files = {};
 
@@ -107,12 +107,35 @@ function buildCoverage(d) {
   const fields = (d.kb && d.kb.fields) || [];
   const ci = {};
   fields.forEach((f, i) => { ci[f] = i; });
+  /* نفس تقسيم شاشة أكواد الأعطال: الكارت بيضم التسميات المدمجة معاه، فالرقم يطابق اللي في الشاشة */
+  const MERGE = {
+    washer_front: ["washer_front", "washer_both", "washer_inverter"],
+    washer_top: ["washer_top", "washer_both", "washer_inverter"],
+    display_fridge: ["display_fridge", "display_shared"],
+    display_freezer: ["display_freezer", "display_shared"],
+    ac: ["ac", "ac_inverter"],
+    fridge: ["fridge", "fridge_inverter"],
+  };
+  const allCards = [...labels.keys()].filter((k) => !HIDDEN_CANON.has(k));
+  const seenBrand = new Set();
+  const BRAND_CARD = { id: "thermostat_eliwell", label: "ثرموستات ديجيتال", brands: ["ELIWELL", "CAREL", "DANFOSS", "DIXELL"] };
   for (const r of codes) {
     const dev = String(r[ci.device] || "");
     const canon = vmap.get(dev) || dev;
-    if (!canon || HIDDEN_CANON.has(canon)) continue;
-    const cur = put("code:" + canon, labels.get(canon) || canon);
-    cur.codes += 1;
+    if (!canon) continue;
+    for (const card of allCards) {
+      if ((MERGE[card] || [card]).includes(canon)) {
+        const cur = put("code:" + card, labels.get(card) || card);
+        cur.codes += 1;
+      }
+    }
+    /* كارت الماركة (ثرموستات ديجيتال) بيتجمّع بالماركة كمان، ومبيتكررش بنفس الماركة+الكود+الموديل */
+    const brand = String(r[ci.brand] || "").trim().toUpperCase();
+    const isThermo = canon === "thermostat" || BRAND_CARD.brands.includes(brand);
+    if (isThermo) {
+      const k = brand + "|" + String(r[ci.code] || "").trim() + "|" + String(r[ci.model] || "").trim().toUpperCase();
+      if (!seenBrand.has(k)) { seenBrand.add(k); put("code:" + BRAND_CARD.id, BRAND_CARD.label).codes += 1; }
+    }
   }
   /* جداول الأعراض */
   for (const dv of (d.sym && d.sym.devices) || []) {
