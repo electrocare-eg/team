@@ -1,32 +1,32 @@
-import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev7";
-import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=prev7";
-import { renderInventory, loadParts, inventorySummary } from "./inventory.js?v=prev7";
-import { dayAt } from "./cache.js?v=prev7";
-import { renderCustomers, renderCustomer } from "./crm.js?v=prev7";
-import { renderSyncSettings } from "./sync.js?v=prev7";
-import { renderAudit } from "./audit.js?v=prev7";
-import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev7";
-import { renderSettings } from "./settings.js?v=prev7";
-import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev7";
-import { renderTeam as renderTeamScreen } from "./team.js?v=prev7";
-import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev7";
-import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev7";
-import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev7";
-import { renderRefrig, renderBoards } from "./eref.js?v=prev7";
-import { renderQuality } from "./quality.js?v=prev7";
-import { renderTraining } from "./training.js?v=prev7";
-import { renderCompressors } from "./compressors.js?v=prev7";
-import { renderRefs } from "./refs.js?v=prev7";
-import { renderTechGuide } from "./techguide.js?v=prev7";
-import { offlineRow } from "./offline.js?v=prev7";
-import { renderDiagTree } from "./tree.js?v=prev7";
-import { renderDiagFaults } from "./faults.js?v=prev7";
-import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev7";
-import { renderAHT } from "./aht.js?v=prev7";
-import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev7";
-import { importSheetBookings } from "./store.js?v=prev7";
+import { auth, db, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, doc, getDoc, updateDoc, collection, getDocs, query, orderBy, limit } from "./fb.js?v=prev8";
+import { $, el, toast, arNum, money, fmtDate, fmtDateTime, isToday, daysAgo, DEVICES, brandField, refreshBrandList, readBrand, loadBrands, WO_STATUS, statusPill, emptyState, loadingState, openSheet, waLink, phoneLink, appbar } from "./ui.js?v=prev8";
+import { renderInventory, loadParts, inventorySummary } from "./inventory.js?v=prev8";
+import { dayAt } from "./cache.js?v=prev8";
+import { renderCustomers, renderCustomer } from "./crm.js?v=prev8";
+import { renderSyncSettings } from "./sync.js?v=prev8";
+import { renderAudit } from "./audit.js?v=prev8";
+import { renderCatalog, renderImport, renderRenumber } from "./admin.js?v=prev8";
+import { renderSettings } from "./settings.js?v=prev8";
+import { renderInvoices, renderInvoice, listInvoices, listPayments } from "./money.js?v=prev8";
+import { renderTeam as renderTeamScreen } from "./team.js?v=prev8";
+import { renderCustody, renderTechCustody, listCustodyMovements, custodyBalances } from "./custody.js?v=prev8";
+import { renderDxLibrary, renderDxDevice, renderDxBrand, openDiagnosisForWorkOrder, APPLIANCE_MAP } from "./dx.js?v=prev8";
+import { renderModelRef, renderCoverage, renderSearch } from "./models.js?v=prev8";
+import { renderRefrig, renderBoards } from "./eref.js?v=prev8";
+import { renderQuality } from "./quality.js?v=prev8";
+import { renderTraining } from "./training.js?v=prev8";
+import { renderCompressors } from "./compressors.js?v=prev8";
+import { renderRefs } from "./refs.js?v=prev8";
+import { renderTechGuide } from "./techguide.js?v=prev8";
+import { offlineRow } from "./offline.js?v=prev8";
+import { renderDiagTree } from "./tree.js?v=prev8";
+import { renderDiagFaults } from "./faults.js?v=prev8";
+import { renderDiagnose, renderDiagSymptoms, renderDiagRun, renderDiagCode, renderDiagLights, renderDiagTestMode, renderDiagComponents, renderDiagTables, renderDiagTable, renderDiagSchools, renderDiagCooling, renderDiagChat, renderDiagChatPicker } from "./diagnose.js?v=prev8";
+import { renderAHT } from "./aht.js?v=prev8";
+import { renderPlateSearch, renderPlateReview, renderModelsByDevice } from "./plate.js?v=prev8";
+import { importSheetBookings } from "./store.js?v=prev8";
 import { ROLES, can, listBookings, createBooking, createWorkOrder, listWorkOrders, updateWorkOrder, updateBooking,
-  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev7";
+  listTechnicians, dashboardStats, logActivity, BOOKING_STATUS } from "./store.js?v=prev8";
 
 const root = $("#root");
 let ME = null;
@@ -271,10 +271,10 @@ async function renderHome() {
   const dueTotal = dueRows.reduce((a, inv) => a + (invTotalOf(inv) - (paidBy[inv.id] || 0)), 0);
 
   /* المخزون: من ملخّص محسوب مرة في اليوم — الرئيسية مش بتقرا الأصناف */
-  let lowStock = 0, outOfStock = 0, noThreshold = 0, noQty = 0, invAt = null;
+  let lowStock = 0, outOfStock = 0, depleted = 0, noThreshold = 0, noQty = 0, invAt = null;
   try {
     const sum = await inventorySummary();
-    outOfStock = sum.zero; lowStock = sum.below; noQty = sum.notCounted;
+    outOfStock = sum.zero; depleted = sum.depleted || 0; lowStock = sum.below; noQty = sum.notCounted;
     noThreshold = sum.notCounted; /* كل صنف غير مجرد = مفيش حد أدنى كمان */
     invAt = sum.at ? new Date(sum.at) : dayAt("invsum");
   } catch (e) { fails.push("المخزون"); }
@@ -311,11 +311,12 @@ async function renderHome() {
       : null,
     homeBig("حجوزات النهاردة", arNum(todayBookings.length), todayBookings.length ? "آخرها: " + (todayBookings[0].name || "—") : "مفيش حجز جديد النهاردة", "#/bookings", "اضغط تفتح الحجوزات"),
     homeBig("أوامر شغل مفتوحة", arNum(openWo.length), (lateWo.length ? "منها " + arNum(lateWo.length) + " متأخرة أكتر من 3 أيام" : "مفيش أوامر متأخرة") + (testWoCount ? " · +" + arNum(testWoCount) + " أمر اختبار مش محسوب" : ""), "#/wo", "اضغط تفتح أوامر الشغل"),
-    (lowStock || outOfStock || custodyItems || (dueRows.length && can(ME, "invoices.read")) || noThreshold || noQty)
+    (lowStock || outOfStock || depleted || custodyItems || (dueRows.length && can(ME, "invoices.read")) || noThreshold || noQty)
       ? el("div", {},
         el("div", { class: "t-section", style: "margin:6px 0 8px" }, "تنبيهات"),
         invAt ? el("div", { class: "t-meta", style: "margin:-4px 0 8px;color:var(--mut)" }, "ملخّص المخزون — آخر تحديث " + fmtDateTime(invAt)) : null,
-        outOfStock ? homeRow("مخزون نافد", arNum(outOfStock) + " صنف كميته صفر", "#/parts", "#8a2b2b") : null,
+        depleted ? homeRow("خلص من المخزن", arNum(depleted) + " صنف كان له رصيد وخلص بالصرف", "#/parts", "#8a2b2b") : null,
+        outOfStock ? homeRow("متسجل صفر", arNum(outOfStock) + " صنف متسجل صفر من غير رصيد سابق", "#/parts", "#8a6200") : null,
         lowStock ? homeRow("مخزون تحت الحد", arNum(lowStock) + " صنف وصل للحد الأدنى", "#/parts", "#8a6200") : null,
         noQty ? homeRow("مفيش كمية متسجلة", arNum(noQty) + " صنف من غير كمية في المخزن", "#/parts", "var(--mut)") : null,
         noThreshold ? homeRow("مفيش حد أدنى متسجل", arNum(noThreshold) + " صنف من غير حد أدنى — سجّله من شاشة الصنف", "#/parts", "var(--mut)") : null,
@@ -860,5 +861,5 @@ function openChangePassword() {
 
 /* PWA */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev7").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=prev8").catch(() => {}));
 }

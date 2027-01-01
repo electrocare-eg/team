@@ -1,6 +1,6 @@
 /* إعادة ترقيم الحجوزات — قرار بلال: الترقيم يبدأ من ٨٤٧ وعدد «عشوائي» مقصود (ثغرة إعلانية) */
-import { db, collection, doc, getDocs, query, orderBy, limit, updateDoc, setDoc, where, serverTimestamp } from "./fb.js?v=prev7";
-import { logActivity } from "./store.js?v=prev7";
+import { db, collection, doc, getDocs, query, orderBy, limit, updateDoc, setDoc, where, serverTimestamp } from "./fb.js?v=prev8";
+import { logActivity } from "./store.js?v=prev8";
 
 export const ORDER_SEQ_START = 847;
 

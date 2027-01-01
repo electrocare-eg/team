@@ -1,8 +1,8 @@
-import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=prev7";
-import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev7";
-import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev7";
-import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev7";
-import { doc as fdoc, getDoc as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev7";
+import { db, collection, getDocs, addDoc, updateDoc, doc, serverTimestamp, query, orderBy, limit, writeBatch } from "./fb.js?v=prev8";
+import { el, toast, arNum, money, openSheet, emptyState, loadingState, DEVICES } from "./ui.js?v=prev8";
+import { can, logActivity, editRecord, adjustStock } from "./store.js?v=prev8";
+import { sessionGet, sessionDrop, dayGet, dayAt } from "./cache.js?v=prev8";
+import { doc as fdoc, getDoc as fgetDoc, setDoc as fsetDoc } from "./fb.js?v=prev8";
 
 let PARTS = [];
 let TAB = "part";
@@ -26,9 +26,15 @@ export async function loadParts(force = false) {
 const SUM_REF = () => fdoc(db, "stats", "inventory");
 const today = () => new Date().toDateString();
 
-function summarize(parts) {
+function summarize(parts, moves) {
+  /* نافد = كان له رصيد موجب في الحركات ووصل صفر · صفر = متسجل صفر من غير أي رصيد سابق */
+  const hadStock = new Set();
+  for (const m of moves || []) {
+    if (Number(m.afterQty) > 0 && m.partId) hadStock.add(m.partId);
+    if (Number(m.beforeQty) > 0 && m.partId) hadStock.add(m.partId);
+  }
   const reorderOf = (p) => (p.reorder !== null && p.reorder !== undefined && p.reorder !== "") ? p.reorder : p.reorderPoint;
-  let notCounted = 0, zero = 0, below = 0, available = 0;
+  let notCounted = 0, zero = 0, depleted = 0, below = 0, available = 0;
   for (const p of parts) {
     const q = p.qty;
     const hasQ = !(q === null || q === undefined || q === "");
@@ -36,11 +42,11 @@ function summarize(parts) {
     const n = Number(q);
     const r = reorderOf(p);
     const hasR = !(r === null || r === undefined || r === "");
-    if (n === 0) { zero++; continue; }
+    if (n === 0) { if (hadStock.has(p.id)) depleted++; else zero++; continue; }
     if (hasR && n <= Number(r)) { below++; continue; }
     available++;
   }
-  return { total: parts.length, notCounted, zero, below, available };
+  return { total: parts.length, notCounted, zero, depleted, below, available };
 }
 
 export async function inventorySummary(force = false) {
@@ -52,13 +58,14 @@ export async function inventorySummary(force = false) {
       if (snap.exists()) {
         const d = snap.data() || {};
         if (d.day === today() && typeof d.total === "number") {
-          return { total: d.total, notCounted: d.notCounted || 0, zero: d.zero || 0, below: d.below || 0, available: d.available || 0, at: d.at || null };
+          return { total: d.total, notCounted: d.notCounted || 0, zero: d.zero || 0, depleted: d.depleted || 0, below: d.below || 0, available: d.available || 0, at: d.at || null };
         }
       }
     } catch (e) { /* مفيش صلاحية قراءة — بنحسب محليًا */ }
     /* 2) نحسب من الأصناف ونكتب المستند */
     const parts = (await loadParts()).filter((p) => (p.kind || "part") === "part");
-    const sum = summarize(parts);
+    const moves = await loadMovements();
+    const sum = summarize(parts, moves);
     const at = Date.now();
     try {
       await fsetDoc(SUM_REF(), { ...sum, day: today(), at }, { merge: true });
@@ -73,9 +80,16 @@ export async function recountInventory() {
   try { localStorage.removeItem("ec-day:invsum"); } catch (e) {}
   try {
     const parts = (await loadParts()).filter((p) => (p.kind || "part") === "part");
-    const sum = summarize(parts);
+    const moves = await loadMovements();
+    const sum = summarize(parts, moves);
     await fsetDoc(SUM_REF(), { ...sum, day: today(), at: Date.now() }, { merge: true });
   } catch (e) { /* الكتابة ممنوعة — الملخص هيتحسب تاني أول قراءة */ }
+}
+
+/* الحركات بتتقرا مرة واحدة وقت إعادة الحساب بس — عشان نفرّق «نافد» من «صفر» */
+async function loadMovements() {
+  const res = await getDocs(query(collection(db, "inventory_movements"), limit(5000))).catch(() => ({ docs: [] }));
+  return res.docs.map((d) => d.data() || {});
 }
 
 async function loadPartsRaw() {
