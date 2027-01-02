@@ -7,7 +7,7 @@ const CACHE = new Map();
 
 async function part(name) {
   if (CACHE.has(name)) return CACHE.get(name);
-  const p = fetch(BASE + name + ".json?v=586")
+  const p = fetch(BASE + name + ".json?v=587")
     .then((r) => {
       if (!r.ok) { const e = new Error("data-missing"); e.code = "data-missing"; throw e; }
       return r.json();
@@ -17,6 +17,7 @@ async function part(name) {
   return p;
 }
 
+export function loadPart(name) { return part(name); }
 export function loadCore() { return part("core"); }
 export function loadBrandsPart() { return part("brands"); }
 export function loadCoveragePart() { return part("coverage"); }

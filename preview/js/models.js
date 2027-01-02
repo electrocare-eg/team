@@ -2,14 +2,14 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=586";
-import { loadCore, loadPart, loadDevicePart } from "./dxdata.js?v=586";
-import { openPost } from "./techguide.js?v=586";
-import { currentIdentity } from "./store.js?v=586";
-import { splitTitle } from "./textfix.js?v=586";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=586";
-import { logActivity } from "./store.js?v=586";
-import { nameplateBlock } from "./nameplates.js?v=586";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=587";
+import { loadCore, loadPart, loadDevicePart } from "./dxdata.js?v=587";
+import { openPost } from "./techguide.js?v=587";
+import { currentIdentity } from "./store.js?v=587";
+import { splitTitle } from "./textfix.js?v=587";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=587";
+import { logActivity } from "./store.js?v=587";
+import { nameplateBlock } from "./nameplates.js?v=587";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -43,7 +43,7 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("../seed/models.json?v=586");
+  const r = await fetch("../seed/models.json?v=587");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   SCHEMA = await r.json();
   return SCHEMA;
@@ -317,8 +317,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("../seed/testmode.json?v=586").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("../seed/archive_full.json?v=586").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/testmode.json?v=587").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/archive_full.json?v=587").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
@@ -332,7 +332,7 @@ export async function renderSearch() {
   const page = el("div", { class: "page" }, skeletonList(5));
   let d = {};
   let posts = [];
-  try { d = await fetch("../seed/diagnosis.json?v=586").then((r) => (r.ok ? r.json() : {})).catch(() => ({})); } catch (e) { d = {}; }
+  try { d = await fetch("../seed/diagnosis.json?v=587").then((r) => (r.ok ? r.json() : {})).catch(() => ({})); } catch (e) { d = {}; }
   try { await loadModels(); } catch (e) {}
   try { posts = await loadLib(); } catch (e) { posts = []; }
 
