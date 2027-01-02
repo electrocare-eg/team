@@ -153,6 +153,13 @@ async function renderList(){
   el("#view").innerHTML=`<div class="panel">
     <h2>${esc(d.brand_ar||d.brand)} — ${main.length} موديل${docl.length?` + ${docl.length} وثيقة على مستوى عائلة`:""}</h2>
     <div class="legend">${Object.keys(REL).map(k=>badge(k)).join("")}</div>
+    ${(d.brand_measurements&&d.brand_measurements.length)?`<h3 style="margin-top:12px">مقايسات سريعة على مستوى الماركة (مش موديل)</h3>
+      <div class="sps">${d.brand_measurements.map(x=>`<div class="sp" style="padding:7px 10px">
+        <div class="sp-top"><span style="font-size:13px;font-weight:600">${esc(x.component)}</span>
+          <span class="val" style="font-size:14px">${esc(x.value)} ${esc(x.unit||"")}</span>
+          <span class="volt">${esc(x.condition||"")}</span>${badge(x.reliability)}</div>
+        <div class="sp-foot">${esc(x.note||"")} · <a class="src" href="${esc(x.source_url)}" target="_blank" rel="noopener">المصدر</a></div>
+      </div>`).join("")}</div>`:""}
     ${d.coverage&&d.coverage.official===0?`<div class="warn" style="margin-top:10px"><b>مفيش وثيقة صانع منشورة لهذه الماركة.</b> كل اللي تحتها من مصادر فنية ثانوية أو صفحات فنية، وكلها موسومة «تحتاج تحققًا» — مفيش قيمة واحدة متوسمة «رسمي» هنا.</div>`:""}
     ${d.coverage&&d.coverage.docs_incomplete_extraction?`<div class="warn" style="margin-top:10px">${d.coverage.docs_incomplete_extraction} وثيقة لهذه الماركة معروفة بأنها <b>ناقصة استخراج</b> (مقفولة بأداة تحقق قديمة). الموديلات المتأثرة معلّمة «موثق جزئيًا».</div>`:""}
     <div class="grid" style="margin-top:12px">
