@@ -2,11 +2,11 @@
    أكوادها على كل جهاز · الأجهزة اللي ليها جداول أعراض · موديلاتها في القاعدة الفنية.
    كل رقم هنا محسوب من الملفات نفسها (فهرس الأكواد · جداول الأعراض · قاعدة البيانات الفنية).
    اللي مش موجود بيقول «مفيش» — مفيش رقم ولا ماركة متألّفة. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=558";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=559";
 
 let DATA = null;
 
-const HIDDEN = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat"]);
+const HIDDEN = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat", "شبكة Televis - أكواد الشبكة", "شبكة Televis - أكواد عامة"]);
 const SYM_FAMILY = {
   "ثلاجة/ديب فريزر/فريزر رأسي/ميني بار": "fridge_freezer",
   "محضر طعام/خلاط يدوي": "chopper",
@@ -22,7 +22,7 @@ const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 
 async function load() {
   if (DATA) return DATA;
-  const grab = (u) => fetch(u + "?v=558", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const grab = (u) => fetch(u + "?v=559", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [kb, map, sym, tech] = await Promise.all([
     grab("./seed/diag/kb_index.json"),
     grab("./seed/diag/device_name_map.json"),

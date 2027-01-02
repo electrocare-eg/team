@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=558";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=559";
 
 const BASE = "./seed/devices/";
-const VER = "?v=558";
+const VER = "?v=559";
 let INDEX = null;
 const files = {};
 
@@ -70,7 +70,7 @@ const itemBlock = (it) => {
 /* ===== تغطية الأجهزة: كل جهاز في التطبيق وإيه اللي متوفّر له =====
    تلات مصادر: أكواد الأعطال (kb_index) · جداول الأعراض (symptoms_guide) · قاعدة البيانات الفنية (seed/devices).
    اللي لسه مفيش له حاجة بيظهر «لسه مفيش» — مفيش بيانات ملفّقة ومفيش جهاز مخفي. */
-const HIDDEN_CANON = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat"]);
+const HIDDEN_CANON = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat", "شبكة Televis - أكواد الشبكة", "شبكة Televis - أكواد عامة"]);
 /* مجموعات قاعدة البيانات الفنية ← كارت الجهاز اللي بتخصه */
 const TECH_CANON = { d1: "oven", d2: "fridge", d4: "dw", d5: "washer", d6: "dryer", d7: "microwave" };
 const TECH_OWN = { d3: { key: "tech:d3", label: "جهاز غير محدد" } };
