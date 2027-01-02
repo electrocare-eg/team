@@ -158,7 +158,9 @@ async function renderList(){
         <div class="sp-top"><span style="font-size:13px;font-weight:600">${esc(x.component)}</span>
           <span class="val" style="font-size:14px">${esc(x.value)} ${esc(x.unit||"")}</span>
           <span class="volt">${esc(x.condition||"")}</span>${badge(x.reliability)}</div>
-        <div class="sp-foot">${esc(x.note||"")} · <a class="src" href="${esc(x.source_url)}" target="_blank" rel="noopener">المصدر</a></div>
+        ${x.method?`<div class="sp-foot">طريقة القياس: ${esc(x.method)}</div>`:""}
+        <div class="sp-foot">${esc(x.device||"")}${x.model&&x.model!=="—"?" · "+esc(x.model):""}${x.source_name?" · "+esc(x.source_name):""}${x.note?" · "+esc(x.note):""}
+        ${x.source_url?` · <a class="src" href="${esc(x.source_url)}" target="_blank" rel="noopener">المصدر</a>`:""}</div>
       </div>`).join("")}</div>`:""}
     ${d.coverage&&d.coverage.official===0?`<div class="warn" style="margin-top:10px"><b>مفيش وثيقة صانع منشورة لهذه الماركة.</b> كل اللي تحتها من مصادر فنية ثانوية أو صفحات فنية، وكلها موسومة «تحتاج تحققًا» — مفيش قيمة واحدة متوسمة «رسمي» هنا.</div>`:""}
     ${d.coverage&&d.coverage.docs_incomplete_extraction?`<div class="warn" style="margin-top:10px">${d.coverage.docs_incomplete_extraction} وثيقة لهذه الماركة معروفة بأنها <b>ناقصة استخراج</b> (مقفولة بأداة تحقق قديمة). الموديلات المتأثرة معلّمة «موثق جزئيًا».</div>`:""}
