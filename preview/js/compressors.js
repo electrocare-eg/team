@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=574";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=575";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("../seed/compressors.json?v=574");
+  const r = await fetch("../seed/compressors.json?v=575");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   DATA = await r.json();
   return DATA;

@@ -1,13 +1,13 @@
 /* نواقص البيانات — قايمة حيّة بكل حاجة لسه ناقصة في التطبيق، من غير أي رقم متألّف.
    المصادر: فهرس الأكواد · جداول الأعراض · قاعدة البيانات الفنية · سجل الماركات.
    الشاشة بتقول «ناقص إيه» بالظبط، عشان كل خانة تتقفل بمصدرها. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=574";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=575";
 
 let DATA = null;
 
 async function load() {
   if (DATA) return DATA;
-  const grab = (u) => fetch(u + "?v=574", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const grab = (u) => fetch(u + "?v=575", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [kb, map, sym, tech, devIdx] = await Promise.all([
     grab("./seed/diag/kb_index.json"),
     grab("./seed/diag/device_name_map.json"),

@@ -2,7 +2,7 @@
    أكوادها على كل جهاز · الأجهزة اللي ليها جداول أعراض · موديلاتها في القاعدة الفنية.
    كل رقم هنا محسوب من الملفات نفسها (فهرس الأكواد · جداول الأعراض · قاعدة البيانات الفنية).
    اللي مش موجود بيقول «مفيش» — مفيش رقم ولا ماركة متألّفة. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=573";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=575";
 
 let DATA = null;
 
@@ -22,7 +22,7 @@ const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 
 async function load() {
   if (DATA) return DATA;
-  const grab = (u) => fetch(u + "?v=573", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const grab = (u) => fetch(u + "?v=575", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [kb, map, sym, tech] = await Promise.all([
     grab("./seed/diag/kb_index.json"),
     grab("./seed/diag/device_name_map.json"),
