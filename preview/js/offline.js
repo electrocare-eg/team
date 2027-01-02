@@ -1,5 +1,5 @@
 /* المكتبة أوفلاين: حالة واحدة في أي لحظة (مش متنزّلة / بتنزّل / جاهزة) + تنزيل صريح بالحجم. */
-import { el, arNum, toast, openSheet } from "./ui.js?v=554";
+import { el, arNum, toast, openSheet } from "./ui.js?v=555";
 
 const CACHE = "ec-lib-v2";
 /* مسار مجلد البيانات — في النسخة الأساسية ./seed/ وفي المعاينة ../seed/ (الملف بيتعدل وقت النشر) */
