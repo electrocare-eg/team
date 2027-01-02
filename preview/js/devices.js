@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=553";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=554";
 
 const BASE = "../seed/devices/";
-const VER = "?v=553";
+const VER = "?v=554";
 let INDEX = null;
 const files = {};
 
@@ -142,6 +142,12 @@ function buildCoverage(d) {
   const SYM_FAMILY = {
     "ثلاجة/ديب فريزر/فريزر رأسي/ميني بار": "fridge_freezer",
     "محضر طعام/خلاط يدوي": "chopper",
+    "تلاجة": "fridge",
+    "ثلاجة بفريزر رأسي": "fridge_vertical_freezer",
+    "فريزر": "freezer",
+    "غسالة بمجفف": "washer_dryer",
+    "تلاجات العرض": "display_fridge",
+    "فرزرات العرض": "display_freezer",
   };
   for (const dv of (d.sym && d.sym.devices) || []) {
     const n = (dv.symptoms || []).filter((s) => String(s.symptom_ar || "").trim()).length;

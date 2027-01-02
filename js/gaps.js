@@ -1,13 +1,13 @@
 /* نواقص البيانات — قايمة حيّة بكل حاجة لسه ناقصة في التطبيق، من غير أي رقم متألّف.
    المصادر: فهرس الأكواد · جداول الأعراض · قاعدة البيانات الفنية · سجل الماركات.
    الشاشة بتقول «ناقص إيه» بالظبط، عشان كل خانة تتقفل بمصدرها. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=552";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=554";
 
 let DATA = null;
 
 async function load() {
   if (DATA) return DATA;
-  const grab = (u) => fetch(u + "?v=552", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const grab = (u) => fetch(u + "?v=554", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [kb, map, sym, tech, devIdx] = await Promise.all([
     grab("./seed/diag/kb_index.json"),
     grab("./seed/diag/device_name_map.json"),
@@ -20,7 +20,7 @@ async function load() {
 }
 
 const HIDDEN = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat"]);
-const SYM_FAMILY = { "ثلاجة/ديب فريزر/فريزر رأسي/ميني بار": "fridge_freezer", "محضر طعام/خلاط يدوي": "chopper" };
+const SYM_FAMILY = { "ثلاجة/ديب فريزر/فريزر رأسي/ميني بار": "fridge_freezer", "محضر طعام/خلاط يدوي": "chopper", "تلاجة": "fridge", "ثلاجة بفريزر رأسي": "fridge_vertical_freezer", "فريزر": "freezer", "غسالة بمجفف": "washer_dryer", "تلاجات العرض": "display_fridge", "فرزرات العرض": "display_freezer" };
 
 function section(title, sub, rows, emptyText) {
   return el("div", { style: "margin-bottom:14px" },
