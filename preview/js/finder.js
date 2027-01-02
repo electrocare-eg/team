@@ -1,9 +1,9 @@
 /* بحث واحد في كل حاجة — كود عطل · موديل · ماركة · جهاز · عَرَض.
    بيقرا من: فهرس الأكواد · جداول الأعراض · خريطة أسماء الأجهزة · فهرس الموديلات.
    كل نتيجة بتودّي على شاشتها، ومفيش أي نتيجة متألّفة: اللي مش في الملفات مش بيظهر. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=581";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=582";
 
-const VER = "?v=581";
+const VER = "?v=582";
 const HIDDEN = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat",
   "شبكة Televis - أكواد الشبكة", "شبكة Televis - أكواد عامة"]);
 const SYM_FAMILY = {
