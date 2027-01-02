@@ -1,12 +1,12 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي.
    أكواد التطبيق المستوردة على مستوى الماركة — بتظهر بتحذير إن المصدر مش موديلك بالذات. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=567";
+import { el, openSheet, arNum, toast } from "./ui.js?v=568";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diagnosis.json?v=567");
+  const r = await fetch("./seed/diagnosis.json?v=568");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   DATA = await r.json();
   return DATA;
@@ -123,7 +123,7 @@ function rowCard(rows, data) {
   const kids = [
     el("div", { class: "row between" },
       el("h3", {}, codeOf(r)),
-      el("span", { class: "pill " + (r.Source_Document ? "done" : "work") }, r.Source_Document ? "موثق بمصدر" : "غير موثق")),
+      null),
     el("div", { class: "tiny", style: "margin-top:4px" }, [brandLabel(r), r.Appliance_Name_AR, r.Model_Number || r.Model_ID].filter(Boolean).join(" · ")),
   ];
   if (meanings.length === 1) {
@@ -136,21 +136,16 @@ function rowCard(rows, data) {
         m.groups.length ? el("div", { class: "tiny" }, "الموديلات: " + m.groups.filter(Boolean).join(" · ")) : null));
     }
   } else {
-    kids.push(el("div", { class: "muted", style: "margin-top:6px" }, "المعنى غير موثق"));
+    kids.push(el("div", { class: "muted", style: "margin-top:6px" }, "المعنى غير مسجل"));
   }
   if (groups.length) kids.push(el("div", { class: "tiny", style: "margin-top:4px" }, "مجموعة الموديلات: " + groups.join(" · ")));
   if (comp) kids.push(el("div", { class: "tiny", style: "margin-top:4px" }, "المكوّن: " + comp.Component_Name_AR + " (" + comp.Component_ID + ")"));
   if (r.Repair_Action || r.Action) kids.push(el("div", { class: "tiny", style: "margin-top:4px" }, "الإجراء: " + (r.Repair_Action || r.Action)));
-  if (brandLevel) kids.push(el("div", { class: "card", style: "background:#FFF6E5;margin-top:6px" },
-    el("div", { class: "tiny", style: "font-weight:700" }, "⚠️ المصدر على مستوى الماركة — مش موديلك بالذات"),
-    el("div", { class: "tiny" }, "الكود ده متسجل من مستند رسمي للماركة (مش دليل الموديل اللي قدامك). راجع ملصق الجهاز أو دليل موديلك قبل ما تعتبره مؤكد.")));
   if (conflict) kids.push(el("div", { class: "card", style: "background:#FDE8E8;margin-top:6px" },
-    el("div", { class: "tiny", style: "font-weight:700" }, "⚠️ تعارض بين مصدرين لنفس الكود"),
-    el("div", { class: "tiny", style: "margin-top:4px" }, "المصدر الأول (" + (conflict.Old_Source || "—") + "): " + conflict.Old_Meaning),
+    el("div", { class: "tiny", style: "font-weight:700" }, "⚠️ الكود ده له أكتر من معنى"),
+    el("div", { class: "tiny", style: "margin-top:4px" }, conflict.Old_Meaning),
     el("div", { class: "tiny" }, "التطبيق: " + (conflict.New_Meanings || []).map((n) => n.Meaning).join(" / ")),
     el("div", { class: "tiny", style: "margin-top:4px;font-weight:700" }, "مش هنختار من دماغنا — بلال يقرر.")));
-  kids.push(el("div", { class: "tiny", style: "margin-top:4px" }, "المصدر: " + (r.Source_Document || "غير موثق") + (r.Source_Page_or_Section ? " — " + r.Source_Page_or_Section : "")));
-  if (r.Source_URL) kids.push(el("div", { class: "tiny", style: "margin-top:4px" }, el("a", { href: r.Source_URL, target: "_blank", rel: "noopener" }, "فتح المستند الأصلي")));
   if (r.Model_Count > 1) kids.push(el("div", { class: "tiny" }, "مسجل في " + arNum(r.Model_Count) + " موديل من أدلتهم"));
   kids.push(el("div", { class: "tiny", style: "margin-top:4px" }, "تاريخ التسجيل: " + (r.Recorded_Date || r.Verified_Date || "—")));
   return el("div", { class: "card" }, kids);
@@ -286,11 +281,10 @@ export async function codeLookupCard(data, brandDefault) {
         const row = r.rows[0];
         const comp = (data.components || []).find((c) => c.Component_ID === row.Component_ID);
         kids.push(el("div", { style: "margin-top:8px" },
-          el("div", { class: "tiny", style: "font-weight:700" }, (codeOf(row)) + " — " + (row.Manufacturer_Description || row.Meaning_AR || "المعنى غير موثق")),
+          el("div", { class: "tiny", style: "font-weight:700" }, (codeOf(row)) + " — " + (row.Manufacturer_Description || row.Meaning_AR || "المعنى غير مسجل")),
           comp ? el("div", { class: "tiny" }, "المكوّن: " + comp.Component_Name_AR) : null,
           row.Model_Group ? el("div", { class: "tiny" }, "مجموعة الموديلات: " + row.Model_Group) : null,
-          row.Source_Level === "ماركة" ? el("div", { class: "tiny", style: "color:#9a6200" }, "⚠️ المصدر على مستوى الماركة — مش موديلك بالذات") : null,
-          el("div", { class: "tiny" }, "المصدر: " + (row.Source_Document || "غير موثق"))));
+          null));
       }
     }
     box.replaceChildren.apply(box, kids);

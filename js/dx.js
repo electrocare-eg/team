@@ -1,19 +1,19 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=567";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=567";
-import { logActivity, currentIdentity } from "./store.js?v=567";
-import { modelsTab } from "./models.js?v=567";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=567";
-import { openRefFlow } from "./refdx.js?v=567";
-import { openScanSheet } from "./ocr.js?v=567";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=567";
-import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=567";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=568";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=568";
+import { logActivity, currentIdentity } from "./store.js?v=568";
+import { modelsTab } from "./models.js?v=568";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=568";
+import { openRefFlow } from "./refdx.js?v=568";
+import { openScanSheet } from "./ocr.js?v=568";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=568";
+import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=568";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("./seed/diagnosis.json?v=567");
+  const r = await fetch("./seed/diagnosis.json?v=568");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   DX = await r.json();
   return DX;
@@ -103,8 +103,7 @@ export async function renderDxLibrary(ME) {
         el("button", { class: "chip", onclick: () => location.hash = "#/refrig" }, "مرجع التبريد"),
         el("button", { class: "chip", onclick: () => location.hash = "#/boards" }, "لوحات التحكم")),
       el("div", { class: "search" }, el("input", { placeholder: mode === "dev" ? "دوّر على جهاز" : "دوّر على ماركة", value: q, oninput: (e) => { q = e.target.value.trim(); draw(); } })),
-      mode === "dev" ? listNode : brandCards(),
-      el("div", { class: "tiny", style: "margin-top:12px" }, "الموديلات وأكواد الأعطال وقيم القياس المرجعية غير موثقة في المصدر — بتظهر «غير موثقة» ومفيش أي قيمة مخترعة.")
+      mode === "dev" ? listNode : brandCards()
     );
   };
   draw();
@@ -174,7 +173,7 @@ export async function renderDxDevice(ME, device) {
             el("div", { class: "tiny" }, m.Measurement_ID + " · " + m.Meter_Mode_EN)),
           el("span", { class: "pill" }, m.Unit || "—")),
         el("div", { class: "muted", style: "margin-top:6px" }, m.Purpose),
-        el("div", { class: "tiny", style: "margin-top:6px" }, "القراءة المرجعية: " + (m.Reference_Reading || "غير موثقة")),
+        el("div", { class: "tiny", style: "margin-top:6px" }, "القراءة المرجعية: " + (m.Reference_Reading || "غير مسجلة")),
         el("div", { class: "tiny" }, "السلامة: " + (m.Safety || "—")),
         m.Verification_Status ? el("span", { class: "pill work" }, m.Verification_Status) : null)));
     } else if (tab === "flow") {
@@ -218,7 +217,7 @@ function openComponent(c) {
           el("div", { class: "tiny" }, "أعراض التلف"),
           el("div", { class: "row", style: "gap:8px;align-items:center;flex-wrap:wrap" },
             el("span", { class: "pill work" }, "بصمة العطل لسه مش موثقة"),
-            el("span", { class: "muted" }, "غير موثقة")))
+            el("span", { class: "muted" }, "غير مسجلة")))
       : null,
     (c.Symptoms_Source
       ? el("div", { style: "margin-bottom:8px" },
@@ -230,7 +229,7 @@ function openComponent(c) {
       : null),
     row("الأعطال المحتملة", c.Potential_Causes),
     row("تحذير السلامة", c.Diagnostic_Caution), row("ملاحظة المطابقة", c.Matching_Note),
-    row("حالة الموديل", c.Model_Specific_Status || "غير موثقة"),
+    row("حالة الموديل", c.Model_Specific_Status || "غير مسجلة"),
     el("div", { class: "tiny", style: "margin-top:10px" }, "القطعة في المخزن بكود " + (c.SparePart_Ref || "—"))
   ));
 }
@@ -355,7 +354,7 @@ function classifyReading(method, value, band, adv, advBand) {
   if (band) {
     const abnormal = v < band.min || v > band.max;
     return abnormal
-      ? { verdict: "confirmed", why: "قراءة خارج النطاق الموثق " + band.min + "–" + band.max + " " + band.unit + " (المصدر: " + band.source + (band.page ? " · صفحة " + band.page : "") + ")" }
+      ? { verdict: "confirmed", why: "قراءة خارج النطاق الموثق " + band.min + "–" + band.max + " " + band.unit + " }
       : { verdict: "excluded", why: "قراءة داخل النطاق الموثق " + band.min + "–" + band.max + " " + band.unit + " — المكوّن مستبعد" };
   }
   if (adv && advBand) {
@@ -521,7 +520,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:4px" }, "وضع القياس: " + adv.mode),
             el("div", { class: "tiny" }, "القراءة السليمة: " + adv.healthy),
             el("div", { class: "tiny" }, "لو خارج المدى: " + adv.diagnosis),
-            el("div", { class: "tiny", style: "margin-top:4px" }, "المصدر: " + adv.source + " (استرشادي — مش موثق لموديل)")) : null,
+            null) : null,
           adv ? null : el("div", { class: "card", style: "background:#F4F7FA" },
             el("div", { class: "tiny", style: "font-weight:700" }, "مرجع استرشادي"),
             el("div", { class: "tiny", style: "margin-top:4px" }, "مفيش مرجع استرشادي للمكوّن ده في مرجع الجهاز — اعتمد على نص طريقة القياس والاختبار التأكيدي.")),
@@ -560,7 +559,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=567");
+              const { updateWorkOrder } = await import("./store.js?v=568");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);

@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=567";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=568";
 
 const BASE = "./seed/devices/";
-const VER = "?v=567";
+const VER = "?v=568";
 let INDEX = null;
 const files = {};
 
@@ -32,11 +32,7 @@ const QUALITY = {
   documented: { label: "موثّق في المستند", cls: "q-man" },
   no_sentence: { label: "مرجع من غير نص", cls: "q-none" }
 };
-const qualityPill = (q) => {
-  const m = QUALITY[q];
-  if (!m) return el("span", { class: "pill q-none" }, "مصدر غير محدد");
-  return el("span", { class: "pill " + m.cls }, m.label);
-};
+const qualityPill = () => null;
 const itemCount = (d) => Number(d.items || d.codes || 0);
 const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
 
@@ -64,7 +60,7 @@ const itemBlock = (it) => {
       el("div", { style: "font-weight:700;font-size:14px" }, el("bdi", { dir: "auto", class: "bidi" }, head)),
       qualityPill(it.quality)),
     ...rows.filter(Boolean).map((t) => el("div", { style: "margin-top:5px;font-size:12.8px" }, el("bdi", { dir: "auto", class: "bidi" }, String(t)))),
-    it.source_name ? el("div", { class: "t-meta", style: "margin-top:6px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, it.source_name)) : null);
+    null);
 };
 
 /* ===== تغطية الأجهزة: كل جهاز في التطبيق وإيه اللي متوفّر له =====

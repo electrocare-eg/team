@@ -102,7 +102,7 @@ let IDX=null, CACHE={}, CURBRAND=null, CURMODEL=null;
 const el=s=>document.querySelector(s);
 const esc=s=>(s==null?"":String(s)).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function badge(rel,n){return `<span class="b ${RELCLS[rel]||'none'}">${REL[rel]||rel}${n?` · ${n}`:''}</span>`}
+function badge(){return ""}
 
 async function loadBrand(b){
   if(CACHE[b]) return CACHE[b];
@@ -113,9 +113,8 @@ async function loadBrand(b){
 function renderKpi(t){
   el("#kpi").innerHTML=[
     ["موديلات مسجّلة",t.models_total],["موديل بكود محدد",t.models_exact],
-    ["فيها مكوّن موثق رسميًا",t.models_with_official],
-    ["معلومات مسجّلة",t.specs],["موثقة رسميًا",t.official],
-    ["تحتاج تحققًا",t.needs_verification],["خانات ناقصة",t.missing_slots]
+    ["فيها مكوّنات مسجّلة",t.models_with_official],
+    ["معلومات مسجّلة",t.specs],["خانات ناقصة",t.missing_slots]
   ].map(([k,v])=>`<div><b>${v.toLocaleString("en-US")}</b><span>${k}</span></div>`).join("");
 }
 
@@ -153,18 +152,15 @@ async function renderList(){
   };
   el("#view").innerHTML=`<div class="panel">
     <h2>${esc(d.brand_ar||d.brand)} — ${main.length} موديل${docl.length?` + ${docl.length} وثيقة على مستوى عائلة`:""}</h2>
-    <div class="legend">${Object.keys(REL).map(k=>badge(k)).join("")}</div>
+    
     ${(d.brand_measurements&&d.brand_measurements.length)?`<h3 style="margin-top:12px">مقايسات سريعة على مستوى الماركة (مش موديل)</h3>
       <div class="sps">${d.brand_measurements.map(x=>`<div class="sp" style="padding:7px 10px">
         <div class="sp-top"><span style="font-size:13px;font-weight:600">${esc(x.component)}</span>
           <span class="val" style="font-size:14px">${esc(dn(x.value))} ${esc(x.unit||"")}</span>
-          <span class="volt">${esc(dn(x.condition||""))}</span>${badge(x.reliability)}</div>
+          <span class="volt">${esc(dn(x.condition||""))}</span></div>
         ${x.method?`<div class="sp-foot">طريقة القياس: ${esc(x.method)}</div>`:""}
-        <div class="sp-foot">${esc(x.device||"")}${x.model&&x.model!=="—"?" · "+esc(x.model):""}${x.source_name?" · "+esc(x.source_name):""}${x.note?" · "+esc(x.note):""}
-        ${x.source_url?` · <a class="src" href="${esc(x.source_url)}" target="_blank" rel="noopener">المصدر</a>`:""}</div>
+        <div class="sp-foot">${esc(x.device||"")}${x.model&&x.model!=="—"?" · "+esc(x.model):""}</div>
       </div>`).join("")}</div>`:""}
-    ${d.coverage&&d.coverage.official===0?`<div class="warn" style="margin-top:10px"><b>مفيش وثيقة صانع منشورة لهذه الماركة.</b> كل اللي تحتها من مصادر فنية ثانوية أو صفحات فنية، وكلها موسومة «تحتاج تحققًا» — مفيش قيمة واحدة متوسمة «رسمي» هنا.</div>`:""}
-    ${d.coverage&&d.coverage.docs_incomplete_extraction?`<div class="warn" style="margin-top:10px">${d.coverage.docs_incomplete_extraction} وثيقة لهذه الماركة معروفة بأنها <b>ناقصة استخراج</b> (مقفولة بأداة تحقق قديمة). الموديلات المتأثرة معلّمة «موثق جزئيًا».</div>`:""}
     <div class="grid" style="margin-top:12px">
       ${main.slice(0,400).map(card).join("")||`<div class="empty">مفيش نتائج.</div>`}
     </div>
@@ -182,12 +178,8 @@ async function renderModel(){
   const comps=m.components.filter(c=>c.specs&&c.specs.length).map(c=>{
     const rows=c.specs.map(sp=>`<div class="sp">
       <div class="sp-top"><span class="val">${esc(sp.value)}</span>
-        ${sp.voltage?`<span class="volt">${esc(sp.voltage)}</span>`:""}
-        ${badge(sp.reliability)}</div>
+        ${sp.voltage?`<span class="volt">${esc(sp.voltage)}</span>`:""}</div>
       <div class="sp-sent">${esc(sp.sentence||"")}</div>
-      <div class="sp-foot">صفحة <b>${esc(sp.page)}</b>
-        · <a class="src" href="${esc(sp.url)}" target="_blank" rel="noopener">${esc((sp.document_title||"").split("/").pop().slice(0,40))}</a>
-        ${sp.source_note?`<div class="note">${esc(sp.source_note)}</div>`:""}</div>
     </div>`).join("");
     return `<h3>${esc(c.label)} <span class="srcline">(${esc(c.raw)}${c.sensor?" · "+esc(c.sensor):""})</span></h3>
       <div class="sps">${rows}</div>`;
@@ -197,20 +189,18 @@ async function renderModel(){
   const parts=Object.keys(pgroup).length?Object.keys(pgroup).map(k=>`
       <h3>${esc(k)} <span class="srcline">(${pgroup[k].length} رقم)</span></h3>
       <div class="sps">${pgroup[k].map(p=>`<div class="sp">
-        <div class="sp-top"><span class="val">${esc(p.part_number)}</span>
-          <span class="volt">${esc(p.page||"")}</span>${badge(p.reliability)}</div>
+        <div class="sp-top"><span class="val">${esc(p.part_number)}</span></div>
         <div class="sp-sent">${esc(p.desc||"")}</div>
-        <div class="sp-foot"><a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">كتالوج القطع</a></div>
       </div>`).join("")}</div>`).join("")
-    :`<div class="warn">أرقام القطع: <b>مصدر رسمي غير متاح</b> — مفيش كتالوج قطع صادر عن الصانع اتعالج لهذا الموديل. أي أرقام من موزع بتظهر منفصلة وموسومة «مؤشر موزع».</div>`;
-  const fcs=m.fault_codes.length?`<table><thead><tr><th>الكود</th><th>المعنى</th><th>الخروج/الإصلاح</th><th>الموثوقية</th></tr></thead><tbody>
+    :`<div class="warn">مفيش أرقام قطع مسجلة لهذا الموديل لسه.</div>`;
+  const fcs=m.fault_codes.length?`<table><thead><tr><th>الكود</th><th>المعنى</th><th>الخروج/الإصلاح</th></tr></thead><tbody>
       ${m.fault_codes.map(f=>`<tr><td class="v">${esc(f.code)}</td><td>${esc(f.meaning_ar)}</td>
-      <td>${esc((f.how_to_exit||"").slice(0,220))}</td><td>${badge(f.reliability)}</td></tr>`).join("")}</tbody></table>`
-      :`<div class="empty">مفيش أكواد أعطال موثقة لهذا الموديل.</div>`;
+      <td>${esc((f.how_to_exit||"").slice(0,220))}</td></tr>`).join("")}</tbody></table>`
+      :`<div class="empty">مفيش أكواد أعطال مسجلة لهذا الموديل.</div>`;
   el("#view").innerHTML=`<div class="panel">
     <button class="back" id="back">← رجوع</button>
     <h2 style="margin-top:10px;direction:ltr;text-align:right;unicode-bidi:plaintext">${esc(m.code)}</h2>
-    <div class="meta srcline">${esc(m.category)} · ${m.kind==="exact"?"موديل محدد":m.kind==="family"?"عائلة/سلسلة":"مستوى وثيقة"} · مصدر التصنيف: ${srcAr(m.category_source)}</div>
+    <div class="meta srcline">${esc(m.category)} · ${m.kind==="exact"?"موديل محدد":m.kind==="family"?"عائلة/سلسلة":"مستوى وثيقة"}</div>
     <div class="badges" style="margin:8px 0 4px">
       ${m.counts.official?badge("official",m.counts.official):""}
       ${m.counts.partial?badge("partial",m.counts.partial):""}
@@ -219,7 +209,6 @@ async function renderModel(){
     ${(m.related&&m.related.length)?`<div class="warn" style="border-color:#2a4a6b;background:rgba(47,128,237,.10);color:#9ec3f0">
       كود مرتبط: ${m.related.map(x=>`<a href="#" onclick="CURBRAND='${esc(CURBRAND)}';CURMODEL='${esc(x.code)}';location.hash='${esc(CURBRAND)}/${esc(x.code)}';renderModel();return false;" style="color:#7fb2f7">${esc(x.code)}</a> <span style="font-size:11px">(${esc(x.relation)})</span>`).join(" · ")}
       — البيانات مسجلة تحت كل كود لوحده، مش منقولة بينهم.</div>`:""}
-    ${m.extraction_incomplete?`<div class="warn"><b>موثق جزئيًا — استخراج غير مكتمل.</b> القيم اللي تحت متحققة، بس فيه قيم تانية في نفس الوثائق مش مستخرجة (وثائق اتقفلت بأداة تحقق قديمة ماكانتش بتفهم kΩ): ${esc((m.gap_docs||[]).join(" · "))}</div>`:""}
     ${m.missing.length?`<div class="warn">مكوّنات متوقعة ولسه غير متاحة لهذا الموديل: ${esc(m.missing.join(" · "))}</div>`:""}
     ${comps||`<div class="empty">مفيش قيم أو قياسات موثقة لهذا الموديل — شوف أرقام القطع تحت.</div>`}
     ${(m.slots&&m.slots.length)?`<h3 style="margin-top:18px">كل المكوّنات المتوقعة (${m.slots.filter(x=>x.status!=="unavailable").length} موثق / ${m.slots.length} خانة)</h3>

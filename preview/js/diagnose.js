@@ -1,17 +1,17 @@
 /* مساعد التشخيص — يقرا seed/diag/kb.json (المصدر الوحيد) وميعملش أي سبب من عنده.
    بندين: «عندي عَرَض» و«عندي كود». مفيش طريق مسدود. */
-import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet, isToday } from "./ui.js?v=567";
-import { listBookings } from "./store.js?v=567";
-import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=567";
-import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=567";
-import { buildIndex, matchComplaint, parseRange, judge, matchDevice, matchOption, splitBubbles } from "./chat.js?v=567";
+import { el, arNum, arCount, appbar, loadingState, emptyState, toast, openSheet, isToday } from "./ui.js?v=568";
+import { listBookings } from "./store.js?v=568";
+import { db, collection, addDoc, serverTimestamp } from "./fb.js?v=568";
+import { buildMeasureIndex, measuresFor, modelsFor, unassignedFor, causeTypes, DEVICE_ALIAS } from "./measure.js?v=568";
+import { buildIndex, matchComplaint, parseRange, judge, matchDevice, matchOption, splitBubbles } from "./chat.js?v=568";
 
 /* ملف الجهاز الواحد: شاشة النتيجة بتحتاج جهاز واحد بس مش الباندل كله (26 ملف صغير). */
 const DEV = new Map();
 function kbDev(key) {
   if (!key) return Promise.resolve(null);
   if (!DEV.has(key)) {
-    DEV.set(key, fetch("../seed/diag/diag/" + encodeURIComponent(key) + ".json?v=567", { cache: "no-store" })
+    DEV.set(key, fetch("../seed/diag/diag/" + encodeURIComponent(key) + ".json?v=568", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => { DEV.delete(key); return null; }));
   }
@@ -24,7 +24,7 @@ function prefetchDev(key) { if (key) kbDev(key); }
 let KC = null, KC_PROMISE = null;
 function kbCodes() {
   if (KC) return Promise.resolve(KC);
-  if (!KC_PROMISE) KC_PROMISE = fetch("../seed/diag/kb_codes.json?v=567", { cache: "no-store" })
+  if (!KC_PROMISE) KC_PROMISE = fetch("../seed/diag/kb_codes.json?v=568", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KC = j; return j; })
     .catch(() => { KC_PROMISE = null; return null; });
   return KC_PROMISE;
@@ -34,7 +34,7 @@ function kbCodes() {
 let TIERS = null, TIERS_PROMISE = null;
 function kbTiers() {
   if (TIERS) return Promise.resolve(TIERS);
-  if (!TIERS_PROMISE) TIERS_PROMISE = fetch("../seed/diag/kb_tiers.json?v=567")
+  if (!TIERS_PROMISE) TIERS_PROMISE = fetch("../seed/diag/kb_tiers.json?v=568")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { TIERS = j; return j; })
     .catch(() => { TIERS_PROMISE = null; return null; });
@@ -60,7 +60,7 @@ const modelLabel = (mm) => {
 let LI = null, LI_PROMISE = null;
 function kbLibIndex() {
   if (LI) return Promise.resolve(LI);
-  if (!LI_PROMISE) LI_PROMISE = fetch("../seed/diag/lib_index.json?v=567")
+  if (!LI_PROMISE) LI_PROMISE = fetch("../seed/diag/lib_index.json?v=568")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { LI = j; return j; })
     .catch(() => { LI_PROMISE = null; return null; });
@@ -70,7 +70,7 @@ const VCACHE = new Map();
 function loadValues(fkey) {
   if (!fkey) return Promise.resolve([]);
   if (VCACHE.has(fkey)) return Promise.resolve(VCACHE.get(fkey));
-  const p = fetch("../seed/diag/values/" + encodeURIComponent(fkey) + ".json?v=567")
+  const p = fetch("../seed/diag/values/" + encodeURIComponent(fkey) + ".json?v=568")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { const c = (j && j.components) || []; VCACHE.set(fkey, c); return c; })
     .catch(() => { VCACHE.delete(fkey); return []; });
@@ -82,7 +82,7 @@ function loadValues(fkey) {
 let KG = null, KG_PROMISE = null;
 function kbGroups() {
   if (KG) return Promise.resolve(KG);
-  if (!KG_PROMISE) KG_PROMISE = fetch("../seed/diag/kb_groups.json?v=567")
+  if (!KG_PROMISE) KG_PROMISE = fetch("../seed/diag/kb_groups.json?v=568")
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { KG = j; return j; })
     .catch(() => { KG_PROMISE = null; return null; });
@@ -92,7 +92,7 @@ function kbGroups() {
 let KS = null, KS_PROMISE = null;
 function kbSensors() {
   if (KS) return Promise.resolve(KS);
-  if (!KS_PROMISE) KS_PROMISE = fetch("../seed/diag/kb_sensors.json?v=567", { cache: "no-store" })
+  if (!KS_PROMISE) KS_PROMISE = fetch("../seed/diag/kb_sensors.json?v=568", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KS = j; return j; })
     .catch(() => { KS_PROMISE = null; return null; });
   return KS_PROMISE;
@@ -102,7 +102,7 @@ function kbSensors() {
 let KV = null, KV_PROMISE = null;
 function kbCurves() {
   if (KV) return Promise.resolve(KV);
-  if (!KV_PROMISE) KV_PROMISE = fetch("../seed/diag/kb_curves.json?v=567", { cache: "no-store" })
+  if (!KV_PROMISE) KV_PROMISE = fetch("../seed/diag/kb_curves.json?v=568", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KV = j; return j; })
     .catch(() => { KV_PROMISE = null; return null; });
   return KV_PROMISE;
@@ -112,7 +112,7 @@ function kbCurves() {
 let KM = null, KM_PROMISE = null;
 function kbMeasure() {
   if (KM) return Promise.resolve(KM);
-  if (!KM_PROMISE) KM_PROMISE = fetch("../seed/diag/kb_measure.json?v=567", { cache: "no-store" })
+  if (!KM_PROMISE) KM_PROMISE = fetch("../seed/diag/kb_measure.json?v=568", { cache: "no-store" })
     .then((r) => r.json()).then((j) => { KM = j; return j; })
     .catch(() => { KM_PROMISE = null; return null; });
   return KM_PROMISE;
@@ -122,7 +122,7 @@ function kbMeasure() {
 let KI = null, KI_PROMISE = null;
 function kbIndex() {
   if (KI) return Promise.resolve(KI);
-  if (!KI_PROMISE) KI_PROMISE = fetch("../seed/diag/kb_index.json?v=567", { cache: "no-store" })
+  if (!KI_PROMISE) KI_PROMISE = fetch("../seed/diag/kb_index.json?v=568", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => {
       /* الأعمدة بتتقرا بالاسم من خانة fields، فأي ترتيب أو حقول زيادة بتشتغل من غير تعديل هنا */
@@ -151,7 +151,7 @@ function kbIndex() {
 let KE = null, KE_PROMISE = null;
 function kbExtra() {
   if (KE) return Promise.resolve(KE);
-  if (!KE_PROMISE) KE_PROMISE = fetch("../seed/diag/kb_extra.json?v=567", { cache: "no-store" })
+  if (!KE_PROMISE) KE_PROMISE = fetch("../seed/diag/kb_extra.json?v=568", { cache: "no-store" })
     .then((r) => r.json())
     .then((j) => { j.S = (i) => (typeof i === "number" && i >= 0 ? (j.s[i] || "") : ""); KE = j; return j; })
     .catch(() => { KE_PROMISE = null; return null; });
@@ -167,7 +167,7 @@ function kbTestModes() {
     TM_PROMISE = kbExtra()
       .then((e) => {
         if (e && Array.isArray(e.test_modes) && e.test_modes.length) return e.test_modes;
-        return fetch("../seed/diag/kb_test_modes.json?v=567", { cache: "no-store" })
+        return fetch("../seed/diag/kb_test_modes.json?v=568", { cache: "no-store" })
           .then((r) => (r && r.ok ? r.json() : null))
           .then((j) => {
             if (!j) return [];
@@ -233,7 +233,7 @@ export async function renderDiagnose() {
   const devices = Object.keys(k.devices || {}).map((key) => ({ key, name: S(k.devices[key].name) }));
   let syms = [];
   try {
-    const r = await fetch("../seed/diag/symptoms.json?v=567");
+    const r = await fetch("../seed/diag/symptoms.json?v=568");
     if (r.ok) { const j = await r.json(); syms = j.symptoms || []; }
   } catch (_) {}
 
@@ -599,7 +599,7 @@ export async function renderDiagTestMode(devKey) {
         el("span", { class: "t-title", dir: "ltr", style: "min-width:22px;color:#0c6b5e" }, String(i + 1) + "."),
         el("bdi", { dir: "auto", class: "t-meta bidi", style: "flex:1;line-height:1.7" }, String(st)))),
       r.notes ? el("div", { class: "t-meta", style: "margin-top:8px;color:#9a6200" }, r.notes) : null,
-      r.source ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, "المصدر: " + r.source) : null)));
+      null)));
   };
   const chips = brands.length > 1
     ? [el("div", { class: "row", style: "gap:8px;flex-wrap:wrap;margin-bottom:14px" },
@@ -806,8 +806,7 @@ export async function renderDiagComponents(devKey) {
     sp.tolerance ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "السماحية: " + sp.tolerance)) : null,
     sp.measure_point ? el("div", { class: "t-meta", style: "margin-top:2px" }, el("bdi", { dir: "auto", class: "bidi" }, "مكان القياس: " + sp.measure_point)) : null,
     provLine(sp),
-    sp.source ? el("button", { class: "t-meta", style: "margin-top:2px;color:var(--mut);background:none;border:0;padding:0;text-align:right;font:inherit", onclick: () => openSheet("المصدر", shortSource(sp.source, sp.source_page, BRANDS_FOR_SRC), () => el("div", { class: "t-meta", dir: "auto" }, sp.source)) },
-      el("bdi", { dir: "auto", class: "bidi" }, "المصدر: " + shortSource(sp.source, sp.source_page, BRANDS_FOR_SRC))) : null);
+    null);
 
   const out = el("div", {});
   const showModel = async (model) => {
@@ -1022,7 +1021,7 @@ function openThermostatFamilies(fams) {
       f.contact_rating_ar ? el("div", { style: "margin-top:6px" }, mixedLine(f.contact_rating_ar)) : null,
       ...Object.entries(f.ranges || {}).map(([k, v]) => el("div", { class: "t-meta", style: "margin-top:6px" },
         el("bdi", { dir: "ltr", class: "bidi" }, k), " — ", el("bdi", { dir: "auto", class: "bidi" }, String(v)))),
-      f.source ? el("div", { class: "t-meta", style: "margin-top:10px;color:var(--mut)" }, el("bdi", { dir: "auto", class: "bidi" }, "المصدر: " + f.source)) : null))));
+      null))));
 }
 
 /* مجموعات الموديلات: عرض وتنقّل بس — ممنوع أي قيمة تتسرّب من موديل لموديل جواها */
@@ -1201,7 +1200,7 @@ export async function renderDiagTable(id) {
     t.component ? el("div", { class: "t-meta", style: "margin-bottom:10px" }, el("bdi", { dir: "auto", class: "bidi" }, t.component)) : null,
     el("div", { class: "ds-card", style: "padding:12px 8px" }, head, ...body),
     t.note ? el("div", { class: "t-meta", style: "margin-top:10px;color:#9a6200" }, el("bdi", { dir: "auto", class: "bidi" }, t.note)) : null,
-    t.source ? el("div", { class: "t-meta", style: "margin-top:8px;color:var(--mut)" }, "المصدر: " + shortSource(t.source, t.source_page, ((e && e.brand_schools && e.brand_schools.brands) || []).map((b) => b.brand))) : null);
+    null);
   return page;
 }
 

@@ -1,11 +1,11 @@
 /* دليل الضواغط — ٩٥٩٩ ضاغط من داتا مستخرجة، بحث بالموديل + فلاتر + صفحة ضاغط + بدائل.
    البدائل محسوبة من نفس الداتا (نفس الفريون والتطبيق وكاباسيتي ±١٠٪) — مش توصية مصنع. */
-import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=567";
+import { el, arNum, openSheet, loadingState, emptyState, appbar } from "./ui.js?v=568";
 
 let DATA = null;
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("../seed/compressors.json?v=567");
+  const r = await fetch("../seed/compressors.json?v=568");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   DATA = await r.json();
   return DATA;
@@ -73,7 +73,7 @@ function openCompressor(c, all) {
           el("div", { class: "tiny", style: "font-weight:700" }, arNum(x.btu) + " BTU"),
           el("div", { class: "tiny", style: "color:#9a6200" }, (num(x.btu) >= num(c.btu) ? "+" : "") + arNum(Math.round(((num(x.btu) - num(c.btu)) / num(c.btu)) * 100)) + "%")))))
       : [el("div", { class: "card" }, el("div", { class: "muted" }, "مفيش بدائل مطابقة في الداتا للضاغط ده."))]),
-    el("div", { class: "tiny", style: "margin-top:10px" }, "المصدر: " + ((DATA && DATA.source) || "داتا الضواغط المستخرجة"))
+    null
   ));
 }
 

@@ -2,7 +2,7 @@
    الشكل: العَرَض → الأسباب المحتملة → خطوات الفحص.
    المحتوى كله من seed/diag/symptoms_guide.json — مفيش أي عَرَض أو سبب متألّف هنا.
    أي جهاز لسه مفيش له صفوف بيقول «لسه مفيش بيانات» بدل ما يختفي أو يتخم. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=567";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=568";
 
 let DATA = null;
 let LOADED = false;
@@ -11,7 +11,7 @@ async function load() {
   if (LOADED) return DATA;
   LOADED = true;
   try {
-    const r = await fetch("../seed/diag/symptoms_guide.json?v=567");
+    const r = await fetch("../seed/diag/symptoms_guide.json?v=568");
     DATA = r.ok ? await r.json() : null;
   } catch (e) {
     DATA = null;
@@ -53,7 +53,7 @@ function symptomCard(s) {
     bullet("الأسباب المحتملة", s.causes),
     bullet("خطوات الفحص", s.checks, "num"),
     s.note ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, s.note)) : null,
-    s.source ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, "المصدر: " + s.source)) : null);
+    null);
   const btn = el("span", { class: "cc-btn", role: "button" }, "تفاصيل");
   const toggle = () => { more.hidden = !more.hidden; btn.textContent = more.hidden ? "تفاصيل" : "إخفاء"; };
   const card = el("div", { class: "chat-card code-card tap", role: "button", tabindex: "0", onclick: toggle },
