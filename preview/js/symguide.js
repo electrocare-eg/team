@@ -2,7 +2,7 @@
    الشكل: العَرَض → الأسباب المحتملة → خطوات الفحص.
    المحتوى كله من seed/diag/symptoms_guide.json — مفيش أي عَرَض أو سبب متألّف هنا.
    أي جهاز لسه مفيش له صفوف بيقول «لسه مفيش بيانات» بدل ما يختفي أو يتخم. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=578";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=579";
 
 let DATA = null;
 let LOADED = false;
@@ -11,7 +11,7 @@ async function load() {
   if (LOADED) return DATA;
   LOADED = true;
   try {
-    const r = await fetch("../seed/diag/symptoms_guide.json?v=578");
+    const r = await fetch("../seed/diag/symptoms_guide.json?v=579");
     DATA = r.ok ? await r.json() : null;
   } catch (e) {
     DATA = null;
@@ -52,6 +52,7 @@ function symptomCard(s) {
   const more = el("div", { class: "cc-more", hidden: true },
     bullet("الأسباب المحتملة", s.causes),
     bullet("خطوات الفحص", s.checks, "num"),
+    (s.ruleHref && s.checks.length) ? el("button", { class: "btn primary block", style: "margin-top:8px", onclick: (ev) => { ev.stopPropagation(); location.hash = s.ruleHref; } }, "ابدأ الفحص خطوة بخطوة (" + arNum(s.checks.length) + ")") : null,
     s.note ? el("div", { class: "cc-s" }, el("bdi", { dir: "auto", class: "bidi" }, s.note)) : null,
     null);
   const btn = el("span", { class: "cc-btn", role: "button" }, "تفاصيل");
@@ -108,7 +109,7 @@ export async function renderSymGuide(deviceArg) {
       return;
     }
     listHost.replaceChildren(el("div", { class: "tree-count", style: "margin:4px 0 8px" },
-      el("bdi", { dir: "auto", class: "bidi" }, arNum(hit.length) + " عَرَض")), ...hit.map(symptomCard));
+      el("bdi", { dir: "auto", class: "bidi" }, arNum(hit.length) + " عَرَض")), ...hit.map((s) => symptomCard(Object.assign({ ruleHref: "#/rule/" + encodeURIComponent(dev.id) + "/" + dev.symptoms.indexOf(s) }, s))));
   };
   input.addEventListener("input", draw);
   page.replaceChildren(
