@@ -1,0 +1,140 @@
+{
+ "note": "صفوف مقروءة بالعين من الصورة بواسطة الوكيل — دي الوحيدة اللي تظهر في الواجهة.",
+ "images": {
+  "b8190b569dcf": {
+   "type": "test_mode",
+   "verified": true,
+   "read_from": "seed/tm/b8190b569dcf.jpg",
+   "models": [
+    "RDNE500E12DS",
+    "RCNE520E20Z",
+    "RDNE505E10GB",
+    "RCN520E22DX"
+   ],
+   "title": "اختبار تالجه موديل RDNE500E12DS – RCNE520E20Z – RDNE505E10GB – RCN520E22DX",
+   "steps": [
+    "فصل التيار الكهربي عن الدائرة وإعادة تشغيله مرة أخرى، وقبل مرور 30 ثانية يتم الضغط على مفتاح درجة الحرارة للكابينة والفريزر لمدة 3 ثوانٍ، سوف يظهر على الشاشة 0 PS.",
+    "يتم الضغط على مفتاح درجة حرارة الفريزر 4 مرات للدخول على الاختبار، سوف يتغير وضع الشاشة إلى وميض لجميع أجزاء الدائرة.",
+    "الضغط على أي مفتاح لاختبار الإضاءة والنور الأزرق.",
+    "يتم الضغط على مفتاح درجة الحرارة لتشغيل أو إيقاف الإضاءة.",
+    "يتم الضغط على أي مفتاح سوف يظهر إصدار الشاشة وبعدها إصدار الكارتة.",
+    "يتم الضغط على أي مفتاح سوف يعرض قراءات الحساسات.",
+    "يتم الضغط على أي مفتاح سوف يعرض مكونات الدائرة.",
+    "يتم الضغط على مفتاح درجة الحرارة لإيقاف أو تشغيل الجزء المراد اختباره."
+   ]
+  },
+  "https://blogger.googleusercontent.com/img/a/AVvXsEj4Iy6UHbWI4Ymtg70aQx38MQ0ZuhNqSD3evGNIGe8RqoXktt0WRynPJ3yQ129X-Y09mlf8_ziii36nRP3HB_PyPwtFA2Nvm9lx5JqBnO-0eT_HENP2fi-8lW14wfbA1mqJqhE45g_rxOMc_bTyk3GURMud36u4vZnZU0GQDtG8sPm7nKiXKk4Lg7RNmw=w486-h640": {
+   "type": "fault_table",
+   "verified": true,
+   "device": "غسالة أطباق",
+   "brand": "Hoover",
+   "read_from": "https://www.ctechnician.com/2022/03/blog-post_22.html (صورة 2)",
+   "rows": [
+    {
+     "code": "E2",
+     "fault_ar": "مشكلة في تغذية المياه",
+     "check_points_ar": "تأكد من مصدر المياه مفتوح ومضخة المياه متاحة · تأكد من عدم وجود سدد في الخرطوم والحوض · افحص فلتر الطلمبة · افحص مضخة التغذية (السحب) · افحص الوصلات (الضفيرة)",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E3",
+     "fault_ar": "مشكلة في صرف المياه",
+     "check_points_ar": "تأكد من عدم وجود سدد في الخرطوم والحوض وعدم وجود انثناء بهم · افحص فلتر الطلمبة · افحص حساس التصريف (الضغط) · افحص الوصلات (الضفيرة)",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E4",
+     "fault_ar": "تسريب مياه",
+     "check_points_ar": "افحص الخرطوم والوصلات",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E5",
+     "fault_ar": "مشكلة NTC",
+     "check_points_ar": "افحص حساس الحرارة NTC وقم بتغييره إن لزم",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E7",
+     "fault_ar": "مشكلة في فرامل وتوصيلات طلمبة التدوير",
+     "check_points_ar": "تأكد من وجود الجهد (الفولت) المناسب · افحص التوصيلات (الضفيرة) لطلمبة التدوير · افحص الطلمبة نفسها",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E10",
+     "fault_ar": "مشكلة في اختيار البرامج",
+     "check_points_ar": "افحص الوصلات وكابل البرودة · قم بتغيير البوردة",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E12",
+     "fault_ar": "فشل في موتور الطلمبة",
+     "check_points_ar": "قم بتغيير الطلمبة · قم بتغيير البوردة",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E14",
+     "fault_ar": "مشكلة في تسخين المياه",
+     "check_points_ar": "افحص حساس الضغط والسخان وNTC ووصلات السخان · افحص ريلاي التسخين بالبوردة وقم بتغييره إن لزم",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E15",
+     "fault_ar": "مشكلة برمجة",
+     "check_points_ar": "قم بتغيير البوردة",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E16",
+     "fault_ar": "مشكلة في حساس الضغط",
+     "check_points_ar": "افحص حساس الضغط والوصلات",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E17",
+     "fault_ar": "مشكلة في ريلاي التسخين في البوردة",
+     "check_points_ar": "افحص حساس التسخين NTC · قم بتغيير البوردة",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E18",
+     "fault_ar": "خطأ في مستوى المياه",
+     "check_points_ar": "افحص صمام التغذية أو وجود سدد عند حوض المياه وخرطوم التغذية · افحص حساس الضغط · افحص المضخة/الضفيرة",
+     "component": null,
+     "notes": null,
+     "verified": true
+    },
+    {
+     "code": "E21",
+     "fault_ar": "مشكلة في عداد المياه",
+     "check_points_ar": "افحص فاصل الهواء والوصلات · قم بتغيير البوردة",
+     "component": null,
+     "notes": null,
+     "verified": true
+    }
+   ]
+  }
+ }
+}

@@ -2,13 +2,13 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=582";
-import { openPost } from "./techguide.js?v=582";
-import { currentIdentity } from "./store.js?v=582";
-import { splitTitle } from "./textfix.js?v=582";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=582";
-import { logActivity } from "./store.js?v=582";
-import { nameplateBlock } from "./nameplates.js?v=582";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=583";
+import { openPost } from "./techguide.js?v=583";
+import { currentIdentity } from "./store.js?v=583";
+import { splitTitle } from "./textfix.js?v=583";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=583";
+import { logActivity } from "./store.js?v=583";
+import { nameplateBlock } from "./nameplates.js?v=583";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -42,7 +42,7 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("../seed/models.json?v=582");
+  const r = await fetch("../seed/models.json?v=583");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   SCHEMA = await r.json();
   return SCHEMA;
@@ -50,7 +50,7 @@ export async function loadSchema() {
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("../seed/diagnosis.json?v=582");
+  const r = await fetch("../seed/diagnosis.json?v=583");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   DB2 = await r.json();
   return DB2;
@@ -283,8 +283,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("../seed/testmode.json?v=582").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("../seed/archive_full.json?v=582").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/testmode.json?v=583").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/archive_full.json?v=583").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);

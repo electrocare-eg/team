@@ -1,9 +1,9 @@
-import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=582";
+import { sessionGet, sessionDrop, dayDrop } from "./cache.js?v=583";
 /* أي كتابة في المخزن تلغي كاش الأصناف وملخص المخزون فورًا */
 function dropStock() { sessionDrop("parts"); try { localStorage.removeItem("ec-day:invsum"); } catch (e) {} }
-import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=582";
+import { ym, ORDER_SEQ_START, pad4 } from "./renumber.js?v=583";
 import { db, auth, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, orderBy, limit,
-  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=582";
+  getCountFromServer, serverTimestamp, runTransaction } from "./fb.js?v=583";
 
 /* هوية المنفذ الحقيقية — للسجلات اللي بتتكتب من غير ما تكون شايلة ME */
 export async function currentIdentity() {
@@ -21,7 +21,7 @@ export async function currentIdentity() {
 
 /* ---------------- roles & permissions ---------------- */
 /* اتنقلت لوحدة مستقلة (roles.js) عشان الشريط يرسم قبل تحميل Firebase — نفس المنطق حرفيًا */
-import { ROLES, can } from "./roles.js?v=582";
+import { ROLES, can } from "./roles.js?v=583";
 export { ROLES, can };
 
 /* ---------------- audit ---------------- */
