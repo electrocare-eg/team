@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=548";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=549";
 
 const BASE = "./seed/devices/";
-const VER = "?v=548";
+const VER = "?v=549";
 let INDEX = null;
 const files = {};
 
@@ -137,11 +137,16 @@ function buildCoverage(d) {
       if (!seenBrand.has(k)) { seenBrand.add(k); put("code:" + BRAND_CARD.id, BRAND_CARD.label).codes += 1; }
     }
   }
-  /* جداول الأعراض — لو اسم الجهاز مطابق بالحرف لاسم جهاز في الأكواد، بيروح على نفس الكارت */
+  /* جداول الأعراض — لو اسم الجهاز مطابق بالحرف لاسم جهاز في الأكواد، بيروح على نفس الكارت.
+     بعض الجداول بتغطي عيلة جهاز كاملة (زي جدول التلاجات)، فبتتحسب على كارت العيلة نفسها. */
+  const SYM_FAMILY = {
+    "ثلاجة/ديب فريزر/فريزر رأسي/ميني بار": "fridge_freezer",
+    "محضر طعام/خلاط يدوي": "chopper",
+  };
   for (const dv of (d.sym && d.sym.devices) || []) {
     const n = (dv.symptoms || []).filter((s) => String(s.symptom_ar || "").trim()).length;
     const label = dv.label_ar || dv.id;
-    const canon = vmap.get(label);
+    const canon = vmap.get(label) || SYM_FAMILY[label];
     const key = (canon && !HIDDEN_CANON.has(canon)) ? "code:" + canon : "sym:" + dv.id;
     const cur = put(key, (canon && labels.get(canon)) || label, { sym: n });
     cur.symId = dv.id;
