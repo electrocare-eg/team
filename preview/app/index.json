@@ -1,7 +1,7 @@
 {
- "generated_at": "2027-01-02T02:10:36+02:00",
+ "generated_at": "2027-01-02T02:30:33+02:00",
  "totals": {
-  "generated_at": "2027-01-02T02:10:36+02:00",
+  "generated_at": "2027-01-02T02:30:33+02:00",
   "models_total": 1198,
   "models_exact": 736,
   "models_family": 127,
@@ -16,8 +16,8 @@
   "missing_slots": 10354,
   "part_number_records": 298,
   "distinct_part_numbers": 70,
-  "part_numbers_distributor_records": 1391,
-  "part_numbers_distributor_distinct": 1090,
+  "part_numbers_distributor_records": 1505,
+  "part_numbers_distributor_distinct": 1128,
   "fault_codes": 142,
   "test_protocols": 12,
   "component_reference": 62,
