@@ -52,7 +52,7 @@ const renderModelPage = lazyFn("./modeldb.js?v=577", "renderModelPage");
 const renderDevicesHub = lazyFn("./devcard.js?v=577", "renderDevicesHub");
 const renderDeviceCard = lazyFn("./devcard.js?v=577", "renderDeviceCard");
 const renderFinder = lazyFn("./finder.js?v=577", "renderFinder");
-const renderRule = lazyFn("./steps.js?v=579", "renderRule");
+const renderRule = lazyFn("./steps.js?v=580", "renderRule");
 const renderDiagTree = lazyFn("./tree.js?v=577", "renderDiagTree");
 const renderDiagFaults = lazyFn("./faults.js?v=577", "renderDiagFaults");
 const renderDiagnose = lazyFn("./diagnose.js?v=577", "renderDiagnose");
@@ -298,7 +298,7 @@ async function render() {
     if (page === "sym") { const v = await renderSymGuide(route[1] ? decodeURIComponent(route[1]) : ""); return setRoot(shell("more", v)); }
     if (page === "gaps") { const v = await renderGaps(); return setRoot(shell("more", v)); }
     if (page === "brands") { const v = route[1] ? await renderBrandHub(route[1]) : await renderBrands(); return setRoot(shell("more", v)); }
-    if (page === "rule") { const v = await renderRule(route[1], route[2]); return setRoot(shell("more", v)); }
+    if (page === "rule") { const v = await renderRule(route[1], route[2], route[3]); return setRoot(shell("more", v)); }
     if (page === "find") { const v = await renderFinder(route[1]); return setRoot(shell("search", v)); }
     if (page === "dev") { const v = route[1] ? await renderDeviceCard(route[1]) : await renderDevicesHub(); return setRoot(shell("more", v)); }
     if (page === "model") { const v = route[2] ? await renderModelPage(route[1], decodeURIComponent(route[2])) : route[1] ? await renderBrandModels(decodeURIComponent(route[1])) : await renderModelDb(); return setRoot(shell("more", v)); }

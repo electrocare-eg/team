@@ -1,7 +1,7 @@
 /* قواعد التشخيص كخطوات — من العَرَض لحد آخر خطوة فحص، خطوة واحدة في الشاشة.
    المحتوى كله من جداول الأعراض (symptoms_guide.json): نفس الأسباب ونفس خطوات الفحص بالترتيب.
    مفيش أي خطوة أو سبب بيتألف هنا. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=579";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=580";
 
 let DATA = null;
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -10,7 +10,7 @@ const bdi = (t, st) => el("bdi", { dir: "auto", class: "bidi", style: st || null
 
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("./seed/diag/symptoms_guide.json?v=579").catch(() => null);
+  const r = await fetch("./seed/diag/symptoms_guide.json?v=580").catch(() => null);
   DATA = r && r.ok ? await r.json() : null;
   return DATA;
 }
@@ -36,12 +36,13 @@ function causeFor(step, i) {
   return step.causes[i] || (step.causes.length === 1 ? step.causes[0] : "");
 }
 
-export async function renderRule(deviceId, index) {
+export async function renderRule(deviceId, symptomIndex, stepIndex) {
   const page = el("div", { class: "page" }, loadingState());
   const d = await load();
   if (!d) return el("div", { class: "page" }, emptyState("جداول الأعراض مش محمّلة."));
   const devId = decodeURIComponent(deviceId || "");
-  const i = Number(index || 0);
+  const si = Number(symptomIndex || 0);
+  const st = Number(stepIndex || 0);
   const devices = (d.devices || []);
   let dev = null;
   for (const x of devices) { if (txt(x.id) === txt(devId)) { dev = x; break; } }
@@ -52,7 +53,7 @@ export async function renderRule(deviceId, index) {
       el("button", { class: "btn ghost block", onclick: () => { location.hash = "#/sym"; } }, "→ جداول الأعراض"));
   }
   const list = (dev.symptoms || []).filter((s) => txt(s.symptom_ar));
-  const symptom = list[i];
+  const symptom = list[si];
   if (!symptom) {
     return el("div", { class: "page" },
       appbar("خطوات الفحص", null, { hideAccount: true }),
@@ -71,7 +72,7 @@ export async function renderRule(deviceId, index) {
     bdi(num(causes.length) + " سبب محتمل · " + num(checks.length) + " خطوة فحص")));
 
   /* شريط تقدّم */
-  const pct = checks.length ? Math.round(((i + 1) / checks.length) * 100) : 0;
+  const pct = checks.length ? Math.round(((Math.min(st, checks.length - 1) + 1) / checks.length) * 100) : 0;
   const bar = el("div", { style: "height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px" },
     el("div", { style: "height:100%;width:" + pct + "%;background:#0c6b5e" }));
   nodes.push(bar);
@@ -89,12 +90,12 @@ export async function renderRule(deviceId, index) {
   }
 
   /* الخطوة الحالية */
-  nodes.push(el("div", { class: "t-section" }, bdi("خطوة " + num(i + 1) + " من " + num(checks.length))));
+  nodes.push(el("div", { class: "t-section" }, bdi("خطوة " + num(Math.min(st, checks.length - 1) + 1) + " من " + num(checks.length))));
   const stepCard = el("div", { class: "card", style: "padding:14px;margin-bottom:10px" },
-    el("div", { style: "font-size:15px;line-height:1.8;font-weight:600" }, bdi(checks[i])));
+    el("div", { style: "font-size:15px;line-height:1.8;font-weight:600" }, bdi(checks[Math.min(st, checks.length - 1)])));
   nodes.push(stepCard);
 
-  const c = causeFor({ causes }, i);
+  const c = causeFor({ causes }, Math.min(st, checks.length - 1));
   if (c) {
     const causeCard = el("div", { class: "card", style: "padding:10px 12px;margin-bottom:10px" });
     causeCard.appendChild(el("div", { class: "t-meta", style: "color:var(--mut);margin-bottom:3px" }, bdi("السبب المحتمل المرتبط بالخطوة")));
@@ -104,16 +105,17 @@ export async function renderRule(deviceId, index) {
 
   /* أزرار التنقّل */
   const nav = el("div", { class: "row", style: "gap:8px;margin-top:4px" });
-  if (i > 0) nav.appendChild(el("button", { class: "btn ghost", style: "flex:1", onclick: () => { location.hash = "#/rule/" + encodeURIComponent(devId) + "/" + (i - 1); } }, "→ خطوة قبل"));
-  if (i + 1 < checks.length) {
-    nav.appendChild(el("button", { class: "btn primary", style: "flex:1", onclick: () => { location.hash = "#/rule/" + encodeURIComponent(devId) + "/" + (i + 1); } }, "العيب لسه موجود →"));
+  const base = "#/rule/" + encodeURIComponent(devId) + "/" + si + "/";
+  if (st > 0) nav.appendChild(el("button", { class: "btn ghost", style: "flex:1", onclick: () => { location.hash = base + (st - 1); } }, "→ خطوة قبل"));
+  if (st + 1 < checks.length) {
+    nav.appendChild(el("button", { class: "btn primary", style: "flex:1", onclick: () => { location.hash = base + (st + 1); } }, "العيب لسه موجود →"));
   } else {
-    nav.appendChild(el("button", { class: "btn primary", style: "flex:1", onclick: () => { location.hash = "#/rule/" + encodeURIComponent(devId) + "/" + checks.length; } }, "خلصت الفحص ✓"));
+    nav.appendChild(el("button", { class: "btn primary", style: "flex:1", onclick: () => { location.hash = base + checks.length; } }, "خلصت الفحص ✓"));
   }
   nodes.push(nav);
 
   /* نهاية الفحوصات */
-  if (i >= checks.length) {
+  if (st >= checks.length) {
     nodes.push(el("div", { class: "t-section" }, "خلاص"));
     nodes.push(el("div", { class: "card", style: "padding:12px;margin-bottom:8px" }, bdi("خلصت كل خطوات الفحص للعَرَض ده. لو العيب لسه موجود، راجع الأسباب المحتملة تحت أو ابدأ من العَرَض اللي بعده.")));
   }
@@ -122,7 +124,7 @@ export async function renderRule(deviceId, index) {
   const all = el("div", { class: "card", style: "padding:12px;margin-top:8px" });
   all.appendChild(el("div", { style: "font-weight:700;margin-bottom:6px" }, bdi("كل خطوات الفحص")));
   checks.forEach((t, k) => {
-    const active = k === i ? "font-weight:700" : "";
+    const active = k === Math.min(st, checks.length - 1) ? "font-weight:700" : "";
     all.appendChild(el("div", { class: "t-meta", style: "padding:4px 0;border-top:1px solid var(--line);" + active }, bdi(num(k + 1) + ". " + t)));
   });
   nodes.push(all);
