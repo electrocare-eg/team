@@ -1,7 +1,7 @@
 /* الموسوعة الفنية جوه التطبيق — ماركة ← موديل ← كل حاجة الموديل.
    المصدر: app/index.json (فهرس الماركات) + app/brand_*.json (موديلات كل ماركة).
    الملفات كبيرة، فبتحمّل عند الفتح بس، ومفيش أي قيمة بتتألف هنا: اللي مش موجود بيقول «مش مسجل». */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=571";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=572";
 
 let IDX = null;
 const FILES = new Map();
@@ -11,14 +11,14 @@ const num = (n) => arNum(Number(n || 0));
 
 async function index() {
   if (IDX) return IDX;
-  const r = await fetch("./app/index.json?v=571");
+  const r = await fetch("./app/index.json?v=572");
   IDX = r.ok ? await r.json() : null;
   return IDX;
 }
 
 async function brandFile(file) {
   if (FILES.has(file)) return FILES.get(file);
-  const p = fetch("./app/" + file + "?v=571").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const p = fetch("./app/" + file + "?v=572").then((r) => (r.ok ? r.json() : null)).catch(() => null);
   FILES.set(file, p);
   return p;
 }
@@ -44,7 +44,7 @@ export async function renderModelDb() {
         el("bdi", { dir: "auto", class: "bidi", style: "font-weight:700" }, b.brand_ar || b.brand),
         el("span", { class: "pill q-man" }, el("bdi", { dir: "auto", class: "bidi" }, num(b.models) + " موديل"))),
       el("div", { class: "t-meta", style: "margin-top:4px;color:var(--mut)" },
-        el("bdi", { dir: "auto", class: "bidi" }, "منهم " + num(b.models_exact) + " بكود محدد · " + num(b.models_with_official) + " فيهم مكوّنات مسجلة"))))
+        el("bdi", { dir: "auto", class: "bidi" }, num(b.official) + " معلومة مسجلة" + (Number(b.models_all || 0) > Number(b.models || 0) ? " · " + num(b.models_all) + " كود في الوثائق" : ""))))
   );
   return page;
 }

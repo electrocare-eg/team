@@ -1,71 +1,81 @@
 {
- "generated_at": "2027-01-02T02:53:55+02:00",
+ "generated_at": "2027-01-02T03:30:29+02:00",
  "totals": {
-  "generated_at": "2027-01-02T02:53:55+02:00",
-  "models_total": 1270,
-  "models_exact": 808,
-  "models_family": 127,
-  "models_unresolved_doc_level": 194,
+  "generated_at": "2027-01-02T03:30:29+02:00",
+  "models_total": 1387,
+  "models_exact": 882,
+  "models_family": 169,
+  "models_unresolved_doc_level": 195,
   "component_models_catalog": 141,
-  "models_with_official": 659,
-  "models_with_part_numbers": 64,
-  "specs": 18231,
-  "official": 12928,
-  "partial": 2726,
-  "needs_verification": 2577,
-  "missing_slots": 11032,
-  "part_number_records": 298,
-  "distinct_part_numbers": 70,
+  "models_with_official": 708,
+  "models_with_part_numbers": 65,
+  "specs": 20627,
+  "official": 13530,
+  "partial": 4153,
+  "needs_verification": 2944,
+  "missing_slots": 11254,
+  "part_number_records": 301,
+  "distinct_part_numbers": 73,
   "part_numbers_distributor_records": 2576,
   "part_numbers_distributor_distinct": 1176,
   "fault_codes": 142,
   "test_protocols": 12,
   "component_reference": 62,
-  "documents_open": 383,
+  "documents_open": 553,
   "documents_closed": 1003,
   "models_incomplete_extraction": 74,
-  "rows_rejected_no_source": 4743
+  "rows_rejected_no_source": 2826
  },
  "brands": [
   {
    "brand": "LG",
-   "official": 5012,
+   "official": 5657,
    "source_status": "official",
    "brand_ar": "إل جي",
    "file": "brand_LG.json",
-   "models": 225,
-   "models_all": 309,
-   "coverage_pct": 65.8
-  },
-  {
-   "brand": "ELECTROLUX",
-   "official": 2624,
-   "source_status": "official",
-   "brand_ar": "إلكترولوكس",
-   "file": "brand_ELECTROLUX.json",
-   "models": 53,
-   "models_all": 273,
-   "coverage_pct": 98.1
+   "models": 282,
+   "models_all": 393,
+   "coverage_pct": 68.8
   },
   {
    "brand": "SAMSUNG",
-   "official": 2367,
+   "official": 2363,
    "source_status": "official",
    "brand_ar": "سامسونج",
    "file": "brand_SAMSUNG.json",
-   "models": 51,
-   "models_all": 69,
-   "coverage_pct": 60.8
+   "models": 64,
+   "models_all": 82,
+   "coverage_pct": 48.4
+  },
+  {
+   "brand": "ELECTROLUX",
+   "official": 2596,
+   "source_status": "official",
+   "brand_ar": "إلكترولوكس",
+   "file": "brand_ELECTROLUX.json",
+   "models": 55,
+   "models_all": 275,
+   "coverage_pct": 98.2
   },
   {
    "brand": "FRIGIDAIRE",
-   "official": 2748,
+   "official": 2743,
    "source_status": "official",
    "brand_ar": "فريجيدير",
    "file": "brand_FRIGIDAIRE.json",
    "models": 413,
    "models_all": 443,
    "coverage_pct": 100.0
+  },
+  {
+   "brand": "BOSCH",
+   "official": 0,
+   "source_status": "none",
+   "brand_ar": "بوش",
+   "file": "brand_BOSCH.json",
+   "models": 8,
+   "models_all": 17,
+   "coverage_pct": 0.0
   },
   {
    "brand": "WHIRLPOOL",
@@ -79,7 +89,7 @@
   },
   {
    "brand": "BEKO",
-   "official": 69,
+   "official": 67,
    "source_status": "official",
    "brand_ar": "بيكو",
    "file": "brand_BEKO.json",
@@ -88,28 +98,28 @@
    "coverage_pct": 36.4
   },
   {
+   "brand": "MAYTAG",
+   "official": 0,
+   "source_status": "none",
+   "brand_ar": "مايتاج",
+   "file": "brand_MAYTAG.json",
+   "models": 4,
+   "models_all": 16,
+   "coverage_pct": 0.0
+  },
+  {
    "brand": "DAEWOO",
-   "official": 24,
+   "official": 28,
    "source_status": "official",
    "brand_ar": "دايو",
    "file": "brand_DAEWOO.json",
    "models": 13,
    "models_all": 17,
-   "coverage_pct": 23.1
-  },
-  {
-   "brand": "BOSCH",
-   "official": 0,
-   "source_status": "none",
-   "brand_ar": "بوش",
-   "file": "brand_BOSCH.json",
-   "models": 6,
-   "models_all": 9,
-   "coverage_pct": 0.0
+   "coverage_pct": 30.8
   },
   {
    "brand": "MIDEA",
-   "official": 48,
+   "official": 40,
    "source_status": "official",
    "brand_ar": "ميديا",
    "file": "brand_MIDEA.json",
@@ -148,16 +158,6 @@
    "coverage_pct": 0.0
   },
   {
-   "brand": "MAYTAG",
-   "official": 0,
-   "source_status": "none",
-   "brand_ar": "مايتاج",
-   "file": "brand_MAYTAG.json",
-   "models": 2,
-   "models_all": 4,
-   "coverage_pct": 0.0
-  },
-  {
    "brand": "HAIER",
    "official": 0,
    "source_status": "none",
@@ -178,16 +178,6 @@
    "coverage_pct": 0.0
   },
   {
-   "brand": "KIRIAZI",
-   "official": 0,
-   "source_status": "none",
-   "brand_ar": "كريازي",
-   "file": "brand_KIRIAZI.json",
-   "models": 2,
-   "models_all": 2,
-   "coverage_pct": 0.0
-  },
-  {
    "brand": "INDESIT",
    "official": 8,
    "source_status": "official",
@@ -198,11 +188,11 @@
    "coverage_pct": 100.0
   },
   {
-   "brand": "WHITE POINT",
+   "brand": "AMANA",
    "official": 0,
    "source_status": "none",
-   "brand_ar": "وايت بوينت",
-   "file": "brand_WHITE_POINT.json",
+   "brand_ar": "أمانا",
+   "file": "brand_AMANA.json",
    "models": 1,
    "models_all": 1,
    "coverage_pct": 0.0
