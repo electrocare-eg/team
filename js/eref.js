@@ -1,13 +1,13 @@
 /* المرجع الكهربائي الاسترشادي — من electrocare_electrical_measurement_reference.pdf
    القيم هنا استرشادية على مستوى نوع الجهاز، مش موثقة لموديل. أي قراءة برّه النطاق = «احتمال قوي — محتاج تأكيد». */
-import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=561";
+import { el, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=562";
 
 let EREF = null;
 let ACK = false; // بوابة السلامة — بتتفتح مرة في الجلسة
 
 export async function loadERef() {
   if (EREF) return EREF;
-  const r = await fetch("./seed/electrical_ref.json?v=561");
+  const r = await fetch("./seed/electrical_ref.json?v=562");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   EREF = await r.json();
   return EREF;
@@ -109,7 +109,7 @@ export async function renderERef(deviceName) {
 let RREF = null;
 export async function loadRefrig() {
   if (RREF) return RREF;
-  const r = await fetch("./seed/refrigeration_ref.json?v=561");
+  const r = await fetch("./seed/refrigeration_ref.json?v=562");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   RREF = await r.json();
   return RREF;
@@ -171,7 +171,7 @@ export async function renderRefrig() {
 let BREF = null;
 export async function loadBoards() {
   if (BREF) return BREF;
-  const r = await fetch("./seed/control_boards_ref.json?v=561");
+  const r = await fetch("./seed/control_boards_ref.json?v=562");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   BREF = await r.json();
   return BREF;
