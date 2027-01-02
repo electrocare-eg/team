@@ -1,7 +1,7 @@
 /* قواعد التشخيص كخطوات — من العَرَض لحد آخر خطوة فحص، خطوة واحدة في الشاشة.
    المحتوى كله من جداول الأعراض (symptoms_guide.json): نفس الأسباب ونفس خطوات الفحص بالترتيب.
    مفيش أي خطوة أو سبب بيتألف هنا. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=583";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=584";
 
 let DATA = null;
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
@@ -10,7 +10,7 @@ const bdi = (t, st) => el("bdi", { dir: "auto", class: "bidi", style: st || null
 
 async function load() {
   if (DATA) return DATA;
-  const r = await fetch("../seed/diag/symptoms_guide.json?v=583").catch(() => null);
+  const r = await fetch("../seed/diag/symptoms_guide.json?v=584").catch(() => null);
   DATA = r && r.ok ? await r.json() : null;
   return DATA;
 }
