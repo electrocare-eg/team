@@ -1,7 +1,7 @@
 /* جودة البيانات — صورة كاملة في مكان واحد: أرقام + جدول مطابقة الماركات + التعارضات المفتوحة.
    مفيش دمج ولا حذف من هنا — القرار لبلال. */
-import { el, arNum, loadingState } from "./ui.js?v=587";
-import { loadCore } from "./dxdata.js?v=587";
+import { el, arNum, loadingState } from "./ui.js?v=588";
+import { loadCore } from "./dxdata.js?v=588";
 
 let DATA = null;
 async function load() {

@@ -1,8 +1,8 @@
 /* أول رسم فوري — الشريط والهيكل قبل أي تحميل لـFirebase.
    بيقرا آخر دور معروف من localStorage (نفس مفتاح app.js)، وبعدين يحمّل التطبيق. */
-import { el, loadingState } from "./ui.js?v=587";
-import { navFor } from "./nav.js?v=587";
-import { can } from "./roles.js?v=587";
+import { el, loadingState } from "./ui.js?v=588";
+import { navFor } from "./nav.js?v=588";
+import { can } from "./roles.js?v=588";
 
 const root = document.getElementById("root");
 let cached = null;
@@ -44,7 +44,7 @@ if (root && !(cached && cached.role)) {
 }
 
 /* التطبيق نفسه (ومعه Firebase) بيتحمّل بعد ما الشريط ظهر */
-import("./app.js?v=587").catch(() => {});
+import("./app.js?v=588").catch(() => {});
 
 /* الأوفلاين: تسجيل الـservice worker من هنا (boot.js بيشتغل دايمًا — مش لازم المستخدم يكون مسجل أو الأرقام ظهرت) */
 if ("serviceWorker" in navigator && location.protocol === "https:") {

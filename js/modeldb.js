@@ -1,7 +1,7 @@
 /* الموسوعة الفنية جوه التطبيق — ماركة ← موديل ← كل حاجة الموديل.
    المصدر: app/index.json (فهرس الماركات) + app/brand_*.json (موديلات كل ماركة).
    الملفات كبيرة، فبتحمّل عند الفتح بس، ومفيش أي قيمة بتتألف هنا: اللي مش موجود بيقول «مش مسجل». */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=587";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=588";
 
 let IDX = null;
 const FILES = new Map();
@@ -13,14 +13,14 @@ const bdi = (t, st) => el("bdi", { dir: "auto", class: "bidi", style: st || null
 
 async function index() {
   if (IDX) return IDX;
-  const r = await fetch("./app/index.json?v=587");
+  const r = await fetch("./app/index.json?v=588");
   IDX = r.ok ? await r.json() : null;
   return IDX;
 }
 
 async function brandFile(file) {
   if (FILES.has(file)) return FILES.get(file);
-  const p = fetch("./app/" + file + "?v=587").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const p = fetch("./app/" + file + "?v=588").then((r) => (r.ok ? r.json() : null)).catch(() => null);
   FILES.set(file, p);
   return p;
 }
