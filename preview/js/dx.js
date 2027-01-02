@@ -1,21 +1,56 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=584";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=584";
-import { logActivity, currentIdentity } from "./store.js?v=584";
-import { modelsTab } from "./models.js?v=584";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=584";
-import { openRefFlow } from "./refdx.js?v=584";
-import { openScanSheet } from "./ocr.js?v=584";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=584";
-import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=584";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=585";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=585";
+import { logActivity, currentIdentity } from "./store.js?v=585";
+import { modelsTab } from "./models.js?v=585";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=585";
+import { openRefFlow } from "./refdx.js?v=585";
+import { openScanSheet } from "./ocr.js?v=585";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=585";
+import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=585";
+import { loadCore, loadBrandsPart, loadDevicePart } from "./dxdata.js?v=585";
 
 let DX = null;
 let PARTS_BY_CODE = {};
 
+const _devLoaded = new Set();
+
 export async function loadDx() {
   if (DX) return DX;
-  const r = await fetch("../seed/diagnosis.json?v=584");
-  if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
-  DX = await r.json();
+  const core = await loadCore();
+  DX = Object.assign({}, core, {
+    components: [], flows: [], flowMap: [], modelReferenceValues: [], brandAppliances: []
+  });
+  return DX;
+}
+
+/* الماركات المرتبطة بالأجهزة (جزء لوحده، بيتحمّل لما تبويب الماركات يتفتح) */
+export async function ensureBrands() {
+  await loadDx();
+  if (DX.brandAppliances.length) return DX.brandAppliances;
+  const j = await loadBrandsPart();
+  DX.brandAppliances = j.brandAppliances || [];
+  return DX.brandAppliances;
+}
+
+/* مكوّنات ومسارات جهاز واحد بس، بتتحمّل لما الجهاز يتفتح */
+export async function ensureDevice(applianceId) {
+  await loadDx();
+  if (!applianceId || _devLoaded.has(applianceId)) return DX;
+  _devLoaded.add(applianceId);
+  let j;
+  try { j = await loadDevicePart(applianceId); }
+  catch (e) { _devLoaded.delete(applianceId); if (e && e.code === "data-missing") return DX; throw e; }
+  DX.components.push(...(j.components || []));
+  DX.flows.push(...(j.flows || []));
+  DX.flowMap.push(...(j.flowMap || []));
+  DX.modelReferenceValues.push(...(j.modelReferenceValues || []));
+  return DX;
+}
+
+export async function ensureDeviceByName(applianceName) {
+  await loadDx();
+  const a = (DX.appliances || []).find((x) => x.Appliance_Name_AR === applianceName);
+  if (a) return ensureDevice(a.Appliance_ID);
   return DX;
 }
 
@@ -89,10 +124,10 @@ export async function renderDxLibrary(ME) {
       el("button", { class: "back", onclick: () => location.hash = "#/more" }, "→ رجوع"),
       el("h2", { class: "title" }, "المكتبة الفنية"),
       el("button", { class: "btn sm", style: "margin:8px 0", onclick: () => openCodesScreen(null) }, "🔎 أكواد الأعطال"),
-      el("div", { class: "subtitle" }, arNum(DX.appliances.length) + " جهاز · " + arNum(DX.brands.length) + " ماركة · " + arNum(DX.components.length) + " مكوّن · " + arNum(DX.flows.length + allTrees(DX).length) + " مسار تشخيص · " + arNum(DX.measurements.length) + " طريقة قياس"),
+      el("div", { class: "subtitle" }, arNum(DX.appliances.length) + " جهاز · " + arNum(DX.brands.length) + " ماركة · " + arNum(DX.counts ? DX.counts.components : DX.components.length) + " مكوّن · " + arNum((DX.counts ? DX.counts.flows : DX.flows.length) + allTrees(DX).length) + " مسار تشخيص · " + arNum(DX.measurements.length) + " طريقة قياس"),
       el("div", { class: "chips" },
         [["dev", "الأجهزة"], ["brand", "الماركات"]].map(([k, label]) =>
-          el("button", { class: "chip" + (mode === k ? " on" : ""), onclick: () => { mode = k; draw(); } }, label)),
+          el("button", { class: "chip" + (mode === k ? " on" : ""), onclick: () => { mode = k; if (k === "brand") { ensureBrands().then(draw).catch(draw); } else draw(); } }, label)),
         el("button", { class: "chip", onclick: () => location.hash = "#/coverage" }, "التغطية والجودة"),
         el("button", { class: "chip", onclick: () => location.hash = "#/quality" }, "جودة البيانات"),
         (ME && ME.role === "admin") ? el("button", { class: "chip", onclick: () => location.hash = "#/reconcile" }, "مطابقة المخزون") : null,
@@ -113,6 +148,7 @@ export async function renderDxLibrary(ME) {
 export async function renderDxBrand(ME, brandEN) {
   const page = el("div", { class: "page" }, loadingState());
   await loadDx();
+  await ensureBrands();
   const b = DX.brands.find((x) => x.Brand_Name_EN === brandEN);
   if (!b) { page.replaceChildren(emptyState("الماركة مش موجودة.")); return page; }
   const links = DX.brandAppliances.filter((x) => x.Brand_Name_EN === brandEN);
@@ -142,6 +178,7 @@ export async function renderDxDevice(ME, device) {
   await loadDx();
   const app = DX.appliances.find((a) => a.Appliance_Name_AR === device);
   if (!app) { page.replaceChildren(emptyState("الجهاز مش موجود في المكتبة.")); return page; }
+  await ensureDevice(app.Appliance_ID);
   const comps = componentsOf(device);
   const flows = flowsOf(device);
   const groups = uniq(comps.map((c) => c.Component_Group));
@@ -311,6 +348,7 @@ function bestMeasurement(component) {
 export async function openDiagnosisForWorkOrder(wo, ME, onSaved) {
   await loadDx();
   const appliance = APPLIANCE_MAP[wo.device] || "";
+  if (appliance) await ensureDeviceByName(appliance);
   const flows = appliance ? DX.flows.filter((f) => f.Appliance_Name_AR === appliance) : [];
   if (!flows.length) {
     openSheet("الفحص والتشخيص", "الجهاز: " + (wo.device || "—"), () => el("div", {},
@@ -559,7 +597,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=584");
+              const { updateWorkOrder } = await import("./store.js?v=585");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
