@@ -1,9 +1,9 @@
 /* بحث واحد في كل حاجة — كود عطل · موديل · ماركة · جهاز · عَرَض.
    بيقرا من: فهرس الأكواد · جداول الأعراض · خريطة أسماء الأجهزة · فهرس الموديلات.
    كل نتيجة بتودّي على شاشتها، ومفيش أي نتيجة متألّفة: اللي مش في الملفات مش بيظهر. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=576";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=578";
 
-const VER = "?v=576";
+const VER = "?v=578";
 const HIDDEN = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat",
   "شبكة Televis - أكواد الشبكة", "شبكة Televis - أكواد عامة"]);
 const SYM_FAMILY = {
@@ -103,7 +103,10 @@ function prepare(d) {
     for (const n of names) brandAr.set(n, en);
   }
 
-  return { codes, symptoms, models, brandCount, labels, brandAr };
+  const brandUpper = new Map();
+  for (const b of brandCount.keys()) brandUpper.set(b.toUpperCase(), b);
+
+  return { codes, symptoms, models, brandCount, labels, brandAr, brandUpper };
 }
 
 function group(title, count, nodes) {
@@ -149,7 +152,9 @@ function run(data, q) {
     if (b.toLowerCase().indexOf(s) >= 0) { out.brands.push(b); continue; }
   }
   for (const [name, en] of data.brandAr.entries()) {
-    if (name.indexOf(txt(q)) >= 0 && data.brandCount.has(en) && out.brands.indexOf(en) < 0) out.brands.push(en);
+    if (name.indexOf(txt(q)) < 0) continue;
+    const real = data.brandUpper.get(en);
+    if (real && out.brands.indexOf(real) < 0) out.brands.push(real);
   }
   for (const [id, label] of data.labels.entries()) {
     if (HIDDEN.has(id)) continue;
