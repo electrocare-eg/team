@@ -144,10 +144,7 @@ async function renderList(){
           ${m.counts.official?badge("official",m.counts.official):""}
           ${m.counts.partial?badge("partial",m.counts.partial):""}
           ${m.counts.needs_verification?badge("needs_verification",m.counts.needs_verification):""}
-          ${m.extraction_incomplete?`<span class="b inc">موثق جزئيًا — استخراج غير مكتمل</span>`:""}
-          ${m.counts.part_numbers?`<span class="b official">أرقام قطع رسمية ${m.counts.part_numbers}</span>`:""}
-          ${m.counts.part_numbers_distributor?`<span class="b dist">مؤشر موزع ${m.counts.part_numbers_distributor}</span>`:""}
-          ${(!m.counts.part_numbers&&!m.counts.part_numbers_distributor)?`<span class="b none">أرقام القطع غير متاحة</span>`:""}
+          ${(m.counts.part_numbers||m.counts.part_numbers_distributor)?`<span class="b official">${m.counts.part_numbers+m.counts.part_numbers_distributor} رقم قطعة</span>`:""}
         </div></div>`;
   };
   el("#view").innerHTML=`<div class="panel">
