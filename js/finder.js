@@ -1,9 +1,9 @@
 /* بحث واحد في كل حاجة — كود عطل · موديل · ماركة · جهاز · عَرَض.
    بيقرا من: فهرس الأكواد · جداول الأعراض · خريطة أسماء الأجهزة · فهرس الموديلات.
    كل نتيجة بتودّي على شاشتها، ومفيش أي نتيجة متألّفة: اللي مش في الملفات مش بيظهر. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=575";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=576";
 
-const VER = "?v=575";
+const VER = "?v=576";
 const HIDDEN = new Set(["washer_both", "display_shared", "ac_inverter", "washer_inverter", "fridge_inverter", "thermostat",
   "شبكة Televis - أكواد الشبكة", "شبكة Televis - أكواد عامة"]);
 const SYM_FAMILY = {
@@ -25,13 +25,14 @@ const bdi = (t, st) => el("bdi", { dir: "auto", class: "bidi", style: st || null
 async function load() {
   if (DATA) return DATA;
   const grab = (u) => fetch(u + VER, { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [kb, map, sym, mi] = await Promise.all([
+  const [kb, map, sym, mi, reg] = await Promise.all([
     grab("./seed/diag/kb_index.json"),
     grab("./seed/diag/device_name_map.json"),
     grab("./seed/diag/symptoms_guide.json"),
-    grab("./seed/model_index.json")
+    grab("./seed/model_index.json"),
+    grab("./seed/brand_registry.json")
   ]);
-  DATA = { kb, map, sym, mi };
+  DATA = { kb, map, sym, mi, reg };
   return DATA;
 }
 
@@ -94,7 +95,15 @@ function prepare(d) {
     }
   }
 
-  return { codes, symptoms, models, brandCount, labels };
+  const brandAr = new Map();
+  for (const b of (d.reg && d.reg.brands) || []) {
+    const en = txt(b.name_en).toUpperCase();
+    if (!en) continue;
+    const names = [b.name_ar, ...(b.aliases || [])].map(txt).filter(Boolean);
+    for (const n of names) brandAr.set(n, en);
+  }
+
+  return { codes, symptoms, models, brandCount, labels, brandAr };
 }
 
 function group(title, count, nodes) {
@@ -137,7 +146,10 @@ function run(data, q) {
     }
   }
   for (const b of data.brandCount.keys()) {
-    if (b.toLowerCase().indexOf(s) >= 0) out.brands.push(b);
+    if (b.toLowerCase().indexOf(s) >= 0) { out.brands.push(b); continue; }
+  }
+  for (const [name, en] of data.brandAr.entries()) {
+    if (name.indexOf(txt(q)) >= 0 && data.brandCount.has(en) && out.brands.indexOf(en) < 0) out.brands.push(en);
   }
   for (const [id, label] of data.labels.entries()) {
     if (HIDDEN.has(id)) continue;

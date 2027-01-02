@@ -1,8 +1,8 @@
-import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=573";
-import { dayGet, dayDrop } from "./cache.js?v=573";
-import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill, arError } from "./ui.js?v=573";
-import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=573";
-import { getSettings } from "./settings.js?v=573";
+import { db, collection, doc, getDoc, getDocs, addDoc, query, orderBy, limit, startAfter, serverTimestamp, runTransaction } from "./fb.js?v=576";
+import { dayGet, dayDrop } from "./cache.js?v=576";
+import { el, toast, arNum, money, fmtDate, fmtDateTime, openSheet, emptyState, loadingState, statusPill, arError } from "./ui.js?v=576";
+import { can, logActivity, editRecord, listWorkOrders } from "./store.js?v=576";
+import { getSettings } from "./settings.js?v=576";
 
 const pad4 = (n) => String(n).padStart(4, "0");
 
@@ -254,7 +254,7 @@ async function openPayment(ME, inv, remaining) {
         });
         /* تحديث المتبقي على الفاتورة نفسها (المصدر اللي الرئيسية بتقرا منه) */
         try {
-          const { updateDoc } = await import("./fb.js?v=573");
+          const { updateDoc } = await import("./fb.js?v=576");
           const curTotal = Number(inv.total != null ? inv.total : (Number(inv.inspectionFee||0)+Number(inv.repairCost||0)+Number(inv.partsCost||0)-Number(inv.discount||0)));
           const curPaid = Number(inv.paidAmount || 0) + amount;
           const curDue = Math.max(0, curTotal - curPaid);
