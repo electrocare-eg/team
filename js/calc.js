@@ -1,9 +1,9 @@
 /* حاسبة القياس — بتقارن قراءة الفني بالقيمة المسجلة في القاعدة الفنية.
    بتقرا seed/diag/measurements_index.json (نفس قيم الموسوعة، من غير أي إضافة).
    بتقول: في النطاق / أعلى / أقل — وبتوضّح النطاق اللي قارنت بيه. مفيش أي حكم على القطعة. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=582";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=584";
 
-const VER = "?v=582";
+const VER = "?v=584";
 let DATA = null;
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const num = (n) => arNum(Number(n || 0));
