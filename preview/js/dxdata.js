@@ -7,7 +7,7 @@ const CACHE = new Map();
 
 async function part(name) {
   if (CACHE.has(name)) return CACHE.get(name);
-  const p = fetch(BASE + name + ".json?v=588")
+  const p = fetch(BASE + name + ".json?v=589")
     .then((r) => {
       if (!r.ok) { const e = new Error("data-missing"); e.code = "data-missing"; throw e; }
       return r.json();

@@ -1,15 +1,25 @@
 /* أكواد الأعطال — المفتاح: الكود + الماركة + الجهاز (الموديل اختياري وفوق كود الماركة في الأولوية)
    أي كود من غير مصدر = «غير موثق» وميتعرضش كتشخيص نهائي.
    أكواد التطبيق المستوردة على مستوى الماركة — بتظهر بتحذير إن المصدر مش موديلك بالذات. */
-import { el, openSheet, arNum, toast } from "./ui.js?v=588";
+import { el, openSheet, arNum, toast } from "./ui.js?v=589";
+import { loadCore, loadPart } from "./dxdata.js?v=589";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("../seed/diagnosis.json?v=588");
-  if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
-  DATA = await r.json();
+  DATA = Object.assign({ faultCodes: [], components: [] }, await loadCore());
   return DATA;
+}
+
+/* الأكواد جزء لوحده — بيتحمّل في الخلفية بعد ما الشاشة تفتح */
+let CODES_P = null;
+export function ensureCodes() {
+  if (!CODES_P) {
+    CODES_P = loadPart("faultcodes")
+      .then((j) => { if (DATA) DATA.faultCodes = j.faultCodes || []; return DATA; })
+      .catch(() => { CODES_P = null; return DATA; });
+  }
+  return CODES_P;
 }
 
 const normCode = (c) => String(c || "").toUpperCase().replace(/[\s\-_.]/g, "");
@@ -186,7 +196,7 @@ export async function openCodesScreen(ctx) {
   const appliances = applianceList(data);
   const state = { code: "", brand: "", appliance: "", res: null };
 
-  openSheet("أكواد الأعطال", arNum(codeKeyCount(data)) + " كود مسجل", () => {
+  openSheet("أكواد الأعطال", arNum((data.faultCodes && data.faultCodes.length) ? codeKeyCount(data) : ((data.counts && data.counts.faultCodes) || 0)) + " كود مسجل", () => {
     const body = el("div", {});
     const draw = () => {
       const kids = [];
@@ -249,6 +259,10 @@ export async function openCodesScreen(ctx) {
       body.replaceChildren.apply(body, kids);
     };
     draw();
+    /* الأكواد بتوصل في الخلفية — أول ما تجهز الشاشة بتتحدّث لوحدها */
+    if (!(data.faultCodes || []).length) {
+      ensureCodes().then(() => { try { draw(); } catch (e) {} }).catch(() => {});
+    }
     return body;
   });
 }

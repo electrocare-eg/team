@@ -2,14 +2,14 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=588";
-import { loadCore, loadPart, loadDevicePart } from "./dxdata.js?v=588";
-import { openPost } from "./techguide.js?v=588";
-import { currentIdentity } from "./store.js?v=588";
-import { splitTitle } from "./textfix.js?v=588";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=588";
-import { logActivity } from "./store.js?v=588";
-import { nameplateBlock } from "./nameplates.js?v=588";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=589";
+import { loadCore, loadPart, loadDevicePart } from "./dxdata.js?v=589";
+import { openPost } from "./techguide.js?v=589";
+import { currentIdentity } from "./store.js?v=589";
+import { splitTitle } from "./textfix.js?v=589";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=589";
+import { logActivity } from "./store.js?v=589";
+import { nameplateBlock } from "./nameplates.js?v=589";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -43,7 +43,7 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("./seed/models.json?v=588");
+  const r = await fetch("./seed/models.json?v=589");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   SCHEMA = await r.json();
   return SCHEMA;
@@ -318,8 +318,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("./seed/testmode.json?v=588").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("./seed/archive_full.json?v=588").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/testmode.json?v=589").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("./seed/archive_full.json?v=589").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
@@ -333,7 +333,7 @@ export async function renderSearch() {
   const page = el("div", { class: "page" }, skeletonList(5));
   let d = {};
   let posts = [];
-  try { d = await fetch("./seed/diagnosis.json?v=588").then((r) => (r.ok ? r.json() : {})).catch(() => ({})); } catch (e) { d = {}; }
+  try { d = await loadDb2(); } catch (e) { d = {}; }
   try { await loadModels(); } catch (e) {}
   try { posts = await loadLib(); } catch (e) { posts = []; }
 
@@ -411,6 +411,9 @@ export async function renderSearch() {
     box.replaceChildren(...(out.length ? out : [el("div", { class: "empty" }, "مفيش نتيجة بالكلمة دي.")]));
   };
   draw();
+  /* بحث على مراحل: الأساس فورًا، وبعدها المكوّنات والمسارات، وبعدها الأكواد — كل جزء بيوسّع النتايج لوحده */
+  loadPart("search").then((j) => { d.components = j.components || []; d.flows = j.flows || []; try { draw(); } catch (e) {} }).catch(() => {});
+  loadPart("faultcodes").then((j) => { d.faultCodes = j.faultCodes || []; try { draw(); } catch (e) {} }).catch(() => {});
   page.replaceChildren(
     el("h2", { class: "title", style: "margin-bottom:8px" }, "البحث"),
     el("div", { class: "search-bar" }, el("div", { class: "search" }, field)),
