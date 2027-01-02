@@ -2,13 +2,14 @@
    المصدر: seed/diagnosis.json المحمّل من ELECTROCARE_Model_Specific_Reference_System_v2
    كل حاجة مربوطة بمعرّفات (Model_ID / Component_ID / Source_ID / Document_ID).
    الفاضي بيظهر «غير موثقة» — مفيش قيمة أو كود من عندنا. */
-import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=585";
-import { openPost } from "./techguide.js?v=585";
-import { currentIdentity } from "./store.js?v=585";
-import { splitTitle } from "./textfix.js?v=585";
-import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=585";
-import { logActivity } from "./store.js?v=585";
-import { nameplateBlock } from "./nameplates.js?v=585";
+import { el, toast, arNum, openSheet, emptyState, loadingState, skeletonList } from "./ui.js?v=586";
+import { loadCore, loadPart, loadDevicePart } from "./dxdata.js?v=586";
+import { openPost } from "./techguide.js?v=586";
+import { currentIdentity } from "./store.js?v=586";
+import { splitTitle } from "./textfix.js?v=586";
+import { db, collection, getDocs, doc, setDoc, updateDoc, serverTimestamp, query, limit } from "./fb.js?v=586";
+import { logActivity } from "./store.js?v=586";
+import { nameplateBlock } from "./nameplates.js?v=586";
 
 /* قواعد Firestore الحالية بتسمح بالكتابة على settings بس — سجلات الموديل بتتخزن هناك بنوع model_ref */
 export const MODELS_COL = "models";
@@ -42,7 +43,7 @@ let MODELS = null;   // سجلات الموديل المسجلة (settings/model
 
 export async function loadSchema() {
   if (SCHEMA) return SCHEMA;
-  const r = await fetch("../seed/models.json?v=585");
+  const r = await fetch("../seed/models.json?v=586");
   if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
   SCHEMA = await r.json();
   return SCHEMA;
@@ -50,9 +51,39 @@ export async function loadSchema() {
 
 export async function loadDb2() {
   if (DB2) return DB2;
-  const r = await fetch("../seed/diagnosis.json?v=585");
-  if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
-  DB2 = await r.json();
+  const core = await loadCore();
+  DB2 = Object.assign({}, core, {
+    components: [], flows: [], modelCoverage: [], faultCodes: [], modelReferenceValues: []
+  });
+  return DB2;
+}
+
+/* تغطية الماركات كلها — بتتحمّل لشاشة التغطية بس */
+export async function ensureDbCoverageAll() {
+  await loadDb2();
+  if (DB2.modelCoverage.length) return DB2.modelCoverage;
+  const j = await loadPart("coverage");
+  DB2.modelCoverage = j.modelCoverage || [];
+  return DB2.modelCoverage;
+}
+
+/* بيانات جهاز واحد: مكوّناته ومساره وتغطيته وأكواده */
+const _dbDevLoaded = new Set();
+export async function ensureDbDevice(deviceName) {
+  await loadDb2();
+  const a = (DB2.appliances || []).find((x) => x.Appliance_Name_AR === deviceName);
+  if (!a || _dbDevLoaded.has(a.Appliance_ID)) return DB2;
+  _dbDevLoaded.add(a.Appliance_ID);
+  const safe = (p) => p.catch(() => ({}));
+  const [dev, cov, codes] = await Promise.all([
+    safe(loadDevicePart(a.Appliance_ID)), safe(loadPart("coverage/" + encodeURIComponent(a.Appliance_ID))),
+    safe(loadPart("faultcodes/" + encodeURIComponent(a.Appliance_ID)))
+  ]);
+  DB2.components.push(...(dev.components || []));
+  DB2.flows.push(...(dev.flows || []));
+  DB2.modelReferenceValues.push(...(dev.modelReferenceValues || []));
+  DB2.modelCoverage.push(...(cov.coverage || []));
+  DB2.faultCodes.push(...(codes.faultcodes || []));
   return DB2;
 }
 
@@ -101,6 +132,7 @@ export function completeness(m) {
 export async function renderCoverage() {
   const page = el("div", { class: "page" }, loadingState());
   const d = await loadDb2();
+  await ensureDbCoverageAll();
   await loadModels();
   const cov = d.modelCoverage || [];
   let q = "";
@@ -157,6 +189,7 @@ export function modelsTab(deviceName) {
   const box = el("div", {}, loadingState());
   (async () => {
     const d = await loadDb2();
+    await ensureDbDevice(deviceName);
     await loadModels();
     const mine = MODELS.filter((m) => m.appliance_name === deviceName);
     const covRows = (d.modelCoverage || []).filter((c) => c.Appliance_Name_AR === deviceName);
@@ -194,6 +227,7 @@ export async function renderModelRef(modelId, ME) {
   await loadModels();
   const m = MODELS.find((x) => x.id === modelId);
   if (!m) { page.replaceChildren(emptyState("الموديل مش موجود.")); return page; }
+  if (m.appliance_name) await ensureDbDevice(m.appliance_name);
   const mid = m.model_id || "";
   const pick = (arr) => (arr || []).filter((r) => r.Model_ID === mid);
   const refVals = (d.modelReferenceValues || []).filter((r) => r.Model_ID === mid);
@@ -283,8 +317,8 @@ let LIB = null;
 async function loadLib() {
   if (LIB) return LIB;
   const [tm, ar] = await Promise.all([
-    fetch("../seed/testmode.json?v=585").then((r) => r.json()).catch(() => ({ posts: [] })),
-    fetch("../seed/archive_full.json?v=585").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/testmode.json?v=586").then((r) => r.json()).catch(() => ({ posts: [] })),
+    fetch("../seed/archive_full.json?v=586").then((r) => r.json()).catch(() => ({ posts: [] })),
   ]);
   const m = new Map();
   for (const p of (ar.posts || [])) m.set(p.url, p);
@@ -298,7 +332,7 @@ export async function renderSearch() {
   const page = el("div", { class: "page" }, skeletonList(5));
   let d = {};
   let posts = [];
-  try { d = (await loadDb2()) || {}; } catch (e) { d = {}; }
+  try { d = await fetch("../seed/diagnosis.json?v=586").then((r) => (r.ok ? r.json() : {})).catch(() => ({})); } catch (e) { d = {}; }
   try { await loadModels(); } catch (e) {}
   try { posts = await loadLib(); } catch (e) { posts = []; }
 

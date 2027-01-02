@@ -1,7 +1,7 @@
-import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=585";
-import { el, fmtDateTime, toDate, emptyState, loadingState } from "./ui.js?v=585";
-import { can } from "./store.js?v=585";
-import { dayGet } from "./cache.js?v=585";
+import { db, collection, getDocs, query, orderBy, limit } from "./fb.js?v=586";
+import { el, fmtDateTime, toDate, emptyState, loadingState } from "./ui.js?v=586";
+import { can } from "./store.js?v=586";
+import { dayGet } from "./cache.js?v=586";
 
 /* معرّفات المستندات الداخلية ممنوع تظهر في الواجهة — بنستبدلها بكلمة مفهومة */
 const looksId = (t) => {

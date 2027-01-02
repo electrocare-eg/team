@@ -1,15 +1,29 @@
 /* البحث بالصورة — تصوير ملصق الجهاز وقراءة رقم الموديل
    OCR: Tesseract.js (مفتوح المصدر، يشتغل في المتصفح، من غير مفتاح API ومن غير سيرفر مدفوع)
    ممنوع أي تعرّف على الجهاز من شكله — لازم نص على الملصق. */
-import { el, openSheet, arNum, toast, arError } from "./ui.js?v=585";
+import { el, openSheet, arNum, toast, arError } from "./ui.js?v=586";
+import { loadCore, loadDevicePart } from "./dxdata.js?v=586";
 
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
-  const r = await fetch("../seed/diagnosis.json?v=585");
-  if (!r.ok) { const _e = new Error("data-missing"); _e.code = "data-missing"; throw _e; }
-  DATA = await r.json();
+  DATA = Object.assign({ components: [], flows: [], modelReferenceValues: [] }, await loadCore());
   return DATA;
+}
+
+/* مكوّنات ومسارات الجهاز بتتحمّل وقت الحاجة بس */
+async function ensureDeviceData(applianceName) {
+  const a = (DATA.appliances || []).find((x) => x.Appliance_Name_AR === applianceName);
+  if (!a) return;
+  DATA.__loaded = DATA.__loaded || new Set();
+  if (DATA.__loaded.has(a.Appliance_ID)) return;
+  DATA.__loaded.add(a.Appliance_ID);
+  try {
+    const j = await loadDevicePart(a.Appliance_ID);
+    DATA.modelReferenceValues = (DATA.modelReferenceValues || []).concat(j.modelReferenceValues || []);
+    DATA.components = (DATA.components || []).concat(j.components || []);
+    DATA.flows = (DATA.flows || []).concat(j.flows || []);
+  } catch (e) { DATA.__loaded.delete(a.Appliance_ID); }
 }
 
 const CONFUSE = { O: "0", Q: "0", D: "0", I: "1", L: "1", S: "5", B: "8", Z: "2", G: "6", T: "7", A: "4" };
@@ -158,7 +172,7 @@ export async function openScanSheet(ctx) {
               el("div", {}, el("h3", {}, m.Brand_Name_EN + " " + m.Model_Number),
                 el("div", { class: "tiny" }, m.Appliance_Name_AR + " · " + m.Model_ID)),
               el("span", { class: "pill " + (h.sim >= 0.99 ? "done" : "work") }, h.sim >= 0.99 ? "مطابقة تامة" : "تشابه " + arNum(Math.round(h.sim * 100)) + "%")),
-            el("button", { class: "btn primary sm", style: "margin-top:8px", onclick: () => { state.model = m; draw(); } }, "اعرض بيانات الموديل")));
+            el("button", { class: "btn primary sm", style: "margin-top:8px", onclick: async () => { state.busy = true; draw(); await ensureDeviceData(m.Appliance_Name_AR); state.busy = false; state.model = m; draw(); } }, "اعرض بيانات الموديل")));
         }
       }
 
@@ -183,7 +197,7 @@ export async function openScanSheet(ctx) {
         if (ctx && ctx.wo) {
           kids.push(el("button", { class: "btn primary", style: "width:100%;margin-top:10px", onclick: async () => {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=585");
+              const { updateWorkOrder } = await import("./store.js?v=586");
               const dx = Object.assign({}, ctx.wo.diagnostics || {});
               dx.scan = { modelId: m.Model_ID, modelNumber: m.Model_Number, brand: m.Brand_Name_EN, ocrText: state.text.slice(0, 1500), photo: state.photo && state.photo.length < 400000 ? state.photo : "", at: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" };
               await updateWorkOrder(ctx.wo.id, { diagnostics: dx }, ctx.ME, "تسجيل ملصق بالصورة");

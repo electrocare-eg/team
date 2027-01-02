@@ -1,32 +1,28 @@
 /* كتالوج الأجهزة + استيراد الحجوزات من الشيت */
-import { el, arNum, emptyState, loadingState, toast, arError } from "./ui.js?v=585";
-import { importSheetBookings, listBookings } from "./store.js?v=585";
-import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=585";
+import { el, arNum, emptyState, loadingState, toast, arError } from "./ui.js?v=586";
+import { importSheetBookings, listBookings } from "./store.js?v=586";
+import { buildRenumberPlan, loadAllBookings, renumberBookings, ORDER_SEQ_START } from "./renumber.js?v=586";
+import { loadCore } from "./dxdata.js?v=586";
 
 export async function renderCatalog() {
   const page = el("div", { class: "page" }, loadingState());
   const [dx, parts] = await Promise.all([
-    fetch("./seed/diagnosis.json?v=585").then((r) => r.json()).catch(() => null),
-    fetch("./seed/parts.json?v=585").then((r) => r.json()).catch(() => null)
+    loadCore().catch(() => null),
+    fetch("./seed/parts.json?v=586").then((r) => r.json()).catch(() => null)
   ]);
   if (!dx) { page.replaceChildren(emptyState("قاعدة التشخيص مش متاحة.")); return page; }
   const comps = dx.components || [];
-  const flows = dx.flows || [];
-  const brands = dx.brands || [];
+  const byName = (dx.counts && dx.counts.byName) || {};
   const partsList = Array.isArray(parts) ? parts : (parts && parts.parts) || [];
   const rows = (dx.appliances || []).map((a) => {
     const name = a.Appliance_Name_AR;
-    const cs = comps.filter((c) => c.Appliance_Name_AR === name);
-    const real = cs.filter((c) => c.Typical_Symptoms && c.Typical_Symptoms.indexOf("حسب وظيفة") < 0).length;
-    const fl = flows.filter((f) => f.Appliance_Name_AR === name).length;
-    const ba = dx.brandAppliances || [];
-    const br = ba.filter((b) => (b.Appliance_Name_AR || "") === name).length;
-    return { name, comps: cs.length, real, flows: fl, brands: br, family: a.Appliance_Family || "" };
+    const cnt = byName[name] || { c: 0, f: 0, real: 0, b: 0 };
+    return { name, comps: cnt.c, real: cnt.real, flows: cnt.f, brands: cnt.b, family: a.Appliance_Family || "" };
   }).sort((x, y) => y.comps - x.comps);
 
   page.replaceChildren(
     el("h2", { class: "title" }, "كتالوج الأجهزة"),
-    el("div", { class: "subtitle" }, arNum(rows.length) + " جهاز · " + arNum(comps.length) + " مكوّن · " + arNum(partsList.length) + " قطعة غيار"),
+    el("div", { class: "subtitle" }, arNum(rows.length) + " جهاز · " + arNum((dx.counts && dx.counts.components) || comps.length) + " مكوّن · " + arNum(partsList.length) + " قطعة غيار"),
     el("div", { class: "tiny", style: "margin-bottom:8px" }, "«بصمة موثقة» = المكوّن عنده أعراض عطل حقيقية معتمدة. اللي عليه ٠ لسه محتاج بصمة."),
     ...rows.map((r) => el("div", { class: "card tap", onclick: () => location.hash = "#/dx/" + encodeURIComponent(r.name) },
       el("div", { class: "row between" },

@@ -1,13 +1,13 @@
-import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=585";
-import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=585";
-import { logActivity, currentIdentity } from "./store.js?v=585";
-import { modelsTab } from "./models.js?v=585";
-import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=585";
-import { openRefFlow } from "./refdx.js?v=585";
-import { openScanSheet } from "./ocr.js?v=585";
-import { openCodesScreen, codeLookupCard } from "./codes.js?v=585";
-import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=585";
-import { loadCore, loadBrandsPart, loadDevicePart } from "./dxdata.js?v=585";
+import { el, toast, arNum, openSheet, emptyState, loadingState } from "./ui.js?v=586";
+import { db, collection, getDocs, addDoc, serverTimestamp, query, limit } from "./fb.js?v=586";
+import { logActivity, currentIdentity } from "./store.js?v=586";
+import { modelsTab } from "./models.js?v=586";
+import { loadERef, advisoryFor, parseBand, safetyGate, renderERef, compressorCard } from "./eref.js?v=586";
+import { openRefFlow } from "./refdx.js?v=586";
+import { openScanSheet } from "./ocr.js?v=586";
+import { openCodesScreen, codeLookupCard } from "./codes.js?v=586";
+import { extraPathsSection, treesFor, allTrees } from "./trees.js?v=586";
+import { loadCore, loadBrandsPart, loadDevicePart } from "./dxdata.js?v=586";
 
 let DX = null;
 let PARTS_BY_CODE = {};
@@ -83,6 +83,11 @@ export const APPLIANCE_MAP = {
   "مبرد هواء": "مبرد الهواء الصحراوي"
 };
 
+function countsOf(device) {
+  const c = DX && DX.counts && DX.counts.byName && DX.counts.byName[device];
+  return c ? c : { c: componentsOf(device).length, f: flowsOf(device).length };
+}
+
 function componentsOf(device) {
   return DX.components.filter((c) => c.Appliance_Name_AR === device);
 }
@@ -111,8 +116,9 @@ export async function renderDxLibrary(ME) {
     };
     const list = DX.appliances.filter((a) => !q || a.Appliance_Name_AR.includes(q) || String(a.Appliance_Family || "").includes(q));
     const listNode = el("div", {}, list.map((a) => {
-      const comps = componentsOf(a.Appliance_Name_AR).length;
-      const flows = flowsOf(a.Appliance_Name_AR).length;
+      const _n = countsOf(a.Appliance_Name_AR);
+      const comps = _n.c;
+      const flows = _n.f;
       return el("div", { class: "card tap", onclick: () => location.hash = "#/dx/" + encodeURIComponent(a.Appliance_Name_AR) },
         el("div", { class: "row between" },
           el("div", {}, el("h3", {}, a.Appliance_Name_AR),
@@ -154,8 +160,9 @@ export async function renderDxBrand(ME, brandEN) {
   const links = DX.brandAppliances.filter((x) => x.Brand_Name_EN === brandEN);
   const cards = links.map((l) => {
     const dev = l.Appliance_Name_AR;
-    const comps = componentsOf(dev).length;
-    const flows = flowsOf(dev).length;
+    const _bn = countsOf(dev);
+    const comps = _bn.c;
+    const flows = _bn.f;
     return el("div", { class: "card tap", onclick: () => location.hash = "#/dx/" + encodeURIComponent(dev) },
       el("div", { class: "row between" },
         el("div", {}, el("h3", {}, dev),
@@ -597,7 +604,7 @@ export function openFlow(flow, ctx = null) {
             el("div", { class: "tiny", style: "margin-top:6px" }, res.why)));
           if (ctx && ctx.wo) {
             try {
-              const { updateWorkOrder } = await import("./store.js?v=585");
+              const { updateWorkOrder } = await import("./store.js?v=586");
               const patch = { diagnostics: { ...(ctx.wo.diagnostics || {}), flowId: f.Flow_ID, tests: state.steps, savedAt: new Date().toISOString(), by: (ctx.ME && (ctx.ME.name || ctx.ME.email)) || "" } };
               if (state.confirmed) patch.diagnostics.confirmed = state.confirmed;
               await updateWorkOrder(ctx.wo.id, patch, ctx.ME, "اختبار تشخيصي · " + c.Component_Name_AR + " · " + lbl.ar);
