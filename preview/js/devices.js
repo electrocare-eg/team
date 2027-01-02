@@ -1,10 +1,10 @@
 /* شجرة الأجهزة: جهاز ← ماركة ← موديل ← أكواد.
    كل بند جاي من مصدر مذكور معاه، ودرجة جودة المصدر ظاهرة في الواجهة
    (دليل خدمة صانع أقوى من دليل مستخدم، وأقوى من موقع فنيين، والمالكي غير الموثوق بتحذير). */
-import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=557";
+import { el, arNum, emptyState, loadingState, describeReadError, openSheet } from "./ui.js?v=558";
 
 const BASE = "../seed/devices/";
-const VER = "?v=557";
+const VER = "?v=558";
 let INDEX = null;
 const files = {};
 
@@ -147,7 +147,7 @@ function buildCoverage(d) {
     "فريزر": "freezer",
     "غسالة بمجفف": "washer_dryer",
     "تلاجات العرض": "display_fridge",
-    "فرزرات العرض": "display_freezer",
+    "فريزرات العرض": "display_freezer",
   };
   for (const dv of (d.sym && d.sym.devices) || []) {
     const n = (dv.symptoms || []).filter((s) => String(s.symptom_ar || "").trim()).length;

@@ -2,7 +2,7 @@
    أكوادها على كل جهاز · الأجهزة اللي ليها جداول أعراض · موديلاتها في القاعدة الفنية.
    كل رقم هنا محسوب من الملفات نفسها (فهرس الأكواد · جداول الأعراض · قاعدة البيانات الفنية).
    اللي مش موجود بيقول «مفيش» — مفيش رقم ولا ماركة متألّفة. */
-import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=557";
+import { el, arNum, loadingState, emptyState, appbar } from "./ui.js?v=558";
 
 let DATA = null;
 
@@ -15,14 +15,14 @@ const SYM_FAMILY = {
   "فريزر": "freezer",
   "غسالة بمجفف": "washer_dryer",
   "تلاجات العرض": "display_fridge",
-  "فرزرات العرض": "display_freezer"
+  "فريزرات العرض": "display_freezer"
 };
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 
 async function load() {
   if (DATA) return DATA;
-  const grab = (u) => fetch(u + "?v=557", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const grab = (u) => fetch(u + "?v=558", { cache: "default" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [kb, map, sym, tech] = await Promise.all([
     grab("./seed/diag/kb_index.json"),
     grab("./seed/diag/device_name_map.json"),

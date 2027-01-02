@@ -1,9 +1,9 @@
 {
- "generated_at": "2027-01-02T02:30:33+02:00",
+ "generated_at": "2027-01-02T02:32:13+02:00",
  "totals": {
-  "generated_at": "2027-01-02T02:30:33+02:00",
-  "models_total": 1198,
-  "models_exact": 736,
+  "generated_at": "2027-01-02T02:32:13+02:00",
+  "models_total": 1270,
+  "models_exact": 808,
   "models_family": 127,
   "models_unresolved_doc_level": 194,
   "component_models_catalog": 141,
@@ -13,11 +13,11 @@
   "official": 12928,
   "partial": 2726,
   "needs_verification": 2577,
-  "missing_slots": 10354,
+  "missing_slots": 11032,
   "part_number_records": 298,
   "distinct_part_numbers": 70,
-  "part_numbers_distributor_records": 1505,
-  "part_numbers_distributor_distinct": 1128,
+  "part_numbers_distributor_records": 2576,
+  "part_numbers_distributor_distinct": 1176,
   "fault_codes": 142,
   "test_protocols": 12,
   "component_reference": 62,
@@ -33,9 +33,9 @@
    "source_status": "official",
    "brand_ar": "إل جي",
    "file": "brand_LG.json",
-   "models": 153,
-   "models_all": 237,
-   "coverage_pct": 96.7
+   "models": 225,
+   "models_all": 309,
+   "coverage_pct": 65.8
   },
   {
    "brand": "ELECTROLUX",

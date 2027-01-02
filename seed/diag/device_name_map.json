@@ -95,7 +95,7 @@
   },
   {
    "id": "display_freezer",
-   "label_ar": "فرزرات العرض",
+   "label_ar": "فريزرات العرض",
    "codes": 11
   },
   {
@@ -130,7 +130,7 @@
   },
   {
    "id": "display_shared",
-   "label_ar": "كارتة تحكم (تلاجة وفرزرة عرض)",
+   "label_ar": "كارتة تحكم (تلاجة وفريزرة عرض)",
    "codes": 57
   },
   {
@@ -555,7 +555,7 @@
    "canonical_id": "oven"
   },
   {
-   "name": "فرزرة عرض تجارية",
+   "name": "فريزرة عرض (تجميد)",
    "codes": 11,
    "canonical_id": "display_freezer",
    "device_family": "display_freezer",
@@ -585,7 +585,7 @@
    "why_ar": null
   },
   {
-   "name": "كارتة تحكم (تلاجة وفرزرة عرض)",
+   "name": "كارتة تحكم (تلاجة وفريزرة عرض)",
    "codes": 57,
    "canonical_id": "display_shared",
    "device_family": "display",
