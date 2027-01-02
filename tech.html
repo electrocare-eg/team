@@ -14,7 +14,6 @@
   body{margin:0;background:var(--bg);color:var(--txt);
        font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:15px;line-height:1.55}
   header{position:sticky;top:0;z-index:20;background:#12161b;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;gap:10px;
          padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   header h1{font-size:16px;margin:0;font-weight:600}
   header .sub{color:var(--dim);font-size:12px}
@@ -203,9 +202,18 @@ async function renderModel(){
       ${m.counts.partial?badge("partial",m.counts.partial):""}
       ${m.counts.needs_verification?badge("needs_verification",m.counts.needs_verification):""}
     </div>
+    ${(m.related&&m.related.length)?`<div class="warn" style="border-color:#2a4a6b;background:rgba(47,128,237,.10);color:#9ec3f0">
+      كود مرتبط: ${m.related.map(x=>`<a href="#" onclick="CURBRAND='${esc(CURBRAND)}';CURMODEL='${esc(x.code)}';location.hash='${esc(CURBRAND)}/${esc(x.code)}';renderModel();return false;" style="color:#7fb2f7">${esc(x.code)}</a> <span style="font-size:11px">(${esc(x.relation)})</span>`).join(" · ")}
+      — البيانات مسجلة تحت كل كود لوحده، مش منقولة بينهم.</div>`:""}
     ${m.extraction_incomplete?`<div class="warn"><b>موثق جزئيًا — استخراج غير مكتمل.</b> القيم اللي تحت متحققة، بس فيه قيم تانية في نفس الوثائق مش مستخرجة (وثائق اتقفلت بأداة تحقق قديمة ماكانتش بتفهم kΩ): ${esc((m.gap_docs||[]).join(" · "))}</div>`:""}
     ${m.missing.length?`<div class="warn">مكوّنات متوقعة ولسه غير متاحة لهذا الموديل: ${esc(m.missing.join(" · "))}</div>`:""}
     ${comps||`<div class="empty">مفيش قيم أو قياسات موثقة لهذا الموديل — شوف أرقام القطع تحت.</div>`}
+    ${(m.slots&&m.slots.length)?`<h3 style="margin-top:18px">كل المكوّنات المتوقعة (${m.slots.filter(x=>x.status!=="unavailable").length} موثق / ${m.slots.length} خانة)</h3>
+      <div class="sps">${m.slots.map(x=>`<div class="sp" style="padding:7px 10px">
+        <div class="sp-top"><span style="font-size:13px;font-weight:600">${esc(x.label_ar)}</span>
+          ${badge(x.status)}${x.evidence_count?`<span class="volt">${x.evidence_count} قيمة</span>`:""}</div>
+        ${x.reason?`<div class="sp-foot">${esc(x.reason)}</div>`:""}
+      </div>`).join("")}</div>`:""}
     <h3 style="margin-top:18px">أرقام القطع (${(m.parts||[]).length})</h3>${parts}
     <h3>أكواد الأعطال</h3>${fcs}
   </div>`;
